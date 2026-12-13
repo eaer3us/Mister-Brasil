@@ -2531,6 +2531,36 @@
       .credits-actions {
         display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px;
       }
+
+      /* ================================================================
+         ÁREA SEGURA (barra de status / gestos do celular)
+         No app Android instalado o jogo desenha atrás da barra de
+         status: sem esse respiro o relógio e os ícones ficavam por
+         cima do escudo e do nome do clube. O fundo do cabeçalho
+         continua até o topo da tela; só o conteúdo desce pra baixo
+         da barra. No celular há um respiro mínimo de reserva, pra
+         aparelhos/WebViews que não reportam env(safe-area-inset-top).
+         A intro segue em tela cheia — logo, créditos, legendas e o
+         botão Pular é que respeitam a área segura.
+         ================================================================ */
+      :root {
+        --safe-top: max(env(safe-area-inset-top, 0px), var(--top-padding, 0px));
+      }
+      .topbar { padding-top: calc(16px + var(--safe-top)); }
+      .picker-hero { padding-top: calc(42px + var(--safe-top)); }
+      .div-cards { top: var(--safe-top); }
+      .sheet { max-height: min(88vh, calc(100dvh - var(--safe-top) - 24px)); }
+      .intro-logo-wrap { padding-top: calc(6vh + var(--safe-top)); }
+      .intro-crests, .intro-trophies { padding-top: calc(8vh + var(--safe-top)); }
+      .intro-cap { left: calc(clamp(18px, 6vw, 72px) + env(safe-area-inset-left, 0px)); }
+      .intro-skip { right: calc(clamp(14px, 4vw, 30px) + env(safe-area-inset-right, 0px)); }
+      @media (max-width: 560px) {
+        .topbar { padding-top: calc(12px + max(var(--safe-top), 28px)); }
+        .picker-hero { padding-top: calc(32px + max(var(--safe-top), 28px)); }
+        .div-cards { top: calc(6px + max(var(--safe-top), 28px)); }
+        .intro-logo-wrap { padding-top: calc(6vh + max(var(--safe-top), 28px)); }
+        .intro-crests, .intro-trophies { padding-top: calc(8vh + max(var(--safe-top), 28px)); }
+      }
     </style>
   </head>
   <body>
