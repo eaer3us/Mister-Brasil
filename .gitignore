@@ -1,0 +1,17 @@
+# Dependências (o package-lock.json DEVE ser commitado: o `npm ci` da Action precisa dele)
+node_modules/
+
+# Projeto Android gerado pelo Capacitor/GitHub Actions
+android/
+
+# APKs gerados localmente (o APK oficial sai da GitHub Action)
+*.apk
+*.aab
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
