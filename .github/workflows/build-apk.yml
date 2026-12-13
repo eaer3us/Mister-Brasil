@@ -1,13 +1,21 @@
 name: Build APK
 
-# Gera o APK debug do Mister Brasil.
+# Gera o APK do Mister Brasil assinado sempre com a MESMA assinatura
+# (keystore fixo guardado num segredo único do repositório), para o Android
+# aceitar atualizar por cima da versão instalada, sem desinstalar.
+# Cada rodada também publica uma Release com o APK anexado, que vira a
+# página pública de download quando o repositório estiver público:
+# https://github.com/eaer3us/Mister-Brasil/releases/latest
 # A Action roda a cada push na branch main e também pode ser iniciada
 # manualmente em Actions > Build APK > Run workflow.
-# O APK sai em Actions > (rodada) > Artifacts > mister-brasil-debug.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+# Permite que a Action crie a Release usando o token do próprio GitHub.
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -45,12 +53,90 @@ jobs:
           bash scripts/generate-icons.sh
           npx cap sync android
 
+      # versionCode sempre crescente (número da rodada + 100) para o
+      # Android reconhecer cada build como atualização da anterior.
+      - name: Ajustar versão do APK
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          VERSION_CODE=$((RUN_NUMBER + 100))
+          VERSION_NAME="1.0.$RUN_NUMBER"
+          sed -i -E "s/versionCode [0-9]+/versionCode $VERSION_CODE/" android/app/build.gradle
+          sed -i -E "s/versionName \"[^\"]*\"/versionName \"$VERSION_NAME\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+          grep -q "versionCode $VERSION_CODE" android/app/build.gradle
+          grep -q "versionName \"$VERSION_NAME\"" android/app/build.gradle
+
       - name: Gerar APK debug
         run: cd android && ./gradlew assembleDebug --stacktrace
 
-      - name: Publicar APK
+      # Assina o APK com o keystore fixo do segredo unico
+      # EvertonMisterBrasil (substitui a assinatura debug temporaria que
+      # o Gradle gera a cada rodada). O segredo guarda, num texto so:
+      # 1a linha = senha, resto = keystore em base64. O alias e fixo.
+      # O arquivo final sai com nome amigavel: MisterBrasil.apk
+      - name: Assinar APK com a assinatura fixa
+        env:
+          EVERTON_MISTER_BRASIL: ${{ secrets.EvertonMisterBrasil }}
+        run: |
+          KEYSTORE_PASSWORD="$(printf '%s' "$EVERTON_MISTER_BRASIL" | head -n 1 | tr -d '\r')"
+          echo "::add-mask::$KEYSTORE_PASSWORD"
+          export KEYSTORE_PASSWORD
+          test -n "$KEYSTORE_PASSWORD"
+          printf '%s' "$EVERTON_MISTER_BRASIL" | tail -n +2 | tr -d ' \t\r\n' | base64 --decode > "$RUNNER_TEMP/misterbrasil.keystore"
+          unset EVERTON_MISTER_BRASIL
+          test -s "$RUNNER_TEMP/misterbrasil.keystore"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" sign \
+            --ks "$RUNNER_TEMP/misterbrasil.keystore" \
+            --ks-type PKCS12 \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --ks-key-alias misterbrasil \
+            --key-pass env:KEYSTORE_PASSWORD \
+            --out MisterBrasil.apk \
+            android/app/build/outputs/apk/debug/app-debug.apk
+          "$APKSIGNER" verify --verbose --print-certs MisterBrasil.apk
+          rm -f "$RUNNER_TEMP/misterbrasil.keystore"
+
+      - name: Publicar APK como artefato
         uses: actions/upload-artifact@v4
         with:
           name: mister-brasil-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: MisterBrasil.apk
           if-no-files-found: error
+
+      # Publica a Release da rodada com o APK anexado. É essa página que
+      # vira o link público de download:
+      # https://github.com/eaer3us/Mister-Brasil/releases/latest
+      - name: Publicar Release com o APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          TAG="v1.$RUN_NUMBER"
+          DATA="$(TZ=America/Sao_Paulo date '+%d/%m/%Y')"
+          cat > "$RUNNER_TEMP/notas.md" <<EOF
+          ## Mister Brasil v1.$RUN_NUMBER
+
+          **Do estadual ao Mundial** ⚽
+
+          Nova versão do jogo, publicada em $DATA.
+
+          ### Como instalar
+          1. Baixe o arquivo **MisterBrasil.apk** aqui embaixo, em Assets.
+          2. Abra o arquivo no celular e instale (o Android pode pedir
+             permissão pra instalar apps do navegador — é normal).
+          3. Quem já tem o jogo instalado: é só instalar por cima, a
+             carreira continua de onde parou.
+
+          Séries A, B, C e D, 27 estaduais, Copa do Brasil, Libertadores,
+          Sul-Americana e os dois Mundiais. Criado por Everton Alves de Araujo.
+
+          Página do jogo: https://github.com/eaer3us/Mister-Brasil
+          EOF
+          gh release create "$TAG" MisterBrasil.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Mister Brasil v1.$RUN_NUMBER" \
+            --notes-file "$RUNNER_TEMP/notas.md" \
+            --latest
