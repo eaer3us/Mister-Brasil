@@ -71,15 +71,13 @@
 
 ## 📱 Como jogar
 
-O Mister Brasil é um app **Android**. O APK é gerado automaticamente pelo GitHub Actions a cada atualização:
+O Mister Brasil é um app **Android**, gratuito e de download direto:
 
-1. Abra a aba **Actions** deste repositório
-2. Entre na rodada mais recente do **Build APK**
-3. Baixe o artefato **`mister-brasil-debug`** e instale o `app-debug.apk` no celular
+1. Abra a [página de download](https://github.com/eaer3us/Mister-Brasil/releases/latest) — ela sempre aponta pra versão mais recente
+2. Baixe o arquivo **`MisterBrasil.apk`**
+3. Abra o arquivo no celular e instale. Se o Android pedir, permita a instalação de apps de fontes desconhecidas (é o aviso padrão pra APK baixado fora da Play Store)
 
-> Por enquanto o repositório é privado, então o download é só pra quem tem acesso. A abertura pública vem aí.
-
-Antes de instalar uma versão nova, exporte seus saves dentro do jogo (Configurações → Saves → Exportar) pra sua carreira estar sempre a salvo.
+Antes de atualizar pra uma versão nova, exporte seus saves dentro do jogo (Configurações → Saves → Exportar) pra sua carreira estar sempre a salvo.
 
 ---
 
