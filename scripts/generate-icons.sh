@@ -85,3 +85,127 @@ if [[ -f "$MANIFEST" ]]; then
 fi
 
 echo "Ícone oficial do Mister Brasil (ic_launcher_mb) instalado em $RES_DIR"
+
+# ---------------------------------------------------------------------------
+# Anti-cache nativo do WebView (correção definitiva da intro antiga).
+#
+# Diagnóstico: os bytes da intro em desenho já iam corretos no APK, mas o
+# cache HTTP do WebView do Android (Capacitor servindo https://localhost)
+# guardava o index.html da versão anterior entre atualizações por cima —
+# o ícone nativo atualizava, o HTML não, e o jogo abria com a intro velha.
+# Trava anti-cache dentro do HTML não resolve se o WebView serve o HTML
+# velho, então a limpeza tem que ser nativa, antes do Capacitor carregar.
+#
+# Este script já roda no build depois do `cap add android`, então ele
+# reescreve a MainActivity gerada com:
+#   1. limpeza do cache do WebView quando o versionCode muda (antes do
+#      super.onCreate, ou seja, antes de qualquer página carregar);
+#   2. WebSettings.LOAD_NO_CACHE — arquivos são locais, custo zero, e o
+#      WebView nunca mais serve HTML velho.
+# O save do jogo (localStorage) fica fora da pasta de cache e não é tocado.
+MAIN_ACTIVITY="$(find "$ROOT_DIR/android/app/src/main/java" -name 'MainActivity.java' | head -n 1)"
+if [[ -z "$MAIN_ACTIVITY" || ! -f "$MAIN_ACTIVITY" ]]; then
+  echo "MainActivity.java não encontrada no projeto Android gerado" >&2
+  exit 1
+fi
+PKG_LINE="$(grep -m1 '^package ' "$MAIN_ACTIVITY" || true)"
+if [[ -z "$PKG_LINE" ]]; then
+  echo "Package não encontrado em $MAIN_ACTIVITY" >&2
+  exit 1
+fi
+
+cat > "$MAIN_ACTIVITY" <<EOF
+$PKG_LINE
+
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import android.os.Bundle;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+
+import com.getcapacitor.BridgeActivity;
+
+import java.io.File;
+
+public class MainActivity extends BridgeActivity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        // Antes do super: o Capacitor ainda não criou o WebView nem
+        // carregou página nenhuma, então limpar agora garante que a
+        // primeira carga já venha dos arquivos novos do APK.
+        limparCacheSeVersaoMudou();
+        super.onCreate(savedInstanceState);
+        try {
+            WebView webView = getBridge().getWebView();
+            if (webView != null) {
+                webView.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+            }
+        } catch (Exception ignored) {
+            // Sem WebView acessível, a limpeza por versão já resolveu.
+        }
+    }
+
+    private void limparCacheSeVersaoMudou() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            long versionCode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                    ? info.getLongVersionCode()
+                    : info.versionCode;
+            SharedPreferences prefs =
+                    getSharedPreferences("mister_brasil_cache", MODE_PRIVATE);
+            if (prefs.getLong("versionCode", -1L) != versionCode) {
+                apagarConteudo(getCacheDir());
+                try {
+                    new WebView(this).clearCache(true);
+                } catch (Exception ignored) {
+                }
+                prefs.edit().putLong("versionCode", versionCode).apply();
+            }
+        } catch (Exception e) {
+            // Na dúvida, limpa: cache de arquivo local não faz falta.
+            try {
+                apagarConteudo(getCacheDir());
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private void apagarConteudo(File dir) {
+        if (dir == null) {
+            return;
+        }
+        File[] filhos = dir.listFiles();
+        if (filhos == null) {
+            return;
+        }
+        for (File filho : filhos) {
+            apagarRecursivo(filho);
+        }
+    }
+
+    private void apagarRecursivo(File arquivo) {
+        if (arquivo.isDirectory()) {
+            File[] filhos = arquivo.listFiles();
+            if (filhos != null) {
+                for (File filho : filhos) {
+                    apagarRecursivo(filho);
+                }
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        arquivo.delete();
+    }
+}
+EOF
+
+grep -q 'LOAD_NO_CACHE' "$MAIN_ACTIVITY" || {
+  echo "Anti-cache nativo não entrou na MainActivity" >&2
+  exit 1
+}
+grep -q 'clearCache(true)' "$MAIN_ACTIVITY" || {
+  echo "Limpeza de cache não entrou na MainActivity" >&2
+  exit 1
+}
+echo "Anti-cache nativo do WebView instalado em $MAIN_ACTIVITY"
