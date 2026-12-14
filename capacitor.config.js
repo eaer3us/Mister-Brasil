@@ -4,7 +4,6 @@ const config = {
   appId: 'com.everton.misterbrasil',
   appName: 'Mister Brasil',
   webDir: 'www',
-  backgroundColor: '#0f1114',
   server: {
     androidScheme: 'https',
   },
