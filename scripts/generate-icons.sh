@@ -137,6 +137,15 @@ public class MainActivity extends BridgeActivity {
         // primeira carga já venha dos arquivos novos do APK.
         limparCacheSeVersaoMudou();
         super.onCreate(savedInstanceState);
+        // Tarja branca no topo (desde a v1.13): a action bar nativa do
+        // tema de lançamento fica visível acima do WebView. Esconder é a
+        // mudança mínima — sem tocar em tema, splash ou cores.
+        try {
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().hide();
+            }
+        } catch (Exception ignored) {
+        }
         try {
             WebView webView = getBridge().getWebView();
             if (webView != null) {
