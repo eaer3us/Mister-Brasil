@@ -74,10 +74,11 @@ jobs:
       # EvertonMisterBrasil (substitui a assinatura debug temporaria que
       # o Gradle gera a cada rodada). O segredo guarda, num texto so:
       # 1a linha = senha, resto = keystore em base64. O alias e fixo.
-      # O arquivo final sai com nome amigavel: MisterBrasil.apk
+      # O arquivo final sai com a versao no nome: MisterBrasil-v1.<rodada>.apk
       - name: Assinar APK com a assinatura fixa
         env:
           EVERTON_MISTER_BRASIL: ${{ secrets.EvertonMisterBrasil }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           KEYSTORE_PASSWORD="$(printf '%s' "$EVERTON_MISTER_BRASIL" | head -n 1 | tr -d '\r')"
           echo "::add-mask::$KEYSTORE_PASSWORD"
@@ -94,16 +95,16 @@ jobs:
             --ks-pass env:KEYSTORE_PASSWORD \
             --ks-key-alias misterbrasil \
             --key-pass env:KEYSTORE_PASSWORD \
-            --out MisterBrasil.apk \
+            --out "MisterBrasil-v1.$RUN_NUMBER.apk" \
             android/app/build/outputs/apk/debug/app-debug.apk
-          "$APKSIGNER" verify --verbose --print-certs MisterBrasil.apk
+          "$APKSIGNER" verify --verbose --print-certs "MisterBrasil-v1.$RUN_NUMBER.apk"
           rm -f "$RUNNER_TEMP/misterbrasil.keystore"
 
       - name: Publicar APK como artefato
         uses: actions/upload-artifact@v4
         with:
           name: mister-brasil-debug
-          path: MisterBrasil.apk
+          path: MisterBrasil-v1.${{ github.run_number }}.apk
           if-no-files-found: error
 
       # Publica a Release da rodada com o APK anexado. É essa página que
@@ -124,7 +125,7 @@ jobs:
           Nova versão do jogo, publicada em $DATA.
 
           ### Como instalar
-          1. Baixe o arquivo **MisterBrasil.apk** aqui embaixo, em Assets.
+          1. Baixe o arquivo **MisterBrasil-v1.$RUN_NUMBER.apk** aqui embaixo, em Assets.
           2. Abra o arquivo no celular e instale (o Android pode pedir
              permissão pra instalar apps do navegador — é normal).
           3. Quem já tem o jogo instalado: é só instalar por cima, a
@@ -135,7 +136,7 @@ jobs:
 
           Página do jogo: https://github.com/eaer3us/Mister-Brasil
           EOF
-          gh release create "$TAG" MisterBrasil.apk \
+          gh release create "$TAG" "MisterBrasil-v1.$RUN_NUMBER.apk" \
             --repo "$GITHUB_REPOSITORY" \
             --title "Mister Brasil v1.$RUN_NUMBER" \
             --notes-file "$RUNNER_TEMP/notas.md" \
