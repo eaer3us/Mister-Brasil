@@ -209,3 +209,95 @@ grep -q 'clearCache(true)' "$MAIN_ACTIVITY" || {
   exit 1
 }
 echo "Anti-cache nativo do WebView instalado em $MAIN_ACTIVITY"
+
+# ---------------------------------------------------------------------------
+# Splash/tema nativos grafite (correção da faixa branca na abertura).
+#
+# Diagnóstico: o projeto Android é recriado no CI a cada build
+# (`cap add android`) sem splash/tema customizados, então valia o padrão
+# do Capacitor — fundo branco com logo azul — que aparecia como faixa
+# branca no topo antes do HTML carregar. Aqui, depois do cap add:
+#   1. apaga todos os splash.png padrão (todas as densidades/orientações,
+#      inclusive night) pra nenhum caminho cair neles;
+#   2. grava drawable/splash.xml: fundo grafite #0F1114 com o logo
+#      oficial MB (ic_launcher_mb) centralizado;
+#   3. grava values/styles.xml com windowBackground, statusBarColor e
+#      navigationBarColor grafite nos temas do template.
+
+find "$RES_DIR" -name 'splash.png' -delete
+mkdir -p "$RES_DIR/drawable" "$RES_DIR/values"
+
+cat > "$RES_DIR/drawable/splash.xml" <<'EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0F1114"/>
+        </shape>
+    </item>
+    <item
+        android:width="220dp"
+        android:height="220dp"
+        android:gravity="center">
+        <bitmap
+            android:src="@mipmap/ic_launcher_mb"
+            android:gravity="center"/>
+    </item>
+</layer-list>
+EOF
+
+cat > "$RES_DIR/values/styles.xml" <<'EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema base do app: grafite desde o primeiro frame nativo. -->
+    <style name="AppTheme" parent="Theme.SplashScreen">
+        <item name="android:background">@drawable/splash</item>
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">#0F1114</item>
+        <item name="android:navigationBarColor">#0F1114</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.SplashScreen">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowBackground">#0F1114</item>
+        <item name="android:statusBarColor">#0F1114</item>
+        <item name="android:navigationBarColor">#0F1114</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:background">@drawable/splash</item>
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">#0F1114</item>
+        <item name="android:navigationBarColor">#0F1114</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+</resources>
+EOF
+
+# Tema night também grafite, se o template tiver gerado a pasta.
+if [[ -d "$RES_DIR/values-night" ]]; then
+  cp "$RES_DIR/values/styles.xml" "$RES_DIR/values-night/styles.xml"
+fi
+
+grep -q '#0F1114' "$RES_DIR/values/styles.xml" || {
+  echo "Tema grafite não entrou em values/styles.xml" >&2
+  exit 1
+}
+grep -q 'ic_launcher_mb' "$RES_DIR/drawable/splash.xml" || {
+  echo "Splash grafite com logo oficial não foi gravado" >&2
+  exit 1
+}
+if find "$RES_DIR" -name 'splash.png' | grep -q .; then
+  echo "Ainda resta splash.png padrão do Capacitor" >&2
+  exit 1
+fi
+echo "Splash e tema nativos grafite instalados em $RES_DIR"
