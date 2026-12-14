@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Rasteriza os SVGs do Mister Brasil e substitui os ícones padrão que o
-# `npx cap add android` gera. Deve rodar depois do cap add e antes do build.
+# Instala o ícone oficial do Mister Brasil (logo MB) substituindo os ícones
+# padrão que o `npx cap add android` gera. Deve rodar depois do cap add e
+# antes do build.
+#
+# Os PNGs do logo oficial, já nos tamanhos de cada densidade, ficam em
+# assets/icons/*.png.b64 (base64, pra viajarem como texto no repositório).
+# Aqui é só decodificar pra pasta de recursos do Android — sem depender de
+# rasterizador nem de imagem embutida em SVG.
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RES_DIR="$ROOT_DIR/android/app/src/main/res"
-ICON_SVG="$ROOT_DIR/assets/icon.svg"
-FOREGROUND_SVG="$ROOT_DIR/assets/icon-foreground.svg"
-
-if ! command -v rsvg-convert >/dev/null 2>&1; then
-  echo "rsvg-convert não encontrado. Instale o pacote librsvg2-bin." >&2
-  exit 1
-fi
+ICONS_DIR="$ROOT_DIR/assets/icons"
 
 if [[ ! -d "$RES_DIR" ]]; then
   echo "Pasta de recursos Android não encontrada: $RES_DIR" >&2
@@ -20,31 +20,24 @@ if [[ ! -d "$RES_DIR" ]]; then
   exit 1
 fi
 
-# densidade:tamanho do ícone legado:tamanho da camada foreground adaptativa
-while IFS=: read -r density legacy_size foreground_size; do
+for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
   dir="$RES_DIR/mipmap-$density"
   mkdir -p "$dir"
 
-  rsvg-convert --width "$legacy_size" --height "$legacy_size" \
-    --output "$dir/ic_launcher.png" "$ICON_SVG"
-  rsvg-convert --width "$legacy_size" --height "$legacy_size" \
-    --output "$dir/ic_launcher_round.png" "$ICON_SVG"
-  rsvg-convert --width "$foreground_size" --height "$foreground_size" \
-    --output "$dir/ic_launcher_foreground.png" "$FOREGROUND_SVG"
-done <<'EOF'
-mdpi:48:108
-hdpi:72:162
-xhdpi:96:216
-xxhdpi:144:324
-xxxhdpi:192:432
-EOF
+  base64 --decode "$ICONS_DIR/ic_launcher-$density.png.b64" \
+    > "$dir/ic_launcher.png"
+  base64 --decode "$ICONS_DIR/ic_launcher-$density.png.b64" \
+    > "$dir/ic_launcher_round.png"
+  base64 --decode "$ICONS_DIR/ic_launcher_foreground-$density.png.b64" \
+    > "$dir/ic_launcher_foreground.png"
+done
 
 mkdir -p "$RES_DIR/values"
 cat > "$RES_DIR/values/ic_launcher_background.xml" <<'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#10161C</color>
+    <color name="ic_launcher_background">#0F0F0F</color>
 </resources>
 EOF
 
-echo "Ícones do Mister Brasil gerados em $RES_DIR"
+echo "Ícone oficial do Mister Brasil instalado em $RES_DIR"
