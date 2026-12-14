@@ -68,7 +68,8 @@ rm -f "$RES_DIR/values/ic_launcher_background.xml"
 
 # Vetores padrão do template do Capacitor (robô/grade) fora do APK, pra
 # nenhum caminho de ícone cair neles.
-rm -f "$RES_DIR/drawable-anydpi-v24/ic_launcher_foreground.xml" \
+rm -f "$RES_DIR/drawable-v24/ic_launcher_foreground.xml" \
+      "$RES_DIR/drawable-anydpi-v24/ic_launcher_foreground.xml" \
       "$RES_DIR/drawable/ic_launcher_background.xml"
 
 # Manifesto gerado pelo cap add apontando pro ícone novo.
