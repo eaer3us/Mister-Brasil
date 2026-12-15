@@ -239,7 +239,7 @@
       .pos.MEI { background: #2e8b57; color: #fff; }
       .pos.ATA { background: #c0392b; color: #fff; }
 
-      .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+      .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
       .tag.tit { background: var(--green-soft); color: var(--pitch-dark); }
       @media (prefers-color-scheme: dark) { .tag.tit { color: var(--pitch-bright); } }
       .tag.res { background: var(--bg-soft); color: var(--ink-2); }
@@ -1651,10 +1651,15 @@
          foto, overall, estrela midiática e placa com o sobrenome) */
       .pl-cell .pcard { margin-right: 0; }
       .pl-main { flex: 1 1 auto; min-width: 0; }
-      .pl-name { display: flex; align-items: center; gap: 2px 5px; min-width: 0; }
+      /* trava anti-quebra-vertical: se algo dividir a linha com o nome
+         (bandeira, estrela, tag), o nome mantém uma largura mínima
+         legível e o vizinho quebra pra linha de baixo — nunca o nome
+         espremido letra por letra */
+      .pl-name { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 5px; min-width: 0; }
       .pl-name .player-link, .pl-name b {
-        min-width: 0; overflow-wrap: break-word; line-height: 1.2;
+        min-width: min(100%, 4.8em); overflow-wrap: break-word; line-height: 1.2;
       }
+      .pl-name .tag { flex: 0 0 auto; }
       /* nome clicável ocupa a largura que sobra ao lado da bandeira,
          alinhado à esquerda igual ao nome em negrito de antes */
       .pl-name .player-link { flex: 1 1 auto; text-align: left; }
@@ -1670,11 +1675,11 @@
       .pl-alerts { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
       .pl-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
       .market-price-sm { display: none; }
-      .pl-tags .tag { display: inline-flex; align-items: center; gap: 4px; }
+      .pl-tags .tag { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
       /* ícones de aviso: chip grafite uniforme, a cor só no símbolo —
          vermelho pro que tira o jogador de campo, âmbar pro alerta,
          verde/dourado pro positivo, neutro pro resto */
-      .squad-window .tag-ic {
+      .tag-ic {
         display: inline-flex; align-items: center; justify-content: center;
         width: 22px; height: 22px; padding: 0; margin: 0;
         border-radius: 999px; cursor: pointer;
@@ -1682,22 +1687,22 @@
         border: 1px solid var(--line);
         font: inherit; min-height: 0;
       }
-      .squad-window .tag-ic .ic { width: 12px; height: 12px; margin: 0; }
-      .squad-window .tag-ic.inj {
+      .tag-ic .ic { width: 12px; height: 12px; margin: 0; }
+      .tag-ic.inj {
         background: var(--red-soft); color: var(--red);
         border-color: color-mix(in srgb, var(--red) 38%, transparent);
       }
-      .squad-window .tag-ic.warn {
+      .tag-ic.warn {
         background: var(--amber-soft); color: var(--amber);
         border-color: color-mix(in srgb, var(--amber) 42%, transparent);
       }
-      .squad-window .tag-ic.good {
+      .tag-ic.good {
         background: var(--green-soft); color: var(--pitch);
         border-color: color-mix(in srgb, var(--pitch) 36%, transparent);
       }
-      .squad-window .tag-ic.cap, .squad-window .tag-ic.award-tag,
-      .squad-window .tag-ic.legacy-3, .squad-window .tag-ic.legacy-4,
-      .squad-window .tag-ic.legacy-5 {
+      .tag-ic.cap, .tag-ic.award-tag,
+      .tag-ic.legacy-3, .tag-ic.legacy-4,
+      .tag-ic.legacy-5 {
         background: var(--amber-soft); color: var(--gold);
         border-color: color-mix(in srgb, var(--gold) 45%, transparent);
       }
@@ -1706,7 +1711,7 @@
       .squad-window .pos.pos-out {
         box-shadow: inset 0 0 0 2px rgba(255, 217, 77, .95), 0 0 0 1px rgba(185, 126, 12, .55);
       }
-      .squad-window .tag-ic[aria-expanded="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
+      .tag-ic[aria-expanded="true"] { outline: 2px solid currentColor; outline-offset: 1px; }
       .squad-tag-info {
         display: block; width: fit-content; max-width: 100%;
         margin-top: 5px; padding: 4px 9px; border-radius: 8px;
@@ -1755,8 +1760,8 @@
         .squad-window .btn.swap-btn { padding: 5px; }
         .squad-status .btn { display: flex; width: 100%; justify-content: center; }
         .squad-window .tag { font-size: .68rem; padding: 2px 6px; }
-        .squad-window .tag-ic { width: 20px; height: 20px; padding: 0; }
-        .squad-window .tag-ic .ic { width: 11px; height: 11px; }
+        .tag-ic { width: 20px; height: 20px; padding: 0; }
+        .tag-ic .ic { width: 11px; height: 11px; }
         .squad-actions-btn { width: 32px; height: 32px; }
         /* Mercado: bandeiras ficam, mas a lista também cabe na tela —
            botão Negociar inteiro, sem arrastar pro lado */
@@ -1784,16 +1789,18 @@
         /* Base: mesmo encaixe do elenco — Promover/Dispensar atrás do
            botão ⋯ e a lista inteira na largura da tela, sem rolar de
            lado pra ver o ícone/botão inteiro */
-        .base-card { padding: 13px 10px; }
+        /* especificidade maior: a camada premium (.card, mais abaixo)
+           anulava este padding e roubava largura do nome do garoto */
+        .card.base-card { padding: 13px 10px; }
         .base-card .scroll-x { overflow-x: hidden; }
         .base-table { table-layout: fixed; width: 100%; font-size: .86rem; }
         .base-table th, .base-table td { padding-left: 2px; padding-right: 2px; }
         .base-table th { font-size: .6rem; letter-spacing: .01em; overflow-wrap: break-word; }
         .base-table th.col-pos { width: 32px; }
-        .base-table th.col-age { width: 40px; }
-        .base-table th.col-ovr { width: 38px; }
-        .base-table th.col-pot { width: 68px; }
-        .base-table th.col-actions { width: 38px; }
+        .base-table th.col-age { width: 36px; }
+        .base-table th.col-ovr { width: 34px; }
+        .base-table th.col-pot { width: 62px; }
+        .base-table th.col-actions { width: 36px; }
         .base-player { overflow-wrap: break-word; }
         .base-player .player-link { font-size: .9rem; line-height: 1.15; }
         .base-table .pos { min-width: 30px; padding: 2px; font-size: .68rem; }
@@ -1827,11 +1834,13 @@
         .market-table .btn.sm { font-size: .71rem; padding: 5px 2px; }
         .market-table .btn.sm .ic { width: 11px; height: 11px; }
         .market-table td.price-cell { font-size: .76rem; }
-        .base-card { padding: 12px 8px; }
+        .card.base-card { padding: 12px 6px; }
+        .base-table th { font-size: .55rem; letter-spacing: 0; }
+        .base-player .player-link { font-size: .85rem; }
         .base-table th.col-pos { width: 30px; }
-        .base-table th.col-age { width: 36px; }
-        .base-table th.col-ovr { width: 34px; }
-        .base-table th.col-pot { width: 62px; }
+        .base-table th.col-age { width: 34px; }
+        .base-table th.col-ovr { width: 32px; }
+        .base-table th.col-pot { width: 56px; }
         .base-table th.col-actions { width: 34px; }
         .base-table .btn.sm { font-size: .76rem; padding: 5px 6px; }
         .base-table .btn.sm .ic { width: 11px; height: 11px; }
@@ -3235,7 +3244,11 @@
          O card principal de cada aba já nasce aberto e o jogo lembra
          o que você deixou aberto/fechado durante a sessão.
          ================================================================ */
-      .card.fold { padding: 0; margin-top: 10px; }
+      /* fora da tela, o card recolhível não paga layout/pintura:
+         a rolagem só renderiza o que está perto da viewport. O
+         tamanho intrínseco lembra a altura real depois da 1ª vez. */
+      .card.fold { padding: 0; margin-top: 10px;
+        content-visibility: auto; contain-intrinsic-size: auto 96px; }
       .fold-head {
         display: flex; align-items: center; gap: 12px; width: 100%;
         padding: 13px 16px; min-height: 62px; text-align: left;
@@ -3370,6 +3383,77 @@
         background: rgba(255,255,255,.65); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; }
       .chem-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
       .chem-lines line { stroke-linecap: round; }
+
+      /* ---------- Campo 3D das Táticas (v1.28, acumulando no espaço) ----------
+         O gramado vira um plano inclinado em perspectiva (rotateX leve,
+         sem imagem): trapézio com listras e linhas acompanhando a
+         inclinação, ataque menor ao fundo e defesa maior na frente.
+         As cartinhas NÃO entram no plano 3D — ficam por cima, sem
+         distorção, posicionadas pela mesma projeção (pitchProj3d no
+         renderTactics) e escaladas pela profundidade (--ds), então
+         arrastar/trocar, toque e toque longo seguem iguais.
+         Qualidade do gramado (--grass-q, 0 a 1): divisão do clube +
+         nível do estádio — Série A impecável, Série D bem gasto, com
+         manchas/falhas e linhas apagadas conforme o q cai. Só
+         gradientes: custo de pintura igual ao campo de antes. */
+      #tactics-pitch.pitch-3d {
+        --fp-line: rgba(255,255,255,calc(.34 + var(--grass-q, .8) * .34));
+        background: linear-gradient(180deg, #262d35, #12181f 34%, #0b1016);
+      }
+      #tactics-pitch.pitch-3d::before, #tactics-pitch.pitch-3d::after { content: none; }
+      .fp-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+        perspective: 340cqw; perspective-origin: 50% 100%; }
+      .fp-plane { position: absolute; left: -1%; right: -1%; bottom: 0; height: 165%;
+        transform-origin: 50% 100%; transform: rotateX(35deg);
+        background:
+          repeating-linear-gradient(180deg,
+            rgba(255,255,255,calc(.015 + var(--grass-q, .8) * .06)) 0 23cqw,
+            rgba(0,0,0,calc(.015 + var(--grass-q, .8) * .05)) 23cqw 46cqw),
+          linear-gradient(180deg,
+            color-mix(in srgb, #27a35c calc(var(--grass-q, .8) * 100%), #77804a),
+            color-mix(in srgb, #0e5c30 calc(var(--grass-q, .8) * 100%), #525e34) 78%);
+        box-shadow: inset 0 0 90px rgba(0,0,0,.35); }
+      /* contorno do campo dentro do plano (acompanha a perspectiva) */
+      .fp-plane::before { content: ""; position: absolute; inset: 3.2% 4.5%;
+        border: 2.5px solid var(--fp-line); pointer-events: none; }
+      /* desgaste: manchas de terra/grama falhada, some no gramado top */
+      .fp-plane::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+        opacity: calc((1 - var(--grass-q, .8)) * .85);
+        background:
+          radial-gradient(50cqw 25cqw at 22% 18%, rgba(146,118,62,.5), transparent 70%),
+          radial-gradient(66cqw 33cqw at 78% 38%, rgba(128,104,54,.46), transparent 70%),
+          radial-gradient(55cqw 30cqw at 30% 62%, rgba(150,124,66,.5), transparent 70%),
+          radial-gradient(72cqw 36cqw at 72% 84%, rgba(120,98,50,.55), transparent 70%),
+          radial-gradient(34cqw 20cqw at 52% 50%, rgba(160,132,70,.4), transparent 70%),
+          repeating-linear-gradient(97deg, rgba(90,74,38,.14) 0 3px, transparent 3px 9px); }
+      .fp-half { position: absolute; left: 4.5%; right: 4.5%; top: 50%; height: 2.5px;
+        background: var(--fp-line); }
+      .fp-circle { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1;
+        border: 2.5px solid var(--fp-line); border-radius: 50%;
+        transform: translate(-50%, -50%); }
+      #tactics-pitch.pitch-3d .fp-box { left: 24%; right: 24%; height: 14.5%;
+        border-color: var(--fp-line); }
+      #tactics-pitch.pitch-3d .fp-box.top { top: 3.2%; }
+      #tactics-pitch.pitch-3d .fp-box.bottom { bottom: 3.2%; }
+      #tactics-pitch.pitch-3d .fp-box.small { left: 37%; right: 37%; height: 6.5%; }
+      #tactics-pitch.pitch-3d .fp-arc { width: 26%; border-color: var(--fp-line); }
+      #tactics-pitch.pitch-3d .fp-arc.top { top: 17.7%; }
+      #tactics-pitch.pitch-3d .fp-arc.bottom { bottom: 17.7%; }
+      #tactics-pitch.pitch-3d .fp-spot { background: var(--fp-line); }
+      /* cartinha com profundidade: escala e camada pela posição no
+         campo (frente maior e por cima), sombra no gramado embaixo;
+         os estados (selecionada/alvo/arrastando/pressionando) seguem
+         por cima de todas, como antes */
+      #tactics-pitch.pitch-3d .dot.fifa-dot {
+        transform: translate(-50%, -50%) scale(var(--ds, 1)); z-index: var(--dz, 2); }
+      #tactics-pitch.pitch-3d .dot.fifa-dot::before { content: ""; position: absolute;
+        left: 8%; right: 8%; bottom: -7px; height: 12px; border-radius: 50%;
+        background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.5), transparent 70%);
+        pointer-events: none; }
+      #tactics-pitch.pitch-3d .dot.fifa-dot.selected { z-index: 30; }
+      #tactics-pitch.pitch-3d .dot.fifa-dot.drop-target { z-index: 29; }
+      #tactics-pitch.pitch-3d .dot.fifa-dot.dragging,
+      #tactics-pitch.pitch-3d .dot.fifa-dot.pressing { z-index: 31; }
 
       /* a cartinha do titular */
       .dot.fifa-dot { width: 66px; width: clamp(54px, 19cqw, 80px); padding: 0; z-index: 2;
@@ -4866,6 +4950,190 @@
         .comp-card { padding: 13px; }
         .club-card { padding: 20px 15px 15px; }
         .sheet { padding: 20px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      }
+
+      /* ================================================================
+         TRANSMISSÃO AO VIVO + NOTAS LADO A LADO (v1.27, acumulando
+         no espaço, ainda não subiu pro APK)
+         Pedido do Everton jogando a v1.26: placar, cronômetro e
+         opções da partida unidos ao mini-mapa como transmissão de
+         TV, e as notas pós-partida com a casa à esquerda, o
+         visitante à direita e as notas no meio, uma ao lado da
+         outra. O placar vira o "bug" da transmissão no topo do
+         campo (escudos, nomes, placar, competição/rodada e
+         relógio), o campo mantém o tamanho aprovado logo abaixo,
+         a posse vira ticker e velocidade/som/ação moram na barra
+         de controles da mesma moldura — sem esconder o jogo e
+         devolvendo altura pra narração caber na mesma tela.
+         ================================================================ */
+      .tv-card {
+        padding: 10px; margin-top: 12px; text-align: left; border-radius: 20px;
+        background:
+          radial-gradient(560px 180px at 50% -70px, color-mix(in srgb, var(--club, #1f9d5c) 30%, transparent), transparent 72%),
+          linear-gradient(180deg, rgba(12, 15, 18, .78), rgba(12, 15, 18, .96) 88%),
+          url("assets/emb-415fbf10658f.jpg") center 30% / cover no-repeat;
+      }
+      /* bug da transmissão: meta (status · competição · relógio)
+         em cima, escudos + nomes + placar embaixo, filete dourado
+         separando do campo — igual ao grafismo da TV */
+      .tv-bug { padding: 2px 4px 9px; border-bottom: 2px solid color-mix(in srgb, var(--gold-bright, #ffd94d) 55%, transparent); }
+      .tv-bug-meta {
+        display: flex; align-items: center; gap: 8px; min-width: 0;
+        font-family: "Barlow Condensed", sans-serif; font-size: .82rem; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.78);
+      }
+      .tv-status { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; color: var(--gold-bright, #ffd94d); }
+      .tv-status i { width: 8px; height: 8px; border-radius: 50%; background: #8a939c; flex: 0 0 auto; }
+      .tv-status.live i { background: #e5484d; box-shadow: 0 0 0 3px rgba(229,72,77,.25); animation: tv-live-pulse 1.6s ease-in-out infinite; }
+      @keyframes tv-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+      @media (prefers-reduced-motion: reduce) { .tv-status.live i { animation: none; } }
+      .tv-comp { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .tv-clock {
+        flex: 0 0 auto; font-size: 1.05rem; font-weight: 700; letter-spacing: .06em;
+        color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+        border-radius: 8px; padding: 1px 9px; line-height: 1.25;
+      }
+      .tv-bug-main {
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+        gap: 10px; margin-top: 5px; min-width: 0;
+      }
+      .tv-team { display: flex; align-items: center; gap: 8px; min-width: 0; }
+      .tv-team.home { justify-content: flex-end; text-align: right; }
+      .tv-team.away { justify-content: flex-start; }
+      .tv-team-name {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.28rem; font-weight: 700;
+        text-transform: uppercase; line-height: 1.05; letter-spacing: .02em;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+        text-shadow: 0 2px 10px rgba(0,0,0,.6);
+      }
+      .tv-score {
+        font-family: "Barlow Condensed", sans-serif; font-size: 2.45rem; font-weight: 700;
+        line-height: 1; letter-spacing: .02em; white-space: nowrap;
+        text-shadow: 0 4px 22px rgba(0,0,0,.65);
+      }
+      .tv-score small { font-size: .45em; color: var(--gold-bright, #ffd94d); font-weight: 600; }
+      /* o campo encosta no bug, dentro da mesma moldura; tamanho
+         do mini-mapa é o aprovado (16/9, teto de 262px) */
+      .tv-card .minimap { margin-top: 10px; border-radius: 13px; }
+      /* ticker da transmissão: posse da bola + formações */
+      .tv-ticker {
+        display: flex; align-items: center; gap: 8px; min-width: 0; margin-top: 9px;
+        background: rgba(15,18,22,.55); border: 1px solid rgba(255,255,255,.16);
+        border-radius: 10px; padding: 6px 10px; font-size: .84rem; font-weight: 600; color: #f2f4f6;
+      }
+      .tv-ticker .ic { color: var(--gold-bright, #ffd94d); flex: 0 0 auto; }
+      .tv-ticker-poss { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .tv-ticker-form {
+        flex: 0 0 auto; font-family: "Barlow Condensed", sans-serif; font-size: .92rem;
+        letter-spacing: .05em; color: rgba(255,255,255,.78); white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis;
+      }
+      /* barra de controles da transmissão: velocidade, som e ação */
+      .tv-card .panel-controls { margin-top: 9px; gap: 8px; }
+      .tv-actions { display: flex; gap: 8px; }
+      .tv-actions .btn { flex: 1 1 0; min-width: 0; width: auto; }
+      .tv-actions .btn.big { padding: 10px 12px; font-size: 1.05rem; }
+      .tv-legend {
+        display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 9px; padding: 0 2px;
+        font-size: .76rem; font-weight: 600; color: rgba(255,255,255,.72);
+      }
+      .tv-legend .crest.xs { display: inline-block; vertical-align: -6px; margin-right: 5px; }
+      @media (max-width: 560px) {
+        .tv-card { padding: 8px; border-radius: 18px; }
+        .tv-bug { padding: 1px 2px 8px; }
+        .tv-bug-meta { font-size: .7rem; letter-spacing: .07em; gap: 6px; }
+        .tv-clock { font-size: .98rem; padding: 0 8px; }
+        .tv-bug-main { gap: 6px; margin-top: 4px; }
+        .tv-team { gap: 5px; }
+        .tv-team .crest.sm { width: 23px; height: 27px; }
+        .tv-team-name { font-size: 1rem; }
+        .tv-score { font-size: 1.95rem; }
+        .tv-card .minimap { margin-top: 8px; }
+        .tv-ticker { font-size: .8rem; padding: 5px 9px; margin-top: 8px; }
+        .tv-actions .btn { font-size: .84rem; padding: 9px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tv-actions .btn.big { font-size: .86rem; padding: 9px 4px; letter-spacing: .02em; }
+      }
+
+      /* notas pós-partida espelhadas: casa à esquerda, visitante
+         à direita, os selos de nota encostados no centro, um ao
+         lado do outro — também no celular, sem rolar de lado */
+      .rt-card-wrap { padding: 16px; }
+      .rt-mvp-banner {
+        display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+        text-align: center; background: var(--amber-soft); border-radius: 11px;
+        padding: 7px 12px; margin: 10px 0 4px; font-size: .88rem;
+      }
+      .rt-mvp-banner .ic { color: var(--gold); flex: 0 0 auto; }
+      .rt-grid { position: relative; grid-template-columns: 1fr 1fr; gap: 0 26px; margin-top: 6px; }
+      .rt-grid::before {
+        content: ""; position: absolute; top: 4px; bottom: 4px; left: 50%;
+        width: 1px; background: var(--line); transform: translateX(-.5px);
+      }
+      .rt-head {
+        display: flex; align-items: center; gap: 7px; min-width: 0;
+        padding: 6px 0 8px; border-bottom: 2px solid var(--line);
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.08rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .03em; line-height: 1.1;
+      }
+      .rt-head.away { justify-content: flex-end; text-align: right; }
+      .rt-head-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      .rt-row { gap: 7px; padding: 6px 0; font-size: .92rem; min-width: 0; }
+      .rt-row.away { flex-direction: row; }
+      .rt-row .pos { min-width: 32px; padding: 2px 3px; font-size: .66rem; flex: 0 0 auto; }
+      .rt-row .ovr { min-width: 37px; height: 27px; font-size: .9rem; border-radius: 8px; flex: 0 0 auto; }
+      .rt-main { flex: 1 1 auto; min-width: 0; }
+      .rt-row.away .rt-main { text-align: right; }
+      .rt-name { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .rt-name-short { display: none; }
+      .rt-meta {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 1px 6px;
+        font-size: .76rem; color: var(--ink-2); margin-top: 1px; line-height: 1.3;
+      }
+      .rt-row.away .rt-meta { justify-content: flex-end; }
+      .rt-meta .rt-mark { margin-left: 0; font-size: .78rem; }
+      .rt-meta .rt-card { margin-left: 0; }
+      .rt-row.mvp { padding-left: 6px; padding-right: 6px; margin-left: -6px; margin-right: -6px; }
+      .rt-empty { border-bottom: 1px dashed var(--line); }
+      @media (max-width: 700px) {
+        /* a regra antiga empilhava as notas no celular; agora as
+           duas colunas ficam lado a lado, compactas e espelhadas */
+        .rt-grid { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+        .rt-card-wrap { padding: 14px 12px; }
+        .rt-head { font-size: .98rem; gap: 5px; }
+        .rt-head .crest.xs { width: 17px; height: 20px; }
+        .rt-row { gap: 5px; padding: 5px 0; font-size: .84rem; }
+        .rt-row .pos { min-width: 29px; font-size: .6rem; padding: 2px 2px; }
+        .rt-row .ovr { min-width: 34px; height: 25px; font-size: .82rem; }
+        .rt-name-full { display: none; }
+        .rt-name-short { display: block; }
+        .rt-meta { font-size: .7rem; gap: 1px 5px; }
+        .rt-meta .rt-mark { font-size: .72rem; }
+        .rt-meta .rt-assist-word { display: none; }
+        .rt-mvp-banner { font-size: .82rem; padding: 6px 9px; }
+      }
+
+      /* ================================================================
+         PERFORMANCE (v1.27, acumulando no espaço)
+         O jogo estava com um atraso mínimo pra responder aos
+         comandos. Medido com CPU limitada a 1/4 (celular fraco):
+         as telas de lista (Elenco, Táticas, Base, Clube, Mercado)
+         levavam 110–160ms só de trabalho síncrono por render,
+         porque o navegador desenhava todos os cards da página,
+         inclusive os fora da tela. Nas abas pesadas, card fora
+         da tela agora só é desenhado quando se aproxima dela
+         (content-visibility) e o layout de um card não vaza pros
+         outros (contain) — visual e comportamento iguais, toque
+         respondendo bem mais rápido. Fora dessas abas e na
+         partida, nada muda.
+         ================================================================ */
+      #app[data-screen="squad"] .card,
+      #app[data-screen="tactics"] .card,
+      #app[data-screen="base"] .card,
+      #app[data-screen="club"] .card,
+      #app[data-screen="market"] .card {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 480px;
+        contain: layout style;
       }
     </style>
   <script src="assets/pack-1.js"></script>
@@ -10924,6 +11192,7 @@
     var saveIndex = { v: 1, auto: null, slots: [] };
     var saveIndexBroken = false;
     var autosaveTimer = null;
+    var autosaveIdle = null;
     var autosaveDirty = false;
     var autosaveBusy = false;
     var autosaveQueued = false;
@@ -11029,9 +11298,10 @@
         state: S
       };
       var json = JSON.stringify(envelope, function (key, value) {
-        if (key === "legacy") return compactLegacyForSave(value);
+        if (!value || typeof value !== "object") return value;
         if (key === "idols") return compactIdolsForSave(value);
-        if (!value || typeof value !== "object" || Array.isArray(value)) return value;
+        if (Array.isArray(value)) return value;
+        if (key === "legacy") return compactLegacyForSave(value);
         if (isTeamObj(value)) {
           if (seenTeams[value.idx]) return { $t: value.idx };
           seenTeams[value.idx] = 1;
@@ -12629,18 +12899,34 @@
       if (!S || ui.match) return;
       autosaveDirty = true;
       if (autosaveTimer) clearTimeout(autosaveTimer);
-      /* serializar a carreira inteira custa um instante: agrupa
-         rajadas de toques/abas numa gravação só, no máximo a cada
-         2,5s — sair da página grava na hora (pagehide), então
-         nada se perde */
-      var wait = Math.max(700, lastAutosaveAt + 2500 - Date.now());
-      autosaveTimer = setTimeout(function () { flushAutosave(); }, wait);
+      if (autosaveIdle && window.cancelIdleCallback) {
+        cancelIdleCallback(autosaveIdle); autosaveIdle = null;
+      }
+      /* serializar a carreira inteira (329 clubes, 6 mil
+         jogadores) é o trabalho mais pesado do jogo e trava a
+         resposta ao toque se cair bem depois dele: agrupa
+         rajadas de toques/abas numa gravação só, no máximo a
+         cada 4s, e grava num momento ocioso do navegador —
+         sair da página grava na hora (pagehide), então nada
+         se perde */
+      var wait = Math.max(1200, lastAutosaveAt + 4000 - Date.now());
+      autosaveTimer = setTimeout(function () {
+        autosaveTimer = null;
+        if (window.requestIdleCallback) {
+          autosaveIdle = requestIdleCallback(function () {
+            autosaveIdle = null; flushAutosave();
+          }, { timeout: 2500 });
+        } else flushAutosave();
+      }, wait);
     }
     /* allowDuringBackup: só o preparo do exportar saves usa — ele
        precisa gravar a carreira atual ANTES de montar o arquivo,
        mesmo com backupBusy travando o resto */
     function flushAutosave(allowDuringBackup) {
       if (autosaveTimer) { clearTimeout(autosaveTimer); autosaveTimer = null; }
+      if (autosaveIdle && window.cancelIdleCallback) {
+        cancelIdleCallback(autosaveIdle); autosaveIdle = null;
+      }
       if (!S || ui.match || (backupBusy && !allowDuringBackup)) return Promise.resolve(false);
       if (autosaveBusy) {
         if (autosaveDirty) autosaveQueued = true;
@@ -13476,7 +13762,7 @@
     /* versão do jogo: atualizar SÓ aqui a cada subida em lote pro
        APK — aparece discreta na abertura e nos Créditos das
        Configurações */
-    var GAME_VERSION = "v1.26";
+    var GAME_VERSION = "v1.27";
     /* aviso de atualização: ao abrir, consulta a última release
        publicada no GitHub (assíncrono, sem travar a abertura nem
        a intro). Se for maior que a instalada, a tela inicial
@@ -13926,6 +14212,46 @@
           "Calendário abrindo no dia certo: a aba Calendário agora já abre no mês e no dia atual da sua carreira, com o hoje destacado — sem precisar apertar o botão Hoje, que continua ali pra voltar quando você estiver navegando por outros meses. A Escalação do Mês segue a mesma regra e abre no mês atual.",
           "Cartinhas invertidas: no mesmo formato quadrado de sempre, agora a raridade fica por fora, na moldura — bronze, prata ou ouro no metal — e a cor do clube vai pra dentro, no fundo do jogador, em toda cartinha: campo, ficha, listas, mercado, base, reservas e Escalação do Mês. A moldura é a normal, a de sempre, igual pra comum, raro/especial e Carta Ídolo — nada de moldura grossa. Quem marca o raro/especial (bronze 65–69, prata 75–78, ouro 84+) e o Ídolo são as asinhas ornamentais do lado de fora da cartinha, nos dois cantos inferiores, crescendo pra cima no sentido vertical: no bronze especial o detalhe é discreto e pequeno, no prata especial um pouco maior e mais bonito e detalhado, no ouro especial maior e mais detalhado ainda, e na Carta Ídolo as asinhas são as maiores de todas, no metal da faixa sobre o preto — em todos os tamanhos, da mini-cartinha das listas ao campo, à ficha, aos reservas e à legenda. A Carta Ídolo continua preta, com o metal da faixa na moldura — bronze/preto, prata/preto ou ouro/preto — sem selo escrito na carta: na cartinha grande da ficha fica só a coroinha, e as mini-cartinhas seguem limpas. E na ficha do jogador a etiqueta da categoria agora escreve a raridade da carta — Bronze comum, Prata especial, Ouro especial, Ídolo — em vez de só dizer \u201ccartinha\u201d.",
           "Cards refinados: o estilo do card da Estrutura — grafite refinado, borda fina e mais respiro — agora vale pros cards do jogo inteiro, do card principal de cada aba aos de competição, patrocínio, formação e escolha de clube. A paleta de cores continua a mesma de sempre e as listas não mudaram nada: elenco, tabela e resultados seguem do jeito que você já conhece, só com os cards em volta mais limpos e premium."
+        ],
+        fotoUnicaCompleta: ["Al Ahly", "Al Ain", "Al-Hilal", "Al-Nassr", "Alianza Lima", "Always Ready", "América de Cali", "América-MEX", "Argentinos Juniors", "Arsenal", "Athletico-PR", "Atlético Nacional", "Atlético de Madrid", "Atlético-MG", "Auckland City", "Bahia", "Barcelona", "Barcelona-EQU", "Bayer Leverkusen", "Bayern de Munique", "Benfica", "Blooming", "Bolívar", "Boca Juniors", "Borussia Dortmund", "Botafogo", "Caracas", "Cerro Porteño", "Chapecoense", "Chelsea", "Colo-Colo", "Coquimbo Unido", "Corinthians", "Coritiba", "Cruz Azul", "Cruzeiro", "Cusco FC", "Danubio", "Defensor Sporting", "Deportivo Táchira", "El Nacional", "Emelec", "Espérance", "Estudiantes", "Flamengo", "Fluminense", "Godoy Cruz", "Grêmio", "Guaraní", "Huracán", "Independiente", "Independiente Medellín", "Independiente del Valle", "Inter Miami", "Inter de Milão", "Internacional", "Junior Barranquilla", "Juventus", "Kawasaki Frontale", "LDU Quito", "Lanús", "Libertad", "Liverpool", "Liverpool-URU", "Los Angeles FC", "Mamelodi Sundowns", "Manchester City", "Melgar", "Metropolitanos", "Millonarios", "Mirassol", "Monagas", "Monterrey", "Nacional-PAR", "Nacional-URU", "Napoli", "Olimpia", "Pachuca", "Palmeiras", "Palestino", "Paris Saint-Germain", "Peñarol", "Porto", "Pyramids", "RB Bragantino", "Racing", "Real Madrid", "Remo", "River Plate", "Rosario Central", "San Lorenzo", "Santa Fe", "Santos", "Seattle Sounders", "Sporting", "Sporting Cristal", "São Paulo", "Talleres", "The Strongest", "Tigres", "Universidad Católica", "Universidad de Chile", "Ulsan HD", "Universitario", "Urawa Red Diamonds", "Vasco", "Vitória", "Vélez Sarsfield", "Wydad Casablanca"]
+      },
+      /* v1.27 PREPARADA (Everton autorizou subir em 2026-12-15):
+         entrada dormente enquanto GAME_VERSION for menor — ao
+         subir o lote, subir GAME_VERSION pra "v1.27".
+         Transmissão ao vivo na tela de partida
+         (placar/cronômetro/opções unidos ao mini-mapa), notas
+         pós-partida lado a lado espelhadas, otimização de
+         performance (cards fora da tela nas abas pesadas,
+         cabeçalho sem remedição, cache da busca do Mercado,
+         toggles da partida sem re-render, autosave em idle) e
+         as correções que ele apontou jogando a v1.26: nome do
+         garoto sondado quebrado na vertical na Base, tag de
+         lesão estourada na Evolução do Elenco e o gargalo das
+         abas recolhíveis (conteúdo fechado fora do documento,
+         card fora da tela sem renderizar, abertura leve).
+         fotoUnicaCompleta repete a lista
+         acumulada da v1.26 (109 clubes), sem foto nova. */
+      "v1.27": {
+        novidades: [
+          "Partida como transmissão de TV: placar, cronômetro e opções do jogo agora moram na mesma moldura do mini-mapa. No topo do campo fica o bug da transmissão — tempo de jogo ao vivo, competição e rodada, relógio, escudos, nomes e o placar —, o campo segue no tamanho de sempre logo embaixo, a posse de bola e as formações viram o ticker da transmissão e velocidade (Lento, Normal, Rápido), Som, Substituições e táticas, Pular para o fim e Continuar ficam na barra de controles embaixo do campo, sem esconder o jogo. Vale ao vivo, no intervalo e no fim de jogo, e a tela ficou mais curta: a narração entra na mesma tela com folga.",
+          "Notas da partida lado a lado: no apito final, o time da casa fica à esquerda e o visitante à direita, espelhados, com os selos de nota encostados no centro, um ao lado do outro — dá pra comparar as atuações de relance, também no celular, sem rolar a tela de lado. Posição, número, minutos, gols, assistências e cartões continuam em cada linha (no celular o nome abrevia pra caber) e o melhor em campo ganha destaque no topo do card.",
+          "Correções apontadas por você: na Base de Juniores, o garoto sondado não fica mais com o nome quebrado na vertical, letra por letra — as tags (sondado, último ano, proposta na mesa) desceram pra baixo do nome e a coluna ganhou respiro. Na Evolução do Elenco, a tag de lesão não estoura mais num círculo vermelho gigante: agora é só o ícone, igual à lista do elenco, e tocando nele aparece a lesão e os dias embaixo do nome (o mesmo vale pro aviso de improvisado no intervalo e nas substituições). E as abas recolhíveis ficaram leves de abrir, fechar e rolar: o conteúdo dos cards fechados sai do documento até você abrir, card fora da tela não paga renderização e a abertura entra suave sem travar o toque.",
+          "Jogo mais leve e responsivo: otimização de performance sem mudar visual nem comportamento. As telas de lista pesadas (Elenco, Táticas, Base, Clube e Mercado) só desenham os cards quando eles se aproximam da tela, o cabeçalho não é mais remedido a cada toque quando nada nele mudou, a busca do Mercado reaproveita a lista de jogadores com preço já calculada em vez de recalcular os ~6 mil a cada abertura, trocar velocidade e som na partida não remonta mais a tela inteira, e o salvamento automático grava num momento ocioso do aparelho, sem cair bem depois do seu toque. Resultado medido em aparelho fraco simulado: as telas pesadas respondem em cerca de metade do tempo e os botões da partida, quase na hora."
+        ],
+        fotoUnicaCompleta: ["Al Ahly", "Al Ain", "Al-Hilal", "Al-Nassr", "Alianza Lima", "Always Ready", "América de Cali", "América-MEX", "Argentinos Juniors", "Arsenal", "Athletico-PR", "Atlético Nacional", "Atlético de Madrid", "Atlético-MG", "Auckland City", "Bahia", "Barcelona", "Barcelona-EQU", "Bayer Leverkusen", "Bayern de Munique", "Benfica", "Blooming", "Bolívar", "Boca Juniors", "Borussia Dortmund", "Botafogo", "Caracas", "Cerro Porteño", "Chapecoense", "Chelsea", "Colo-Colo", "Coquimbo Unido", "Corinthians", "Coritiba", "Cruz Azul", "Cruzeiro", "Cusco FC", "Danubio", "Defensor Sporting", "Deportivo Táchira", "El Nacional", "Emelec", "Espérance", "Estudiantes", "Flamengo", "Fluminense", "Godoy Cruz", "Grêmio", "Guaraní", "Huracán", "Independiente", "Independiente Medellín", "Independiente del Valle", "Inter Miami", "Inter de Milão", "Internacional", "Junior Barranquilla", "Juventus", "Kawasaki Frontale", "LDU Quito", "Lanús", "Libertad", "Liverpool", "Liverpool-URU", "Los Angeles FC", "Mamelodi Sundowns", "Manchester City", "Melgar", "Metropolitanos", "Millonarios", "Mirassol", "Monagas", "Monterrey", "Nacional-PAR", "Nacional-URU", "Napoli", "Olimpia", "Pachuca", "Palmeiras", "Palestino", "Paris Saint-Germain", "Peñarol", "Porto", "Pyramids", "RB Bragantino", "Racing", "Real Madrid", "Remo", "River Plate", "Rosario Central", "San Lorenzo", "Santa Fe", "Santos", "Seattle Sounders", "Sporting", "Sporting Cristal", "São Paulo", "Talleres", "The Strongest", "Tigres", "Universidad Católica", "Universidad de Chile", "Ulsan HD", "Universitario", "Urawa Red Diamonds", "Vasco", "Vitória", "Vélez Sarsfield", "Wydad Casablanca"]
+      },
+      /* v1.28 PREPARADA (acumulando no espaço, ainda não subiu e
+         sem aval pra subir — a v1.27 já estava autorizada e este
+         lote ficou pra seguinte pra não atrasar nem conflitar):
+         entrada dormente enquanto GAME_VERSION for menor — ao
+         subir o lote, subir GAME_VERSION pra "v1.28" e editar as
+         novidades se entrar mais coisa. Campo 3D nas Táticas com
+         gramado conforme divisão + nível do estádio (referência
+         do Everton). fotoUnicaCompleta repete a lista acumulada
+         da v1.27 (109 clubes), sem foto nova. */
+      "v1.28": {
+        novidades: [
+          "Campo das Táticas em 3D: o gramado agora é um plano inclinado em perspectiva, como na tela de escalação dos jogos grandes — trapézio com as listras e as linhas do campo acompanhando a inclinação, o ataque menor ao fundo e a defesa maior na frente, cada cartinha com sombra no gramado e tamanho conforme a profundidade dela no campo. Nada muda no uso: arrastar uma cartinha até outra continua trocando de posição (e ela encolhe ou cresce conforme você arrasta pro fundo ou pra frente), toque seleciona, segurar abre as funções da vaga, as linhas de entrosamento acompanham o desenho no plano e os reservas seguem embaixo do campo. E o gramado tem a cara do seu clube: time grande joga num tapete impecável, verde vivo e listras perfeitas; conforme a divisão cai, o campo vai ficando gasto — cor desbotada, manchas e falhas na grama e linhas mais apagadas, até o gramado bem zoadinho da Série D. O nível do seu estádio também conta: melhorar o estádio (ou subir de divisão) vai recuperando o tapete aos poucos."
         ],
         fotoUnicaCompleta: ["Al Ahly", "Al Ain", "Al-Hilal", "Al-Nassr", "Alianza Lima", "Always Ready", "América de Cali", "América-MEX", "Argentinos Juniors", "Arsenal", "Athletico-PR", "Atlético Nacional", "Atlético de Madrid", "Atlético-MG", "Auckland City", "Bahia", "Barcelona", "Barcelona-EQU", "Bayer Leverkusen", "Bayern de Munique", "Benfica", "Blooming", "Bolívar", "Boca Juniors", "Borussia Dortmund", "Botafogo", "Caracas", "Cerro Porteño", "Chapecoense", "Chelsea", "Colo-Colo", "Coquimbo Unido", "Corinthians", "Coritiba", "Cruz Azul", "Cruzeiro", "Cusco FC", "Danubio", "Defensor Sporting", "Deportivo Táchira", "El Nacional", "Emelec", "Espérance", "Estudiantes", "Flamengo", "Fluminense", "Godoy Cruz", "Grêmio", "Guaraní", "Huracán", "Independiente", "Independiente Medellín", "Independiente del Valle", "Inter Miami", "Inter de Milão", "Internacional", "Junior Barranquilla", "Juventus", "Kawasaki Frontale", "LDU Quito", "Lanús", "Libertad", "Liverpool", "Liverpool-URU", "Los Angeles FC", "Mamelodi Sundowns", "Manchester City", "Melgar", "Metropolitanos", "Millonarios", "Mirassol", "Monagas", "Monterrey", "Nacional-PAR", "Nacional-URU", "Napoli", "Olimpia", "Pachuca", "Palmeiras", "Palestino", "Paris Saint-Germain", "Peñarol", "Porto", "Pyramids", "RB Bragantino", "Racing", "Real Madrid", "Remo", "River Plate", "Rosario Central", "San Lorenzo", "Santa Fe", "Santos", "Seattle Sounders", "Sporting", "Sporting Cristal", "São Paulo", "Talleres", "The Strongest", "Tigres", "Universidad Católica", "Universidad de Chile", "Ulsan HD", "Universitario", "Urawa Red Diamonds", "Vasco", "Vitória", "Vélez Sarsfield", "Wydad Casablanca"]
       }
@@ -18273,6 +18599,7 @@
               : null);
           } else {
             p.askMult = (p.askMult || 1) * 1.1;
+            invalidateMarketSearch();
             toast("O " + club.n + " recusou a oferta por " + p.n + " e subiu o preço pedido.");
             render();
           }
@@ -31388,16 +31715,50 @@
         card.appendChild(body);
         head.addEventListener("click", function () {
           var nowOpen = !card.classList.contains("open");
+          if (nowOpen) foldAttach(body);
           card.classList.toggle("open", nowOpen);
           card.classList.toggle("closed", !nowOpen);
           head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
           head.setAttribute("aria-label", (nowOpen ? "Fechar " : "Abrir ") + title);
           ui.folds[key] = nowOpen;
+          if (nowOpen) {
+            /* entrada leve só no compositor (opacidade/deslize) e
+               só em corpo pequeno: animar altura forçaria layout
+               a cada quadro, e animar camada de milhares de px
+               força raster gigante — corpo grande abre direto */
+            if (body.animate && body.offsetHeight < 900 &&
+                !(window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches))
+              body.animate(
+                [{ opacity: 0, transform: "translateY(-4px)" },
+                 { opacity: 1, transform: "none" }],
+                { duration: 160, easing: "ease-out" });
+          } else foldDetach(body);
         });
       });
       ui.foldOpenPrefix = null;
     }
+    function foldDetach(body) {
+      if (!body || body._foldFrag || !body.firstChild) return;
+      var frag = document.createDocumentFragment();
+      while (body.firstChild) frag.appendChild(body.firstChild);
+      body._foldFrag = frag;
+    }
+    function foldAttach(body) {
+      if (!body || !body._foldFrag) return;
+      body.appendChild(body._foldFrag);
+      body._foldFrag = null;
+    }
+    /* depois de ligar os eventos e tingir os modelos, o conteúdo
+       dos cards fechados sai do documento: ele só volta quando o
+       card abre. Sem isso, milhares de nós escondidos pagavam
+       estilo/layout/pintura em toda rolagem e todo toque. */
+    function foldDetachClosed() {
+      document.querySelectorAll(".card.fold.closed .fold-body")
+        .forEach(foldDetach);
+    }
 
+    var lastHeadKey = null;
     function render() {
       /* o prelúdio nunca pode derrubar a renderização: se algo aqui
          lançar (estado antigo/corrompido), a tela tem que desenhar
@@ -31405,14 +31766,24 @@
       if (S) { try { deliverPatchNotes(); ensureNumbers(myTeam()); ensureNumbers({ players: S.youth }); ensureClubRoles(); ensureLifeState(); ensureMedicalState(); } catch (e) {} }
       applyClubAccent();
       var app = document.getElementById("app");
-      if (!S) { app.innerHTML = renderPicker(); bindPicker(); syncNav(); return; }
-      if (ui.match) { app.innerHTML = renderMatch(); bindMatch(); syncNav(); return; }
-      if (ui.trainLive) { app.innerHTML = renderTrainingLive(); bindTrainingLive(); syncNav(); return; }
-      app.innerHTML = renderHeader() + renderTab();
+      if (!S) { app.setAttribute("data-screen", "picker"); app.innerHTML = renderPicker(); bindPicker(); syncNav(); return; }
+      if (ui.match) { app.setAttribute("data-screen", "match"); app.innerHTML = renderMatch(); bindMatch(); syncNav(); return; }
+      if (ui.trainLive) { app.setAttribute("data-screen", "training-live"); app.innerHTML = renderTrainingLive(); bindTrainingLive(); syncNav(); return; }
+      app.setAttribute("data-screen", ui.tab);
+      var headHTML = renderHeader();
+      app.innerHTML = headHTML + renderTab();
       foldCards();
       bindTab();
       tintClubModels();
-      measureHead();
+      foldDetachClosed();
+      /* medir o cabeçalho força layout da página inteira recém-
+         desenhada (era o maior custo síncrono do toque nas telas
+         de lista). Cabeçalho igual + mesma largura = mesmas
+         medidas: só mede quando algo dele muda de verdade. Os
+         ids sequenciais dos escudos saem da chave. */
+      var headKey = window.innerWidth + "|" + headHTML.replace(/cr\d+/g, "cr");
+      if (headKey !== lastHeadKey) { lastHeadKey = headKey; measureHead(); }
+      else updateHeadCompact();
       scheduleAutosave();
       if (S.fired) showFired();
       else if (S.seasonOver) showSeasonEnd();
@@ -32343,6 +32714,15 @@
           fmtMoney(Math.round(gateEst + lojaEst)) };
     }
 
+    /* aviso em lista estreita: só o ícone na linha; a frase fica
+       guardada no botão e aparece embaixo do nome ao tocar (mesmo
+       esquema da lista do elenco — frase comprida em tag de texto
+       estourava a coluna e virava um círculo gigante) */
+    function tagIcHTML(cls, ic, phrase) {
+      return ' <button type="button" class="tag tag-ic ' + cls + '" data-tag-info="' + escQ(phrase) +
+        '" title="' + escQ(phrase) + '" aria-label="' + escQ(phrase) + '" aria-expanded="false">' +
+        icon(ic) + "</button>";
+    }
     function teamPlayerTagsHTML(p, team, compKey) {
       var tags = "";
       if (p.inj > 0) tags += '<span class="tag inj">' + icon("cross") + esc(injuryLabel(p)) + "</span>";
@@ -33425,13 +33805,36 @@
       var fc1n = parseInt(String(fc1).replace("#", ""), 16);
       var clubRed = (fc1n >> 16) > 110 && (fc1n >> 16) > ((fc1n >> 8) & 255) * 1.6;
       var gkCls = " gk" + (clubRed ? " amber" : "");
+      /* campo 3D: a mesma projeção do plano inclinado no CSS
+         (.fp-plane: altura 165%, rotateX 35deg, perspective 340cqw;
+         aqui em unidades do campo 100x140). Devolve onde a cartinha
+         cai na tela (px/py), a escala pela profundidade (ds: ataque
+         menor ao fundo, defesa maior na frente) e a camada (dz).
+         x/y guardam a posição "de mundo", pras linhas de
+         entrosamento desenharem dentro do plano. */
+      function pitchProj3d(x, y) {
+        var v = (100 - y) * 2.31; /* distância do fundo do plano */
+        var s = 340 / (340 + v * 0.5736); /* sin(35deg) */
+        var py = (140 - v * 0.8192 * s) / 140 * 100; /* cos(35deg) */
+        return { px: 50 + (x - 50) * s * 1.02, py: py,
+          ds: clamp(s / 0.92, 0.80, 1.05), dz: 2 + Math.round(py / 8) };
+      }
+      /* qualidade do gramado: divisão manda, estádio ajusta —
+         Série A impecável, Série D bem gasto; subir o nível do
+         estádio (ou de divisão) melhora o tapete aos poucos */
+      var grassQ = clamp((({ 1: 0.94, 2: 0.72, 3: 0.50, 4: 0.28, 5: 0.16 })[t.div || 1] || 0.5) +
+        (((S.fac && S.fac.estadio) || 1) - 3) * 0.06, 0.05, 1);
+      var grassLabel = grassQ >= 0.85 ? "impecável" : grassQ >= 0.65 ? "muito bom"
+        : grassQ >= 0.45 ? "bom" : grassQ >= 0.28 ? "gasto" : "bem gasto";
       var slotPos = f.dots.map(function (d, i) {
         var p = r.xi[i]; if (!p) return null;
         var off = roleDotOffset(f.roles[i], effRoles[i]);
         var mm = styleDef(p).mm;
         var depth = clamp(d[0] + off[0] + mm[0] * 0.8, 6, 92);
         var side = clamp(50 + (d[1] + off[1] - 50) * mm[1], 8, 92);
-        return { x: clamp(side, 10, 90), y: clamp(103 - depth * 1.16, 8.5, 92) };
+        var wx = clamp(side, 10, 90), wy = clamp(103 - depth * 1.16, 8.5, 92);
+        var pr = pitchProj3d(wx, wy);
+        return { x: wx, y: wy, px: pr.px, py: pr.py, ds: pr.ds, dz: pr.dz };
       });
       var dots = f.dots.map(function (d, i) {
         var p = r.xi[i]; if (!p) return "";
@@ -33439,9 +33842,10 @@
         var pos = slotPos[i];
         var surname = p.n.split(" ").slice(-1)[0];
         return '<button type="button" class="dot fifa-dot' + (ui.swapSelId === p.id ? " selected" : "") +
-          '" data-slot="' + i + '" data-swap-dot="' + p.id + '" data-vx="' + pos.x.toFixed(1) +
-          '" data-vy="' + pos.y.toFixed(1) + '" style="left:' + pos.x.toFixed(1) + "%;top:" + pos.y.toFixed(1) +
-          '%" aria-label="' + esc(p.n) + ", " + ROLES[role].label + ", estilo " + styleDef(p).label +
+          '" data-slot="' + i + '" data-swap-dot="' + p.id + '" data-vx="' + pos.px.toFixed(1) +
+          '" data-vy="' + pos.py.toFixed(1) + '" style="left:' + pos.px.toFixed(1) + "%;top:" + pos.py.toFixed(1) +
+          "%;--ds:" + pos.ds.toFixed(3) + ";--dz:" + pos.dz +
+          '" aria-label="' + esc(p.n) + ", " + ROLES[role].label + ", estilo " + styleDef(p).label +
           ", camisa nº " + (p.num || "—") + ", cartinha " +
           cardKindLabel(p, Math.round(slotEff(p, role))).toLowerCase() +
           (isMediaStar(p) ? ", estrela midiática" : "") +
@@ -33492,8 +33896,10 @@
           seen[key] = 1;
           var sc = linkScore(a, b);
           var col = sc >= 84 ? "#7ee2a8" : sc >= 76 ? "#ffd94d" : "#ff8a7a";
-          lines.push('<line x1="' + slotPos[a].x.toFixed(1) + '" y1="' + (slotPos[a].y * 1.4).toFixed(1) +
-            '" x2="' + slotPos[b].x.toFixed(1) + '" y2="' + (slotPos[b].y * 1.4).toFixed(1) +
+          /* dentro do plano 3D: y de mundo vira altura no plano
+             (goleiro embaixo = fim do plano, ataque no topo dele) */
+          lines.push('<line x1="' + slotPos[a].x.toFixed(1) + '" y1="' + ((100 - slotPos[a].y) * 1.4).toFixed(1) +
+            '" x2="' + slotPos[b].x.toFixed(1) + '" y2="' + ((100 - slotPos[b].y) * 1.4).toFixed(1) +
             '" stroke="' + col + '" stroke-width="' + (sc >= 84 ? 2.4 : 1.8) +
             '" stroke-opacity="' + (sc >= 84 ? ".62" : ".5") + '" vector-effect="non-scaling-stroke"/>');
         }
@@ -33627,19 +34033,23 @@
       return '<div class="card themed-soft theme-training"><h2>' + icon("tactics") + S.formation + '</h2>' +
         fifaHead +
         swapBannerHTML() +
-        '<div class="pitch fifa-pitch" id="tactics-pitch" style="--fc1:' + fc1 + ";--fc2:" + fc2 +
-        ";--club1:" + fc1 + ";--club2:" + fc2 + '">' +
+        '<div class="pitch fifa-pitch pitch-3d" id="tactics-pitch" style="--fc1:' + fc1 + ";--fc2:" + fc2 +
+        ";--club1:" + fc1 + ";--club2:" + fc2 + ";--grass-q:" + grassQ.toFixed(2) + '">' +
+        '<span class="fp-scene" aria-hidden="true"><span class="fp-plane">' +
+        '<span class="fp-half"></span><span class="fp-circle"></span>' +
         '<span class="fp-box top"></span><span class="fp-box top small"></span>' +
-        '<span class="fp-arc top"></span><span class="fp-spot" style="top:9.5%"></span>' +
+        '<span class="fp-arc top"></span><span class="fp-spot" style="top:13%"></span>' +
         '<span class="fp-box bottom"></span><span class="fp-box bottom small"></span>' +
-        '<span class="fp-arc bottom"></span><span class="fp-spot" style="top:90.5%"></span>' +
-        '<svg class="chem-lines" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">' +
-        chemLinks + "</svg>" + dots + "</div>" +
+        '<span class="fp-arc bottom"></span><span class="fp-spot" style="top:87%"></span>' +
+        '<svg class="chem-lines" viewBox="0 0 100 140" preserveAspectRatio="none">' +
+        chemLinks + "</svg></span></span>" + dots + "</div>" +
         '<div class="chem-legend" aria-label="Legenda das linhas de entrosamento">' +
         '<span><i style="background:#35c178"></i>entrosados</span>' +
         '<span><i style="background:#ffd94d"></i>atenção</span>' +
         '<span><i style="background:#ff8a7a"></i>desencontro</span>' +
-        '<span>! = improviso na função</span></div>' +
+        '<span>! = improviso na função</span>' +
+        '<span><i style="background:linear-gradient(90deg,#27a35c,#77804a)"></i>gramado ' +
+        grassLabel + " (divisão + estádio)</span></div>' +
         '<div class="chem-legend tier-legend" aria-label="Categorias das cartinhas">' +
         '<span><i class="tier-bronze"></i>bronze comum até 64</span>' +
         '<span><i class="tier-bronze tier-especial">' + cardWingsHTML(null, 67) + '</i>bronze especial 65–69</span>' +
@@ -33710,7 +34120,19 @@
       }
       return Math.max(20, Math.round(price));
     }
+    /* cache da busca: montar as ~6 mil entradas com preço pedido
+       a cada render do Mercado custava dezenas de ms por toque.
+       A chave cobre o que muda preço/lista no mesmo dia (elenco,
+       caixa, acordos, mercado e livres); virar o dia renova tudo,
+       e negociação recusada invalida na hora (askMult). */
+    var marketSearchCache = null;
+    function invalidateMarketSearch() { marketSearchCache = null; }
     function buildMarketSearch() {
+      var key = [todayOrdinal(), S.my, myTeam().players.length, S.budget,
+        S.market.length, S.freeAgents.length, S.pendingDeals.length,
+        (S.incomingOffers || []).length, S.season].join("|");
+      if (marketSearchCache && marketSearchCache.key === key)
+        return marketSearchCache.entries;
       var entries = [];
       S.teams.forEach(function (tm) {
         if (tm.idx === S.my || tm.estOnly) return;
@@ -33733,6 +34155,15 @@
         entries.push({ p: pl, club: "Sem clube", clubIdx: null, div: null,
           kind: "free", price: 0 });
       });
+      var nationCounts = {}, styleCounts = {};
+      entries.forEach(function (e) {
+        var nc = nationOf(e.p);
+        nationCounts[nc] = (nationCounts[nc] || 0) + 1;
+        var sk = styleOf(e.p);
+        styleCounts[sk] = (styleCounts[sk] || 0) + 1;
+      });
+      marketSearchCache = { key: key, entries: entries,
+        nationCounts: nationCounts, styleCounts: styleCounts };
       return entries;
     }
     function filterMarketSearch(entries) {
@@ -33962,11 +34393,7 @@
       /* nacionalidades presentes na busca, com contagem — brasileiros
          primeiro, porque brasileiro também tem nacionalidade marcada */
       var searchEntries = buildMarketSearch();
-      var nationCounts = {};
-      searchEntries.forEach(function (e) {
-        var nc = nationOf(e.p);
-        nationCounts[nc] = (nationCounts[nc] || 0) + 1;
-      });
+      var nationCounts = marketSearchCache.nationCounts;
       var nationOptions = [["all", "Todas as nacionalidades"],
         ["BR", NATIONS.BR[1] + " Brasil — brasileiros (" + (nationCounts.BR || 0) + ")"],
         ["foreign", "Estrangeiros — todos os outros países (" +
@@ -33991,11 +34418,7 @@
       }
       var posOptions = [["all", "Todas as posições"]].concat(
         Object.keys(ROLE_ORDER).map(function (rk) { return [rk, rk + " — " + ROLES[rk].label]; }));
-      var styleCounts = {};
-      searchEntries.forEach(function (e) {
-        var sk = styleOf(e.p);
-        styleCounts[sk] = (styleCounts[sk] || 0) + 1;
-      });
+      var styleCounts = marketSearchCache.styleCounts;
       var styleOptions = [["all", "Todos os estilos"]].concat(
         Object.keys(PLAY_STYLES).filter(function (k) { return styleCounts[k]; })
           .map(function (k) { return [k, PLAY_STYLES[k].label + " (" + styleCounts[k] + ")"]; }));
@@ -34532,7 +34955,7 @@
     }
     function modelImgHTML(src, alt, cls) {
       return '<img class="' + cls + ' js-model" data-model-src="' + src + '" src="' + src +
-        '" alt="" loading="lazy">';
+        '" alt="" loading="lazy" decoding="async">';
     }
     function hexToHsv(hex) {
       var m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
@@ -35727,7 +36150,7 @@
           (st.newBand ? '<p style="margin:2px 4px 8px"><span class="tag good">' + icon("star") +
             "Novo modelo de estádio desbloqueado!</span></p>" : "") +
           '<div style="position:relative"><img class="js-model" data-model-src="' + band.img +
-          '" src="' + band.img + '" alt="" ' +
+          '" src="' + band.img + '" alt="" decoding="async" ' +
           'style="width:100%;height:auto;display:block;border-radius:10px;background:#14181c" ' +
           'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' +
           '<div style="display:none">' + stadiumSVG() + "</div>" +
@@ -35880,9 +36303,11 @@
           '<td><span class="pl-cell">' + playerCardHTML(p, t, "mini") +
           '<span class="pl-main"><span class="pl-name"><button class="player-link" data-player="' + p.id + '">' +
           esc(p.n) + "</button></span>" +
-          (p.inj > 0 ? '<span class="pl-tags"><span class="tag inj">' + icon("cross") +
-            esc(injuryLabel(p)) + "</span></span>" : "") +
-          "</span></span></td>" +
+          /* lesão igual ao elenco: só o ícone; tocar mostra a lesão
+             e os dias embaixo do nome */
+          (p.inj > 0 ? '<span class="pl-sub"><span class="pl-alerts">' +
+            tagIcHTML("inj", "cross", injuryLabel(p)) + "</span></span>" : "") +
+          '<span class="squad-tag-info" hidden></span></span></span></td>' +
           '<td class="c num hide-sm">' + p.age + "</td>" +
           '<td class="c"><span class="ovr ' + ovrCls(p.ovr, p) + '"' + clubVarsStyle(t) + ' title="Cartinha ' +
           cardKindLabel(p, p.ovr) + ' · nível ' + p.ovr + '">' + p.ovr + "</span></td>" +
@@ -35909,6 +36334,16 @@
       var youthSorted = S.youth.slice().sort(function (a, b) { return b.pot - a.pot; });
       var yRows = youthSorted.map(function (p) {
         var actionsOpen = ui.baseActionsId === p.id;
+        /* tags de aviso numa fileira EMBAIXO do nome (pl-tags, igual
+           elenco/mercado/treino): ao lado do nome, na coluna estreita
+           da base, a tag espremia o botão do nome até ele quebrar
+           letra por letra na vertical */
+        var yTags =
+          (p.age >= 19 ? '<span class="tag warn" title="Último ano de base: ao completar 20, sem subir, sai vendido automaticamente com desconto">último ano</span>' : "") +
+          (ensureYouthMarket().aiScouts.some(function (r) { return r.pid === p.id && r.ownerIdx === S.my; })
+            ? '<span class="tag warn" title="Clube adversário sondando este garoto">sondado</span>' : "") +
+          (ensureYouthMarket().received.some(function (r) { return r.pid === p.id; })
+            ? '<span class="tag good" title="Proposta formal recebida por este garoto">proposta na mesa</span>' : "");
         /* sem bandeira na lista da base: nacionalidade só na ficha
            do garoto (toque no nome), igual à lista do elenco */
         var row = "<tr><td><span class=\"pos " + p.pos + '" title="' +
@@ -35916,13 +36351,9 @@
           '<td class="base-player"><span class="pl-cell">' +
           playerCardHTML(p, t, "mini", { showNum: true }) +
           '<span class="pl-main"><span class="pl-name"><button class="player-link" data-player="' + p.id + '">' +
-          esc(p.n) + "</button>" +
-          (p.age >= 19 ? ' <span class="tag warn" title="Último ano de base: ao completar 20, sem subir, sai vendido automaticamente com desconto">último ano</span>' : "") +
-          (ensureYouthMarket().aiScouts.some(function (r) { return r.pid === p.id && r.ownerIdx === S.my; })
-            ? ' <span class="tag warn" title="Clube adversário sondando este garoto">sondado</span>' : "") +
-          (ensureYouthMarket().received.some(function (r) { return r.pid === p.id; })
-            ? ' <span class="tag good" title="Proposta formal recebida por este garoto">proposta na mesa</span>' : "") +
-          "</span></span></span></td>" +
+          esc(p.n) + "</button></span>" +
+          (yTags ? '<span class="pl-tags">' + yTags + "</span>" : "") +
+          "</span></span></td>" +
           '<td class="c num">' + p.age + "</td>" +
           '<td class="c"><span class="ovr ' + ovrCls(p.ovr, p) + '"' + clubVarsStyle(t) + ' title="Cartinha ' +
           cardKindLabel(p, p.ovr) + ' · nível ' + p.ovr + '">' + p.ovr + "</span></td>" +
@@ -36521,12 +36952,12 @@
     }
     function possessionText(m) {
       if (mmKickoffActive(m)) {
-        return "Saída de bola do " + S.teams[m.mmKickoff.side === "h" ? m.res.h : m.res.a].n;
+        return "Saída de bola do " + S.teams[m.mmKickoff.side === "h" ? m.res.h : m.res.a].s;
       }
       var shown = m.res.events.slice(0, m.shown);
       var last = shown.length ? shown[shown.length - 1] : null;
       if (!last || !last.side) return "Bola disputada no meio-campo";
-      return "Bola com o " + S.teams[last.side === "h" ? m.res.h : m.res.a].n;
+      return "Bola com o " + S.teams[last.side === "h" ? m.res.h : m.res.a].s;
     }
     /* xiOf já devolve os 11 na ordem das funções da variação. */
     function xiOrdered(team, formName, useStarters) {
@@ -36704,10 +37135,11 @@
       }
       m.mmRaf = requestAnimationFrame(frame);
     }
-    /* Velocidade do jogo: mora no painel do topo, acima do mini mapa,
-       tanto durante a partida quanto no intervalo. O relógio anda de
-       minuto em minuto: no Lento cada tempo dura 45 segundos (1s por
-       minuto), no Normal metade disso e no Rápido um quarto. */
+    /* Velocidade do jogo: mora na barra de controles da
+       transmissão, embaixo do campo, tanto durante a partida
+       quanto no intervalo. O relógio anda de minuto em minuto:
+       no Lento cada tempo dura 45 segundos (1s por minuto), no
+       Normal metade disso e no Rápido um quarto. */
     function speedBtnsHTML() {
       var speeds = [[1, "Lento", "45 segundos por tempo", "chev1"], [2, "Normal", "cerca de 22 segundos por tempo", "chev2"], [3, "Rápido", "cerca de 11 segundos por tempo", "chev3"]];
       return '<div class="speed-row" role="group" aria-label="Velocidade do jogo"><span class="speed-label">' + icon("gauge") + 'Velocidade</span>' +
@@ -36718,8 +37150,22 @@
         '<button class="btn ghost' + (ui.sound ? " active-speed" : "") + '" data-sound aria-pressed="' + ui.sound +
         '" title="Apito, torcida, grito de dor e sons de sistema" style="flex:0 0 auto">' + icon(ui.sound ? "volume" : "volumeX") + 'Som</button></div>';
     }
-    function minimapHTML(m, halftime) {
+    /* Transmissão ao vivo: placar, cronômetro e opções da partida
+       unidos ao mini-mapa numa moldura só, como TV — o "bug" no
+       topo do campo (status, competição/rodada, relógio, escudos,
+       nomes e placar), o campo no tamanho aprovado, ticker com a
+       posse e as formações, e a barra de controles (velocidade,
+       som e a ação da partida) logo embaixo, sem esconder o jogo.
+       Quem chama monta os controles: ao vivo, intervalo e fim de
+       jogo usam a mesma moldura. */
+    function tvStatusText(m, halftime) {
+      if (m.done) return "Fim de jogo";
+      if (halftime || m.phase === "ht") return "Intervalo";
+      return m.phase === "second" ? "2º tempo" : "1º tempo";
+    }
+    function tvMatchHTML(m, halftime, controlsHTML) {
       var ht = S.teams[m.res.h], at = S.teams[m.res.a];
+      var sc = scoreNow(m);
       ensureNumbers(ht); ensureNumbers(at);
       /* no intervalo o desenho é o da formação atual (mexeu na tática,
          o mini mapa mostra a nova forma); ao vivo vale a posição
@@ -36739,16 +37185,35 @@
           mmDots += '<div class="mm-ball" id="mm-ball" style="left:' + pos.ball.x.toFixed(1) + "%;top:" + pos.ball.y.toFixed(1) + '%"></div>';
         }
       }
-      return '<div class="card minimap-card themed-soft theme-training" style="margin-top:10px"><h2>' + icon("tactics") +
-        (halftime
-          ? 'Mini mapa — intervalo <span class="right">' + esc(m.homeForm) + " × " + esc(m.awayForm) + "</span>"
-          : 'Mini mapa — ao vivo <span class="right" id="mm-poss">' + esc(possessionText(m)) + "</span>") +
-        "</h2>" +
-        '<div class="minimap"><div class="mm-box left"></div><div class="mm-box right"></div>' + mmDots + "</div>" +
-        '<div class="mm-legend"><span>' + crest(ht, "xs") + ht.n + " ataca para a direita · " +
-          teamStyleDef(ht).label + "</span>" +
-        "<span>" + crest(at, "xs") + at.n + " ataca para a esquerda · " +
-          teamStyleDef(at).label + "</span>" +
+      var live = !m.done && !halftime && m.phase !== "ht";
+      return '<div class="scoreboard tv-card">' +
+        '<div class="tv-bug"><div class="tv-bug-meta">' +
+        '<span class="tv-status' + (live ? " live" : "") + '"><i></i><span id="sb-status">' +
+        esc(tvStatusText(m, halftime)) + "</span></span>" +
+        (m.compLabel ? '<span class="tv-comp" title="' + esc(m.compLabel) + '">' +
+          esc(String(m.compLabel).replace(/^Campeonato /, "").replace(/Rodada /, "Rod. ")) +
+          "</span>" : '<span class="tv-comp"></span>') +
+        '<span class="tv-clock" id="sb-clock" title="' + esc(clockLabel(m)) + '">' +
+        (m.minute || 0) + "'</span></div>" +
+        '<div class="tv-bug-main">' +
+        '<div class="tv-team home">' + crest(ht, "sm") +
+        '<span class="tv-team-name" title="' + esc(ht.n) + '">' + esc(ht.n) + "</span></div>" +
+        '<div class="tv-score" id="sb-score">' + sc.gh + " <small>×</small> " + sc.ga + "</div>" +
+        '<div class="tv-team away"><span class="tv-team-name" title="' + esc(at.n) + '">' +
+        esc(at.n) + "</span>" + crest(at, "sm") + "</div></div></div>" +
+        '<div class="minimap" role="img" aria-label="Mini mapa da partida: ' +
+        esc(ht.n) + " ataca para a direita, " + esc(at.n) + ' ataca para a esquerda">' +
+        '<div class="mm-box left"></div><div class="mm-box right"></div>' + mmDots + "</div>" +
+        '<div class="tv-ticker">' + icon("tactics") +
+        '<span class="tv-ticker-poss" id="mm-poss">' +
+        esc(halftime ? "Intervalo · ajuste o time pro 2º tempo" : possessionText(m)) + "</span>" +
+        '<span class="tv-ticker-form">' + esc(ht.s) + " " + esc(String(m.homeForm).split(" ")[0]) + " × " +
+        esc(String(m.awayForm).split(" ")[0]) + " " + esc(at.s) + "</span></div>" +
+        '<div class="panel-controls">' + controlsHTML + "</div>" +
+        '<div class="tv-legend"><span title="' + esc(ht.n) + '">' + crest(ht, "xs") +
+        esc(ht.s) + " ataca → · " + esc(teamStyleDef(ht).label) + "</span>" +
+        '<span title="' + esc(at.n) + '">' + crest(at, "xs") +
+        esc(at.s) + " ataca ← · " + esc(teamStyleDef(at).label) + "</span>" +
         (halftime ? "" : '<span><i class="mm-chip ball-chip"></i>Bola</span>') + "</div></div>";
     }
     /* ============ SUBSTITUIÇÕES: 5 TROCAS, 3 JANELAS ============
@@ -37146,16 +37611,16 @@
           sub = '<span class="pl-sub">' +
             (p.goals ? '<span class="pl-meta">' + icon("ball") + p.goals +
               (p.goals === 1 ? " gol" : " gols") + "</span>" : "") +
-            (improvised ? '<span class="pl-tags"><span class="tag warn">' + icon("alert") +
-              "improvisado · origem " + ROLES[p.natRole].label.toLowerCase() +
-              " · aptidão " + effApt(p, htRoleOf[p.id]) + "%</span></span>" : "") + "</span>";
+            (improvised ? '<span class="pl-alerts">' + tagIcHTML("warn", "alert",
+              "Improvisado · origem " + ROLES[p.natRole].label.toLowerCase() +
+              " · aptidão " + effApt(p, htRoleOf[p.id]) + "%") + "</span>" : "") + "</span>";
         }
         return '<tr data-swap-id="' + p.id + '" class="' + (p.starter ? "me" : "") + swapRowCls(p) + '">' +
           '<td><span class="pos ' + sectorOfRole(shownRole) + (improvised ? " pos-out" : "") +
           '" title="' + escQ(ROLES[shownRole].label) + '">' + shownRole + "</span></td>" +
           '<td><span class="pl-cell">' + playerCardHTML(p, t, "mini", { showNum: true }) +
           '<span class="pl-main"><span class="pl-name"><b>' + esc(p.n) + "</b></span>" +
-          sub + "</span></span></td>" +
+          sub + '<span class="squad-tag-info" hidden></span></span></span></td>' +
           '<td class="c"><span class="ovr ' + ovrCls(p.ovr, p) + '"' + clubVarsStyle(t) + ' title="Cartinha ' +
           cardKindLabel(p, p.ovr) + ' · nível ' + p.ovr + '">' + p.ovr + "</span></td>" +
           '<td class="c"><button class="btn ghost sm" data-ht-sub="' + pi + '"' + (p.inj > 0 || (m.subs && m.subs.mine.outIds.indexOf(p.id) >= 0) || (!p.starter && isSuspended(p, m.compKey)) ? " disabled" : "") + ">" + (p.inj > 0 ? "Lesionado" : (m.subs && m.subs.mine.outIds.indexOf(p.id) >= 0) ? "Saiu" : (!p.starter && isSuspended(p, m.compKey)) ? "Suspenso" : p.starter ? "Titular" : "Reserva") + "</button></td>" +
@@ -37175,14 +37640,11 @@
       var subWindows =
         subWindow("starters", "Em campo (titulares)", sorted.filter(function (p) { return p.starter; })) +
         subWindow("reserves", "Banco (reservas)", sorted.filter(function (p) { return !p.starter; }));
-      /* Painel no topo, acima do mini mapa: velocidade e o botão de
-         continuar o jogo sem precisar rolar a tela. */
-      return '<div class="scoreboard"><div class="clock">' + icon("clock") + "<span>Intervalo" + (m.compLabel ? " · " + esc(m.compLabel) : "") + "</span></div>" +
-        '<div class="score">' + crest(ht, "sm") + "<span>" + sc.gh + " <small>×</small> " + sc.ga + "</span>" + crest(at, "sm") + "</div>" +
-        '<div style="opacity:.85;font-size:.9rem">Placar do 1º tempo · ' + ht.n + " × " + at.n + "</div>" +
-        '<div class="panel-controls">' + speedBtnsHTML() +
-        '<button class="btn big" data-second-half>' + icon("play") + 'Começar o 2º tempo</button></div></div>' +
-        minimapHTML(m, true) +
+      /* Transmissão no intervalo: o mesmo bug + campo, com a
+         velocidade e o botão de começar o 2º tempo na barra de
+         controles, sem precisar rolar a tela. */
+      return tvMatchHTML(m, true, speedBtnsHTML() +
+        '<button class="btn big" data-second-half>' + icon("play") + 'Começar o 2º tempo</button>') +
         '<div class="grid-main"><div><div class="card themed-soft theme-stadium"><h2>' + icon("clipboard") + 'Resumo do 1º tempo</h2>' +
         '<div class="field-label">' + icon("ball") + 'Gols</div>' + goalsHTML +
         '<div class="field-label">' + icon("mic") + 'Principais lances</div>' +
@@ -37329,10 +37791,10 @@
           '<td><span class="pl-cell">' + playerCardHTML(p, t, "mini", { showNum: true }) +
           '<span class="pl-main"><span class="pl-name"><b>' + esc(p.n) + "</b></span>" +
           '<span class="pl-sub"><span class="pl-meta">condição ' + p.cond + "%</span>" +
-          (improvised ? '<span class="pl-tags"><span class="tag warn">' + icon("alert") +
-            "improvisado · origem " + ROLES[p.natRole].label.toLowerCase() +
-            " · aptidão " + effApt(p, roleOf[p.id]) + "%</span></span>" : "") +
-          "</span></span></span></td>" +
+          (improvised ? '<span class="pl-alerts">' + tagIcHTML("warn", "alert",
+            "Improvisado · origem " + ROLES[p.natRole].label.toLowerCase() +
+            " · aptidão " + effApt(p, roleOf[p.id]) + "%") + "</span>" : "") +
+          '</span><span class="squad-tag-info" hidden></span></span></span></td>' +
           '<td class="c"><span class="ovr ' + ovrCls(p.ovr, p) + '"' + clubVarsStyle(t) + ' title="Cartinha ' +
           cardKindLabel(p, p.ovr) + ' · nível ' + p.ovr + '">' + p.ovr + "</span></td>" +
           '<td class="c"><button class="btn ghost sm" data-sub-toggle="' + pi + '"' + (p.inj > 0 || saiu || (!p.starter && isSuspended(p, m.compKey)) ? " disabled" : "") + ">" + (p.inj > 0 ? "Lesionado" : saiu ? "Saiu" : (!p.starter && isSuspended(p, m.compKey)) ? "Suspenso" : p.starter ? "Titular" : "Reserva") + "</button></td>" +
@@ -37403,18 +37865,14 @@
       var ht = S.teams[m.res.h], at = S.teams[m.res.a];
       var sc = scoreNow(m);
       var feed = safeMatchHTML(function () { return feedHTML(m); });
-      /* Painel no topo, acima do mini mapa: placar, velocidade e ação
-         sem precisar rolar a tela. */
-      return '<div class="scoreboard"><div class="clock">' + icon("clock") + '<span id="sb-clock">' + clockLabel(m) + "</span></div>" +
-        '<div class="score" id="sb-score">' + crest(ht, "sm") + "<span>" + sc.gh + " <small>×</small> " + sc.ga + "</span>" + crest(at, "sm") + "</div>" +
-        '<div style="opacity:.85;font-size:.9rem">' + ht.n + " × " + at.n + "</div>" +
-        (m.compLabel ? '<div style="opacity:.75;font-size:.8rem">' + esc(m.compLabel) + "</div>" : "") +
-        '<div class="panel-controls">' + speedBtnsHTML() +
+      /* Transmissão ao vivo: bug com placar e cronômetro no topo
+         do campo, velocidade/som e ação na barra de controles da
+         mesma moldura — a narração entra logo abaixo. */
+      return tvMatchHTML(m, false, speedBtnsHTML() +
         (m.done ? '<button class="btn big" id="btn-continue">' + icon("arrowR") + 'Continuar</button>'
-          : '<button class="btn ghost" data-open-subs>' + icon("swap") + 'Substituições e táticas (restam ' + subsLeft(m) + ' trocas)</button>' +
-            '<button class="btn big" id="btn-skip">' + icon("ff") + 'Pular para o fim</button>') +
-        "</div></div>" +
-        minimapHTML(m, false) +
+          : '<div class="tv-actions">' +
+            '<button class="btn ghost" data-open-subs title="Substituições e táticas (restam ' + subsLeft(m) + ' trocas)">' + icon("swap") + 'Subs e táticas · ' + subsLeft(m) + "</button>" +
+            '<button class="btn big" id="btn-skip">' + icon("ff") + 'Pular para o fim</button></div>')) +
         (m.done ? safeMatchHTML(function () { return matchRatingsHTML(m); }) : "") +
         '<div class="card themed-soft theme-stadium" style="margin-top:10px"><h2>' + icon("mic") + 'Narração</h2>' +
         '<div class="feed" id="feed">' + (feed || '<div class="ev"><span class="min">0\'</span><span>As equipes entram em campo. Vai começar!</span></div>') + "</div></div>" +
@@ -37574,36 +38032,66 @@
     /* Notas da partida no apito final, estilo Cartola: cada jogador
        que entrou em campo com a nota da atuação, gols, assistências
        e cartões — e o melhor em campo destacado. As notas acumulam
-       pra média da competição (aba Tabela) e da temporada (ficha). */
+       pra média da competição (aba Tabela) e da temporada (ficha).
+       Layout espelhado pedido pelo Everton: casa à esquerda,
+       visitante à direita e os selos de nota no meio, um ao lado
+       do outro — no celular o nome abrevia (inicial + sobrenome)
+       pra caber sem rolar de lado. */
     function ratingCls(v) { return v >= 7.5 ? "top" : v >= 6.5 ? "hi" : v < 5.5 ? "low" : ""; }
+    function shortPlayerName(name) {
+      var parts = String(name || "").trim().split(/\s+/);
+      if (parts.length < 2 || name.length <= 11) return name;
+      var last = parts[parts.length - 1];
+      if (last.length <= 3 && parts.length > 2) last = parts[parts.length - 2] + " " + last;
+      return parts[0].charAt(0) + ". " + last;
+    }
     function matchRatingsHTML(m) {
       var r = m.res.ratings;
       if (!r) return "";
       var ht = S.teams[m.res.h], at = S.teams[m.res.a];
       var all = r.h.concat(r.a);
       var mvp = all.slice().sort(function (a, b) { return b.rating - a.rating; })[0];
-      function row(x) {
+      var mvpTeam = mvp && r.a.some(function (x) { return x.pid === mvp.pid; }) ? at : ht;
+      function row(x, side) {
+        if (!x) return '<div class="rt-empty" aria-hidden="true"></div>';
+        var isMvp = mvp && x.pid === mvp.pid;
         var marks = "";
-        if (x.goals) marks += ' <span class="rt-mark">' + icon("ball") + x.goals + "</span>";
-        if (x.assists) marks += ' <span class="rt-mark">' + icon("wand") + x.assists + " assist.</span>";
-        if (x.yc) marks += ' <span class="rt-card yc" title="Cartão amarelo"></span>';
-        if (x.rc) marks += ' <span class="rt-card rc" title="Expulso"></span>';
-        return '<div class="rt-row' + (mvp && x.pid === mvp.pid ? " mvp" : "") + '">' +
-          '<span class="pos ' + x.pos + '">' + x.pos + "</span>" +
-          '<span class="rt-name">' + (x.num ? '<span class="muted small">' + x.num + "</span> " : "") +
-          "<b>" + esc(x.n) + "</b>" + marks +
-          (mvp && x.pid === mvp.pid ? ' <span class="tag cap">' + icon("star") + "Melhor em campo</span>" : "") +
-          ' <span class="muted small">· ' + x.mins + "'</span></span>" +
-          '<span class="ovr ' + ratingCls(x.rating) + '">' + fmtRating(x.rating) + "</span></div>";
+        if (x.goals) marks += '<span class="rt-mark" title="' + x.goals +
+          (x.goals === 1 ? " gol" : " gols") + '">' + icon("ball") + x.goals + "</span>";
+        if (x.assists) marks += '<span class="rt-mark" title="' + x.assists +
+          (x.assists === 1 ? " assistência" : " assistências") + '">' + icon("wand") + x.assists +
+          '<span class="rt-assist-word"> assist.</span></span>';
+        if (x.yc) marks += '<span class="rt-card yc" title="Cartão amarelo"></span>';
+        if (x.rc) marks += '<span class="rt-card rc" title="Expulso"></span>';
+        if (isMvp) marks += '<span class="rt-mark" title="Melhor em campo">' + icon("star") + "</span>";
+        var main = '<span class="rt-main">' +
+          '<span class="rt-name rt-name-full" title="' + esc(x.n) + '">' + esc(x.n) + "</span>" +
+          '<span class="rt-name rt-name-short" title="' + esc(x.n) + '">' +
+          esc(shortPlayerName(x.n)) + "</span>" +
+          '<span class="rt-meta">' +
+          (x.num ? "<span>nº " + x.num + "</span>" : "") +
+          "<span>" + x.mins + "'</span>" + marks + "</span></span>";
+        var pos = '<span class="pos ' + x.pos + '">' + x.pos + "</span>";
+        var note = '<span class="ovr ' + ratingCls(x.rating) + '" title="Nota de ' +
+          esc(x.n) + '">' + fmtRating(x.rating) + "</span>";
+        /* espelho: a nota fica sempre encostada no centro */
+        return '<div class="rt-row ' + side + (isMvp ? " mvp" : "") + '">' +
+          (side === "home" ? pos + main + note : note + main + pos) + "</div>";
       }
-      function teamBlock(team, list) {
-        return '<div class="rt-team"><div class="field-label">' + crest(team, "xs") +
-          esc(team.n) + "</div>" + list.map(row).join("") + "</div>";
-      }
-      return '<div class="card themed-soft theme-stadium" style="margin-top:10px"><h2>' + icon("star") +
+      var rows = "";
+      var total = Math.max(r.h.length, r.a.length);
+      for (var i = 0; i < total; i++) rows += row(r.h[i], "home") + row(r.a[i], "away");
+      return '<div class="card themed-soft theme-stadium rt-card-wrap" style="margin-top:10px"><h2>' + icon("star") +
         'Notas da partida <span class="right">' + esc(compShortOf(m.compKey)) + "</span></h2>" +
-        "" +
-        '<div class="rt-grid">' + teamBlock(ht, r.h) + teamBlock(at, r.a) + "</div></div>";
+        (mvp ? '<div class="rt-mvp-banner">' + icon("star") +
+          "<span>Melhor em campo: <b>" + esc(mvp.n) + "</b> (" + esc(mvpTeam.n) +
+          ") · <b>" + fmtRating(mvp.rating) + "</b></span></div>" : "") +
+        '<div class="rt-grid">' +
+        '<div class="rt-head home">' + crest(ht, "xs") +
+        '<span class="rt-head-name" title="' + esc(ht.n) + '">' + esc(ht.n) + "</span></div>" +
+        '<div class="rt-head away"><span class="rt-head-name" title="' + esc(at.n) + '">' +
+        esc(at.n) + "</span>" + crest(at, "xs") + "</div>" +
+        rows + "</div></div>";
     }
     function updateMatchLive() {
       var m = ui.match; if (!m) return;
@@ -37630,10 +38118,11 @@
       if (poss) poss.textContent = possessionText(m);
       var sc = scoreNow(m);
       var score = document.getElementById("sb-score");
-      if (score) score.innerHTML = crest(S.teams[m.res.h], "sm") + "<span>" + sc.gh +
-        " <small>×</small> " + sc.ga + "</span>" + crest(S.teams[m.res.a], "sm");
+      if (score) score.innerHTML = sc.gh + " <small>×</small> " + sc.ga;
       var clock = document.getElementById("sb-clock");
-      if (clock) clock.textContent = clockLabel(m);
+      if (clock) { clock.textContent = (m.minute || 0) + "'"; clock.title = clockLabel(m); }
+      var status = document.getElementById("sb-status");
+      if (status) status.textContent = tvStatusText(m, false);
       var feed = document.getElementById("feed");
       if (feed) {
         feed.innerHTML = feedHTML(m) || '<div class="ev"><span class="min">0\'</span><span>As equipes entram em campo. Vai começar!</span></div>';
@@ -38500,12 +38989,40 @@
       var feed = document.getElementById("feed");
       if (feed) feed.scrollTop = 0;
     }
-    function bindMatch() {
+    /* ícone de aviso (elenco, treino, intervalo, substituições):
+       tocar exibe a frase dele embaixo do nome; tocar de novo
+       (ou em outro ícone) troca/esconde */
+    function bindTagInfo() {
+      document.querySelectorAll("[data-tag-info]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var cell = el.closest ? el.closest("td") : null;
+          var info = cell ? cell.querySelector(".squad-tag-info") : null;
+          if (!info) return;
+          var phrase = el.getAttribute("data-tag-info");
+          var showing = !info.hidden && info.textContent === phrase;
+          cell.querySelectorAll("[data-tag-info]").forEach(function (b) {
+            b.setAttribute("aria-expanded", "false");
+          });
+          if (showing) { info.hidden = true; info.textContent = ""; }
+          else {
+            info.textContent = phrase;
+            info.hidden = false;
+            el.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+    }
+    function bindMatch() { bindTagInfo();
+      /* velocidade e som atualizam no lugar, sem remontar a tela
+         da partida inteira (campo, narração e notas) a cada toque */
       document.querySelectorAll("[data-sound]").forEach(function (el) {
         el.addEventListener("click", function () {
           ui.sound = !ui.sound;
           settings.sound = ui.sound; saveSettings();
-          render();
+          el.classList.toggle("active-speed", ui.sound);
+          el.setAttribute("aria-pressed", ui.sound);
+          el.innerHTML = icon(ui.sound ? "volume" : "volumeX") + "Som";
           if (ui.sound) sndWhistle([0.16]);
           if (!ui.match.done && ui.match.phase !== "ht") scheduleTick();
         });
@@ -38514,7 +39031,11 @@
         el.addEventListener("click", function () {
           ui.speed = parseInt(el.getAttribute("data-speed"), 10);
           settings.speed = ui.speed; saveSettings();
-          render();
+          document.querySelectorAll("[data-speed]").forEach(function (b) {
+            var on = parseInt(b.getAttribute("data-speed"), 10) === ui.speed;
+            b.classList.toggle("active-speed", on);
+            b.setAttribute("aria-pressed", on);
+          });
           /* No intervalo só guarda a velocidade: o relógio volta no 2º tempo. */
           if (!ui.match.done && ui.match.phase !== "ht") scheduleTick();
         });
@@ -38956,6 +39477,9 @@
           var yPct = clamp((e.clientY - rect.top) / rect.height * 100, 6, 94);
           dot.style.left = xPct + "%";
           dot.style.top = yPct + "%";
+          /* profundidade ao vivo: arrastando pro fundo a cartinha
+             encolhe, trazendo pra frente ela cresce (campo 3D) */
+          dot.style.setProperty("--ds", clamp(0.80 + yPct * 0.0028, 0.80, 1.05).toFixed(3));
           /* cartinha mais perto do dedo vira o alvo da troca (as
              coordenadas verticais vão gravadas em cada cartinha) */
           var best = null, bestDist = 84;
@@ -39234,27 +39758,7 @@
           toast(toggleToast(t, res, S.formation));
         });
       });
-      /* ícone de aviso do elenco: tocar exibe a frase dele embaixo do
-         nome; tocar de novo (ou em outro ícone) troca/esconde */
-      document.querySelectorAll("[data-tag-info]").forEach(function (el) {
-        el.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var cell = el.closest ? el.closest("td") : null;
-          var info = cell ? cell.querySelector(".squad-tag-info") : null;
-          if (!info) return;
-          var phrase = el.getAttribute("data-tag-info");
-          var showing = !info.hidden && info.textContent === phrase;
-          cell.querySelectorAll("[data-tag-info]").forEach(function (b) {
-            b.setAttribute("aria-expanded", "false");
-          });
-          if (showing) { info.hidden = true; info.textContent = ""; }
-          else {
-            info.textContent = phrase;
-            info.hidden = false;
-            el.setAttribute("aria-expanded", "true");
-          }
-        });
-      });
+      bindTagInfo();
       /* botão ⋯ no canto direito: libera Vender/Emprestar do jogador */
       document.querySelectorAll("[data-squad-actions]").forEach(function (el) {
         el.addEventListener("click", function (e) {
@@ -39910,12 +40414,16 @@
       var scale = Math.max(bar.offsetWidth / 1600, headH / 900);
       var imgH = Math.round(900 * scale);
       var root = document.documentElement.style;
-      root.setProperty("--head-split", split + "px");
-      root.setProperty("--head-h", headH + "px");
-      root.setProperty("--head-img-w", Math.round(1600 * scale) + "px");
-      root.setProperty("--head-img-h", imgH + "px");
-      root.setProperty("--head-img-y",
-        Math.round((headH - imgH) * 0.3) + "px");
+      /* só escreve variável que mudou: reescrever igual invalida
+         estilo e layout do documento inteiro à toa */
+      function setVar(name, value) {
+        if (root.getPropertyValue(name) !== value) root.setProperty(name, value);
+      }
+      setVar("--head-split", split + "px");
+      setVar("--head-h", headH + "px");
+      setVar("--head-img-w", Math.round(1600 * scale) + "px");
+      setVar("--head-img-h", imgH + "px");
+      setVar("--head-img-y", Math.round((headH - imgH) * 0.3) + "px");
       headTabsH = tabsH;
       updateHeadCompact();
     }
