@@ -4089,6 +4089,12 @@
 <script src="assets/pack-4.js"></script>
 <script src="assets/pack-5.js"></script>
 <script src="assets/pack-6.js"></script>
+<script src="assets/pack-7.js"></script>
+<script src="assets/pack-8.js"></script>
+<script src="assets/pack-9.js"></script>
+<script src="assets/pack-10.js"></script>
+<script src="assets/pack-11.js"></script>
+<script src="assets/pack-12.js"></script>
 
 <script>
 /* assets em pacotes de texto (qualidade total): troca assets/... pelo
@@ -10279,7 +10285,7 @@
     /* versão do jogo: atualizar SÓ aqui a cada subida em lote pro
        APK — aparece discreta na abertura e nos Créditos das
        Configurações */
-    var GAME_VERSION = "v1.22";
+    var GAME_VERSION = "v1.23";
     /* aviso de atualização: ao abrir, consulta a última release
        publicada no GitHub (assíncrono, sem travar a abertura nem
        a intro). Se for maior que a instalada, a tela inicial
@@ -10348,13 +10354,44 @@
            própria (32 de 33 por enquanto) */
         fotoUnicaCompleta: []
       },
-      "v1.22": {
+      /* v1.23 PREPARADA (acumulando no espaço, ainda não subiu
+         pro APK): a entrada fica dormente enquanto GAME_VERSION
+         for menor — initPatchNotes só entrega versões até a
+         instalada. Ao subir o lote, basta subir GAME_VERSION
+         pra "v1.23" (e editar as novidades se entrar mais
+         coisa no lote). */
+      "v1.23": {
         novidades: [
-          "Correção: a foto única do Vitinho, ponta do Corinthians, voltou pra cartinha — ela tinha ficado fora do pacote da versão anterior e a carta abria vazia.",
-          "Os Vitinhos da base foram separados: cada um com a sua foto e os seus dados, sem um pegar a cartinha do outro.",
-          "Rede de segurança nas cartinhas: se uma foto falhar um dia, o jogador aparece com o avatar desenhado — nunca mais carta vazia."
+          "Palmeiras completo em foto única: 15 jogadores ganharam caricatura própria e os 24 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos.",
+          "São Paulo quase completo em foto única: 16 jogadores ganharam caricatura própria e 23 dos 24 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos. Falta só o Carlos Coronel, que chega numa próxima atualização.",
+          "Santos quase completo em foto única: 13 jogadores ganharam caricatura própria e 22 dos 23 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos. Falta só o Escobar, que chega numa próxima atualização.",
+          "Flamengo completo em foto única: 18 jogadores ganharam caricatura própria e os 24 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos.",
+          "Fluminense quase completo em foto única: 18 jogadores ganharam caricatura própria e 26 dos 27 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos — Hulk e Soteldo refeitos com a aparência fiel. Falta só o Marcelo Pitaluga, que chega numa próxima atualização.",
+          "Botafogo quase completo em foto única: 23 jogadores ganharam caricatura própria e 27 dos 28 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos. Falta só o Arthur Chaves, que chega numa próxima atualização.",
+          "Vasco quase completo em foto única: 16 jogadores ganharam caricatura própria e 23 dos 25 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos. Faltam só Puma Rodríguez e Nuno Moreira, que chegam numa próxima atualização.",
+          "Cruzeiro completo em foto única: 21 jogadores ganharam caricatura própria e os 30 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos.",
+          "Mirassol quase completo em foto única: 22 jogadores ganharam caricatura própria e 27 dos 28 do elenco já aparecem nas cartinhas no mesmo padrão dos famosos. Falta só o Alesson, que chega numa próxima atualização.",
+          "Corinthians refeito em foto única: 21 jogadores ganharam caricatura nova no padrão atual das artes recentes, pra deixar o elenco todo uniforme nas cartinhas. Seguem 32 de 33 — falta só o Gui Negão, que chega numa próxima atualização.",
+          "Foto única nos 10 clubes: Corinthians 32 de 33, Palmeiras 24 de 24 completo, São Paulo 23 de 24, Santos 22 de 23, Flamengo 24 de 24 completo, Fluminense 26 de 27, Botafogo 27 de 28, Vasco 23 de 25, Cruzeiro 30 de 30 completo e Mirassol 27 de 28."
         ],
-        fotoUnicaCompleta: []
+        /* São Paulo entra
+           quando o Carlos Coronel tiver foto própria (23 de
+           24 por enquanto); Santos entra quando o Escobar
+           tiver foto própria (22 de 23 por enquanto);
+           Fluminense entra quando o Marcelo Pitaluga tiver
+           foto própria (26 de 27 por enquanto); Botafogo
+           entra quando o Arthur Chaves tiver foto própria
+           (27 de 28 por enquanto); Vasco entra quando
+           Puma Rodríguez e Nuno Moreira tiverem foto própria
+           (23 de 25 por enquanto); Mirassol entra
+           quando o Alesson tiver foto própria (27 de 28 por
+           enquanto — Gabriel e Rodrigo Rodrigues entraram na
+           nova tentativa dos negados); Corinthians
+           segue esperando o Gui Negão (32 de 33). Palmeiras
+           fechou 24 de 24 (Ramón Sosa entrou na nova tentativa
+           dos pendentes), Flamengo 24 de 24 e Cruzeiro 30 de
+           30, sem pendência, e entram na lista de completos */
+        fotoUnicaCompleta: ["Cruzeiro", "Flamengo", "Palmeiras"]
       }
     };
     var patchNotesPending = [];
@@ -20781,8 +20818,23 @@
       ["memphis-depay-transparente", "memphis depay|depay"],
       /* camisa neutra + fundo transparente: nome inédito
          (-transparente) pra furar o cache dos arquivos antigos */
-      ["yuri-alberto-transparente", "yuri alberto"],
-      ["rodrigo-garro-transparente", "rodrigo garro|garro"],
+      /* Yuri Alberto e Garro refeitos de novo a partir de
+         referência visual real enviada pelo Everton (a -v4
+         continuava sem parecer): arte nova -v5 — Yuri cabelo
+         bem volumoso e bagunçado pra cima com barba cheia,
+         Garro cabelo espetado pra cima, sardas e barba curta
+         desenhada — nome inédito pra furar cache.
+         Yuri refinado mais uma vez (-transparente-v6,
+         2026-12-15): a -v5 ficou só aceitável; a -v6 mira na
+         foto real de referência — cabelo castanho escuro bem
+         volumoso e bagunçado pra cima, laterais curtas, barba
+         cheia escura com bigode conectado, sobrancelha grossa,
+         pele clara/morena clara — camisa grafite lisa, fundo
+         transparente 512x512. Gui Negão tentado de novo na
+         mesma leva: geração recusada outra vez, segue no
+         avatar desenhado (Corinthians 32 de 33). */
+      ["yuri-alberto-transparente-v6", "yuri alberto"],
+      ["rodrigo-garro-transparente-v5", "rodrigo garro|garro"],
       ["hugo-souza-transparente", "hugo souza"],
       ["andre-carrillo-transparente", "andre carrillo|carrillo"],
       ["breno-bidon-transparente", "breno bidon|bidon"],
@@ -20885,7 +20937,29 @@
          Alberto, Garro, Hugo Souza, Carrillo, Bidon e André
          Ramalho), 32 dos 33 do elenco têm foto única. Fica no
          desenhado por enquanto só o Gui Negão (geração recusada
-         pela ferramenta, pendente). O Vitinho ponta entrou com
+         pela ferramenta, pendente).
+         REFEITO no padrão atual (pedido do Everton: o Corinthians
+         foi o primeiro clube e o estilo estava indeciso, umas
+         artes 3D e outras 2D chapadas): os 7 da 1ª leva já
+         estavam no padrão bonito (referência Carrillo/Hugo
+         Souza) e foram mantidos; dos 25, 21 foram regerados em
+         caricatura 3D com volume, busto zoom, camisa grafite
+         lisa e fundo transparente 512x512, com nome inédito
+         -transparente-v2 pra furar cache. Pedro Milans,
+         Luiz Gustavo Bahia e Gui Amorim tiveram a geração
+         recusada de novo: seguem com a arte anterior
+         reenquadrada em busto zoom (também -v2), fora do
+         padrão, na fila de pendentes pra regerar, junto do
+         Gui Negão. Gabriel Paulista, Gustavo Henrique, Garro,
+         André (o André Luiz MEI) e Yuri Alberto foram
+         refeitos com capricho a pedido do Everton (estavam
+         feios): arte nova -transparente-v3, nome inédito pra
+         furar cache, travas mantidas. Yuri, Garro e Gabriel
+         Paulista refeitos mais uma vez (-transparente-v5) a
+         partir de referência visual real enviada pelo Everton:
+         a -v4 continuava sem parecer — Paulista pele clara,
+         cabelo castanho pro lado, rosto magro e cavanhaque só
+         no queixo. O Vitinho ponta entrou com
          imagem própria no fim desta lista — a imagem
          vitinho-transparente acima é do Vitinho lateral do
          Botafogo e as travas DEF/2000 e ATA/1999 impedem os
@@ -20898,30 +20972,30 @@
          de propósito: o real é ~2006 e o homônimo DEF de ~2001
          cairia dentro da folga de ±6 se a trava fosse o ano
          exato; 2008 mantém o certo dentro e o homônimo fora. */
-      ["kaue-transparente", "kaue", "GOL", 2005],
-      ["felipe-longo-transparente", "felipe longo"],
-      ["gabriel-paulista-transparente", "gabriel paulista"],
-      ["joao-pedro-tchoca-transparente", "joao pedro tchoca|tchoca"],
-      ["gustavo-henrique-transparente", "gustavo henrique"],
-      ["iago-machado-transparente", "iago machado"],
-      ["matheuzinho-transparente", "matheuzinho", "DEF", 2001],
-      ["pedro-milans-transparente", "pedro milans"],
-      ["joao-vitor-transparente", "joao vitor", "DEF", 2008],
-      ["matheus-bidu-transparente", "matheus bidu"],
-      ["fabrizio-angileri-transparente", "fabrizio angileri|angileri"],
-      ["hugo-ferreira-transparente", "hugo", "DEF", 2001],
-      ["raniele-transparente", "raniele", "MEI", 1997],
-      ["charles-transparente", "charles", "MEI", 1996],
-      ["andre-luiz-transparente", "andre", "MEI", 2007],
-      ["luiz-gustavo-bahia-transparente", "luiz gustavo bahia", "MEI", 2006],
-      ["alex-santana-transparente", "alex santana"],
-      ["gui-amorim-transparente", "gui amorim", "MEI", 2008],
-      ["dieguinho-transparente", "dieguinho", "MEI", 2008],
-      ["pedro-raul-transparente", "pedro raul"],
-      ["kayke-transparente", "kayke", "ATA", 2004],
-      ["kaio-cesar-transparente", "kaio cesar"],
-      ["zakaria-labyad-transparente", "zakaria labyad|labyad"],
-      ["jesse-lingard-transparente", "jesse lingard|lingard"],
+      ["kaue-transparente-v2", "kaue", "GOL", 2005],
+      ["felipe-longo-transparente-v2", "felipe longo"],
+      ["gabriel-paulista-transparente-v5", "gabriel paulista"],
+      ["joao-pedro-tchoca-transparente-v2", "joao pedro tchoca|tchoca"],
+      ["gustavo-henrique-transparente-v3", "gustavo henrique"],
+      ["iago-machado-transparente-v2", "iago machado"],
+      ["matheuzinho-transparente-v2", "matheuzinho", "DEF", 2001],
+      ["pedro-milans-transparente-v2", "pedro milans"],
+      ["joao-vitor-transparente-v2", "joao vitor", "DEF", 2008],
+      ["matheus-bidu-transparente-v2", "matheus bidu"],
+      ["fabrizio-angileri-transparente-v2", "fabrizio angileri|angileri"],
+      ["hugo-ferreira-transparente-v2", "hugo", "DEF", 2001],
+      ["raniele-transparente-v2", "raniele", "MEI", 1997],
+      ["charles-transparente-v2", "charles", "MEI", 1996],
+      ["andre-luiz-transparente-v3", "andre", "MEI", 2007],
+      ["luiz-gustavo-bahia-transparente-v2", "luiz gustavo bahia", "MEI", 2006],
+      ["alex-santana-transparente-v2", "alex santana"],
+      ["gui-amorim-transparente-v2", "gui amorim", "MEI", 2008],
+      ["dieguinho-transparente-v2", "dieguinho", "MEI", 2008],
+      ["pedro-raul-transparente-v2", "pedro raul"],
+      ["kayke-transparente-v2", "kayke", "ATA", 2004],
+      ["kaio-cesar-transparente-v2", "kaio cesar"],
+      ["zakaria-labyad-transparente-v2", "zakaria labyad|labyad"],
+      ["jesse-lingard-transparente-v2", "jesse lingard|lingard"],
       /* Vitinho ponta do Corinthians (ATA, 27 anos): imagem própria,
          com trava de setor/ano pra nunca trocar com o Vitinho
          lateral do Botafogo (DEF/2000, entrada acima intacta) e
@@ -20930,7 +21004,374 @@
          que setor/ano sozinhos não separam (auditoria da v1.21).
          Com ele, 32 dos 33 do Corinthians têm foto única — falta
          só o Gui Negão. */
-      ["vitinho-ataque-transparente", "vitinho", "ATA", 1999, "PD"]
+      ["vitinho-ataque-transparente-v2", "vitinho", "ATA", 1999, "PD"],
+      /* PALMEIRAS (2ª leva, acumulando no espaço): os 13 que
+         faltavam, mesmo padrão do Corinthians — caricatura
+         cartoonesca, expressão séria, camisa neutra grafite,
+         fundo transparente, 512x512 em qualidade total. Com os
+         9 que já tinham foto (Vitor Roque, Flaco López, Raphael
+         Veiga, Gustavo Gómez, Piquerez, Felipe Anderson, Marlon
+         Freitas, Maurício e Andreas Pereira), 22 dos 24 do
+         elenco têm foto única. Bruno Fuchs entrou depois, na
+         leva de pendentes refeitos, e o Ramón Sosa na nova
+         tentativa dos pendentes, com trava ATA/2001 e sem
+         alias "sosa" (o Santiago Sosa do Vasco casa só pelo
+         nome completo): 24 dos 24 — elenco COMPLETO, sem
+         pendência.
+         Homônimos: Murilo com trava DEF/1998 por segurança (é o
+         único Murilo da base hoje); Gilberto Junior sem alias
+         "gilberto" (existem Gilberto ATA de 36 e Gilberto DEF de
+         33 na base); Emiliano Martínez com trava MEI/2000 (o
+         volante uruguaio, não o goleiro argentino); Paulinho
+         com trava ATA/2000 — os outros Paulinhos (DEF de 23,
+         MEI de 30, Moccelin e Paula) ficam fora: o MEI de 30
+         anos nasceu ~1996 e cairia na folga de ±6 do ano, mas a
+         trava de setor ATA o separa, sem precisar deslocar o
+         ano; Jhon Arias sem alias "arias" (há Santiago Arias e
+         Alexis Martín Arias). */
+      ["marcelo-lomba-transparente", "marcelo lomba"],
+      ["bruno-bertinato-transparente", "bruno bertinato"],
+      ["carlos-miguel-transparente", "carlos miguel"],
+      ["murilo-transparente", "murilo", "DEF", 1998],
+      ["khellven-transparente", "khellven"],
+      ["giay-transparente", "giay|agustin giay"],
+      ["alexander-barboza-transparente", "alexander barboza"],
+      ["jefte-transparente", "jefte"],
+      ["gilberto-junior-transparente", "gilberto junior"],
+      ["emiliano-martinez-transparente", "emiliano martinez", "MEI", 2000],
+      ["lucas-evangelista-transparente", "lucas evangelista"],
+      ["paulinho-palmeiras-transparente", "paulinho", "ATA", 2000],
+      ["jhon-arias-transparente", "jhon arias"],
+      ["bruno-fuchs-transparente", "bruno fuchs", "DEF", 2000],
+      ["ramon-sosa-transparente", "ramon sosa", "ATA", 2001],
+      /* SÃO PAULO (2ª leva, acumulando no espaço): os 16 que
+         faltavam, mesmo padrão do Corinthians/Palmeiras —
+         caricatura cartoonesca, expressão séria, camisa neutra
+         grafite, fundo transparente, 512x512 em qualidade
+         total. Com os 7 que já tinham foto (Rafael, Enzo Díaz,
+         Lucas Moura, Danielzinho, Calleri, Luciano e Ferreira),
+         23 dos 24 do elenco têm foto única. Fica no desenhado
+         por enquanto só o Carlos Coronel (geração recusada
+         pela ferramenta, pendente) — elenco ainda NÃO completo.
+         Oscar e Zé Rafael têm foto guardada acima, mas não
+         estão no elenco atual do São Paulo no jogo, então nada
+         foi ligado pra eles aqui.
+         Homônimos com trava de setor/ano: Alisson MEI/1994 (não
+         o Alisson Becker goleiro nem os outros Alissons da
+         base), Bobadilla MEI/2002 (não o Héctor Bobadilla ATA),
+         André Silva ATA/1998, Ryan Francisco ATA/2008 (não o
+         Ryan ATA de 20 anos), Pedro Lima DEF/2006, Newton
+         MEI/2001, Wendell DEF/1994 (o Wendel MEI é outro nome)
+         e Victor Sá ATA/1994. */
+      ["arboleda-transparente", "arboleda|robert arboleda", "DEF", 1992],
+      ["sabino-transparente", "sabino", "DEF", 1995],
+      ["wendell-transparente", "wendell", "DEF", 1994],
+      ["cedric-soares-transparente", "cedric soares"],
+      ["domingos-duarte-transparente", "domingos duarte"],
+      ["aurelio-buta-transparente", "aurelio buta|buta"],
+      ["pedro-lima-transparente", "pedro lima", "DEF", 2006],
+      ["lucas-ramon-transparente", "lucas ramon"],
+      ["marcos-antonio-transparente", "marcos antonio", "MEI", 2001],
+      ["bobadilla-transparente", "bobadilla|damian bobadilla", "MEI", 2002],
+      ["pablo-maia-transparente", "pablo maia"],
+      ["newton-transparente", "newton", "MEI", 2001],
+      ["alisson-transparente", "alisson", "MEI", 1994],
+      ["andre-silva-transparente", "andre silva", "ATA", 1998],
+      ["ryan-francisco-transparente", "ryan francisco", "ATA", 2008],
+      ["victor-sa-transparente", "victor sa", "ATA", 1994],
+      /* SANTOS (2ª leva, acumulando no espaço): os 12 que
+         faltavam e a ferramenta gerou, mesmo padrão do
+         Corinthians/Palmeiras/São Paulo — caricatura
+         cartoonesca, expressão séria, camisa neutra grafite,
+         fundo transparente, 512x512 em qualidade total. Com os
+         9 que já tinham foto (Gabriel Brazão, Neymar,
+         Rollheiser, João Schmidt, Willian Arão, Philippe
+         Coutinho, Thaciano, Everton Cebolinha e Gabigol), 21
+         dos 23 do elenco têm foto única. Moisés entrou depois,
+         na leva de pendentes refeitos, com trava ATA/1998 pra
+         nunca pegar homônimo: 22 dos 23. Fica no desenhado
+         por enquanto só o Escobar (geração recusada pela
+         ferramenta, pendente) — elenco ainda NÃO completo.
+         Homônimos com trava de setor/ano: João Paulo GOL/1996
+         (nome comum, existe outro João Paulo nos traços da
+         base), Rodinei DEF/1993, Barreal MEI/2003, Miguelito
+         MEI/2005 e Rony ATA/1995 (não o Rony Santos). */
+      ["joao-paulo-transparente", "joao paulo", "GOL", 1996],
+      ["luan-peres-transparente", "luan peres"],
+      ["igor-vinicius-transparente", "igor vinicius"],
+      ["rodinei-transparente", "rodinei", "DEF", 1993],
+      ["lucas-verissimo-transparente", "lucas verissimo"],
+      ["barreal-transparente", "barreal|alvaro barreal", "MEI", 2003],
+      ["arthur-melo-transparente", "arthur melo"],
+      ["christian-oliva-transparente", "christian oliva"],
+      ["gabriel-bontempo-transparente", "gabriel bontempo"],
+      ["miguelito-transparente", "miguelito|miguel terceros", "MEI", 2005],
+      ["rony-transparente", "rony", "ATA", 1995],
+      ["gustavo-caballero-transparente", "gustavo caballero"],
+      ["moises-santos-transparente", "moises", "ATA", 1998],
+      /* FLAMENGO (2ª leva, acumulando no espaço): os 16 que
+         faltavam e a ferramenta gerou, mesmo padrão do
+         Corinthians/Palmeiras/São Paulo/Santos — caricatura
+         cartoonesca, expressão séria, camisa neutra grafite,
+         fundo transparente, 512x512 em qualidade total. Com os
+         6 que já tinham foto (Rossi, Léo Pereira, Arrascaeta,
+         Pedro, Bruno Henrique e Samuel Lino), 22 dos 24 do
+         elenco têm foto única. Jorginho e Luiz Araújo
+         entraram depois, na leva de pendentes refeitos, com
+         trava de setor/ano: 24 dos 24 — elenco COMPLETO, sem
+         pendência.
+         Everton Cebolinha e Gabigol têm foto guardada acima,
+         mas não estão no elenco atual do Flamengo no jogo.
+         Homônimos com trava de setor/ano: Andrew GOL/2002 (nome
+         único), Danilo DEF/1992 (o Danilo do Botafogo é MEI de
+         24 e há outro Danilo DEF de 23 na base) e Vitão com ano
+         deslocado pra 1997 de propósito: o real é ~2000 e o
+         homônimo DEF de ~2004 cairia dentro da folga de ±6 se a
+         trava fosse o ano exato; 1997 mantém o certo dentro e o
+         homônimo fora. Sem alias curto pra Varela (Alan Varela),
+         Carrascal (Rafael Carrascal) e Ortiz (Richard/Pedro
+         Ortiz): só o nome completo casa. */
+      ["andrew-transparente", "andrew", "GOL", 2002],
+      ["leo-ortiz-transparente", "leo ortiz"],
+      ["danilo-transparente", "danilo", "DEF", 1992],
+      ["alex-sandro-transparente", "alex sandro"],
+      ["ayrton-lucas-transparente", "ayrton lucas"],
+      ["guillermo-varela-transparente", "guillermo varela"],
+      ["emerson-royal-transparente", "emerson royal"],
+      ["vitao-transparente", "vitao", "DEF", 1997],
+      ["erick-pulgar-transparente", "erick pulgar"],
+      ["nicolas-de-la-cruz-transparente", "nicolas de la cruz"],
+      ["saul-niguez-transparente", "saul niguez"],
+      ["jorge-carrascal-transparente", "jorge carrascal"],
+      ["lucas-paqueta-transparente", "lucas paqueta"],
+      ["evertton-araujo-transparente", "evertton araujo"],
+      ["anthony-valencia-transparente", "anthony valencia"],
+      ["joaquin-freitas-transparente", "joaquin freitas"],
+      ["jorginho-transparente", "jorginho", "MEI", 1993],
+      ["luiz-araujo-transparente", "luiz araujo", "ATA", 1997],
+      /* FLUMINENSE (2ª leva, acumulando no espaço): os 18 que
+         faltavam e a ferramenta gerou, mesmo padrão dos clubes
+         anteriores — caricatura cartoonesca, expressão séria,
+         camisa neutra grafite, fundo transparente, 512x512 em
+         qualidade total. Com os 8 que já tinham foto (Fábio,
+         Thiago Silva, Samuel Xavier, Jemmes, Martinelli,
+         Savarino, Germán Cano e Kevin Serna), 26 dos 27 do
+         elenco têm foto única. Hulk e Soteldo foram refeitos
+         depois (o Everton apontou que os dois estavam negros
+         demais, fora da aparência real): arquivos -v2 com
+         pele morena clara fiel, nomes inéditos pra furar o
+         cache, e os antigos errados saíram do pacote. Fica
+         no desenhado por enquanto
+         só o Marcelo Pitaluga (geração recusada pela
+         ferramenta, pendente) — elenco ainda NÃO completo.
+         Ganso tem foto guardada acima, mas saiu na varredura e
+         não está no elenco atual. Homônimos com trava de
+         setor/ano: Renê DEF/1993 (existe Renê ATA de 26 na
+         base) e Otávio MEI/1995 (existe Otávio goleiro);
+         nomes únicos hoje levam trava por segurança contra
+         regen homônimo. */
+      ["ignacio-transparente", "ignacio", "DEF", 1998],
+      ["juan-freytes-transparente", "juan freytes|freytes"],
+      ["rene-transparente", "rene", "DEF", 1993],
+      ["guga-transparente", "guga", "DEF", 1999],
+      ["guilherme-arana-transparente", "guilherme arana|arana"],
+      ["julian-millan-transparente", "julian millan|millan"],
+      ["igor-rabello-transparente", "igor rabello"],
+      ["hercules-transparente", "hercules", "MEI", 2002],
+      ["nonato-transparente", "nonato", "MEI", 1998],
+      ["lucho-acosta-transparente", "lucho acosta"],
+      ["otavio-transparente", "otavio", "MEI", 1995],
+      ["lima-transparente", "lima", "MEI", 1996],
+      ["canobbio-transparente", "canobbio|agustin canobbio", "ATA", 1998],
+      ["soteldo-transparente-v2", "soteldo|yeferson soteldo", "ATA", 1998],
+      ["hulk-transparente-v2", "hulk", "ATA", 1986],
+      ["rodrigo-castillo-transparente", "rodrigo castillo"],
+      ["john-kennedy-transparente", "john kennedy"],
+      ["joaquin-lavega-transparente", "joaquin lavega|lavega"],
+      /* BOTAFOGO (2ª leva, acumulando no espaço): os 22 que
+         faltavam e a ferramenta gerou, mesmo padrão dos clubes
+         anteriores — caricatura cartoonesca, expressão séria,
+         camisa neutra grafite, fundo transparente, 512x512 em
+         qualidade total. Com os 4 que já tinham foto (Alex
+         Telles, Vitinho lateral, Arthur Cabral e Álvaro
+         Montoro), 26 dos 28 do elenco têm foto única. Lucas
+         Villalba entrou depois, na leva de pendentes refeitos,
+         com trava ATA/2000 (o Villalba DEF do Cruzeiro é outro
+         jogador, entrada própria abaixo): 27 dos 28. Fica no
+         desenhado por enquanto só o Arthur Chaves (geração
+         recusada pela ferramenta, pendente) — elenco ainda
+         NÃO completo. Savarino e Marlon Freitas têm foto
+         guardada acima, mas saíram na varredura (Fluminense e
+         Palmeiras); Cuiabano foi pro Vasco e John Victor e Neto
+         não estão no elenco atual. Homônimos com trava de
+         setor/ano: Anthony DEF/2006 (nome comum; o Anthony
+         Valencia casa só pelo nome completo), Danilo MEI/2002
+         (não o Danilo DEF do Flamengo, trava acima, nem o
+         Danilo DEF jovem da base), Allan MEI/1992, Paulinho
+         MEI/1996 (não o Paulinho ATA do Palmeiras, trava
+         acima, nem o Paulinho DEF jovem), Marçal DEF/1990,
+         Edenilson MEI/1991, Warleson GOL/2001 e Arthur
+         ATA/2004 (Arthur Cabral, Arthur Melo e Arthur Chaves
+         casam só pelo nome completo). Sem alias curto pra
+         Medina, Monzón e Martins: só o nome completo casa. */
+      ["gabriel-batista-transparente", "gabriel batista"],
+      ["warleson-transparente", "warleson", "GOL", 2001],
+      ["kaio-pantaleao-transparente", "kaio pantaleao"],
+      ["lucas-monzon-transparente", "lucas monzon"],
+      ["nahuel-ferraresi-transparente", "nahuel ferraresi|ferraresi"],
+      ["mateo-ponte-transparente", "mateo ponte"],
+      ["marcal-transparente", "marcal", "DEF", 1990],
+      ["anthony-botafogo-transparente", "anthony", "DEF", 2006],
+      ["danilo-botafogo-transparente", "danilo", "MEI", 2002],
+      ["allan-botafogo-transparente", "allan", "MEI", 1992],
+      ["domingos-andrade-transparente", "domingos andrade"],
+      ["hakim-ziyech-transparente", "hakim ziyech|ziyech"],
+      ["cristian-medina-transparente", "cristian medina"],
+      ["jordan-barrera-transparente", "jordan barrera"],
+      ["paulinho-botafogo-transparente", "paulinho", "MEI", 1996],
+      ["edenilson-transparente", "edenilson", "MEI", 1991],
+      ["tiquinho-soares-transparente", "tiquinho soares|tiquinho"],
+      ["danilo-pereira-transparente", "danilo pereira"],
+      ["junior-santos-transparente", "junior santos"],
+      ["matheus-martins-transparente", "matheus martins"],
+      ["kadir-barria-transparente", "kadir barria|kadir"],
+      ["arthur-botafogo-transparente", "arthur", "ATA", 2004],
+      ["lucas-villalba-transparente", "lucas villalba", "ATA", 2000],
+      /* VASCO (2ª leva, acumulando no espaço): os 15 que
+         faltavam e a ferramenta gerou, mesmo padrão dos clubes
+         anteriores — caricatura cartoonesca, expressão séria,
+         camisa neutra grafite, fundo transparente, 512x512 em
+         qualidade total. Com os 7 que já tinham foto (Léo
+         Jardim, Paulo Henrique, Robert Renan, Cuiabano, Mateus
+         Carvalho, David e Adson), 22 dos 25 do elenco têm foto
+         única. Lucas Piton entrou depois, na nova tentativa
+         dos pendentes, com trava DEF/2001: 23 dos 25. Ficam
+         no desenhado por enquanto Puma Rodríguez e Nuno
+         Moreira (geração recusada pela ferramenta,
+         pendentes) — elenco ainda NÃO completo.
+         Vegetti, Rayan, Hugo Moura, Tchê Tchê e Coutinho têm
+         foto guardada acima, mas não estão no elenco atual
+         (Coutinho foi pro Santos na varredura). Homônimos com
+         trava de setor/ano: Gabriel Pereira DEF/2003 (nome
+         comum), Thiago Mendes MEI/1993, Santiago Sosa
+         MEI/2001, Andrés Gómez ATA/2003, Brenner ATA/2000,
+         Carlos Vinícius ATA/1996 e Figueiredo ATA/2002 (nome
+         único hoje, trava por segurança contra regen
+         homônimo). Sem alias curto pra Sosa, Gómez, Lescano,
+         Colidio, Hinestroza e Spinelli: só o nome completo
+         casa. */
+      ["lucas-freitas-transparente", "lucas freitas"],
+      ["gabriel-pereira-transparente", "gabriel pereira", "DEF", 2003],
+      ["alan-saldivia-transparente", "alan saldivia"],
+      ["thiago-mendes-transparente", "thiago mendes", "MEI", 1993],
+      ["cauan-barros-transparente", "cauan barros"],
+      ["santiago-sosa-transparente", "santiago sosa", "MEI", 2001],
+      ["alan-lescano-transparente", "alan lescano"],
+      ["andres-gomez-transparente", "andres gomez", "ATA", 2003],
+      ["loide-augusto-transparente", "loide augusto"],
+      ["facundo-colidio-transparente", "facundo colidio"],
+      ["marino-hinestroza-transparente", "marino hinestroza"],
+      ["brenner-transparente", "brenner", "ATA", 2000],
+      ["claudio-spinelli-transparente", "claudio spinelli"],
+      ["carlos-vinicius-transparente", "carlos vinicius", "ATA", 1996],
+      ["figueiredo-transparente", "figueiredo", "ATA", 2002],
+      ["lucas-piton-transparente", "lucas piton", "DEF", 2001],
+      /* CRUZEIRO (2ª leva, acumulando no espaço): os 21 que
+         faltavam, mesmo padrão dos clubes anteriores —
+         caricatura 3D cartoonesca simplificada, expressão
+         séria, camisa neutra grafite, fundo transparente,
+         512x512 em qualidade total. Com os 9 que já tinham
+         foto (Cássio, Fabrício Bruno, William, Matheus
+         Pereira, Lucas Romero, Lucas Silva, Kaio Jorge,
+         Wanderson e Keny Arroyo), os 30 dos 30 do elenco têm
+         foto única — elenco COMPLETO, sem pendência. Gabigol
+         tem foto guardada acima, mas está no Santos na
+         varredura; Christian idem, fora do elenco atual.
+         Homônimos com trava de setor/ano: Otávio GOL/1996 (o
+         Otávio MEI do Fluminense tem trava própria acima),
+         Wesley ATA/1999 (existe Wesley DEF jovem na base),
+         Villalba DEF/2000 sem alias "lucas villalba" (o Lucas
+         Villalba ATA do Botafogo é outro jogador, com foto e
+         trava próprias acima), Fagner DEF/1990, Gerson MEI/1997, Zé Lucas
+         MEI/2008, Japa MEI/2002, Marquinhos ATA/2004 (não
+         casa Marquinhos Gabriel nem Marquinhos Santos),
+         João Marcelo DEF/2001, João Costa ATA/2005, Bruno
+         Rodrigues ATA/1998 e Chico da Costa ATA/1995. Sem
+         alias curto pra Rojas, Viña e Henrique: só o nome
+         completo casa. */
+      ["otavio-goleiro-transparente", "otavio", "GOL", 1996],
+      ["villalba-transparente", "villalba", "DEF", 2000],
+      ["jonathan-jesus-transparente", "jonathan jesus"],
+      ["joao-marcelo-transparente", "joao marcelo", "DEF", 2001],
+      ["gabriel-rojas-transparente", "gabriel rojas"],
+      ["matias-vina-transparente", "matias vina"],
+      ["kaua-moraes-transparente", "kaua moraes"],
+      ["fagner-transparente", "fagner", "DEF", 1990],
+      ["matheus-henrique-transparente", "matheus henrique"],
+      ["gerson-transparente", "gerson", "MEI", 1997],
+      ["ze-lucas-transparente", "ze lucas", "MEI", 2008],
+      ["japa-transparente", "japa", "MEI", 2002],
+      ["marquinhos-transparente", "marquinhos", "ATA", 2004],
+      ["gabriel-pec-transparente", "gabriel pec|pec"],
+      ["lucho-rodriguez-transparente", "lucho rodriguez|luciano rodriguez"],
+      ["joao-costa-transparente", "joao costa", "ATA", 2005],
+      ["luis-sinisterra-transparente", "luis sinisterra|sinisterra"],
+      ["neiser-villarreal-transparente", "neiser villarreal|villarreal"],
+      ["bruno-rodrigues-transparente", "bruno rodrigues", "ATA", 1998],
+      ["wesley-transparente", "wesley", "ATA", 1999],
+      ["chico-da-costa-transparente", "chico da costa", "ATA", 1995],
+      /* MIRASSOL (2ª leva, acumulando no espaço): 19 fotos
+         novas no mesmo padrão dos clubes anteriores —
+         caricatura 3D cartoonesca simplificada, expressão
+         séria, camisa neutra grafite, fundo transparente,
+         512x512 em qualidade total. Com os 5 que já tinham
+         foto (Walter, Reinaldo, José Aldo, Chico Kim e
+         Negueba), são 24 dos 28 do elenco. Lucas Oliveira
+         entrou depois, na leva de pendentes refeitos, com
+         trava DEF/2001: 25 dos 28. Gabriel e Rodrigo
+         Rodrigues entraram na nova tentativa dos negados:
+         27 dos 28. Pendência por recusa de geração, na fila
+         com os demais: só o Alesson.
+         Gabriel é o volante MEI de 32 anos do elenco (nome
+         sozinho, sem sobrenome): existe outro Gabriel MEI
+         VOL de 29 no Bragantino, mesmo setor e idade
+         próxima, então a trava de ano é deslocada pra 1990
+         de propósito — o certo (~1994) fica dentro da folga
+         de ±6 e o homônimo (~1997) fica fora. Rodrigo
+         Rodrigues ATA de 25 tem homônimo ATA de 29 fora do
+         Mirassol: trava deslocada pra 2004 pelo mesmo
+         motivo (o certo ~2001 dentro, o homônimo ~1997
+         fora).
+         Danielzinho (São Paulo) e Jemmes (Fluminense) têm
+         foto guardada acima, mas saíram na varredura.
+         Homônimos/nomes comuns com trava de setor/ano:
+         Thomazella GOL/1991, João Victor DEF/1999 (nome
+         comum), Denilson MEI/1999 (existe Denílson ATA no
+         Botafogo-PB), Wallisson MEI/1998, Shaylon MEI/1998,
+         Maceió ATA/2005 e Zé Roberto ATA/1988. Sem alias
+         curto pros nomes completos: só o nome inteiro casa. */
+      ["thomazella-transparente", "thomazella", "GOL", 1991],
+      ["daniel-borges-transparente", "daniel borges"],
+      ["gabriel-knesowitsch-transparente", "gabriel knesowitsch"],
+      ["igor-formiga-transparente", "igor formiga"],
+      ["willian-machado-transparente", "willian machado"],
+      ["victor-luis-transparente", "victor luis"],
+      ["joao-victor-transparente", "joao victor", "DEF", 1999],
+      ["igor-carius-transparente", "igor carius"],
+      ["neto-moura-transparente", "neto moura"],
+      ["wallisson-transparente", "wallisson", "MEI", 1998],
+      ["gustavo-cazonatti-transparente", "gustavo cazonatti"],
+      ["denilson-transparente", "denilson", "MEI", 1999],
+      ["shaylon-transparente", "shaylon", "MEI", 1998],
+      ["edson-carioca-transparente", "edson carioca"],
+      ["maceio-transparente", "maceio", "ATA", 2005],
+      ["bruno-santos-transparente", "bruno santos"],
+      ["gustavo-silva-transparente", "gustavo silva"],
+      ["ze-roberto-transparente", "ze roberto", "ATA", 1988],
+      ["renato-marques-transparente", "renato marques"],
+      ["lucas-oliveira-transparente", "lucas oliveira", "DEF", 2001],
+      ["gabriel-mirassol-transparente", "gabriel", "MEI", 1990],
+      ["rodrigo-rodrigues-transparente", "rodrigo rodrigues", "ATA", 2004]
     ];
     /* homônimos dividem a mesma chave (ex.: os dois Vitinhos):
        guarda TODAS as entradas do nome e a trava de setor/ano
