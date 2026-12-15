@@ -10279,7 +10279,7 @@
     /* versão do jogo: atualizar SÓ aqui a cada subida em lote pro
        APK — aparece discreta na abertura e nos Créditos das
        Configurações */
-    var GAME_VERSION = "v1.21";
+    var GAME_VERSION = "v1.22";
     /* aviso de atualização: ao abrir, consulta a última release
        publicada no GitHub (assíncrono, sem travar a abertura nem
        a intro). Se for maior que a instalada, a tela inicial
@@ -10346,6 +10346,14 @@
         ],
         /* Corinthians entra aqui quando o Gui Negão tiver foto
            própria (32 de 33 por enquanto) */
+        fotoUnicaCompleta: []
+      },
+      "v1.22": {
+        novidades: [
+          "Correção: a foto única do Vitinho, ponta do Corinthians, voltou pra cartinha — ela tinha ficado fora do pacote da versão anterior e a carta abria vazia.",
+          "Os Vitinhos da base foram separados: cada um com a sua foto e os seus dados, sem um pegar a cartinha do outro.",
+          "Rede de segurança nas cartinhas: se uma foto falhar um dia, o jogador aparece com o avatar desenhado — nunca mais carta vazia."
+        ],
         fotoUnicaCompleta: []
       }
     };
@@ -20916,10 +20924,13 @@
       ["jesse-lingard-transparente", "jesse lingard|lingard"],
       /* Vitinho ponta do Corinthians (ATA, 27 anos): imagem própria,
          com trava de setor/ano pra nunca trocar com o Vitinho
-         lateral do Botafogo (DEF/2000, entrada acima intacta).
+         lateral do Botafogo (DEF/2000, entrada acima intacta) e
+         trava de função PD (5º campo) porque existe outro Vitinho
+         ATA de idade parecida na base — o do Internacional, PE —
+         que setor/ano sozinhos não separam (auditoria da v1.21).
          Com ele, 32 dos 33 do Corinthians têm foto única — falta
          só o Gui Negão. */
-      ["vitinho-ataque-transparente", "vitinho", "ATA", 1999]
+      ["vitinho-ataque-transparente", "vitinho", "ATA", 1999, "PD"]
     ];
     /* homônimos dividem a mesma chave (ex.: os dois Vitinhos):
        guarda TODAS as entradas do nome e a trava de setor/ano
@@ -20945,6 +20956,9 @@
         if (entry[2] && p.pos && p.pos !== entry[2]) continue;
         if (entry[3] && p.age &&
             Math.abs(seasonYear() - p.age - entry[3]) > 6) continue;
+        /* 5º campo opcional: trava de função natural, pra homônimo
+           do mesmo setor e idade parecida (Vitinho PD x PE) */
+        if (entry[4] && p.natRole && p.natRole !== entry[4]) continue;
         return entry[0];
       }
       return null;
@@ -21581,14 +21595,35 @@
       PHOTO_CACHE[cacheKey] = out;
       return out;
     }
+    /* rede de segurança das fotos únicas: se o arquivo falhar ao
+       carregar (ex.: asset fora do pacote do APK, como aconteceu com
+       o Vitinho ponta na v1.21 — a foto existia no espaço mas não
+       entrou na pasta de onde o empacotador copia, então a cartinha
+       prata renderizou vazia), a cartinha cai pro avatar desenhado
+       em vez de ficar só o material. O desenho só é gerado se o
+       erro acontecer; no caminho normal nada muda. */
+    var PHOTO_FALLBACK = {};
+    function photoFallback(img) {
+      var fb = PHOTO_FALLBACK[img.getAttribute("data-fb")];
+      if (!fb || !img.parentNode) { img.style.visibility = "hidden"; return; }
+      var holder = document.createElement("span");
+      holder.innerHTML = AVATAR_BUST ? playerBustSVG(fb.p, fb.team, fb.full) : "";
+      if (holder.firstChild) img.parentNode.replaceChild(holder.firstChild, img);
+      else img.style.visibility = "hidden";
+    }
     function playerPhotoSVG(p, team, full) {
       /* famoso com imagem gerada: ela ocupa o lugar do desenho em
          todas as cartinhas (mini, táticas e destaque da ficha);
          overall/número/estrela/tier continuam os da cartinha */
       var famous = famousAvatarOf(p);
       if (famous) {
+        var fbKey = famous + "|" + (p.n || "?") + "|" +
+          (team ? team.n : "sem-clube") + (full ? "|full" : "|mini");
+        if (!PHOTO_FALLBACK[fbKey])
+          PHOTO_FALLBACK[fbKey] = { p: p, team: team, full: !!full };
         return '<img class="p-photo p-photo-famoso" data-famoso="' + famous +
-          '" src="assets/avatar-famoso-' + famous +
+          '" data-fb="' + escQ(fbKey) + '" onerror="photoFallback(this)"' +
+          ' src="assets/avatar-famoso-' + famous +
           '.webp" alt="" loading="lazy" decoding="async" draggable="false">';
       }
       /* quem não tem foto única: busto desenhado refeito nas
