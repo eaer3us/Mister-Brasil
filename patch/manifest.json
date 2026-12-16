@@ -1,6 +1,6 @@
 {
-  "patchVersion": 23,
-  "label": "v1.32 · patch 23",
+  "patchVersion": 24,
+  "label": "v1.32 · patch 24",
   "minBaseVersion": "v1.32",
   "maxBaseVersion": "v1.32",
   "latestBaseVersion": "v1.32",
@@ -8,8 +8,8 @@
     {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "94547ed5240a12cb56b6a500cbb7fd42a8058cd4e1c91889bb90a45c5e2101e9",
-      "size": 2919737
+      "sha256": "cfc740d7653559be9ddc9a89c4f10bef8c76cbe5c52c65c9ecdd36493d7b9a65",
+      "size": 3048741
     },
     {
       "path": "assets/pack-72.js",
@@ -226,6 +226,336 @@
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-125.js",
       "sha256": "e9ec78ddb90819551810a3942a7e781dedc1962bae9a567fad9c3cc31ba36c26",
       "size": 729249
+    },
+    {
+      "path": "assets/pack-126.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-126.js",
+      "sha256": "8c3e3acd06b682a3c1378474370fc6cb7c43f498b3040214d7234503a90613c4",
+      "size": 1588019
+    },
+    {
+      "path": "assets/pack-127.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-127.js",
+      "sha256": "2d859821d1129d098c130408d569576933c5af289d2d7e80ec241e5c0c3bd5bf",
+      "size": 1559313
+    },
+    {
+      "path": "assets/pack-128.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-128.js",
+      "sha256": "860736f479fe878187a3d57bcba937d65449d8bbc178b9d80b6007674c9fed2b",
+      "size": 1571972
+    },
+    {
+      "path": "assets/pack-129.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-129.js",
+      "sha256": "045c41a09d817924b94b669a498a787cb48fb10cb43c0d749de8e900345cc262",
+      "size": 1560418
+    },
+    {
+      "path": "assets/pack-130.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-130.js",
+      "sha256": "56168eb7b7b1e5590d4e967680a6f45e4e321be818e89c6de236b9a050ee22b4",
+      "size": 1575105
+    },
+    {
+      "path": "assets/pack-131.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-131.js",
+      "sha256": "a6dfdfd2ea15b70421b0817366249e8864717c8174eb1f3711a18a8a4be6a410",
+      "size": 1557962
+    },
+    {
+      "path": "assets/pack-132.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-132.js",
+      "sha256": "39463f56be39d8da918e6868c5fba3d25cac09066ce0695113d7c297c8c11d6b",
+      "size": 1525784
+    },
+    {
+      "path": "assets/pack-133.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-133.js",
+      "sha256": "6d00fb8492265cbbf3d3269088b0ed157ac19e03df5c72307533f83cedd2aa38",
+      "size": 1552670
+    },
+    {
+      "path": "assets/pack-134.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-134.js",
+      "sha256": "8623c00ec2286ae5de157c7eca55f6331376d8bd950965b5faed6cc100301810",
+      "size": 1585877
+    },
+    {
+      "path": "assets/pack-135.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-135.js",
+      "sha256": "c35529ecb8e36a6a44e15687d18ba5001d02f717d3fe71545a76a874861210ef",
+      "size": 1534535
+    },
+    {
+      "path": "assets/pack-136.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-136.js",
+      "sha256": "9826d9149f82eccd484001d710d8ae769e886c85b3ff77b60e7c02032bf73ea0",
+      "size": 1522931
+    },
+    {
+      "path": "assets/pack-137.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-137.js",
+      "sha256": "588f653e59d2531d5898081754f8379fd061d9d7c746e563cb680f5765bf4dbd",
+      "size": 1567585
+    },
+    {
+      "path": "assets/pack-138.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-138.js",
+      "sha256": "3db17e0c64a66d8a45d4f2f428e0c411bd32f969c338fdc42a46285c25e763c8",
+      "size": 1560386
+    },
+    {
+      "path": "assets/pack-139.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-139.js",
+      "sha256": "fe269ebf0ad505ff842073d184ea92af181fc9c7d3ac2e3d7a714fe75d47058c",
+      "size": 1587969
+    },
+    {
+      "path": "assets/pack-140.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-140.js",
+      "sha256": "e31dab7a51c0fd731927fcaa8642a7fce7462f08fa04f70d53a3264b9912a7de",
+      "size": 1558916
+    },
+    {
+      "path": "assets/pack-141.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-141.js",
+      "sha256": "d92b668ec1edb3ef49022635977b0f841665d325ae64eb237ca9868c7dfbd682",
+      "size": 1585111
+    },
+    {
+      "path": "assets/pack-142.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-142.js",
+      "sha256": "774f88ac3f9a1bb5413978577a24a7c3242847802c9a56152c4b973e19b41bb7",
+      "size": 1548875
+    },
+    {
+      "path": "assets/pack-143.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-143.js",
+      "sha256": "59fab9aa0e916d14dd80b963fbbf5ddf44ed677806f8ebfefb6b3fe55ccff5de",
+      "size": 1577594
+    },
+    {
+      "path": "assets/pack-144.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-144.js",
+      "sha256": "f21f26d544c70fac81f375ed4a12e210fee2d4ce512858dcc6f1d91a10091ca8",
+      "size": 1573131
+    },
+    {
+      "path": "assets/pack-145.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-145.js",
+      "sha256": "cbcd9a240578eb6afd2bca2073d75c924285116b646d6e6fc566547f6f01a824",
+      "size": 1574346
+    },
+    {
+      "path": "assets/pack-146.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-146.js",
+      "sha256": "e9e0c5445569132e4922caa5f4a3841f61f8dc340b49d19df694b5e0df707ad7",
+      "size": 1580029
+    },
+    {
+      "path": "assets/pack-147.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-147.js",
+      "sha256": "b216530c0e6af4c582a98148ae93c77c9a1a8f8e70c793cb23d256022c6599ed",
+      "size": 1543683
+    },
+    {
+      "path": "assets/pack-148.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-148.js",
+      "sha256": "fde577f12e473d3ede2cf14e2d7f5204da8f8a5e128c2a172ab59f82ea524b13",
+      "size": 1550395
+    },
+    {
+      "path": "assets/pack-149.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-149.js",
+      "sha256": "2e6488716d40e190bcb6f685a6cc4e5868b9d0d4c41371721be0c2113e709e88",
+      "size": 1590640
+    },
+    {
+      "path": "assets/pack-150.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-150.js",
+      "sha256": "e0702c611929481b902c08abd3829dc4defeeda5d42cfe1e4fa6b602b440f938",
+      "size": 1586716
+    },
+    {
+      "path": "assets/pack-151.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-151.js",
+      "sha256": "7ceee6383e14325ec9e15a3cc34d642198847e0349ddf82b791c74b05e6cce92",
+      "size": 1597205
+    },
+    {
+      "path": "assets/pack-152.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-152.js",
+      "sha256": "483be0990bab6e499b6028490441e53bd03b98b09ee6d6617782e24922046ad7",
+      "size": 1597503
+    },
+    {
+      "path": "assets/pack-153.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-153.js",
+      "sha256": "f2da94e2cd6da347969f8ca561974a021cf2c313d095f405246d8febfb3c7a73",
+      "size": 1596528
+    },
+    {
+      "path": "assets/pack-154.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-154.js",
+      "sha256": "51cf366e4721fb4bc4a3e5b208254cec082985e05349b1b8a5b1375d8bcc0dbe",
+      "size": 1568212
+    },
+    {
+      "path": "assets/pack-155.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-155.js",
+      "sha256": "1b0368df89fe0444021b47868d4e91d143c10d0aaf16faff15902f4222aad97a",
+      "size": 1538923
+    },
+    {
+      "path": "assets/pack-156.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-156.js",
+      "sha256": "35be2120f95a4de416b575960213070b3a36e207ae20a8e5692e2975ccd4ffe5",
+      "size": 1592869
+    },
+    {
+      "path": "assets/pack-157.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-157.js",
+      "sha256": "2cdf216d79266c1cc19e2a72de8202542c380aaa26e62e415045c1662322f8f3",
+      "size": 1549056
+    },
+    {
+      "path": "assets/pack-158.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-158.js",
+      "sha256": "06945d02887c6dba3b2ca1ecc19c301393b1651d0b17350b67aae5af6d53761b",
+      "size": 1553033
+    },
+    {
+      "path": "assets/pack-159.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-159.js",
+      "sha256": "c043a3e3f0398dccc6c028a993ab473e389f170d958089a09bc1c96382ef65b3",
+      "size": 1586967
+    },
+    {
+      "path": "assets/pack-160.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-160.js",
+      "sha256": "ae7a71ab26885f2a885723e4ccaf5a545c979955f5dc48e0f2269f2bfe430c59",
+      "size": 1579245
+    },
+    {
+      "path": "assets/pack-161.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-161.js",
+      "sha256": "9990288e96bf37b8f3acc2964f33057d7b14c91cf815152943c7276e4d7d5b19",
+      "size": 1566336
+    },
+    {
+      "path": "assets/pack-162.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-162.js",
+      "sha256": "228a9e663f19af87274833a1628e888deb5f27c55aaac125c4afdff3936252ae",
+      "size": 1589075
+    },
+    {
+      "path": "assets/pack-163.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-163.js",
+      "sha256": "c3da77a85a542f7da822b1965c736636d1621c0a7776c343a8ce8e76d1fcdaa8",
+      "size": 1590754
+    },
+    {
+      "path": "assets/pack-164.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-164.js",
+      "sha256": "4fdf07da5cca730b7a9a42c3c8a2726ac348d346c1bdc1c7cfb8d6362db07d14",
+      "size": 1561652
+    },
+    {
+      "path": "assets/pack-165.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-165.js",
+      "sha256": "5ffd7907feb286d1fcb60c0e08f9a9be1607b602478ed66bb65e08fd6a7556e1",
+      "size": 1577853
+    },
+    {
+      "path": "assets/pack-166.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-166.js",
+      "sha256": "8812dbfe41db7227d0dcd2f1e5bb33dba03c4c298f377a497941977ff9005b67",
+      "size": 1572205
+    },
+    {
+      "path": "assets/pack-167.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-167.js",
+      "sha256": "e2860c1f58f92d1baa92576f5b50a30fbbd4b8b913470c52aa18d2593a8f9908",
+      "size": 1577694
+    },
+    {
+      "path": "assets/pack-168.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-168.js",
+      "sha256": "8b210d85b811b2f51afcf04f6d869af6f8ba8e664bd7f1fe06670ebf78488847",
+      "size": 1547466
+    },
+    {
+      "path": "assets/pack-169.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-169.js",
+      "sha256": "745007cb1c961ff34b129c862ee17b50e5e5e90102a5286103963587bd61babf",
+      "size": 1597481
+    },
+    {
+      "path": "assets/pack-170.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-170.js",
+      "sha256": "636ae63b01a1376e706b093141abd2365e322559da2f5738eff3ca8be3ddbdf1",
+      "size": 1547418
+    },
+    {
+      "path": "assets/pack-171.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-171.js",
+      "sha256": "1321cb3d2db64c1d83af1f84b78652b14d748dd6863bd4ebcd3ed224d5b1b0bc",
+      "size": 1573041
+    },
+    {
+      "path": "assets/pack-172.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-172.js",
+      "sha256": "9b9b33283ccbdbbe9aa3a569e5644bec514184e405def39e0c731d0d9966d1ac",
+      "size": 1565470
+    },
+    {
+      "path": "assets/pack-173.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-173.js",
+      "sha256": "47bbcbf3002e9f53be942596f185efd2b88b317d17159926ef22c2f7213e3e19",
+      "size": 1554883
+    },
+    {
+      "path": "assets/pack-174.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-174.js",
+      "sha256": "1be741346d1efc7e687477c0c0fb85801dbd471244f8a5e9b0a555295f217b1c",
+      "size": 1554265
+    },
+    {
+      "path": "assets/pack-175.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-175.js",
+      "sha256": "ca659190183993a6759922193a3df702a0f55e84b7625acfa85f45cbf8af0a27",
+      "size": 1578998
+    },
+    {
+      "path": "assets/pack-176.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-176.js",
+      "sha256": "95b9e54003e439a9f3b79b6b0577c79312e1e858ac0f07d6b00cc5139eac7d25",
+      "size": 1594164
+    },
+    {
+      "path": "assets/pack-177.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-177.js",
+      "sha256": "47e9f3836fa4d70b87e7e8afcbaa8aed79f8c9d9a44bfb027c8fec6ce7d505f6",
+      "size": 1595724
+    },
+    {
+      "path": "assets/pack-178.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-178.js",
+      "sha256": "9ccf360d7aff16719bde91e5ec3675180f8f7d7e5342cac31f9cea7c3ceefd62",
+      "size": 1570666
+    },
+    {
+      "path": "assets/pack-179.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-179.js",
+      "sha256": "f69baaad2f9c5df9ee45d2c13d31a865e86c77cfcbe59b6f5e4430716709be74",
+      "size": 1588272
+    },
+    {
+      "path": "assets/pack-180.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-180.js",
+      "sha256": "f0dbe827643bae59e870631f06049d5317233de87f1d8c3c784bd264f9831048",
+      "size": 268101
     }
   ]
 }
