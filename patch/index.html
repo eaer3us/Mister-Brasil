@@ -16095,6 +16095,13 @@
           "Versão completa nos créditos: Configurações agora mostra a base e o patch aplicado, igual à tela de início."
         ],
         fotoUnicaCompleta: []
+      },
+      "v1.32.16": {
+        label: "v1.32 \u00b7 patch 16",
+        novidades: [
+          "Corre\u00e7\u00e3o urgente da abertura: uma v\u00edrgula faltando na lista de fotos da S\u00e9rie B derrubava o jogo na tela preta listrada. Corrigida, com trava pra entrada malformada nunca mais travar a abertura."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -32128,7 +32135,7 @@
       ["dylan-connolly-transparente", "dylan connolly", "DEF", 2000, "LE"],
       ["jackson-manuel-transparente", "jackson manuel", "MEI", 2003, "MC"],
       ["jeremy-foo-transparente", "jeremy foo", "MEI", 2007, "MC"],
-      ["matt-ellis-transparente", "matt ellis", "MEI", 2001, "MC"]
+      ["matt-ellis-transparente", "matt ellis", "MEI", 2001, "MC"],
       /* Série B patch 10: Fortaleza, Ceará, Sport, Goiás, Vila Nova (118 fotos, referência real, só traços) */
       ["halls-transparente", "halls", "GOL", 2000, "GOL"],
       ["airton-transparente", "airton", "GOL", 1995, "GOL"],
@@ -32612,6 +32619,9 @@
        escolhe a certa em famousAvatarOf */
     var FAMOUS_BY_NAME = {};
     FAMOUS_AVATARS.forEach(function (entry) {
+      /* entrada malformada nunca pode derrubar a abertura
+         (patch 14: vírgula faltando virou buraco no array) */
+      if (!entry || typeof entry[1] !== "string") return;
       entry[1].split("|").forEach(function (key) {
         if (!FAMOUS_BY_NAME[key]) FAMOUS_BY_NAME[key] = [];
         FAMOUS_BY_NAME[key].push(entry);

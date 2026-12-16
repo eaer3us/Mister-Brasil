@@ -1,6 +1,6 @@
 {
-  "patchVersion": 15,
-  "label": "v1.32 · patch 15",
+  "patchVersion": 16,
+  "label": "v1.32 · patch 16",
   "minBaseVersion": "v1.32",
   "maxBaseVersion": "v1.32",
   "latestBaseVersion": "v1.32",
@@ -8,8 +8,8 @@
     {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "73807814292221fc9f3bed34df5fd47ab4cf28ef9d80d6f6d7aad60969a49268",
-      "size": 2866989
+      "sha256": "91301cfd0867436346b2fc98a19a9c12407695ca9d470c4236029da0e63c0943",
+      "size": 2867529
     },
     {
       "path": "assets/pack-72.js",
