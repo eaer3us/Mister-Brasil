@@ -5135,6 +5135,296 @@
         contain-intrinsic-size: auto 480px;
         contain: layout style;
       }
+
+      /* ================================================================
+         CARDS CHEIOS (v1.28, acumulando no espaço)
+         Pedido do Everton: na ficha os cards estavam grandes e a
+         informação pequena (nível e potencial fundidos num card só,
+         liberando uma linha), e o mesmo padrão aparecia no jogo
+         inteiro — o respiro dos cards refinados cresceu, mas o texto
+         de dentro encolheu no celular (rótulo de KPI a .53rem, valor
+         a .86rem em 4 colunas). Correção de padrão, só em cards:
+         fonte maior e uniforme, padding um pouco menor pra
+         informação preencher o card, e grade sem órfão esticado.
+         Listas, tabelas, cartinhas e a tela de partida (TV/mini-mapa,
+         tamanho aprovado) não mudam.
+         ================================================================ */
+      .card { padding: 18px; }
+      .fold-body { padding: 2px 16px 16px; }
+      .fold-sum { font-size: .92rem; }
+      .card h2 .right { font-size: .88rem; }
+      .field-label { font-size: .84rem; }
+
+      /* indicadores (KPI) de todas as telas: mesmo rótulo, mesmo
+         valor, mesma altura de linha — casa, elenco, finanças,
+         clube/estrutura/estádio/loja/treino/base, médico, comissão,
+         técnico e ficha */
+      .kpi { display: flex; flex-direction: column; justify-content: center;
+        min-width: 0; padding: 12px 14px; }
+      .kpi small { font-size: .74rem; letter-spacing: .06em; line-height: 1.3;
+        overflow-wrap: normal; word-break: normal; }
+      .kpi small .ic { width: 14px; height: 14px; flex: 0 0 auto; }
+      .kpi b { font-size: 1.6rem; line-height: 1.12; margin-top: 2px; letter-spacing: -.01em;
+        overflow-wrap: anywhere; }
+      .kpi b span { font-size: .88rem !important; font-weight: 700; }
+      .kpi b.kpi-txt { font-size: 1.32rem; }
+      .kpi-money b { font-size: 1.44rem; }
+      .kpi .kpi-sub { display: block; margin-top: 2px; font-size: .8rem;
+        font-weight: 700; color: rgba(238,241,244,.85); }
+      .kpi b .kpi-arrow { color: var(--gold-bright, #ffd94d);
+        font-size: 1.05rem !important; }
+      .coach-stats .kpi b { font-size: 1.5rem; }
+      /* ficha: grade fixa de 3 colunas (3×2 ou 3×1), sem órfão */
+      .kpi-row.kpi-ficha { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      /* janela do time: mesmo padrão dos KPI */
+      .team-info-card { padding: 12px 13px; }
+      .team-info-card b { font-size: 1.38rem !important; margin-top: 2px; }
+      .team-info-sub { font-size: .85rem; margin-top: 3px; }
+      .team-sheet-sub { font-size: .94rem; }
+      .team-sheet-note { font-size: .92rem; }
+
+      /* ficha do jogador: cabeçalho, atributos e caixas internas */
+      .ph-sub { font-size: .96rem; }
+      .ph-facts { font-size: .98rem; }
+      .ph-facts dt { font-size: .76rem; padding: 4px 0; }
+      .ph-facts dd { padding: 4px 0; }
+      .ph-tags .tag { font-size: .8rem; padding: 4px 11px; }
+      .attr-grid { gap: 9px 20px; }
+      .attr-row { grid-template-columns: 96px 1fr 36px; gap: 10px; font-size: .98rem; }
+      .attr-row .bar { height: 10px; }
+      .attr-row b { font-size: 1.12rem; }
+      .play-style-box p { font-size: .97rem; line-height: 1.45; }
+      .play-style-box .ps-name { font-size: 1.42rem; }
+      .legacy-stats span { font-size: .9rem; padding: 5px 11px; }
+      .legacy-level .legacy-names { font-size: .93rem; }
+      .ovr-evo-summary { font-size: .95rem; }
+      .sheet p.small { font-size: .93rem; line-height: 1.45; }
+
+      /* escolha de clube */
+      .club-card { padding: 19px 16px 15px; }
+      .club-grid { align-items: start; }
+      .club-card .meta > span { padding: 8px 10px; font-size: .85rem; }
+      .club-card .meta b { font-family: "Barlow Semi Condensed", "Barlow", sans-serif;
+        font-size: 1.1rem; margin-top: 2px; letter-spacing: -.01em; }
+      .club-card .go { font-size: 1rem; padding: 8px 16px; }
+      .div-card .dname { font-size: .95rem; }
+      .div-card .dmeta { font-size: .82rem; }
+
+      /* estrutura, equipamentos, patrocínios e contratos */
+      .fac { padding: 16px; }
+      .fac h3 { font-size: 1.36rem; }
+      .fac p { font-size: .97rem; line-height: 1.42; }
+      .fac .fx { font-size: .95rem; }
+      .fac .open-hint { font-size: .9rem; }
+      .fac .small, .offer .small { font-size: .92rem; }
+      .work-box .work-sub { font-size: .92rem; }
+      .offer { padding: 14px; }
+      .offer b.brand { font-size: 1.36rem; }
+      .offer .val { font-size: 1.32rem; }
+      .contract { font-size: .97rem; line-height: 1.45; }
+      .group-box { padding: 13px 13px 7px; }
+      .group-box h3 { font-size: 1.24rem; }
+
+      /* táticas: formações, estilos, esquemas e funções da vaga */
+      .form-card b.fc-name { font-size: 1.2rem; }
+      .form-card .fc-desc { font-size: .9rem; line-height: 1.42; }
+      .form-card .fc-off { font-size: .86rem; }
+      .ts-card .ts-name { font-size: 1.3rem; }
+      .ts-card .ts-name .ts-fit { font-size: .84rem; }
+      .ts-card .ts-desc { font-size: .93rem; line-height: 1.42; }
+      .mod-chip { font-size: .78rem; padding: 3px 9px; }
+      .scheme-name { font-size: 1.32rem; }
+      .scheme-meta { font-size: .9rem; }
+      .scheme-xi { font-size: .88rem; }
+      .role-opt .ro-sub { font-size: .86rem; }
+      .role-opt .ro-ovr small { font-size: .72rem; }
+      .role-opt .ro-diff { font-size: .82rem; }
+      .sub-pick .sp-meta { font-size: .92rem; }
+      .sub-pick .sp-fit small { font-size: .72rem; }
+
+      /* tabela/competição, técnico, prêmios e seleção do mês */
+      .comp-card-name { font-size: 1.36rem; }
+      .comp-card-status { font-size: .94rem; }
+      .offer-card { padding: 15px; }
+      .offer-meta { font-size: .97rem; }
+      .trophy-item { padding: 13px 11px; }
+      .trophy-item b { font-size: 1.02rem; }
+      .trophy-item small { font-size: .88rem; }
+      .award-main .award-label { font-size: .78rem; }
+      .award-main .award-name { font-size: 1.42rem; }
+      .award-main .award-meta { font-size: .92rem; }
+      .selecao-cell { padding: 10px 11px; }
+      .selecao-cell .sel-role { font-size: .74rem; }
+      .selecao-cell .sel-name { font-size: 1rem; }
+      .selecao-cell .sel-club { font-size: .84rem; }
+      .morale-row .m-label { font-size: .98rem; }
+      .press-answers .btn small { font-size: .78rem; }
+
+      /* médico e saves */
+      .med-name { font-size: 1.1rem; }
+      .med-meta { font-size: .94rem; }
+      .med-phase { font-size: .79rem; padding: 4px 10px; }
+      .save-slot .ss-name { font-size: 1.1rem; }
+      .save-slot .ss-meta { font-size: .93rem; }
+
+      @media (max-width: 760px) {
+        /* 4 indicadores não cabem legíveis numa linha de celular:
+           2×2 (e 8 em 2 colunas) com a informação grande de verdade */
+        .kpi-row.kpi-4, .kpi-row.kpi-8, .coach-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .kpi-row.kpi-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      }
+      @media (max-width: 560px) {
+        .card { padding: 14px; }
+        .fold-body { padding: 2px 13px 14px; }
+        .kpi { padding: 11px 12px; }
+        .kpi small { font-size: .72rem; letter-spacing: .04em; }
+        .kpi b { font-size: 1.52rem !important; }
+        .kpi b span { font-size: .84rem !important; }
+        .kpi b.kpi-txt { font-size: 1.18rem !important; }
+        /* casa e ficha em 3 colunas: rótulo curto, valor grande */
+        .kpi-row.kpi-6 .kpi, .kpi-row.kpi-ficha .kpi { padding: 10px 9px; }
+        .kpi-row.kpi-6 .kpi small, .kpi-row.kpi-ficha .kpi small {
+          font-size: .63rem; letter-spacing: .01em;
+          overflow-wrap: normal; word-break: normal; }
+        .kpi-row.kpi-6 .kpi small .ic, .kpi-row.kpi-ficha .kpi small .ic {
+          width: 12px; height: 12px; }
+        .kpi-row.kpi-6 .kpi b, .kpi-row.kpi-ficha .kpi b {
+          font-size: 1.34rem !important; }
+        .kpi-row.kpi-6 .kpi b.kpi-txt { font-size: 1.04rem !important;
+          letter-spacing: -.01em; }
+        .kpi-notif small { font-size: .59rem; letter-spacing: 0; }
+        .kpi-notif small .ic { width: 11px; height: 11px; }
+        .kpi-notif .notif-sub { font-size: .8rem; }
+        .team-info-card { padding: 11px 12px; }
+        .team-info-card b { font-size: 1.3rem !important; }
+        .team-info-sub { font-size: .84rem; }
+        .ph-sub { font-size: .92rem; }
+        .ph-facts { font-size: .92rem; column-gap: 8px; }
+        .ph-facts dt { font-size: .62rem; letter-spacing: .01em; }
+        .ph-facts dd { gap: 4px; }
+        .kpi-row.kpi-ficha .kpi-money b { font-size: 1.16rem !important; }
+        .ph-tags .tag { font-size: .76rem; padding: 4px 10px; }
+        .attr-row { grid-template-columns: 92px 1fr 34px; font-size: .96rem; }
+        .club-card { padding: 17px 13px 13px; }
+        .club-card .meta b { font-size: 1.06rem; }
+        .div-card { padding: 10px 5px; }
+        .div-card .dname { font-size: .88rem; }
+        .div-card .dmeta { font-size: .76rem; }
+        .fac { padding: 14px; }
+        .comp-card { padding: 13px; }
+        .comp-card-name { font-size: 1.28rem; }
+      }
+      @media (max-width: 380px) {
+        .ph-facts dt { font-size: .62rem; letter-spacing: .01em; }
+        .kpi-row.kpi-6 .kpi, .kpi-row.kpi-ficha .kpi { padding: 9px 8px; }
+        .kpi-row.kpi-6 .kpi b, .kpi-row.kpi-ficha .kpi b {
+          font-size: 1.24rem !important; }
+      }
+
+      /* ================================================================
+         MINI-CARDS REBALANCEADOS (v1.28, acumulando no espaço)
+         Pedido do Everton com dois prints: na ficha, a linha de cima
+         ficava mais alta que a de baixo (rótulo em 2 linhas + margem
+         no card nível→potencial); no elenco, o card largo (2 colunas)
+         tinha a informação pequena encostada na esquerda — regra
+         antiga de 4-em-linha (.53rem/.86rem com !important e
+         especificidade maior) seguia vencendo o bloco CARDS CHEIOS.
+         Agora todo mini-card/indicador do jogo (ficha, elenco, casa,
+         finanças, clube, médico, comissão, técnico, janela do time,
+         escolha de clube e chips caixa/diretoria/torcida do topo):
+         mesma altura e largura na grade (linhas 1fr), rótulo e valor
+         centralizados no meio do card, fonte maior preenchendo o
+         espaço. Cards grandes estilo Estrutura (.fac/.card) não mudam.
+         ================================================================ */
+      .kpi-row, .coach-stats, .team-info-grid, .club-card .meta {
+        grid-auto-rows: 1fr; align-items: stretch; }
+      .kpi { align-items: center; text-align: center;
+        justify-content: center; min-height: 98px; padding: 13px 12px; }
+      .kpi small { justify-content: center; text-align: center;
+        width: 100%; font-size: .82rem; letter-spacing: .05em; gap: 6px; }
+      .kpi small .ic { width: 16px; height: 16px; }
+      .kpi b { width: 100%; text-align: center; font-size: 1.9rem;
+        margin-top: 3px; }
+      .kpi b span { font-size: .95rem !important; }
+      .kpi b.kpi-txt { font-size: 1.48rem; }
+      .kpi-money b { font-size: 1.66rem; }
+      .kpi .kpi-sub, .team-info-sub { width: 100%; text-align: center;
+        font-size: .9rem; margin-top: 3px; }
+      .kpi b .kpi-arrow { font-size: 1.2rem !important; }
+      .coach-stats .kpi b { font-size: 1.7rem; }
+      button.kpi-notif { text-align: center; }
+      .kpi-notif small { padding-right: 0; }
+      .kpi-notif .notif-sub { margin-left: 0; font-size: .9rem; }
+      .team-info-card b { font-size: 1.52rem !important; }
+      /* chips do topo (caixa/diretoria/torcida): mesmo padrão */
+      .hud { align-items: stretch; }
+      .hud .chip { display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+        font-size: 1.06rem; padding: 8px 14px; }
+      .hud .chip small { justify-content: center; text-align: center;
+        font-size: .7rem; letter-spacing: .06em; }
+      .hud .chip small .ic { width: 13px; height: 13px; }
+      /* escolha de clube: mini-cards de meta centralizados e iguais */
+      .club-card .meta > span { display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+        font-size: .92rem; padding: 10px 10px; }
+      .club-card .meta b { font-size: 1.22rem; margin-top: 3px; }
+
+      @media (max-width: 760px) {
+        /* 2 colunas (elenco, finanças, clube...): card largo pede
+           informação grande de verdade, centralizada no meio */
+        .kpi-row.kpi-4 .kpi, .kpi-row.kpi-8 .kpi, .coach-stats .kpi {
+          min-height: 96px; padding: 13px 12px; }
+        .kpi-row.kpi-4 .kpi small, .kpi-row.kpi-8 .kpi small,
+        .coach-stats .kpi small {
+          font-size: .82rem; letter-spacing: .04em; line-height: 1.3;
+          gap: 6px; }
+        .kpi-row.kpi-4 .kpi small .ic, .kpi-row.kpi-8 .kpi small .ic,
+        .coach-stats .kpi small .ic { width: 16px; height: 16px; }
+        .kpi-row.kpi-4 .kpi b, .kpi-row.kpi-8 .kpi b,
+        .coach-stats .kpi b { font-size: 1.82rem !important; }
+        .kpi-row.kpi-4 .kpi b span, .kpi-row.kpi-8 .kpi b span {
+          font-size: .95rem !important; }
+      }
+      @media (max-width: 560px) {
+        .kpi { min-height: 92px; padding: 12px 10px; }
+        .kpi small { font-size: .78rem; }
+        .kpi b { font-size: 1.78rem !important; }
+        .kpi b.kpi-txt { font-size: 1.3rem !important; }
+        /* 3 colunas (casa e ficha): linhas de cima e de baixo com a
+           mesma altura (1fr), rótulo e valor no centro do card */
+        .kpi-row.kpi-6 .kpi, .kpi-row.kpi-ficha .kpi {
+          min-height: 92px; padding: 11px 8px; }
+        .kpi-row.kpi-6 .kpi small, .kpi-row.kpi-ficha .kpi small {
+          font-size: .68rem; letter-spacing: .02em; gap: 4px; }
+        .kpi-row.kpi-6 .kpi small .ic, .kpi-row.kpi-ficha .kpi small .ic {
+          width: 13px; height: 13px; }
+        .kpi-row.kpi-6 .kpi b, .kpi-row.kpi-ficha .kpi b {
+          font-size: 1.5rem !important; }
+        .kpi-row.kpi-6 .kpi b.kpi-txt { font-size: 1.08rem !important; }
+        .kpi-row.kpi-ficha .kpi-money b { font-size: 1.22rem !important;
+          white-space: nowrap; }
+        .kpi-row.kpi-ficha .kpi .kpi-sub { font-size: .84rem; }
+        .kpi-notif small { font-size: .66rem; }
+        .kpi-notif .notif-sub { font-size: .86rem; }
+        .team-info-card { min-height: 92px; padding: 12px 10px; }
+        .team-info-card b { font-size: 1.44rem !important; }
+        .hud .chip { font-size: 1rem; padding: 7px 6px; }
+        .hud .chip small { font-size: .66rem; }
+        .club-card .meta b { font-size: 1.16rem; }
+      }
+      @media (max-width: 380px) {
+        .kpi-row.kpi-6 .kpi, .kpi-row.kpi-ficha .kpi {
+          min-height: 88px; padding: 10px 7px; }
+        .kpi-row.kpi-6 .kpi small, .kpi-row.kpi-ficha .kpi small {
+          font-size: .63rem; }
+        .kpi-row.kpi-6 .kpi b, .kpi-row.kpi-ficha .kpi b {
+          font-size: 1.38rem !important; }
+        .kpi-row.kpi-ficha .kpi-money b { font-size: 1.14rem !important; }
+        .kpi-row.kpi-4 .kpi b, .kpi-row.kpi-8 .kpi b,
+        .coach-stats .kpi b { font-size: 1.68rem !important; }
+      }
     </style>
   <script src="assets/pack-1.js"></script>
 <script src="assets/pack-2.js"></script>
@@ -7199,9 +7489,12 @@
     /* ordem das posições de origem nas listas: goleiro, linha de defesa
        (lateral, zagueiros, lateral), meio e ataque */
     var ROLE_ORDER = { GOL:0, LD:1, ZAG:2, LE:3, VOL:4, MC:5, MD:6, ME:7, ARM:8, PD:9, SA:10, CA:11, PE:12 };
-    /* fatia de desempenho da cota de TV por posição (escala real:
-       campeão ~R$ 54 mi, 16º ~R$ 13 mi) */
-    var PRIZES = [54000,51000,48000,45000,42000,39000,36000,33000,30000,27000,23000,21000,19000,17000,15000,13000,6000,5000,4000,3000];
+    /* premiação por colocação da Série A (fatia de desempenho):
+       rebalanceada em -15% quando a cota de participação entrou —
+       campeão soma ~R$ 52 mi (45,9 + 6 de cota); a parte igual da
+       cota redistribui um pouco pra quem fica embaixo, como no
+       modelo real de divisão da TV, sem inflar o bolo total */
+    var PRIZES = [45900,43350,40800,38250,35700,33150,30600,28050,25500,22950,19550,17850,16150,14450,12750,11050,5100,4250,3400,2550];
     /* premiação da Série B, proporcional à divisão (fora o bônus do acesso) */
     var PRIZES_B = [3500,2000,1500,1500,800,700,600,550,500,450,400,350,300,250,200,180,150,120,100,80];
     /* premiação da Série C, proporcional à divisão */
@@ -7217,16 +7510,97 @@
       15, 15, 15, 10, 10, 10, 10, 10,
       10, 5, 5, 5, 5, 5, 5, 5];
     var PRIZES_BY_DIV = { 1:PRIZES, 2:PRIZES_B, 3:PRIZES_C, 4:PRIZES_D };
-    var ACESSO_BONUS = 15000;   /* bônus extra pra quem sobe pra Série A */
-    var ACESSO_BONUS_C = 6000;  /* bônus pra quem sobe da C pra Série B */
-    var ACESSO_BONUS_D = 2500;  /* bônus pra quem sobe da D pra Série C */
+    var ACESSO_BONUS = 12000;   /* bônus de acesso à Série A (rebalanceado: a cota da B entra na largada) */
+    var ACESSO_BONUS_C = 4800;  /* bônus de acesso à Série B (rebalanceado: a cota da C entra na largada) */
+    var ACESSO_BONUS_D = 2000;  /* bônus de acesso à Série C (rebalanceado: a cota da D entra na largada) */
     var PARAQUEDAS = 30000;     /* ajuda financeira pra quem cai pra Série B */
     var PARAQUEDAS_C = 12000;   /* ajuda pra quem cai da B pra Série C */
     var PARAQUEDAS_D = 4000;    /* ajuda pra quem cai da C pra Série D */
     /* Copa do Brasil: prêmio pago a cada fase avançada (e ao vice) */
     /* cotas reais da Copa do Brasil 2026 (CBF): campeão soma R$ 96 mi
        no caminho, vice R$ 52 mi */
-    var COPA_PRIZES = { f1:400, f2:1000, f3:1200, f4:1400, dezesseis:2000, oitavas:3000, quartas:4000, semis:9000, vice:34000, campeao:78000 };
+    var COPA_PRIZES = { f1:400, f2:1000, f3:1200, f4:1400, dezesseis:2000, oitavas:3000, quartas:4000, semis:9000, vice:33000, campeao:76000 }; /* vice/campeão rebalanceados: a cota de entrada cai na estreia */
+
+    /* ============ COTA DE PARTICIPAÇÃO (todas as competições) ============
+       Como na vida real: federação/CBF/CONMEBOL/FIFA pagam uma cota
+       só por entrar, na largada da competição — é o dinheiro que
+       sustenta o clube pequeno durante o campeonato. Premiação por
+       fase/colocação vem por cima; bônus de acesso e prêmios de
+       campeão/vice foram rebalanceados pra caixa não inflar.
+       Valores em R$ mil:
+       - Estadual: proporcional ao tamanho do campeonato (prize da
+         federação) e à divisão — modelo FPF/Paulistão, onde o
+         grande recebe mais que o interior. Paulista: A R$ 5 mi,
+         B R$ 3,2 mi, C R$ 2,2 mi, D R$ 1,4 mi; estadual pequeno
+         (prize R$ 500 mil): D recebe ~R$ 40 mil.
+       - Série A R$ 6 mi · B R$ 3 mi (por cima da cota de TV semanal,
+         que segue como estava) · C R$ 1,2 mi · D R$ 500 mil (CBF).
+       - Copa do Brasil na entrada do clube: A R$ 2 mi · B R$ 1 mi ·
+         C R$ 600 mil · D R$ 400 mil.
+       - Libertadores R$ 18 mi e Sul-Americana R$ 5,4 mi (CONMEBOL),
+         Mundial R$ 45 mi e Intercontinental R$ 8 mi (FIFA): são os
+         campos "participacao" dos prêmios dessas competições, pagos
+         na estreia/entrada, não mais no sorteio. */
+    var COTA_LIGA = { 1:6000, 2:3000, 3:1200, 4:500 };
+    var COTA_COPA = { 1:2000, 2:1000, 3:600, 4:400 };
+    var COTA_EST_FATOR = { 1:0.25, 2:0.16, 3:0.11, 4:0.07 };
+    function cotaEstadual(est) {
+      return Math.round(est.prize * (COTA_EST_FATOR[myDiv()] || 0.07) / 10) * 10;
+    }
+    function ensureCotas() {
+      if (!S.cotas || S.cotas.season !== S.season) S.cotas = { season: S.season };
+      return S.cotas;
+    }
+    /* paga uma vez por temporada/competição, com aviso na caixa de
+       entrada e lançamento no extrato das Finanças */
+    function payCota(key, label, amount, detail) {
+      if (!S || !amount) return 0;
+      var c = ensureCotas();
+      if (c[key]) return 0;
+      c[key] = amount;
+      S.budget += amount;
+      finLog("Cota de participação", label, amount);
+      addNews("Cota de participação: " + label,
+        "Caiu no caixa do " + myTeam().n + ": " + fmtMoney(amount) +
+        " de cota de participação " + detail +
+        " A premiação por fase/colocação vem por cima, conforme a campanha. " +
+        "Lançamento no extrato das Finanças.");
+      return amount;
+    }
+    function payCotaEstadual() {
+      var est = myEst();
+      if (est) payCota("estadual", est.champ, cotaEstadual(est),
+        "da federação estadual, na largada do " + est.champ +
+        " — proporcional ao tamanho do campeonato e à divisão do clube.");
+    }
+    function payCotaLiga() {
+      var d = myDiv();
+      payCota("liga", compOfDiv(d).name, COTA_LIGA[d],
+        d <= 2 ? "na largada do " + compOfDiv(d).name +
+                   ", por cima da cota de TV que cai toda rodada."
+               : "da CBF na largada do " + compOfDiv(d).name +
+                   " — é o dinheiro que sustenta o clube durante o campeonato, como na vida real.");
+    }
+    function payCotaCopa() {
+      payCota("copa", "Copa do Brasil", COTA_COPA[myDiv()],
+        "da CBF na entrada do clube na Copa do Brasil.");
+    }
+    /* troca de clube no meio da temporada: competição que já largou
+       não paga cota de novo pro técnico que chegou agora; a que ainda
+       vai largar (Mundial/Intercontinental) paga normalmente */
+    function markCotasStartedAsPaid() {
+      var c = ensureCotas();
+      c.estadual = c.estadual || 1;
+      if (S.round > 0) c.liga = c.liga || 1;
+      if (S.copa && S.copa.phases.some(function (ph) {
+        return ph.ties && ph.ties.some(function (t) { return t.h === S.my || t.a === S.my; });
+      })) c.copa = c.copa || 1;
+      if (S.cont) ["lib", "sula"].forEach(function (k) {
+        if (S.cont[k].participants.indexOf(S.my) >= 0 && S.round > 1) c[k] = c[k] || 1;
+      });
+      if (S.mundial && S.mundial.started) c.mundial = c.mundial || 1;
+      if (S.inter && S.inter.started) c.inter = c.inter || 1;
+    }
 
     /* ============ SISTEMAS DE GESTÃO (estilo FIFA Manager / Soccer Manager) ============ */
     var FACILITIES = [
@@ -12775,6 +13149,56 @@
           "se avançar sem aplicar, a comissão aplica o padrão sozinha. Sua carreira segue " +
           "exatamente como estava.");
       }
+      /* cotas de participação + familiaridade: save antigo entra no
+         sistema sem perder nada. Competição da temporada em andamento
+         paga a cota uma vez na migração (como teria caído na largada);
+         Libertadores/Sul-Americana/Mundial já pagavam a participação
+         no sorteio, então só marcam como pagas, sem duplicar.
+         Familiaridade começa neutra (meio da escala) pra todo mundo. */
+      ensureFamiliarity();
+      if (!S.cotasV1) {
+        S.cotasV1 = true;
+        var cMig = ensureCotas(), migLines = [], migTotal = 0;
+        function migCota(key, label, amount) {
+          if (!amount || cMig[key]) return;
+          cMig[key] = amount; migTotal += amount;
+          S.budget += amount;
+          finLog("Cota de participação", label, amount);
+          migLines.push(label + " " + fmtMoney(amount));
+        }
+        var estMig = myEst();
+        if (estMig) migCota("estadual", estMig.champ, cotaEstadual(estMig));
+        if (S.round > 0 || !estActive()) migCota("liga", compOfDiv(myDiv()).name, COTA_LIGA[myDiv()]);
+        if (S.copa && S.copa.phases.some(function (ph) {
+          return ph.ties && ph.ties.some(function (t) { return t.h === S.my || t.a === S.my; });
+        })) migCota("copa", "Copa do Brasil", COTA_COPA[myDiv()]);
+        if (S.cont) ["lib", "sula"].forEach(function (k) {
+          if (S.cont[k].participants.indexOf(S.my) >= 0) cMig[k] = S.cont[k].prizes.participacao;
+        });
+        if (S.mundial && S.mundial.participants.indexOf(S.my) >= 0)
+          cMig.mundial = MUNDIAL_PRIZES.participacao;
+        if (S.inter && S.inter.started) cMig.inter = INTER_PRIZES.participacao;
+        if (!S.seasonOver) addNews("Novo: cota de participação em todas as competições",
+          "Como na vida real, agora federação, CBF, CONMEBOL e FIFA pagam uma cota só por " +
+          "entrar, na largada de cada competição: estadual proporcional ao tamanho do " +
+          "campeonato e à sua divisão, Série A " + fmtMoney(COTA_LIGA[1]) + ", B " +
+          fmtMoney(COTA_LIGA[2]) + ", C " + fmtMoney(COTA_LIGA[3]) + ", D " +
+          fmtMoney(COTA_LIGA[4]) + ", Copa do Brasil na entrada do clube, Libertadores " +
+          fmtMoney(LIB_PRIZES.participacao) + ", Sul-Americana " +
+          fmtMoney(SULA_PRIZES.participacao) + ", Mundial " +
+          fmtMoney(MUNDIAL_PRIZES.participacao) + " e Intercontinental " +
+          fmtMoney(INTER_PRIZES.participacao) + " — premiação por fase/colocação por cima, " +
+          "com bônus de acesso rebalanceado pra não inflar. A cota de TV semanal segue como " +
+          "estava. " + (migTotal
+            ? "Das competições desta temporada que já largaram, caiu agora no caixa " +
+              fmtMoney(migTotal) + " (" + migLines.join(" · ") + "), com lançamento no " +
+              "extrato das Finanças. "
+            : "") +
+          "E o entrosamento ganhou familiaridade: minutos compartilhados com os companheiros " +
+          "nos últimos jogos (vizinho de setor pesa mais), compondo clima 35%, aptidão nas " +
+          "funções 30%, encaixe de estilo 20% e familiaridade 15%. Contratação nova começa " +
+          "neutra e entrosa jogando, semana a semana — ninguém despenca de uma vez.");
+      }
       /* save gravado no meio de uma partida (não deveria acontecer: o
          autosave pausa durante o jogo): a tática volta à pré-definida */
       if (S.preMatchTactic) restorePreMatchTactic();
@@ -13762,7 +14186,7 @@
     /* versão do jogo: atualizar SÓ aqui a cada subida em lote pro
        APK — aparece discreta na abertura e nos Créditos das
        Configurações */
-    var GAME_VERSION = "v1.27";
+    var GAME_VERSION = "v1.28";
     /* aviso de atualização: ao abrir, consulta a última release
        publicada no GitHub (assíncrono, sem travar a abertura nem
        a intro). Se for maior que a instalada, a tela inicial
@@ -14247,11 +14671,19 @@
          subir o lote, subir GAME_VERSION pra "v1.28" e editar as
          novidades se entrar mais coisa. Campo 3D nas Táticas com
          gramado conforme divisão + nível do estádio (referência
-         do Everton). fotoUnicaCompleta repete a lista acumulada
-         da v1.27 (109 clubes), sem foto nova. */
+         do Everton), cota de participação realista em todas as
+         competições, familiaridade no entrosamento (curva lenta,
+         vizinho de setor mais rápido) e cards cheios (ficha com
+         nível→potencial fundidos e informação maior/uniforme em
+         todos os cards) e mini-cards rebalanceados (mesma altura/
+         largura, rótulo e valor centralizados, fonte maior). fotoUnicaCompleta repete a
+         lista acumulada da v1.27 (109 clubes), sem foto nova. */
       "v1.28": {
         novidades: [
-          "Campo das Táticas em 3D: o gramado agora é um plano inclinado em perspectiva, como na tela de escalação dos jogos grandes — trapézio com as listras e as linhas do campo acompanhando a inclinação, o ataque menor ao fundo e a defesa maior na frente, cada cartinha com sombra no gramado e tamanho conforme a profundidade dela no campo. Nada muda no uso: arrastar uma cartinha até outra continua trocando de posição (e ela encolhe ou cresce conforme você arrasta pro fundo ou pra frente), toque seleciona, segurar abre as funções da vaga, as linhas de entrosamento acompanham o desenho no plano e os reservas seguem embaixo do campo. E o gramado tem a cara do seu clube: time grande joga num tapete impecável, verde vivo e listras perfeitas; conforme a divisão cai, o campo vai ficando gasto — cor desbotada, manchas e falhas na grama e linhas mais apagadas, até o gramado bem zoadinho da Série D. O nível do seu estádio também conta: melhorar o estádio (ou subir de divisão) vai recuperando o tapete aos poucos."
+          "Campo das Táticas em 3D: o gramado agora é um plano inclinado em perspectiva, como na tela de escalação dos jogos grandes — trapézio com as listras e as linhas do campo acompanhando a inclinação, o ataque menor ao fundo e a defesa maior na frente, cada cartinha com sombra no gramado e tamanho conforme a profundidade dela no campo. Nada muda no uso: arrastar uma cartinha até outra continua trocando de posição (e ela encolhe ou cresce conforme você arrasta pro fundo ou pra frente), toque seleciona, segurar abre as funções da vaga, as linhas de entrosamento acompanham o desenho no plano e os reservas seguem embaixo do campo. E o gramado tem a cara do seu clube: time grande joga num tapete impecável, verde vivo e listras perfeitas; conforme a divisão cai, o campo vai ficando gasto — cor desbotada, manchas e falhas na grama e linhas mais apagadas, até o gramado bem zoadinho da Série D. O nível do seu estádio também conta: melhorar o estádio (ou subir de divisão) vai recuperando o tapete aos poucos.",
+          "Cota de participação em todas as competições, como na vida real: federação, CBF, CONMEBOL e FIFA pagam só por entrar, na largada — com aviso na caixa de entrada e lançamento no extrato das Finanças. Estadual proporcional ao tamanho do campeonato e à divisão (modelo Paulistão: clube da Série A no Paulista recebe R$ 5 mi, da Série D R$ 1,4 mi; estadual pequeno paga proporcionalmente menos), Série A R$ 6 mi, Série B R$ 3 mi, Série C R$ 1,2 mi e Série D R$ 500 mil da CBF, Copa do Brasil na entrada do clube (A R$ 2 mi, B R$ 1 mi, C R$ 600 mil, D R$ 400 mil), Libertadores R$ 18 mi, Sul-Americana R$ 5,4 mi, Mundial R$ 45 mi e Intercontinental R$ 8 mi. A cota de TV semanal segue como estava e a premiação por fase/colocação vem por cima; pra caixa não inflar, bônus de acesso e prêmios de campeão/vice foram rebalanceados — quem sobe soma praticamente o mesmo, só recebe uma parte na largada, sustentando o clube durante o campeonato igualzinho ao futebol de verdade. Carreira em andamento recebe as cotas das competições que já largaram na primeira abertura.",
+          "Familiaridade no entrosamento: o número das Táticas agora é clima do elenco 35%, aptidão média nas funções 30%, encaixe de estilo 20% e familiaridade 15% — quanto os titulares já jogaram juntos nos últimos jogos. Minutos compartilhados entrosam o par, vizinho de setor (mesma linha ou linhas coladas) mais rápido que par distante, e as linhas coloridas entre as cartinhas leem também a familiaridade da dupla. É processo de semanas e meses, como na vida real: contratação nova começa neutra (50, sem punição), um par novo de vizinhos chega perto de 80 depois de uns 16 jogos cheios juntos e só encosta no topo no fim da temporada; quem fica no banco ou lesionado perde devagar, e o treino semanal ajuda um pouco, sem substituir jogo. Time repetido entrosa e rende um pouco mais em campo; trocar meio time derruba o número um pouco, sem despencar. Save antigo começa neutro pra todo mundo.",
+          "Cards cheios, informação grande: na ficha do jogador, nível e potencial viraram um card só (82 → 90, com a margem), liberando uma linha e fechando a grade uniforme em 3×2 — sem card órfão esticado no fim. E a revisão valeu pro jogo inteiro onde o card estava grande e a informação pequena: indicadores da casa, elenco, finanças, clube, estrutura, estádio, loja, treino, base, médico, comissão e técnico com rótulo e valor maiores e do mesmo tamanho (no celular, 4 indicadores agora vão de 2 em 2 pra caber legível, em vez de espremer 4 numa linha); janela do time, escolha de clube, cards da Estrutura e equipamentos, patrocínios, formações, estilos, esquemas, competições, troféus, prêmios, seleção do mês, médico e saves com texto maior preenchendo o card e respiro um pouco menor. Listas, tabelas, cartinhas e a tela de partida ficam como estavam. E os mini-cards de indicadores foram rebalanceados no jogo inteiro: todos com a mesma altura e largura na grade (na ficha, a linha de cima não fica mais maior que a de baixo), rótulo e valor centralizados no meio do card e fonte maior preenchendo o espaço — ficha, elenco (clima, moral, relação, lesionados), casa, finanças e as demais telas; os cards grandes estilo Estrutura seguem como estavam."
         ],
         fotoUnicaCompleta: ["Al Ahly", "Al Ain", "Al-Hilal", "Al-Nassr", "Alianza Lima", "Always Ready", "América de Cali", "América-MEX", "Argentinos Juniors", "Arsenal", "Athletico-PR", "Atlético Nacional", "Atlético de Madrid", "Atlético-MG", "Auckland City", "Bahia", "Barcelona", "Barcelona-EQU", "Bayer Leverkusen", "Bayern de Munique", "Benfica", "Blooming", "Bolívar", "Boca Juniors", "Borussia Dortmund", "Botafogo", "Caracas", "Cerro Porteño", "Chapecoense", "Chelsea", "Colo-Colo", "Coquimbo Unido", "Corinthians", "Coritiba", "Cruz Azul", "Cruzeiro", "Cusco FC", "Danubio", "Defensor Sporting", "Deportivo Táchira", "El Nacional", "Emelec", "Espérance", "Estudiantes", "Flamengo", "Fluminense", "Godoy Cruz", "Grêmio", "Guaraní", "Huracán", "Independiente", "Independiente Medellín", "Independiente del Valle", "Inter Miami", "Inter de Milão", "Internacional", "Junior Barranquilla", "Juventus", "Kawasaki Frontale", "LDU Quito", "Lanús", "Libertad", "Liverpool", "Liverpool-URU", "Los Angeles FC", "Mamelodi Sundowns", "Manchester City", "Melgar", "Metropolitanos", "Millonarios", "Mirassol", "Monagas", "Monterrey", "Nacional-PAR", "Nacional-URU", "Napoli", "Olimpia", "Pachuca", "Palmeiras", "Palestino", "Paris Saint-Germain", "Peñarol", "Porto", "Pyramids", "RB Bragantino", "Racing", "Real Madrid", "Remo", "River Plate", "Rosario Central", "San Lorenzo", "Santa Fe", "Santos", "Seattle Sounders", "Sporting", "Sporting Cristal", "São Paulo", "Talleres", "The Strongest", "Tigres", "Universidad Católica", "Universidad de Chile", "Ulsan HD", "Universitario", "Urawa Red Diamonds", "Vasco", "Vitória", "Vélez Sarsfield", "Wydad Casablanca"]
       }
@@ -15584,6 +16016,7 @@
         if (!leg) return;
         createCopaTies(i);
         var myTie = ph.ties.filter(function (tie) { return tie.h === S.my || tie.a === S.my; })[0];
+        if (myTie && leg === 1) payCotaCopa(); /* cota da CBF na entrada do clube */
         var myPlayed = myTie && (leg === 2 ? myTie.gh2 !== null : myTie.gh !== null);
         if (myTie && !myPlayed) { S.copaPending = { phase: i, leg: leg }; return; }
         simCopaLeg(i, leg);
@@ -15644,7 +16077,7 @@
     var LIB_PRIZES = { participacao:18000, vitoria:2000, oitavas:7500, quartas:10200, semis:13800, vice:42000, campeao:144000 };
     var SULA_PRIZES = { participacao:5400, vitoria:700, playoff:3000, oitavas:3600, quartas:4200, semis:4800, vice:12000, campeao:39000 };
     var MUNDIAL_PRIZES = { participacao:45000, vitoria:6000, oitavas:24000, quartas:40000, semis:64000, vice:96000, campeao:128000 };
-    var INTER_PRIZES = { participacao:8000, semi:12000, vice:18000, campeao:30000 };
+    var INTER_PRIZES = { participacao:8000, semi:4000, vice:18000, campeao:30000 }; /* semi rebalanceada: a cota cai na entrada */
     var CONT_SA_SLOTS = {
       lib:  { "Argentina":6, "Uruguai":3, "Colômbia":3, "Chile":3, "Paraguai":2, "Equador":3, "Peru":2, "Bolívia":2, "Venezuela":1 },
       sula: { "Argentina":6, "Uruguai":2, "Colômbia":3, "Chile":2, "Paraguai":3, "Equador":2, "Peru":3, "Bolívia":2, "Venezuela":3 }
@@ -15736,14 +16169,13 @@
           addContPoints(idx, comp.key === "lib" ? 12 : 6);
         });
         if (comp.participants.indexOf(S.my) >= 0) {
-          S.budget += comp.prizes.participacao;
           var g = contGroupOf(comp, S.my);
           var rivals = comp.groups[g].filter(function (i) { return i !== S.my; })
             .map(function (i) { return S.teams[i].n + " (" + contCountry(S.teams[i]) + ")"; }).join(", ");
           addNews(myTeam().n + " na " + comp.short + " " + seasonYear() + "!",
             "Grupo " + "ABCDEFGH"[g] + " com " + rivals + ". A fase de grupos começa em abril, " +
-            "nas quartas-feiras entre as rodadas do Brasileirão, e a participação já rendeu " +
-            fmtMoney(comp.prizes.participacao) + " de premiação da CONMEBOL. " +
+            "nas quartas-feiras entre as rodadas do Brasileirão, e na estreia cai a cota de " +
+            "participação da CONMEBOL: " + fmtMoney(comp.prizes.participacao) + ". " +
             (comp.key === "lib"
               ? "Os 2 primeiros vão às oitavas, o 3º cai nos playoffs da Sul-Americana e o campeão " +
                 "fatura " + fmtMoney(LIB_PRIZES.campeao) + " na final — além da vaga na Copa " +
@@ -16067,6 +16499,14 @@
       if (!S.cont || S.contPending || S.seasonOver) return;
       var round = S.round;
       if (!CONT_CAL[round] || S.contDoneRounds[round]) return;
+      /* cota de participação da CONMEBOL na estreia da fase de grupos */
+      if (CONT_CAL[round].stage === "group" && CONT_CAL[round].md === 0) {
+        [S.cont.lib, S.cont.sula].forEach(function (comp) {
+          if (comp.participants.indexOf(S.my) >= 0)
+            payCota(comp.key, comp.name, comp.prizes.participacao,
+              "da CONMEBOL na estreia da fase de grupos da " + comp.short + ".");
+        });
+      }
       var fx = myContFixture(round);
       if (fx) { S.contPending = { round: round, compKey: fx.compKey }; return; }
       simContWeek(round, null);
@@ -16171,14 +16611,14 @@
       S.mundial = comp;
       comp.participants.forEach(function (idx) { addContPoints(idx, 20); });
       if (parts.indexOf(S.my) >= 0) {
-        S.budget += MUNDIAL_PRIZES.participacao;
         var g = contGroupOf(comp, S.my);
         var rivals = comp.groups[g].filter(function (i) { return i !== S.my; })
           .map(function (i) { return S.teams[i].n + " (" + contCountry(S.teams[i]) + ")"; }).join(", ");
         addNews(myTeam().n + " no Mundial de Clubes " + seasonYear() + "!",
           "O clube está entre os 32 do Mundial de Clubes da FIFA, em junho/julho, com o " +
-          "Brasileirão pausado. Grupo " + "ABCDEFGH"[g] + " com " + rivals + ". Só a participação " +
-          "já rendeu " + fmtMoney(MUNDIAL_PRIZES.participacao) + " — e o campeão fatura " +
+          "Brasileirão pausado. Grupo " + "ABCDEFGH"[g] + " com " + rivals + ". Na largada do " +
+          "torneio cai a cota de participação da FIFA, de " +
+          fmtMoney(MUNDIAL_PRIZES.participacao) + " — e o campeão fatura " +
           fmtMoney(MUNDIAL_PRIZES.campeao) + " na final, fora os bônus de cada fase.");
       } else {
         addNews("Mundial de Clubes " + seasonYear(),
@@ -16229,6 +16669,8 @@
       if (S.round < 10) return;
       comp.started = true;
       if (comp.participants.indexOf(S.my) >= 0) {
+        payCota("mundial", "Mundial de Clubes da FIFA", MUNDIAL_PRIZES.participacao,
+          "da FIFA na largada do Mundial de Clubes.");
         S.mundialPending = { stage: 0 };
         addNews("Começa o Mundial de Clubes!",
           "O Brasileirão pausa em junho/julho para o Mundial de Clubes da FIFA. O " + myTeam().n +
@@ -16302,11 +16744,10 @@
           "decide a Copa Intercontinental da FIFA contra o " + S.teams[inter.europe].n +
           ", campeão europeu. Premiação da semifinal: " + fmtMoney(INTER_PRIZES.semi) + ".");
       } else if (inter.libChamp === S.my) {
-        S.budget += INTER_PRIZES.participacao;
         addNews("Caiu no Dérbi das Américas",
           "O " + S.teams[inter.concacaf].n + " barrou o " + myTeam().n + " na semifinal da Copa " +
-          "Intercontinental. O clube fatura " + fmtMoney(INTER_PRIZES.participacao) +
-          " pela participação — o título da Libertadores segue sendo o grande feito do ano.");
+          "Intercontinental. A cota de participação de " + fmtMoney(INTER_PRIZES.participacao) +
+          " já tinha caído na entrada — o título da Libertadores segue sendo o grande feito do ano.");
       }
     }
     function resolveInterFinal() {
@@ -16342,6 +16783,8 @@
       if (!inter || inter.started) return;
       inter.started = true;
       if (inter.libChamp === S.my) {
+        payCota("inter", "Copa Intercontinental da FIFA", INTER_PRIZES.participacao,
+          "da FIFA na entrada do campeão da Libertadores na Copa Intercontinental.");
         S.interPending = { stage: "semi" };
         addNews("Copa Intercontinental da FIFA",
           "Dezembro chegou e o campeão da Libertadores entra em campo: o " + myTeam().n +
@@ -16514,8 +16957,10 @@
       if (!S || !S.estaduais) return null;
       return S.estaduais.list.filter(function (e) { return e.uf === myTeam().uf; })[0] || null;
     }
+    /* premiação por colocação do estadual, rebalanceada quando a
+       cota de participação da federação entrou na largada */
     function estPrize(est, stage) {
-      return Math.round(est.prize * ({ campeao: 1, vice: 0.45, semis: 0.2, quartas: 0.08 }[stage] || 0));
+      return Math.round(est.prize * ({ campeao: 0.75, vice: 0.30, semis: 0.14, quartas: 0.05 }[stage] || 0));
     }
     function buildEstaduais() {
       var list = ESTADUAIS_DEF.map(function (def, di) {
@@ -19257,7 +19702,9 @@
         works: {}, worksV1: true, /* obras da Estrutura em andamento (tempo de obra) */
         equip: {}, equipV1: true, /* equipamentos por área (desgaste/manutenção) */
         trainingDay: { appliedAbs: null, result: [], label: "" }, trainingV1: true, /* treino interativo do dia */
-        finLedger: [], medicalV1: true /* extrato discriminado + DM/comissão ativos */
+        finLedger: [], medicalV1: true, /* extrato discriminado + DM/comissão ativos */
+        cotas: null, cotasV1: true, /* cotas de participação pagas na temporada */
+        famPairs: {}, famV1: true, famCurveV: 2 /* familiaridade entre companheiros (neutro = sem registro) */
       };
       S.staff = myTeam().staff;
       S.staffNames = {};
@@ -19357,6 +19804,7 @@
         "e os garotos evoluem jogando. Fora de campo, o ano também tem Data FIFA com convocação " +
         "pra seleção, coletiva de imprensa antes e depois de jogo grande e a Noite de Premiação " +
         "no fim da temporada, com craque, artilheiro, revelação, melhor goleiro e a seleção do campeonato.");
+      payCotaEstadual(); /* cota da federação na largada do estadual */
       addNews("Patrocínios aguardando assinatura", "Há propostas na mesa para camisa, material esportivo e placas. Assine na aba Clube para começar a receber toda rodada.");
       addNews("Base de juniores", S.youth.length + " promessas treinam na base. Acompanhe a evolução na aba Base e promova quem estiver pronto.");
       ui.tab = "home"; ui.match = null; ui.tableDiv = t.div; ui.tableComp = null; ui.swapSelId = null;
@@ -20237,6 +20685,10 @@
       if (S && team.idx === S.my) {
         var chem = (chemistry() - 70) * 0.03;
         atk += chem; def += chem; mid += chem;
+        /* familiaridade do onze: neutro (50) não muda nada, time
+           entrosado rende até +0,6 nos três setores */
+        var famBonus = Math.max(0, familiarityOf(xi, sectorsForFormation(f)) - FAM_NEUTRAL) * 0.012;
+        atk += famBonus; def += famBonus; mid += famBonus;
         var tacF = 0.9 + myStaffLvl("auxiliar") * 0.035 + (myStaffLvl("analista") - 3) * 0.03;
         if (S.training.focus === "atk") { atk += 0.7 * tacF; def -= 0.3; }
         if (S.training.focus === "def") { def += 0.7 * tacF; atk -= 0.3; }
@@ -20395,6 +20847,142 @@
       return Math.round(clamp(mor * 0.55 + rel * 0.35 + capBonus + formPts * 0.5 +
         legacyBoost(t) * 1.6 - unhappyIdols * 3, 5, 99));
     }
+    /* ============ FAMILIARIDADE (entrosamento por convivência) ============
+       Quanto cada par de companheiros já jogou junto nos últimos
+       jogos. Escala 50–100: 50 é o neutro (contratação nova, base,
+       save antigo — ninguém começa punido) e 100 é o par que se
+       conhece de olho fechado. Curva suave com retorno decrescente:
+       cada jogo cheio compartilhado fecha uma fração do que falta
+       pro teto, então o ganho por jogo cai conforme aproxima de 100
+       — nada de fechar em poucos jogos. Vizinho de setor (mesma
+       linha, ou linhas coladas) entrosa mais rápido que par distante:
+       taxas por 90 min compartilhados de 5,5% / 4% / 2,5% do caminho
+       restante. Um par novo de vizinhos chega a ~80 em ~16 jogos
+       cheios (~1.450 min), ~90 em ~28 e ~95 em ~41; par distante,
+       ~80 em ~36 jogos e ~90 só na temporada seguinte. Quem fica no
+       banco ou lesionado perde devagar: sem jogar junto, o par volta
+       2,5% do caminho pro neutro por partida. Treino semanal ajuda
+       um pouco (teto 75 só treinando): entrosar de verdade é jogando.
+       O número de entrosamento das Táticas: clima 35% + aptidão média
+       nas funções 30% + encaixe de estilo 20% + familiaridade 15%.
+       Na força do time, familiaridade acima do neutro rende até
+       +0,6 nos setores; no neutro, não muda nada (o efeito do clima
+       segue exatamente como era). */
+    var FAM_NEUTRAL = 50;
+    function famKey(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
+    function ensureFamiliarity() {
+      if (!S.famPairs || typeof S.famPairs !== "object") S.famPairs = {};
+      if ((S.famCurveV || 0) < 2) {
+        /* curva antiga (mais rápida) comprime pra nova escala sem
+           despencar: quem estava alto continua alto, só mais realista */
+        Object.keys(S.famPairs).forEach(function (k) {
+          S.famPairs[k] = FAM_NEUTRAL + (S.famPairs[k] - FAM_NEUTRAL) * 0.6;
+        });
+        S.famCurveV = 2;
+      }
+      S.famV1 = true;
+      return S.famPairs;
+    }
+    function famPair(idA, idB) {
+      var v = S.famPairs && S.famPairs[famKey(idA, idB)];
+      return typeof v === "number" ? v : FAM_NEUTRAL;
+    }
+    function famSectorDist(posA, posB) {
+      var order = { GOL: 0, DEF: 1, MEI: 2, ATA: 3 };
+      return Math.abs((order[posA] == null ? 2 : order[posA]) -
+                      (order[posB] == null ? 2 : order[posB]));
+    }
+    /* depois de cada partida sua: minutos compartilhados sobem o par,
+       ausência (banco/lesão/seleção) esfria devagar pro neutro */
+    function updateFamiliarity(minsById) {
+      var pairs = ensureFamiliarity();
+      var squad = myTeam().players, inSquad = {};
+      squad.forEach(function (pl) { inSquad[pl.id] = 1; });
+      Object.keys(pairs).forEach(function (k) {
+        var ids = k.split("|");
+        if (!inSquad[ids[0]] || !inSquad[ids[1]]) delete pairs[k];
+      });
+      for (var i = 0; i < squad.length; i++) {
+        for (var j = i + 1; j < squad.length; j++) {
+          var a = squad[i], b = squad[j], key = famKey(a.id, b.id);
+          var ma = minsById[a.id] || 0, mb = minsById[b.id] || 0;
+          var v = typeof pairs[key] === "number" ? pairs[key] : FAM_NEUTRAL;
+          if (ma > 0 && mb > 0) {
+            var dist = famSectorDist(a.pos, b.pos);
+            var rate = dist === 0 ? 0.055 : dist === 1 ? 0.04 : 0.025;
+            var frac = Math.min(1, Math.min(ma, mb) / 90);
+            v += (100 - v) * rate * frac;
+          } else {
+            v += (FAM_NEUTRAL - v) * 0.025;
+          }
+          if (Math.abs(v - FAM_NEUTRAL) < 0.5) delete pairs[key];
+          else pairs[key] = Math.round(v * 10) / 10;
+        }
+      }
+    }
+    /* treino da semana: convivência ajuda, mas com teto — ninguém
+       vira dupla entrosada só no CT */
+    function trainingFamiliarity() {
+      var pairs = ensureFamiliarity();
+      var squad = myTeam().players.filter(function (pl) { return !pl.inj && !pl.injInfo; });
+      for (var i = 0; i < squad.length; i++) {
+        for (var j = i + 1; j < squad.length; j++) {
+          var key = famKey(squad[i].id, squad[j].id);
+          var v = typeof pairs[key] === "number" ? pairs[key] : FAM_NEUTRAL;
+          if (v < 75) {
+            v += (75 - v) * 0.012;
+            pairs[key] = Math.round(v * 100) / 100; /* ganho semanal é pequeno: guarda sem arredondar pra não perder */
+          }
+        }
+      }
+    }
+    function decayFamiliarityPreSeason() {
+      var pairs = ensureFamiliarity();
+      Object.keys(pairs).forEach(function (k) {
+        var v = FAM_NEUTRAL + (pairs[k] - FAM_NEUTRAL) * 0.75;
+        if (Math.abs(v - FAM_NEUTRAL) < 0.5) delete pairs[k];
+        else pairs[k] = Math.round(v * 10) / 10;
+      });
+    }
+    /* setores numéricos das 11 vagas do desenho (goleiro, defesa,
+       meio, ataque) pra pesar vizinho mais que par distante */
+    function sectorsForFormation(f) {
+      var out = [0], i;
+      for (i = 0; i < f.DEF; i++) out.push(1);
+      for (i = 0; i < f.MEI; i++) out.push(2);
+      for (i = 0; i < f.ATA; i++) out.push(3);
+      return out;
+    }
+    /* familiaridade do onze escalado: média dos pares ponderada pela
+       proximidade de setor (mesma linha ×3, linhas vizinhas ×2,
+       distante ×1) */
+    function familiarityOf(xi, sectors) {
+      var sum = 0, wsum = 0;
+      for (var i = 0; i < xi.length; i++) {
+        for (var j = i + 1; j < xi.length; j++) {
+          var dist = Math.abs((sectors[i] || 0) - (sectors[j] || 0));
+          var w = dist === 0 ? 3 : dist === 1 ? 2 : 1;
+          sum += famPair(xi[i].id, xi[j].id) * w;
+          wsum += w;
+        }
+      }
+      return wsum ? sum / wsum : FAM_NEUTRAL;
+    }
+    /* o número de entrosamento e suas parcelas, pra tela e pra força */
+    function entrosamentoOf(xi, effRoles, formName) {
+      var f = formationDef(formName);
+      var clima = chemistry();
+      var apt = xi.reduce(function (sum, pl, i) {
+        return sum + effApt(pl, effRoles[i]);
+      }, 0) / Math.max(1, xi.length);
+      var fit = styleFitCount(xi, teamStyleOf(myTeam())) / 11 * 100;
+      var fam = familiarityOf(xi, sectorsForFormation(f));
+      return {
+        clima: clima, apt: apt, fit: fit, fam: fam,
+        total: Math.round(clamp(clima * 0.35 + apt * 0.30 + fit * 0.20 + fam * 0.15, 0, 100))
+      };
+    }
+
     /* Paciência de banco: quantas partidas seguidas sem jogar até o
        jogador começar a reclamar. Na vida real reserva aceita o banco
        por um tempo — estrela reclama antes (7 a 8 jogos), reserva
@@ -20425,13 +21013,16 @@
        sem você), vale a escalação titular. */
     function applyMatchUsage(res) {
       var mins = res && res.playedMins;
+      var minsById = {};
       myTeam().players.forEach(function (p) {
         var played = mins ? (mins[p.id] || 0) : (p.starter ? 90 : 0);
+        minsById[p.id] = played;
         p.loadMins = Math.min(300, Math.round((p.loadMins || 0) * 0.55 + played));
         if (played >= 30) { p.apps++; p.bench = 0; }
         else if (played > 0) { p.apps++; p.bench = Math.max(0, (p.bench || 0) - 3); }
         else if (!p.inj && !wasSuspendedIn(p, res) && !wasNtIn(p, res)) p.bench = (p.bench || 0) + 1;
       });
+      updateFamiliarity(minsById); /* minutos compartilhados entrosam o par */
     }
     function unhappyPlayers() {
       return myTeam().players.filter(function (p) {
@@ -20524,6 +21115,7 @@
       return ATTR_KEYS;
     }
     function applyTrainingWeek() {
+      trainingFamiliarity(); /* convivência no CT ajuda um pouco (teto 75) */
       var t = myTeam(), focus = S.training.focus, inten = S.training.intensity;
       var intenF = inten === "leve" ? 0.7 : inten === "pesada" ? 1.35 : 1;
       var report = [];
@@ -23301,6 +23893,7 @@
        vem null e só o resto do futebol anda. */
     function finishWeek(myRes) {
       ui.lastAdvance = null;
+      if (S.round === 0) payCotaLiga(); /* cota da CBF na largada do campeonato */
       var resultsByDiv = {}, simMyRes = null;
       [1, 2, 3].forEach(function (div) {
         var list = [];
@@ -23325,7 +23918,12 @@
       if (myRes && (myDiv() <= 3 || (myRes.ctx && myRes.ctx.type === "d-group"))) applyResult(myRes);
       resultsByDiv[4] = simDWeek(myRes);
       weeklyClubSystems(myRes, 1, false);
-      if (!myRes && simMyRes) moraleAfter(simMyRes); /* avancou a semana: o jogo aconteceu e conta pra carreira */
+      if (!myRes && simMyRes) {
+        moraleAfter(simMyRes); /* avancou a semana: o jogo aconteceu e conta pra carreira */
+        var simMins = {};
+        myTeam().players.forEach(function (pl) { simMins[pl.id] = pl.starter ? 90 : 0; });
+        updateFamiliarity(simMins);
+      }
       S.lastResults = myDiv() <= 3 ? resultsByDiv[myDiv()]
         : (resultsByDiv[4].length ? resultsByDiv[4] : resultsByDiv[1]);
       S.lastResultsByDiv = resultsByDiv;
@@ -23590,6 +24188,8 @@
           "O " + myTeam().n + " caiu e a receita despencou, mas o paraquedas financeiro ajuda na transição e a cláusula de rebaixamento cortou os salários do elenco em 25%. Mesmo assim a folha pesa: venda quem não cabe no orçamento e monte o time do acesso." +
           (myDiv() === 4 ? " Na Série D são 64 clubes em 8 grupos regionais: termine entre os 4 primeiros do grupo e vença o mata-mata até as semifinais para voltar à Série C." : ""));
       }
+      decayFamiliarityPreSeason(); /* recesso: familiaridade esfria um pouco, sem zerar */
+      payCotaEstadual(); /* cota da federação na largada do estadual */
       var copaSt2 = myCopaStatus();
       if (copaSt2) addNews("Copa do Brasil", copaSt2.text);
       var copG = copinhaGroupOf(S.my);
@@ -23889,6 +24489,8 @@
       STAFF_ROLES.forEach(function (r) { S.staffNames[r.key] = fakeName(); });
       S.staffPaidMonth = seasonYear() + "-" + currentCalDate().m; /* sem cobrança retroativa */
       S.finLedger = [];
+      S.famPairs = {}; S.famV1 = true; S.famCurveV = 2; /* elenco novo: familiaridade neutra */
+      markCotasStartedAsPaid(); /* cota de competição já em andamento não cai duas vezes */
       S.stadium = { builder: null, lastWorkCost: Math.round(S.cap * 0.35),
         maintDueAbs: absDay() + 3 * 365, warned: false, overdue: false, interdicted: false };
       S.clubOps = null; ensureClubOps();
@@ -32060,7 +32662,8 @@
     function renderCopa() {
       if (!S.copa) return "";
       var html = '<div class="card themed-soft theme-stadium"><h2>' + trophySVG("copa", "sm") + 'Copa do Brasil <span class="right">Temporada ' + S.season + "</span></h2>" +
-        '<p class="small muted" style="margin:6px 0 0">124 clubes · campeão leva ' +
+        '<p class="small muted" style="margin:6px 0 0">124 clubes · cota de entrada do seu clube ' +
+        fmtMoney(COTA_COPA[myDiv()]) + " · campeão leva " +
         fmtMoney(COPA_PRIZES.campeao) + ".</p>";
       var st = myCopaStatus();
       if (st) html += '<p style="margin:10px 0 0"><b>Seu clube:</b> ' + esc(st.text) + "</p>";
@@ -32144,7 +32747,8 @@
       if (!S.cont) return "";
       var libSt = myContStatus(S.cont.lib);
       return renderGroupComp(S.cont.lib,
-          "2 primeiros de cada grupo às oitavas · 3º aos playoffs da Sul-Americana · campeão fatura " +
+          "2 primeiros de cada grupo às oitavas · 3º aos playoffs da Sul-Americana · cota de participação " +
+          fmtMoney(LIB_PRIZES.participacao) + " · campeão fatura " +
           fmtMoney(LIB_PRIZES.campeao) + ".",
           libSt && libSt.text);
     }
@@ -32152,7 +32756,8 @@
       if (!S.cont) return "";
       var sulaSt = myContStatus(S.cont.sula);
       return renderGroupComp(S.cont.sula,
-          "Líder de cada grupo às oitavas · 2º aos playoffs · campeão fatura " + fmtMoney(SULA_PRIZES.campeao) +
+          "Líder de cada grupo às oitavas · 2º aos playoffs · cota de participação " +
+          fmtMoney(SULA_PRIZES.participacao) + " · campeão fatura " + fmtMoney(SULA_PRIZES.campeao) +
           " e vai à Libertadores.",
           sulaSt && sulaSt.text);
     }
@@ -32160,7 +32765,8 @@
       if (!S.mundial) return "";
       var st = myMundialStatus();
       return renderGroupComp(S.mundial,
-        "32 clubes em junho/julho · 2 primeiros de cada grupo ao mata-mata · campeão leva " +
+        "32 clubes em junho/julho · 2 primeiros de cada grupo ao mata-mata · cota de participação " +
+        fmtMoney(MUNDIAL_PRIZES.participacao) + " · campeão leva " +
         fmtMoney(MUNDIAL_PRIZES.campeao) + ".",
         st && st.text);
     }
@@ -32180,6 +32786,7 @@
         '<span class="right">dezembro de ' + seasonYear() + "</span></h2>" +
         '<p class="small muted" style="margin:6px 0 0">Quem passar decide contra ' +
         teamLinkHTML(S.teams[inter.europe], "inter") +
+        " · cota de participação " + fmtMoney(INTER_PRIZES.participacao) +
         " · campeão fatura " + fmtMoney(INTER_PRIZES.campeao) + ".</p>";
       if (st) html += '<p style="margin:10px 0 0"><b>Seu clube:</b> ' + esc(st.text) + "</p>";
       html += '<div class="field-label">' + icon("globe") + "Dérbi das Américas · jogo único" +
@@ -32222,7 +32829,8 @@
     }
     function renderSerieD() {
       var sd = S.serieD;
-      var html = '<p class="small muted" style="margin:6px 0 0">4 primeiros de cada grupo ao mata-mata · <b>semifinalistas sobem pra Série C</b>.</p>';
+      var html = '<p class="small muted" style="margin:6px 0 0">4 primeiros de cada grupo ao mata-mata · <b>semifinalistas sobem pra Série C</b> · cota de participação da CBF de ' +
+        fmtMoney(COTA_LIGA[4]) + " na largada.</p>";
       var st = myDStatus();
       if (st) html += '<p style="margin:10px 0 0"><b>Seu clube:</b> ' + esc(st.text) + "</p>";
       html += '<div class="groups-grid">';
@@ -32287,6 +32895,7 @@
       var html = '<div class="card themed-soft theme-stadium"><h2>' + trophySVG("estadual", "sm") + est.champ +
         ' <span class="right">' + seasonYear() + " · 18 jan – 22 fev</span></h2>" +
         '<p class="small muted" style="margin:6px 0 0">' + qualTxt +
+        " · sua cota de participação " + fmtMoney(cotaEstadual(est)) +
         " · campeão fatura " + fmtMoney(estPrize(est, "campeao")) + ".</p>";
       var st = myEstStatus();
       if (st) html += '<p style="margin:10px 0 0"><b>Seu clube:</b> ' + esc(st.text) + "</p>";
@@ -33209,7 +33818,7 @@
           (estKpi ? myEst().stats[S.my].pts : t.pts) + "</b></div>" +
         '<div class="kpi kpi-img theme-kit"><small>' + icon("smile") + 'Clima do elenco</small><b style="color:' + morColor(chem) + '">' + chem + "</b></div>" +
         '<div class="kpi kpi-img theme-commercial"><small>' + icon("medal") + 'Patrocínios / rodada</small><b class="pos-num">' + fmtMoney(sponsorIncome()) + "</b></div>" +
-        '<div class="kpi kpi-img theme-training"><small>' + icon("training") + 'Treino da semana</small><b style="font-size:1.15rem">' + trainFocusName() + "</b></div>";
+        '<div class="kpi kpi-img theme-training"><small>' + icon("training") + 'Treino da semana</small><b class="kpi-txt">' + trainFocusName() + "</b></div>";
       /* alertas acionáveis */
       var alerts = [];
       var unsigned = SPONSOR_SLOTS.filter(function (s) { return !S.sponsors[s.key]; }).length;
@@ -33869,7 +34478,8 @@
       /* linhas de entrosamento: ligam vizinhos do mesmo setor e cada
          jogador ao mais próximo do setor da frente (goleiro aos
          zagueiros centrais). A cor lê o encaixe do par: aptidão na
-         função, moral e se o estilo individual combina com o coletivo */
+         função, moral, estilo individual no coletivo e a
+         familiaridade (minutos compartilhados nos últimos jogos) */
       var teamStyleKey = teamStyleOf(t);
       function linkScore(a, b) {
         var pa = r.xi[a], pb = r.xi[b];
@@ -33877,7 +34487,7 @@
         var morAvg = ((pa.mor || 70) + (pb.mor || 70)) / 2;
         var fits = (styleDef(pa).fits.indexOf(teamStyleKey) >= 0 ? 1 : 0) +
           (styleDef(pb).fits.indexOf(teamStyleKey) >= 0 ? 1 : 0);
-        return aptAvg * 0.55 + morAvg * 0.25 + fits * 8;
+        return aptAvg * 0.45 + morAvg * 0.20 + fits * 6 + famPair(pa.id, pb.id) * 0.25;
       }
       var chemLinks = (function () {
         var groups = [[0],
@@ -33918,12 +34528,11 @@
         });
         return lines.join("");
       })();
-      /* força e entrosamento do conjunto, no espírito do chemistry:
-         clima do elenco + aptidão média nas funções + quantos titulares
-         combinam com o estilo coletivo */
-      var fitCount = styleFitCount(r.xi, teamStyleKey);
-      var avgApt = r.xi.reduce(function (s, p, i) { return s + effApt(p, effRoles[i]); }, 0) / Math.max(1, r.xi.length);
-      var entrosamento = Math.round(clamp(chemistry() * 0.4 + avgApt * 0.35 + fitCount / 11 * 100 * 0.25, 0, 100));
+      /* força e entrosamento do conjunto: clima do elenco 35% +
+         aptidão média nas funções 30% + encaixe de estilo 20% +
+         familiaridade dos titulares 15% */
+      var ent = entrosamentoOf(r.xi, effRoles, S.formation);
+      var entrosamento = ent.total;
       var forca = Math.round(r.xi.reduce(function (s, p, i) {
         return s + slotEff(p, effRoles[i]);
       }, 0) / Math.max(1, r.xi.length));
@@ -34048,8 +34657,9 @@
         '<span><i style="background:#ffd94d"></i>atenção</span>' +
         '<span><i style="background:#ff8a7a"></i>desencontro</span>' +
         '<span>! = improviso na função</span>' +
+        '<span>linhas = aptidão + moral + estilo + familiaridade do par</span>' +
         '<span><i style="background:linear-gradient(90deg,#27a35c,#77804a)"></i>gramado ' +
-        grassLabel + " (divisão + estádio)</span></div>' +
+        grassLabel + " (divisão + estádio)</span></div>" +
         '<div class="chem-legend tier-legend" aria-label="Categorias das cartinhas">' +
         '<span><i class="tier-bronze"></i>bronze comum até 64</span>' +
         '<span><i class="tier-bronze tier-especial">' + cardWingsHTML(null, 67) + '</i>bronze especial 65–69</span>' +
@@ -34084,6 +34694,11 @@
         '<div class="field-label">' + icon("gauge") + 'Força do time neste desenho</div>' +
         bar(icon("target") + "Ataque", r.atk) + bar(icon("squad") + "Meio-campo", r.mid) + bar(icon("shield") + "Defesa", r.def) +
         bar(icon("smile") + "Clima do elenco", chemistry()) +
+        bar(icon("users") + "Familiaridade do onze", ent.fam) +
+        '<p class="small muted" style="margin:10px 0 0">Entrosamento ' + entrosamento +
+        ' = clima 35% · aptidão nas funções 30% · encaixe de estilo 20% · familiaridade 15%. ' +
+        'Familiaridade sobe com minutos compartilhados — vizinho de setor entrosa mais rápido, ' +
+        'contratação nova começa neutra (50) e quem fica fora perde devagar.</p>' +
         '<p class="small muted" style="margin:10px 0 0">Defensivo protege e cria menos · ofensivo pressiona e se expõe. Mudança em jogo vale só pra partida.</p>' +
         oppLine +
         '<button class="btn ghost sm" data-goto="training" style="margin-top:10px">' + icon("training") + 'Ajustar treino da semana</button></div>' +
@@ -36608,15 +37223,20 @@
         "</dl>" +
         '<div class="ph-tags">' + headTags + "</div>" +
         "</div></div>" +
-        '<div class="kpi-row kpi-' + (inSquad || external ? "7" : "4") + '" style="margin-top:12px">' +
-        '<div class="kpi kpi-img theme-training"><small>' + icon("gauge") + (oppYouth ? 'Nível estimado' : 'Nível') + '</small><b>' + (oppYouth ? youthEst.ovrLo + "–" + youthEst.ovrHi : p.ovr) + "</b></div>" +
-        '<div class="kpi kpi-img theme-training"><small>' + icon("trending") + (oppYouth ? 'Potencial estimado' : 'Potencial') + '</small><b>' + (oppYouth ? youthEst.potLo + "–" + youthEst.potHi : p.pot) + "</b></div>" +
-        '<div class="kpi kpi-img theme-commercial"><small>' + icon("tag") + (oppYouth ? 'Pedido da base' : 'Valor de mercado') + '</small><b style="font-size:1.15rem">' + fmtMoney(oppYouth ? youthAskingPrice(p, clubTeam) : valueOf(p)) + "</b></div>" +
-        '<div class="kpi kpi-img theme-commercial"><small>' + icon("wallet") + 'Salário</small><b style="font-size:1.15rem">' +
-        (p.loan && inSquad ? fmtMoney(Math.round(p.sal * p.loan.salShare)) + "/mês" : fmtMoney(p.sal) + "/mês") + "</b></div>" +
-        (inSquad || external ? '<div class="kpi kpi-img theme-stadium"><small>' + icon("ball") + 'Jogos / gols na temporada</small><b>' + p.apps + " / " + p.goals + "</b></div>" +
+        /* nível e potencial fundidos num card só (v1.28): libera
+           uma linha da ficha e a grade fecha uniforme — 3×2 pra
+           elenco/mercado, 3×1 pra base, sem card órfão esticado */
+        '<div class="kpi-row kpi-ficha kpi-' + (inSquad || external ? "6" : "3") + '" style="margin-top:12px">' +
+        '<div class="kpi kpi-img theme-training kpi-merged"><small>' + icon("gauge") + (oppYouth ? 'Nível → potencial est.' : 'Nível → potencial') + '</small><b>' +
+        (oppYouth ? youthEst.ovrLo + "–" + youthEst.ovrHi + ' <span class="kpi-arrow">→</span> ' + youthEst.potLo + "–" + youthEst.potHi
+                  : p.ovr + ' <span class="kpi-arrow">→</span> ' + p.pot) + "</b>" +
+        (oppYouth ? "" : '<span class="kpi-sub">' + (p.pot > p.ovr ? "+" + (p.pot - p.ovr) + " de margem" : "no teto") + "</span>") + "</div>" +
+        '<div class="kpi kpi-img theme-commercial kpi-money"><small>' + icon("tag") + (oppYouth ? 'Pedido da base' : 'Valor') + '</small><b>' + fmtMoney(oppYouth ? youthAskingPrice(p, clubTeam) : valueOf(p)) + "</b></div>" +
+        '<div class="kpi kpi-img theme-commercial kpi-money"><small>' + icon("wallet") + 'Salário</small><b>' +
+        fmtMoney(p.loan && inSquad ? Math.round(p.sal * p.loan.salShare) : p.sal) + '<span class="kpi-unit">/mês</span></b></div>' +
+        (inSquad || external ? '<div class="kpi kpi-img theme-stadium"><small>' + icon("ball") + 'Jogos / gols</small><b>' + p.apps + " / " + p.goals + "</b></div>" +
           '<div class="kpi kpi-img theme-stadium"><small>' + icon("wand") + 'Assistências</small><b>' + (p.assists || 0) + "</b></div>" +
-          '<div class="kpi kpi-img theme-stadium"><small>' + icon("star") + 'Nota média da temporada</small><b>' +
+          '<div class="kpi kpi-img theme-stadium"><small>' + icon("star") + 'Nota média</small><b>' +
           (p.ratingCount ? fmtRating(p.ratingSum / p.ratingCount) : "—") + "</b></div>" : "") +
         "</div>" +
         '<div class="field-label">' + icon("trending") + 'Evolução do nível</div>' +
