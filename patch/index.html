@@ -3884,11 +3884,11 @@
          nível do estádio — Série A impecável, Série D bem gasto, com
          manchas/falhas e linhas apagadas conforme o q cai. Só
          gradientes: custo de pintura igual ao campo de antes. */
-      #tactics-pitch.pitch-3d {
+      .pitch.fifa-pitch.pitch-3d {
         --fp-line: rgba(255,255,255,calc(.34 + var(--grass-q, .8) * .34));
         background: linear-gradient(180deg, #262d35, #12181f 34%, #0b1016);
       }
-      #tactics-pitch.pitch-3d::before, #tactics-pitch.pitch-3d::after { content: none; }
+      .pitch.fifa-pitch.pitch-3d::before, .pitch.fifa-pitch.pitch-3d::after { content: none; }
       .fp-scene { position: absolute; inset: 0; z-index: 0; pointer-events: none;
         perspective: 340cqw; perspective-origin: 50% 100%; }
       .fp-plane { position: absolute; left: -1%; right: -1%; bottom: 0; height: 165%;
@@ -3919,29 +3919,29 @@
       .fp-circle { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1;
         border: 2.5px solid var(--fp-line); border-radius: 50%;
         transform: translate(-50%, -50%); }
-      #tactics-pitch.pitch-3d .fp-box { left: 24%; right: 24%; height: 14.5%;
+      .pitch.fifa-pitch.pitch-3d .fp-box { left: 24%; right: 24%; height: 14.5%;
         border-color: var(--fp-line); }
-      #tactics-pitch.pitch-3d .fp-box.top { top: 3.2%; }
-      #tactics-pitch.pitch-3d .fp-box.bottom { bottom: 3.2%; }
-      #tactics-pitch.pitch-3d .fp-box.small { left: 37%; right: 37%; height: 6.5%; }
-      #tactics-pitch.pitch-3d .fp-arc { width: 26%; border-color: var(--fp-line); }
-      #tactics-pitch.pitch-3d .fp-arc.top { top: 17.7%; }
-      #tactics-pitch.pitch-3d .fp-arc.bottom { bottom: 17.7%; }
-      #tactics-pitch.pitch-3d .fp-spot { background: var(--fp-line); }
+      .pitch.fifa-pitch.pitch-3d .fp-box.top { top: 3.2%; }
+      .pitch.fifa-pitch.pitch-3d .fp-box.bottom { bottom: 3.2%; }
+      .pitch.fifa-pitch.pitch-3d .fp-box.small { left: 37%; right: 37%; height: 6.5%; }
+      .pitch.fifa-pitch.pitch-3d .fp-arc { width: 26%; border-color: var(--fp-line); }
+      .pitch.fifa-pitch.pitch-3d .fp-arc.top { top: 17.7%; }
+      .pitch.fifa-pitch.pitch-3d .fp-arc.bottom { bottom: 17.7%; }
+      .pitch.fifa-pitch.pitch-3d .fp-spot { background: var(--fp-line); }
       /* cartinha com profundidade: escala e camada pela posição no
          campo (frente maior e por cima), sombra no gramado embaixo;
          os estados (selecionada/alvo/arrastando/pressionando) seguem
          por cima de todas, como antes */
-      #tactics-pitch.pitch-3d .dot.fifa-dot {
+      .pitch.fifa-pitch.pitch-3d .dot.fifa-dot {
         transform: translate(-50%, -50%) scale(var(--ds, 1)); z-index: var(--dz, 2); }
-      #tactics-pitch.pitch-3d .dot.fifa-dot::before { content: ""; position: absolute;
+      .pitch.fifa-pitch.pitch-3d .dot.fifa-dot::before { content: ""; position: absolute;
         left: 8%; right: 8%; bottom: -7px; height: 12px; border-radius: 50%;
         background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.5), transparent 70%);
         pointer-events: none; }
-      #tactics-pitch.pitch-3d .dot.fifa-dot.selected { z-index: 30; }
-      #tactics-pitch.pitch-3d .dot.fifa-dot.drop-target { z-index: 29; }
-      #tactics-pitch.pitch-3d .dot.fifa-dot.dragging,
-      #tactics-pitch.pitch-3d .dot.fifa-dot.pressing { z-index: 31; }
+      .pitch.fifa-pitch.pitch-3d .dot.fifa-dot.selected { z-index: 30; }
+      .pitch.fifa-pitch.pitch-3d .dot.fifa-dot.drop-target { z-index: 29; }
+      .pitch.fifa-pitch.pitch-3d .dot.fifa-dot.dragging,
+      .pitch.fifa-pitch.pitch-3d .dot.fifa-dot.pressing { z-index: 31; }
 
       /* a cartinha do titular */
       .dot.fifa-dot { width: 66px; width: clamp(54px, 19cqw, 80px); padding: 0; z-index: 2;
@@ -16172,6 +16172,14 @@
           "Fotos da S\u00e9rie A refeitas comparando foto real com foto gerada, jogador por jogador: 502 aprovadas no teste de semelhan\u00e7a (Memphis Depay de tran\u00e7as inclu\u00eddo). Nada de rosto gen\u00e9rico \u2014 quem n\u00e3o ficou parecido manteve a foto anterior: Gui Amorim (Corinthians), Erick (Vit\u00f3ria), Nicol\u00e1s Fonseca (Coritiba), Leozinho, Jorge Rivaldo e Kerwin Vargas (Athletico-PR) e Ivan (Remo)."
         ],
         fotoUnicaCompleta: ["Atl\u00e9tico-MG","Bahia","Botafogo","Chapecoense","Cruzeiro","Flamengo","Fluminense","Gr\u00eamio","Internacional","Mirassol","Palmeiras","RB Bragantino","Santos","S\u00e3o Paulo","Vasco"]
+      },
+      "v1.32.22": {
+        label: "v1.32 \u00b7 patch 22",
+        novidades: [
+          "Corre\u00e7\u00e3o das fotos da S\u00e9rie A: os pacotes das fotos novas do patch 21 vieram malformados e o jogo ca\u00eda no avatar desenhado nas cartinhas (campinho, elenco, ficha). Pacotes corrigidos \u2014 as 502 fotos comparadas com a foto real voltam a aparecer em todas as mini-cartinhas.",
+          "Campinho 3D tamb\u00e9m na janela do time advers\u00e1rio (aba Tabelas): mesmo gramado inclinado em perspectiva das T\u00e1ticas, com a qualidade do gramado pela divis\u00e3o do clube."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -36259,6 +36267,12 @@
         var depth = clamp(d[0] + off[0] + mm[0] * 0.8, 6, 92);
         var side = clamp(50 + (d[1] + off[1] - 50) * mm[1], 8, 92);
         var x = clamp(side, 10, 90), y = clamp(103 - depth * 1.16, 8.5, 92);
+        /* campinho 3D igual ao das Taticas: mesma projecao do plano
+           inclinado (pitchProj3d), cartinha escala pela profundidade */
+        var v3 = (100 - y) * 2.31, s3 = 340 / (340 + v3 * 0.5736);
+        var px3 = 50 + (x - 50) * s3 * 1.02;
+        var py3 = (140 - v3 * 0.8192 * s3) / 140 * 100;
+        var ds3 = clamp(s3 / 0.92, 0.80, 1.05), dz3 = 2 + Math.round(py3 / 8);
         var eff = Math.round(slotEff(p, role));
         var apt = effApt(p, role);
         var surname = p.n.split(" ").slice(-1)[0];
@@ -36267,7 +36281,8 @@
           : apt < 88 ? '<span class="fc-warn" title="Improviso: aptidão ' + apt + '%">!</span>' : "";
         var action = "Abrir a ficha de " + p.n;
         return '<button type="button" class="dot fifa-dot" data-team-player="' + p.id +
-          '" style="left:' + x.toFixed(1) + "%;top:" + y.toFixed(1) + '%" aria-label="' +
+          '" style="left:' + px3.toFixed(1) + "%;top:" + py3.toFixed(1) +
+          "%;--ds:" + ds3.toFixed(3) + ";--dz:" + dz3 + '" aria-label="' +
           escQ(action + ", " + ROLES[role].label + ", overall na função " + eff +
             ", camisa nº " + (p.num || "—")) + '">' +
           '<span class="fifa-card' + cardCls(p, eff) +
@@ -36283,13 +36298,17 @@
           '<span class="card-surname">' +
           esc(surname) + "</span></span></span></button>";
       }).join("");
-      return '<div class="pitch fifa-pitch team-pitch" style="--fc1:' + fc1 +
-        ";--fc2:" + fc2 + ";--club1:" + fc1 + ";--club2:" + fc2 + '">' +
+      var grassQ = clamp((({ 1: 0.94, 2: 0.72, 3: 0.50, 4: 0.28, 5: 0.16 })[team.div || 1] || 0.5), 0.05, 1);
+      return '<div class="pitch fifa-pitch pitch-3d team-pitch" style="--fc1:' + fc1 +
+        ";--fc2:" + fc2 + ";--club1:" + fc1 + ";--club2:" + fc2 +
+        ";--grass-q:" + grassQ.toFixed(2) + '">' +
+        '<span class="fp-scene" aria-hidden="true"><span class="fp-plane">' +
+        '<span class="fp-half"></span><span class="fp-circle"></span>' +
         '<span class="fp-box top"></span><span class="fp-box top small"></span>' +
-        '<span class="fp-arc top"></span><span class="fp-spot" style="top:9.5%"></span>' +
+        '<span class="fp-arc top"></span><span class="fp-spot" style="top:13%"></span>' +
         '<span class="fp-box bottom"></span><span class="fp-box bottom small"></span>' +
-        '<span class="fp-arc bottom"></span><span class="fp-spot" style="top:90.5%"></span>' +
-        dots + "</div>";
+        '<span class="fp-arc bottom"></span><span class="fp-spot" style="top:87%"></span>' +
+        '</span></span>' + dots + "</div>";
     }
     /* tocar num jogador da janela abre a ficha completa dele — a
        mesma do Mercado, com cartinha de busto com zoom, cards de
