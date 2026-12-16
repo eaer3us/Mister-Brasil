@@ -43,7 +43,26 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin fonts-liberation2
-
+      - name: Extrair intro como arquivo real
+        run: |
+          python3 - <<'PY'
+          import base64, glob, hashlib, re, sys
+          ESPERADO = "fd601b246ba98ce81e1c7f7c50c074e4901f6b1c4c0466172b92deac1d619292"
+          for pack in sorted(glob.glob("www/assets/pack-*.js")):
+              m = re.search(r'"intro-mister\.mp4":"data:video/mp4;base64,([A-Za-z0-9+/=]+)"',
+                            open(pack, encoding="utf-8").read())
+              if m:
+                  raw = base64.b64decode(m.group(1))
+                  break
+          else:
+              sys.exit("ERRO: intro-mister.mp4 nao encontrado nos packs")
+          h = hashlib.sha256(raw).hexdigest()
+          if h != ESPERADO:
+              sys.exit("ERRO: hash da intro diverge: " + h)
+          open("www/intro-mister.mp4", "wb").write(raw)
+          print("intro real gravada:", len(raw), "bytes")
+          PY
+          ls -la www/intro-mister.mp4
       # Recria o projeto nativo com a versão instalada do Capacitor,
       # aplica o ícone do jogo e sincroniza o HTML de www/.
       - name: Gerar projeto Android
