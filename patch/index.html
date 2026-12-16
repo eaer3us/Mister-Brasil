@@ -21410,21 +21410,25 @@
       if (has("base:", "da base", "peneira", "olheiro", "sondad", "promissor",
               "promessa", "regen", "copinha", "juniores", "sub-20",
               "último ano de base", "promovido da base", "joia em evolução",
-              "pronto pra subir")) return "base";
+              "pronto pra subir", "base em destaque", "sondagem esfriou")) return "base";
       if (has("proposta", "venda", "vendid", "contrat", "reforço", "janela",
               "mercado", "pré-contrato", "empréstimo", "emprestado", "chegou",
               "saiu de graça", "saídas de graça", "opção de compra",
               "opção exercida", "retorno pra casa", "desistiu de",
-              "contraproposta")) return "market";
+              "contraproposta", "acordo fechado", "disputa vencida", "disputa perdida",
+              "retorno antecipado", "alerta de contrato", "contrato renovado",
+              "contrato encerrado")) return "market";
       if (has("ultimato", "diretoria", "objetivo é", "novo comando",
-              "proposta de clube", "moral da torcida", "cargo de técnico")) return "coach";
+              "proposta de clube", "moral da torcida", "cargo de técnico", "a torcida cobra", "coletiva", "demitido",
+              "apresentação oficial")) return "coach";
       if (has("treino", "treinamento")) return "training";
       if (has("estilos de jogo", "nova posição", "adaptação em andamento",
               "firmou-se")) return "tactics";
       if (has("suspenso", "pendurado", "expulso", "capitão", "hierarquia do elenco",
               "vestiário", "aposentadoria", "aposentam", "última temporada",
               "convocações", "convocado", "vida fora de campo", "virou ídolo",
-              "virou lenda", "substituição por lesão")) return "squad";
+              "virou lenda", "substituição por lesão", "elenco recomposto",
+              "volta da seleção", "voltaram da seleção")) return "squad";
       if (has("calendário", "avanço de data", "abre a temporada",
               "pré-temporada do brasileirão")) return "calendar";
       if (has("campeão", "vice", "classificado", "eliminado", "mata-mata",
@@ -21433,7 +21437,7 @@
               "escalação do mês", "premiação", "z4", "playoffs", "líder do grupo",
               "caiu pros", "na final", "tem campeão", "reconstrução",
               "mais um ano na", "varredura de elencos", "elencos corrigidos",
-              "correções de elenco")) return "table";
+              "correções de elenco", "elencos", "dérbi")) return "table";
       return "home";
     }
     function newsGo(index) {
