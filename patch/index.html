@@ -26926,12 +26926,54 @@
       for (var i = 0; i < t.n.length; i++) h = (h * 31 + t.n.charCodeAt(i)) >>> 0;
       return [pats[h % pats.length], t.c1 || "#1d7a41", t.c2 || "#161616", "#f6f6f2"];
     }
+    /* Escudos paródia (aprovados na prévia v3): desenho próprio com
+       forma, cores e padrão clássico de cada clube + elemento e
+       sigla — sem copiar brasão oficial nem símbolo registrado
+       exato. Os 12 grandes têm desenho próprio abaixo (Corinthians
+       com remos vermelhos cruzados e âncora); todos os outros
+       clubes — Séries A/B/C/D, fillers estaduais e estrangeiros —
+       ganham forma/elemento/faixa derivados do padrão e das cores
+       deles em CREST_DESIGN (ou das cores do clube, pros fillers). */
+    var CREST_PARODY = {
+      "Corinthians": { shape: "classic", pat: "solid", A: "#ffffff", B: "#161616", border: "#161616", el: "oars", text: "#161616" },
+      "Flamengo": { shape: "classic", pat: "hstripes", A: "#d00000", B: "#161616", border: "#7a0000", band: "#161616" },
+      "Palmeiras": { shape: "circle", pat: "solid", A: "#006437", B: "#f6f6f2", border: "#f6f6f2", el: "ring" },
+      "São Paulo": { shape: "pointed", pat: "topbands", A: "#e30613", B: "#161616", C: "#ffffff", border: "#161616", text: "#e30613" },
+      "Santos": { shape: "classic", pat: "lower_vstripes", A: "#ffffff", B: "#161616", border: "#161616", el: "ball", band: "#161616", bandY: 34 },
+      "Grêmio": { shape: "classic", pat: "tricolorV", A: "#0d80bf", B: "#161616", C: "#f6f6f2", border: "#0a4d73", band: "#161616" },
+      "Internacional": { shape: "circle", pat: "solid", A: "#e30613", B: "#f6f6f2", border: "#f6f6f2", el: "ring" },
+      "Atlético-MG": { shape: "classic", pat: "vstripes", A: "#161616", B: "#f6f6f2", border: "#161616", band: "#161616" },
+      "Cruzeiro": { shape: "classic", pat: "solid", A: "#003da5", B: "#f6f6f2", border: "#f6f6f2", el: "stars" },
+      "Botafogo": { shape: "classic", pat: "solid", A: "#161616", B: "#f6f6f2", border: "#f6f6f2", el: "star" },
+      "Vasco": { shape: "classic", pat: "sash", A: "#161616", B: "#f6f6f2", border: "#f6f6f2", el: "cross", band: "#161616", bandY: 40 },
+      "Fluminense": { shape: "classic", pat: "tricolorV", A: "#7a1226", B: "#f6f6f2", C: "#006437", border: "#4d0b18", band: "#7a1226" }
+    };
+    function crestHash(n) {
+      var h = 0;
+      for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
+      return h;
+    }
+    function crestLum(hex) {
+      var m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+      if (!m) return 0;
+      var v = parseInt(m[1], 16);
+      return (0.299 * (v >> 16) + 0.587 * ((v >> 8) & 255) + 0.114 * (v & 255)) / 255;
+    }
     function crest(t, cls) {
       var d = crestDesign(t), pat = d[0], A = d[1], B = d[2], C = d[3] || "#f6f6f2";
+      var sp = CREST_PARODY[t.n] || null, h = crestHash(t.n || "");
+      if (sp) { pat = sp.pat; A = sp.A; B = sp.B; C = sp.C || C; }
+      var shape = sp ? sp.shape :
+        (pat === "disc" || (pat === "solid" && h % 3 === 0)) ? "circle" :
+        (h % 4 === 1) ? "round" : (h % 4 === 3 && pat !== "sash") ? "pointed" : "classic";
+      var shield = shape === "circle" ? null :
+        shape === "round" ? "M7 3 H41 V25 C41 40 34 49 24 53 C14 49 7 40 7 25 Z" :
+        shape === "pointed" ? "M4 3 H44 V21 C44 35 36 45 24 54 C12 45 4 35 4 21 Z" :
+        "M24 2 L44 7 V27 C44 41 36 49.5 24 54 C12 49.5 4 41 4 27 V7 Z";
       var id = "cr" + (++crestSeq);
       var body = "";
-      function rect(x, y, w, h, fill) {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"/>';
+      function rect(x, y, w, hh, fill) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" fill="' + fill + '"/>';
       }
       if (pat === "vstripes") {
         body = rect(0, 0, 48, 56, B);
@@ -26947,27 +26989,95 @@
       else if (pat === "bandH") body = rect(0, 0, 48, 56, A) + rect(0, 21, 48, 14, B);
       else if (pat === "bandV") body = rect(0, 0, 48, 56, A) + rect(17, 0, 14, 56, B);
       else if (pat === "bands2") body = rect(0, 0, 48, 56, A) + rect(0, 12, 48, 7, B) + rect(0, 37, 48, 7, C);
-      else if (pat === "disc") body = rect(0, 0, 48, 56, A) +
-        '<circle cx="24" cy="27" r="14" fill="' + B + '"/>';
-      else if (pat === "star") body = rect(0, 0, 48, 56, A) +
-        '<polygon points="24,9 27.2,18.6 37.3,18.7 29.2,24.8 32.1,34.4 24,28.7 15.9,34.4 18.8,24.8 10.7,18.7 20.8,18.6" fill="' + B + '"/>';
+      else if (pat === "topbands") body = rect(0, 0, 48, 56, C) + rect(0, 0, 24, 15, A) +
+        rect(24, 0, 24, 15, B) + rect(0, 15, 48, 2, B);
+      else if (pat === "lower_vstripes") {
+        body = rect(0, 0, 48, 56, A) + rect(0, 25, 48, 2, B);
+        for (var k = 1; k < 7; k += 2) body += rect((k * 48 / 7).toFixed(1), 27, (48 / 7).toFixed(1), 29, B);
+      }
+      else if (pat === "disc" || pat === "star") body = rect(0, 0, 48, 56, A);
       else body = rect(0, 0, 48, 56, A);
-      var sig = t.s || "";
-      var textFill = d[4] || (pat === "disc" ? A : "#ffffff");
-      var textY = pat === "star" ? 46 : pat === "disc" ? 31.5 : 32;
-      var fontSize = sig.length <= 2 ? 16 : sig.length === 3 ? 13 : 11;
-      var shield = "M24 2 L44 7 V27 C44 41 36 49.5 24 54 C12 49.5 4 41 4 27 V7 Z";
+      /* elemento central: o dos grandes, ou derivado do padrão */
+      var el = sp ? sp.el :
+        pat === "disc" ? "ring" : pat === "star" ? "star" :
+        pat === "solid" ? ["ring", "star", "ball"][h % 3] : null;
+      var elColor = (sp && sp.el === "cross") ? "#e30613" :
+        crestLum(A) > 0.62 ? "#161616" : (crestLum(B) > 0.45 ? B : "#f6f6f2");
+      function starPts(cx, cy, r) {
+        var pts = [];
+        for (var q = 0; q < 10; q++) {
+          var rad = q % 2 === 0 ? r : r * 0.42, a = -Math.PI / 2 + q * Math.PI / 5;
+          pts.push((cx + rad * Math.cos(a)).toFixed(1) + "," + (cy + rad * Math.sin(a)).toFixed(1));
+        }
+        return pts.join(" ");
+      }
+      var elem = "", textY = 32, sig = t.s || "";
+      if (el === "oars") {
+        elem = '<g stroke="#c8102e" stroke-width="3" stroke-linecap="round">' +
+          '<line x1="9" y1="7" x2="37" y2="41"/><line x1="39" y1="7" x2="11" y2="41"/></g>' +
+          '<polygon points="37,41 42,36 40,45" fill="#c8102e"/>' +
+          '<polygon points="11,41 6,36 8,45" fill="#c8102e"/>' +
+          '<circle cx="24" cy="25" r="13.5" fill="#ffffff" stroke="#161616" stroke-width="2.4"/>' +
+          '<g stroke="#161616" stroke-width="2" fill="none" stroke-linecap="round">' +
+          '<circle cx="24" cy="42" r="2.2"/><line x1="24" y1="44" x2="24" y2="51"/>' +
+          '<line x1="20" y1="46.5" x2="28" y2="46.5"/>' +
+          '<path d="M18.5 48.5 A6 6 0 0 0 29.5 48.5"/></g>';
+        textY = 29.5;
+      } else if (el === "ring") {
+        elem = '<circle cx="24" cy="27" r="14.5" fill="none" stroke="' + elColor + '" stroke-width="2.6"/>';
+        textY = 31.5;
+      } else if (el === "star") {
+        elem = '<polygon points="' + starPts(24, 19, 10.5) + '" fill="' + elColor + '"/>';
+        textY = 43;
+      } else if (el === "ball") {
+        var by = sp ? 14 : 17;
+        elem = '<circle cx="24" cy="' + by + '" r="7.5" fill="#ffffff" stroke="#161616" stroke-width="1.6"/>' +
+          '<polygon points="' + starPts(24, by, 3.4) + '" fill="#161616"/>';
+        textY = sp ? 42.5 : 43;
+      } else if (el === "stars") {
+        elem = "";
+        [-0.7, -0.35, 0, 0.35, 0.7].forEach(function (a) {
+          elem += '<polygon points="' + starPts(24 + Math.sin(a) * 14, 17 - Math.cos(a) * 4.5 + 3, 2.8) +
+            '" fill="#ffffff"/>';
+        });
+        textY = 41;
+      } else if (el === "cross") {
+        elem = '<polygon points="21.8,17 26.2,17 26.2,21.8 31,21.8 31,26.2 26.2,26.2 26.2,31 ' +
+          '21.8,31 21.8,26.2 17,26.2 17,21.8 21.8,21.8" fill="#e30613"/>';
+        textY = 48;
+      }
+      /* faixa da sigla: nos listrados/tricolores ela garante a
+         leitura da sigla em tamanho pequeno */
+      var striped = /stripes|tricolor/.test(pat);
+      var band = sp ? sp.band : (striped ? [A, B, C].sort(function (x, y) {
+        return crestLum(x) - crestLum(y);
+      })[0] : null);
+      var bandY = sp && sp.bandY ? sp.bandY : 22;
+      var bandSvg = band ? rect(0, bandY, 48, 12, band) : "";
+      if (band && el !== "ball" && el !== "cross") textY = bandY + 9.5;
+      var textFill = (sp && sp.text) || (band ? "#ffffff" :
+        el === "ring" ? elColor :
+        crestLum(A) > 0.62 ? "#161616" : (d[4] || "#ffffff"));
+      var fontSize = sig.length <= 2 ? 15 : sig.length === 3 ? 12.5 : 10.5;
+      var border = (sp && sp.border) || (crestLum(A) > 0.62 && crestLum(B) > 0.62 ? "#161616" :
+        [A, B].sort(function (x, y) { return crestLum(x) - crestLum(y); })[0]);
+      var clip = shape === "circle" ? '<circle cx="24" cy="28" r="23"/>' :
+        '<path d="' + shield + '"/>';
+      var outline = shape === "circle" ?
+        '<circle cx="24" cy="28" r="23" fill="none" stroke="' + border + '" stroke-width="2.4"/>' +
+        '<circle cx="24" cy="28" r="20" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>' :
+        '<path d="' + shield + '" fill="none" stroke="' + border + '" stroke-width="2.4"/>' +
+        '<path d="' + shield + '" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" ' +
+        'transform="translate(24 28) scale(.87) translate(-24 -28)"/>';
       return '<svg class="crest ' + (cls || "") + '" viewBox="0 0 48 56" role="img" aria-label="Escudo do ' +
         esc(t.n) + '">' +
-        '<defs><clipPath id="' + id + '"><path d="' + shield + '"/></clipPath></defs>' +
-        '<g clip-path="url(#' + id + ')">' + body +
+        '<defs><clipPath id="' + id + '">' + clip + '</clipPath></defs>' +
+        '<g clip-path="url(#' + id + ')">' + body + bandSvg + elem +
         '<ellipse cx="24" cy="4" rx="26" ry="12" fill="#ffffff" opacity="0.14"/></g>' +
-        '<path d="' + shield + '" fill="none" stroke="rgba(10,20,14,.45)" stroke-width="1.8"/>' +
-        '<path d="' + shield + '" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" ' +
-        'transform="translate(24 28) scale(.87) translate(-24 -28)"/>' +
+        outline +
         '<text x="24" y="' + textY + '" text-anchor="middle" font-family="Barlow Condensed, sans-serif" ' +
         'font-weight="700" font-size="' + fontSize + '" letter-spacing=".5" fill="' + textFill + '" ' +
-        'stroke="rgba(10,20,14,.55)" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">' +
+        'stroke="rgba(10,20,14,.55)" stroke-width="2.2" paint-order="stroke" stroke-linejoin="round">' +
         esc(sig) + "</text></svg>";
     }
 
