@@ -17862,6 +17862,7 @@
       autoApplyYesterdayTraining(summary); /* treino de ontem sem aplicar vira padrão */
       checkStadiumMaintenance(summary);
       chargeSocioMonthly(summary);
+      processBankLoan(summary); /* resposta da análise de empréstimo */
       chargeIntensiveTreatments(summary);
       checkMonthRollover(summary); /* virou o mês: fecha a Escalação do Mês */
       checkOvrHistMonth(); /* virou o mês: registra evolução de nível */
@@ -21143,6 +21144,94 @@
       if (d === 3) return Math.max(50, Math.round(70 + (str - 65) * 12));
       if (d === 2) return Math.max(260, Math.round(300 + (str - 68) * 25));
       return Math.round(550 + (str - 70) * 150);
+    }
+
+    /* limite de crédito bancário: teto total da dívida conforme a
+       receita recorrente do clube (patrocínios + TV + loja + sócios
+       por rodada). Clube grande da A tem limite alto; clube da D,
+       limite pequeno. Dívida existente consome o limite — empréstimo
+       novo só até o disponível, sem clique infinito. */
+    function creditLimit() {
+      var recurring = sponsorIncome() + tvIncome() + lojaIncome() +
+        Math.round(socioMonthlyRevenue() / 4);
+      var cap = { 1: 150000, 2: 60000, 3: 25000, 4: 10000 }[myDiv()] || 60000;
+      return Math.max(1000, Math.min(cap, Math.round(recurring * 20 / 500) * 500));
+    }
+    function creditAvailable() {
+      return Math.max(0, creditLimit() - Math.round(S.debt * 1.05));
+    }
+    function bankLoanPending() {
+      var ops = ensureClubOps();
+      return ops && ops.bankLoanReq ? ops.bankLoanReq : null;
+    }
+    /* empréstimo não é instantâneo: solicita, o banco analisa por
+       alguns dias (caixa, dívida, divisão, receita) e responde na
+       caixa de entrada ao avançar a data. Só então o dinheiro cai. */
+    function takeBankLoan(v) {
+      var ops = ensureClubOps();
+      if (ops.bankLoanReq) { toast("Já há uma solicitação em análise no banco — a resposta chega na caixa de entrada."); return; }
+      if (ops.bankLoanCooldownUntil && absDay() < ops.bankLoanCooldownUntil) {
+        toast("O banco recusou a última solicitação — nova análise só daqui a " +
+          (ops.bankLoanCooldownUntil - absDay()) + " dia(s)."); return;
+      }
+      var avail = creditAvailable();
+      if (avail <= 0) { toast("Limite de crédito atingido: dívida de " + fmtMoney(S.debt) +
+        " num limite de " + fmtMoney(creditLimit()) + ". Amortize a dívida pra liberar crédito."); return; }
+      v = Math.min(v, avail);
+      openSheet("<h2>" + icon("bank") + "Solicitar empréstimo?</h2>" +
+        "<p>Solicitação de <b>" + fmtMoney(v) + "</b> ao banco. Nada cai na hora: a análise leva " +
+        "<b>2 a 4 dias</b> e considera caixa, dívida atual, divisão e receita do clube. " +
+        "A resposta — aprovado ou recusado — chega na <b>caixa de entrada</b> ao avançar a data.</p>" +
+        "<p>Se aprovado: juros de 5% embutidos na dívida, cobrança de 10% por rodada " +
+        "(8% amortizada). Crédito disponível hoje: " + fmtMoney(avail) +
+        " de um limite de " + fmtMoney(creditLimit()) + ".</p>" +
+        '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' + icon("x") + "Cancelar</button>" +
+        '<button class="btn" id="cf-loan">' + icon("check") + "Enviar solicitação</button></div>");
+      document.getElementById("cf-loan").addEventListener("click", function () {
+        if (ops.bankLoanReq) return;
+        ops.bankLoanReq = { amount: v, dueAbs: absDay() + ri(2, 4) };
+        closeSheet(); render();
+        toast("Solicitação enviada. O banco responde na caixa de entrada em 2 a 4 dias.");
+      });
+    }
+    function processBankLoan(summary) {
+      var ops = ensureClubOps();
+      if (!ops || !ops.bankLoanReq || absDay() < ops.bankLoanReq.dueAbs) return;
+      var req = ops.bankLoanReq;
+      ops.bankLoanReq = null;
+      var limit = creditLimit(), avail = creditAvailable();
+      var recurring = sponsorIncome() + tvIncome() + lojaIncome() +
+        Math.round(socioMonthlyRevenue() / 4);
+      var score = 0.88
+        - (limit ? (req.amount / limit) * 0.38 : 0.4)
+        - (limit && S.debt / limit > 0.6 ? 0.28 : limit && S.debt / limit > 0.35 ? 0.14 : 0)
+        - (S.budget < 0 ? 0.22 : S.budget < recurring ? 0.08 : 0)
+        - ({ 1: 0, 2: 0.04, 3: 0.09, 4: 0.14 }[myDiv()] || 0.05)
+        + ((S.confidence == null ? 70 : S.confidence) - 70) * 0.002;
+      if (avail <= 0) score = 0;
+      if (Math.random() < score) {
+        var v = Math.min(req.amount, avail);
+        S.budget = Math.round((S.budget + v) * 10) / 10;
+        S.debt += Math.round(v * 1.05);
+        finLog("Banco", "Empréstimo bancário aprovado (juros de 5% embutidos)", v);
+        addNews("Banco: empréstimo aprovado",
+          "Após análise de caixa, dívida e receita, o banco aprovou " + fmtMoney(v) +
+          (v < req.amount ? " (valor ajustado ao crédito disponível; o pedido era de " + fmtMoney(req.amount) + ")" : "") +
+          ". O valor já caiu no caixa. Dívida atual: " + fmtMoney(S.debt) +
+          ", com cobrança de 10% por rodada.");
+        if (summary) summary.push("o banco aprovou o empréstimo de " + fmtMoney(v));
+      } else {
+        ops.bankLoanCooldownUntil = absDay() + 14;
+        var motivo = avail <= 0 ? "o limite de crédito já está comprometido pela dívida atual"
+          : S.debt / Math.max(1, limit) > 0.6 ? "a dívida atual já consome boa parte do limite de crédito"
+          : S.budget < 0 ? "o caixa negativo pesou na análise de risco"
+          : req.amount / Math.max(1, limit) > 0.6 ? "o valor pedido é alto perto da receita do clube"
+          : "a receita recorrente não deu segurança suficiente pro valor pedido";
+        addNews("Banco: empréstimo recusado",
+          "O banco recusou a solicitação de " + fmtMoney(req.amount) + ": " + motivo +
+          ". Nova solicitação só daqui a 14 dias — amortizar dívida e melhorar o caixa aumentam a chance.");
+        if (summary) summary.push("o banco recusou o empréstimo");
+      }
     }
 
     /* ============ CAIXA DE ENTRADA / NOTÍCIAS ============ */
@@ -35644,10 +35733,17 @@
           workDueLabel(wFin) + "</b></div>" : "") +
         '<button class="btn" data-area-open="estadio" style="margin:8px 0 14px">' + icon("stadium") +
         (wFin ? "Ver a obra do estádio" : "Ampliar com construtora (+4.000 lugares)") + "</button>" +
-        '<div class="fin-row"><span>' + icon("bank") + 'Pedir empréstimo</span><span></span></div>' +
+        '<div class="fin-row"><span>' + icon("bank") + 'Pedir empréstimo</span><b class="num">' +
+        (bankLoanPending() ? "análise em andamento · " + fmtMoney(bankLoanPending().amount)
+          : creditAvailable() > 0 ? fmtMoney(creditAvailable()) + " disponíveis" : "limite atingido") + "</b></div>" +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
-        [20000, 50000, 100000].map(function (v) { return '<button class="btn ghost" data-loan="' + v + '">' + icon("fin") + fmtMoney(v) + "</button>"; }).join("") + "</div>" +
-        '<p class="small muted" style="margin:8px 0 0">Por rodada: 10% da dívida cobrada, 8% amortizada.</p></div></div>';
+        [0.25, 0.5, 1].map(function (f) {
+          var v = Math.max(0, Math.round(creditAvailable() * f / 500) * 500);
+          return '<button class="btn ghost" data-loan="' + v + '"' + (v > 0 && !bankLoanPending() ? "" : " disabled") + '>' +
+            icon("fin") + fmtMoney(v) + "</button>";
+        }).join("") + "</div>" +
+        '<p class="small muted" style="margin:8px 0 0">Limite de crédito de ' + fmtMoney(creditLimit()) +
+        ' conforme receita e divisão; a dívida atual consome o limite. A solicitação passa por análise de 2 a 4 dias e a resposta chega na caixa de entrada. Juros de 5% embutidos. Por rodada: 10% da dívida cobrada, 8% amortizada.</p></div></div>';
       if (f) {
         html += '<div class="card themed-soft theme-commercial"><h2>' + icon("trending") + (S.lastFinLabel || "Resumo da última rodada") + "</h2>" +
           '<div class="fin-row"><span>' + icon("ticket") + 'Receita de bilheteria' + (f.publico ? " (" + fmtNum(f.publico) + " torcedores)" : " (jogo fora de casa)") + '</span><b class="num pos-num">+ ' + fmtMoney(f.receita) + "</b></div>" +
@@ -36888,6 +36984,9 @@
       var ops = ensureClubOps();
       var c = CAMPAIGNS.filter(function (x) { return x.key === key; })[0];
       if (!c) return;
+      if (ops.campaign && ops.campaign.untilAbs >= absDay()) {
+        toast("Já há uma campanha no ar — espere ela terminar pra lançar outra."); return;
+      }
       var cost = campaignCost(c);
       if (S.budget < cost) { toast("Caixa insuficiente: a campanha custa " + fmtMoney(cost) + "."); return; }
       debitClub("Marketing", c.name + " (" + c.days + " dias)", cost);
@@ -37057,6 +37156,7 @@
         '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' + icon("x") + "Cancelar</button>" +
         '<button class="btn" id="cf-reneg">' + icon("check") + "Renegociar</button></div>");
       document.getElementById("cf-reneg").addEventListener("click", function () {
+        if (ops.debtRenegSeason === S.season) return;
         if (S.budget < 0) S.budget = 0;
         S.debt = newDebt;
         ops.debtPlanUntil = absDay() + 182;
@@ -37079,6 +37179,7 @@
         '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' + icon("x") + "Cancelar</button>" +
         '<button class="btn" id="cf-tvadv">' + icon("check") + "Adiantar " + fmtMoney(now) + "</button></div>");
       document.getElementById("cf-tvadv").addEventListener("click", function () {
+        if (ops.tvAdvanceSeason === S.season) return;
         ops.tvAdvanceSeason = S.season;
         ops.tvAdvanceLeft = 10;
         S.budget = Math.round((S.budget + now) * 10) / 10;
@@ -37326,7 +37427,7 @@
               '<p class="fx">' + fmtMoney(cost) + " · " + c.days + " dias" +
               (active ? " · no ar, faltam " + leftDays + " dias" : "") + "</p>" +
               '<div class="foot"><button class="btn sm" data-campaign="' + c.key + '"' +
-              (S.budget >= cost && !active ? "" : " disabled") + ">" + icon("play") +
+              (S.budget >= cost && !active && !(opsLoja.campaign && opsLoja.campaign.untilAbs >= absDay()) ? "" : " disabled") + ">" + icon("play") +
               (active ? "Campanha no ar" : S.budget >= cost ? "Lançar · " + fmtMoney(cost) : "Sem caixa · " + fmtMoney(cost)) +
               "</button></div></div>";
           }).join("") + "</div></div>";
@@ -41178,9 +41279,7 @@
       if (tvAdvBtn) tvAdvBtn.addEventListener("click", advanceTvRevenue);
       document.querySelectorAll("[data-loan]").forEach(function (el) {
         el.addEventListener("click", function () {
-          var v = parseInt(el.getAttribute("data-loan"), 10);
-          S.budget += v; S.debt += Math.round(v * 1.05);
-          render(); toast("Empréstimo de " + fmtMoney(v) + " aprovado. Dívida atual: " + fmtMoney(S.debt) + ".");
+          takeBankLoan(parseInt(el.getAttribute("data-loan"), 10) || 0);
         });
       });
 
