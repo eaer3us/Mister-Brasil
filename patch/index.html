@@ -317,7 +317,10 @@
     try {
       var el = document.querySelector(".intro-version");
       if (el && state.appliedVersion) {
-        el.textContent = BASE_VERSION + " · " + (state.label || ("patch " + state.appliedVersion));
+        /* label já traz a base ("v1.32 · patch 5"): não duplicar */
+        var label = state.label || ("patch " + state.appliedVersion);
+        el.textContent = label.indexOf(BASE_VERSION) === 0
+          ? label : BASE_VERSION + " · " + label;
       }
     } catch (e) {}
   }
@@ -14398,15 +14401,20 @@
        APK — aparece discreta na abertura e nos Créditos das
        Configurações */
     var GAME_VERSION = "v1.32";
-    /* aviso de atualização: ao abrir, consulta a última release
-       publicada no GitHub (assíncrono, sem travar a abertura nem
-       a intro). Se for maior que a instalada, a tela inicial
-       mostra um aviso discreto pra baixar a nova versão; sem
-       internet, erro ou timeout, silêncio total e o jogo abre
-       normal. Uma consulta por sessão; dispensado o aviso, ele
-       não volta nesta sessão. */
-    var UPDATE_API = "https://api.github.com/repos/eaer3us/Mister-Brasil/releases/latest";
-    var UPDATE_PAGE = "https://github.com/eaer3us/Mister-Brasil/releases/latest";
+    /* aviso de atualização de APK: ao abrir, consulta o manifesto
+       do patch no GitHub (assíncrono, sem travar a abertura nem
+       a intro) e só avisa se o campo latestBaseVersion dele for
+       maior que a base instalada — ou seja, só quando existe APK
+       novo de verdade. NÃO consultar a tag da release "latest":
+       commit só de patch/ também dispara o workflow e publica
+       release espúria com o mesmo APK, e o aviso virava falso
+       (v1.33–v1.36). Manifesto fora do ar, sem o campo ou base
+       igual: silêncio total e o jogo abre normal. Uma consulta
+       por sessão; dispensado o aviso, ele não volta nesta
+       sessão. Ao lançar APK novo, atualizar latestBaseVersion
+       no manifesto (o make-patch.py gera o campo = base atual). */
+    var UPDATE_MANIFEST = "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/manifest.json";
+    var UPDATE_RELEASES = "https://github.com/eaer3us/Mister-Brasil/releases/tag/";
     var updateNotice = null;      /* { version, url } quando há versão nova */
     var updateDismissed = false;  /* aviso dispensado nesta sessão */
     var updateCheckStarted = false;
@@ -15045,22 +15053,21 @@
             try { ctrl.abort(); } catch (e) {}
           }, 6000);
         }
-        fetch(UPDATE_API, {
-          headers: { "Accept": "application/vnd.github+json" },
+        fetch(UPDATE_MANIFEST + "?t=" + Date.now(), {
           cache: "no-store",
           signal: ctrl ? ctrl.signal : undefined
         }).then(function (res) {
-          if (!res || !res.ok) throw new Error("release");
+          if (!res || !res.ok) throw new Error("manifesto");
           return res.json();
         }).then(function (data) {
           if (timer) clearTimeout(timer);
-          if (!data || !versionNewer(data.tag_name, GAME_VERSION)) return;
-          var url = typeof data.html_url === "string" &&
-            data.html_url.indexOf("https://github.com/eaer3us/Mister-Brasil/") === 0
-            ? data.html_url : UPDATE_PAGE;
+          /* sem latestBaseVersion ou base igual/menor: silêncio,
+             nunca aviso falso por release espúria de patch */
+          if (!data || !versionNewer(data.latestBaseVersion, GAME_VERSION)) return;
+          var version = "v" + versionParts(data.latestBaseVersion).join(".");
           updateNotice = {
-            version: "v" + versionParts(data.tag_name).join("."),
-            url: url
+            version: version,
+            url: UPDATE_RELEASES + version
           };
           mountUpdateNotice();
         }).catch(function () {
@@ -15100,8 +15107,13 @@
     function introVersionLabel() {
       try {
         var st = window.MBPatch && window.MBPatch.state && window.MBPatch.state();
-        if (st && st.appliedVersion)
-          return GAME_VERSION + " · " + (st.label || ("patch " + st.appliedVersion));
+        if (st && st.appliedVersion) {
+          /* o label do manifesto já vem com a base ("v1.32 · patch 5"):
+             usar como está pra não duplicar ("v1.32 · v1.32 · patch 5") */
+          var label = st.label || ("patch " + st.appliedVersion);
+          return label.indexOf(GAME_VERSION) === 0
+            ? label : GAME_VERSION + " · " + label;
+        }
       } catch (e) {}
       return GAME_VERSION;
     }
