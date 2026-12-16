@@ -156,9 +156,19 @@ for fn, uri in entries:
 if cur:
     packs.append(cur)
 for i, items in enumerate(packs, 1):
-    with open(os.path.join(assets_dir, f"pack-{i}.js"), "w") as f:
-        f.write("window.__MB_PACK=Object.assign(window.__MB_PACK||{},{"
+    conteudo = ("window.__MB_PACK=Object.assign(window.__MB_PACK||{},{"
                 + ",".join(items) + "});\n")
+    if len(conteudo) > 4_000_000:
+        # pack grande demais pro upload via conector (413): viaja em
+        # duas partes e o prepare do npm remonta antes da extração
+        meio = len(conteudo) // 2
+        for n, parte in enumerate((conteudo[:meio], conteudo[meio:]), 1):
+            with open(os.path.join(assets_dir, f"pack-{i}.js.part{n}"), "w") as f:
+                f.write(parte)
+        print(f"pack-{i}.js dividido em 2 partes ({len(conteudo)} bytes)")
+    else:
+        with open(os.path.join(assets_dir, f"pack-{i}.js"), "w") as f:
+            f.write(conteudo)
 print(f"pacotes de texto: {len(packs)} ({len(entries)} assets)")
 
 SHIM = """
