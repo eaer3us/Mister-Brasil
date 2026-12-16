@@ -199,7 +199,21 @@
       .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
       .then(function (m) {
         if (!manifestOk(m, state)) {
-          if (manual) { showUi("Você já está na versão mais recente.", 100); hideUi(2200); }
+          if (manual) {
+            /* baixado mas ainda não aplicado/confirmado: não é
+               "versão mais recente" — aplica agora recarregando */
+            if (state.appliedVersion && state.okVersion !== state.appliedVersion &&
+                m.patchVersion <= state.appliedVersion) {
+              showUi("Atualização já baixada — aplicando…", 100);
+              setTimeout(function () { location.reload(); }, 700);
+            } else if (m.patchVersion === state.badVersion) {
+              showUi("A última atualização foi descartada por segurança.", 100);
+              hideUi(2600);
+            } else {
+              showUi("Você já está na versão mais recente.", 100);
+              hideUi(2200);
+            }
+          }
           return false;
         }
         var total = m.files.reduce(function (s, f) { return s + (f.size || 0); }, 0) || 1;
@@ -231,8 +245,8 @@
           state.pendingVersion = 0; state.okVersion = 0;
           saveState(state);
           if (enteredGame()) {
-            showUi("Atualização baixada — aplica na próxima abertura.", 100);
-            hideUi(3200);
+            showUi("Atualização baixada — feche e abra o jogo pra aplicar.", 100);
+            hideUi(6000);
           } else {
             showUi("Atualização pronta — aplicando…", 100);
             setTimeout(function () { location.reload(); }, 700);
