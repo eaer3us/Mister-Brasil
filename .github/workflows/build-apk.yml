@@ -11,6 +11,8 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'patch/**'
   workflow_dispatch:
 
 # Permite que a Action crie a Release usando o token do próprio GitHub.
