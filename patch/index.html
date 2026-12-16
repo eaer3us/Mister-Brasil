@@ -3432,12 +3432,21 @@
         --safe-top: max(env(safe-area-inset-top, 0px), var(--top-padding, 0px));
       }
       .topbar { padding-top: calc(16px + var(--safe-top)); }
+      /* partida e treino ao vivo não têm cabeçalho: o respiro da
+         barra de status entra no contêiner, senão o bug da
+         transmissão cola no relógio/ícones do Android */
+      #app[data-screen="match"], #app[data-screen="training-live"] {
+        padding-top: calc(8px + var(--safe-top));
+      }
       .picker-hero { padding-top: calc(42px + var(--safe-top)); }
       .div-cards { top: var(--safe-top); }
       .sheet { max-height: min(88vh, calc(100dvh - var(--safe-top) - 24px)); }
       .intro-skip { right: calc(clamp(14px, 4vw, 30px) + env(safe-area-inset-right, 0px)); }
       @media (max-width: 560px) {
         .topbar { padding-top: calc(12px + max(var(--safe-top), 28px)); }
+        #app[data-screen="match"], #app[data-screen="training-live"] {
+          padding-top: calc(10px + max(var(--safe-top), 34px));
+        }
         .picker-hero { padding-top: calc(32px + max(var(--safe-top), 28px)); }
         .div-cards { top: calc(6px + max(var(--safe-top), 28px)); }
       }
