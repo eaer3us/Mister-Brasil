@@ -3121,10 +3121,29 @@
       }
       .intro-video.playing { opacity: 1; }
       .intro-video::-webkit-media-controls,
+      .intro-video::-webkit-media-controls-panel,
+      .intro-video::-webkit-media-controls-enclosure,
+      .intro-video::-webkit-media-controls-overlay-enclosure,
       .intro-video::-webkit-media-controls-overlay-play-button,
       .intro-video::-webkit-media-controls-start-playback-button {
         display: none !important; -webkit-appearance: none;
+        opacity: 0 !important; pointer-events: none !important;
       }
+      /* véu anti-play-gigante: o overlay nativo do WebView ignora
+         o opacity:0 do vídeo e pisca o botão de play antes de
+         tocar. Camada escura opaca com a logo POR CIMA do vídeo
+         até o evento playing confirmar; aí some em fade suave. */
+      .intro-veil {
+        position: absolute; inset: 0; z-index: 6;
+        display: flex; align-items: center; justify-content: center;
+        background:
+          radial-gradient(90% 60% at 50% 38%, #16211b 0%, #0a0d10 62%),
+          #0a0d10;
+        opacity: 1; transition: opacity .45s ease;
+        pointer-events: none;
+      }
+      .intro-veil .intro-veil-logo { width: min(56vw, 260px); }
+      .intro-veil.revealed { opacity: 0; }
       @media (max-aspect-ratio: 3/4) {
         .intro-video { object-fit: cover; }
       }
@@ -15116,6 +15135,8 @@
         '<video class="intro-video" src="' + introVideoSrc(INTRO_VIDEO) +
           '" autoplay muted playsinline webkit-playsinline' +
           ' disablepictureinpicture preload="auto"></video>' +
+        '<div class="intro-veil" aria-hidden="true">' +
+          mbLogo("intro-veil-logo") + "</div>" +
         (settings.sound
           ? '<button type="button" class="intro-sound" aria-label="Ligar o som da abertura">' +
             icon("volumeX") + "</button>"
@@ -15177,6 +15198,13 @@
         });
         video.addEventListener("playing", function () {
           video.classList.add("playing"); paintSoundBtn();
+          /* só agora o véu sai: vídeo tocando de verdade,
+             fade suave sem piscar o play nativo */
+          var veil = el.querySelector(".intro-veil");
+          if (veil && !veil.classList.contains("revealed")) {
+            veil.classList.add("revealed");
+            later(520, function () { veil.remove(); });
+          }
         });
         video.addEventListener("ended", showLogin);
         video.addEventListener("error", showLogin);
