@@ -16124,6 +16124,13 @@
           "Trava de seguran\u00e7a da abertura refor\u00e7ada: patch s\u00f3 \u00e9 dado como bom quando a tela de in\u00edcio renderiza de verdade. Se um patch futuro travar a abertura, o jogo descarta ele sozinho na pr\u00f3xima vez e volta pra vers\u00e3o anterior, sem tela preta."
         ],
         fotoUnicaCompleta: []
+      },
+      "v1.32.18": {
+        label: "v1.32 \u00b7 patch 18",
+        novidades: [
+          "Janela do time na aba Tabelas corrigida e blindada: clicar num clube (S\u00e9rie B e todas as divis\u00f5es) abre a janela dele mesmo em carreira antiga/migrada, com elenco, campinho e categorias de base."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -24230,7 +24237,7 @@
           (p.age >= 19 ? ' <span class="tag warn">último ano</span>' : "") +
           (scout ? ' <span class="tag good">' + icon("eye") + "sondando</span>" : "") +
           (sent ? ' <span class="tag warn">' + icon("clock") + "proposta enviada</span>" : "") +
-          '<br><span class="small muted">' + ROLES[p.natRole].label + " · " + p.age + " anos · nível est. <b>" +
+          '<br><span class="small muted">' + (ROLES[p.natRole] ? ROLES[p.natRole].label : p.natRole) + " · " + p.age + " anos · nível est. <b>" +
           est.ovrLo + "–" + est.ovrHi + "</b> · potencial est. <b>" + est.potLo + "–" + est.potHi +
           "</b> " + potStars(Math.round((est.potLo + est.potHi) / 2)) +
           (rivals ? " · " + rivals + (rivals === 1 ? " clube sondando" : " clubes sondando") : "") +
@@ -35749,7 +35756,59 @@
       if (!p || !team) return;
       playerModal(p.id);
     }
+        /* Janela do time blindada (patch 18): save antigo/migrado pode
+       trazer jogador com campo faltando ou papel inválido (ex.: quem
+       chegou por migração de elenco) e um único registro assim
+       derrubava a janela inteira no clique da aba Tabelas — o time
+       "não abria". Antes de montar, repara o mínimo de cada jogador;
+       se mesmo assim algo falhar, abre uma janela simples com o
+       elenco em vez de não abrir nada. */
+    function sanitizeSheetPlayer(p) {
+      if (!p || typeof p !== "object" || !p.n) return null;
+      var sectors = { GOL: 1, DEF: 1, MEI: 1, ATA: 1 };
+      if (!sectors[p.pos])
+        p.pos = p.natRole === "GOL" ? "GOL"
+          : ["ZAG","LD","LE","LIB","ALD","ALE"].indexOf(p.natRole) >= 0 ? "DEF"
+          : ["PD","PE","CA","SA","PONTA","F9","PIVO"].indexOf(p.natRole) >= 0 ? "ATA" : "MEI";
+      if (!ROLES[p.natRole]) p.natRole = pickNatRole(p.pos, p.ovr || 65);
+      if (typeof p.ovr !== "number" || !isFinite(p.ovr)) p.ovr = 65;
+      if (typeof p.age !== "number" || !isFinite(p.age)) p.age = 25;
+      if (typeof p.contract !== "number") p.contract = 1;
+      if (typeof p.inj !== "number") p.inj = 0;
+      if (!p.attrs || typeof p.attrs !== "object")
+        p.attrs = genAttrs(p.pos, p.ovr, p.natRole);
+      if (!p.cs || typeof p.cs !== "object") p.cs = {};
+      return p;
+    }
     function openTeamSheet(idx, compKey) {
+      var team = S && S.teams ? S.teams[idx] : null;
+      if (!team) return;
+      try {
+        if (Array.isArray(team.players))
+          team.players = team.players.map(sanitizeSheetPlayer).filter(Boolean);
+        if (Array.isArray(team.youth))
+          team.youth = team.youth.map(sanitizeSheetPlayer).filter(Boolean);
+        openTeamSheetInner(idx, compKey);
+      } catch (e) {
+        try {
+          var rows = (team.players || []).map(function (p) {
+            return '<div class="report-line"><span class="grow"><b>' + esc(p.n) +
+              '</b> <span class="small muted">' + esc(p.pos || "") +
+              " · overall " + (p.ovr || "—") + "</span></span></div>";
+          }).join("");
+          openSheet('<div class="team-sheet-head">' + crest(team, "lg") +
+            '<div class="team-sheet-title"><h2>' + esc(team.n) +
+            '</h2><div class="team-sheet-sub">Elenco</div></div></div>' + rows +
+            '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' +
+            icon("x") + "Fechar</button></div>",
+            "team:" + team.idx + ":" + (compKey || "geral"));
+        } catch (e2) {
+          if (typeof toast === "function")
+            toast("Não consegui abrir a janela do " + team.n + " agora.");
+        }
+      }
+    }
+    function openTeamSheetInner(idx, compKey) {
       var team = S && S.teams ? S.teams[idx] : null;
       if (!team) return;
       var mine = team.idx === S.my;
