@@ -236,12 +236,13 @@
             });
           });
         }, Promise.resolve()).then(function () {
-          /* só grava depois de TODOS os arquivos íntegros */
-          return idbClear().then(function () {
-            return Promise.all(Object.keys(texts).map(function (p) {
-              return idbPut(p, texts[p]);
-            }));
-          });
+          /* só grava depois de TODOS os arquivos íntegros.
+             NÃO limpar o IndexedDB: packs de patches anteriores
+             (ex.: fotos da Série B) continuam valendo — patch
+             novo só sobrescreve o que traz no manifesto. */
+          return Promise.all(Object.keys(texts).map(function (p) {
+            return idbPut(p, texts[p]);
+          }));
         }).then(function () {
           state = loadState();
           state.appliedVersion = m.patchVersion;
@@ -16059,29 +16060,92 @@
           "Atualizações pequenas sem baixar o jogo inteiro: no aplicativo, correções e novidades pequenas agora baixam sozinhas na tela de início, em segundos — sem precisar baixar o jogo todo de novo."
         ],
         fotoUnicaCompleta: ["Al Ahly", "Al Ain", "Al-Hilal", "Al-Nassr", "Alianza Lima", "Always Ready", "América de Cali", "América-MEX", "Argentinos Juniors", "Arsenal", "Athletico-PR", "Atlético Nacional", "Atlético de Madrid", "Atlético-MG", "Auckland City", "Bahia", "Barcelona", "Barcelona-EQU", "Bayer Leverkusen", "Bayern de Munique", "Benfica", "Blooming", "Bolívar", "Boca Juniors", "Borussia Dortmund", "Botafogo", "Caracas", "Cerro Porteño", "Chapecoense", "Chelsea", "Colo-Colo", "Coquimbo Unido", "Corinthians", "Coritiba", "Cruz Azul", "Cruzeiro", "Cusco FC", "Danubio", "Defensor Sporting", "Deportivo Táchira", "El Nacional", "Emelec", "Espérance", "Estudiantes", "Flamengo", "Fluminense", "Godoy Cruz", "Grêmio", "Guaraní", "Huracán", "Independiente", "Independiente Medellín", "Independiente del Valle", "Inter Miami", "Inter de Milão", "Internacional", "Junior Barranquilla", "Juventus", "Kawasaki Frontale", "LDU Quito", "Lanús", "Libertad", "Liverpool", "Liverpool-URU", "Los Angeles FC", "Mamelodi Sundowns", "Manchester City", "Melgar", "Metropolitanos", "Millonarios", "Mirassol", "Monagas", "Monterrey", "Nacional-PAR", "Nacional-URU", "Napoli", "Olimpia", "Pachuca", "Palmeiras", "Palestino", "Paris Saint-Germain", "Peñarol", "Porto", "Pyramids", "RB Bragantino", "Racing", "Real Madrid", "Remo", "River Plate", "Rosario Central", "San Lorenzo", "Santa Fe", "Santos", "Seattle Sounders", "Sporting", "Sporting Cristal", "São Paulo", "Talleres", "The Strongest", "Tigres", "Universidad Católica", "Universidad de Chile", "Ulsan HD", "Universitario", "Urawa Red Diamonds", "Vasco", "Vitória", "Vélez Sarsfield", "Wydad Casablanca"]
+      },
+      /* notas dos patches dentro do jogo: a chave é a base +
+         número do patch (v1.32.9 = patch 9 da base v1.32) e o
+         label é o nome que aparece na mensagem. Patch novo =
+         entrada nova aqui, senão o jogador não fica sabendo. */
+      "v1.32.9": {
+        label: "v1.32 · patches 1 a 9",
+        novidades: [
+          "Abertura redonda no aparelho: o vídeo novo toca sozinho, sem aquele play gigante do Android, com o véu da logo cobrindo a espera e caindo na tela de início se algo falhar. O aviso falso de versão nova sumiu e a tela de partida ganhou respiro da barra do Android.",
+          "Escudos paródia nos 329 clubes: desenho próprio com a forma, as cores e o padrão clássico de cada time — o Corinthians com os dois remos vermelhos cruzados e a âncora.",
+          "Empréstimo bancário de verdade: acabou o dinheiro infinito. Cada clube tem limite de crédito pela divisão e pela receita, a solicitação passa por análise de 2 a 4 dias e a resposta — aprovado ou recusado, com o motivo — chega na caixa de entrada. A campanha de sócio também virou uma por vez, sem farmar.",
+          "Caixa de entrada clicável: abra qualquer mensagem e toque em \u201cIr para…\u201d pra cair direto na aba certa — Finanças, Mercado, Base, Estrutura e por aí vai. Vale pras mensagens antigas do save também.",
+          "Elencos da Série B completos: os 20 clubes fecharam plantel real de 23 a 26 jogadores (307 viraram 494). Carreira nova já nasce assim e a sua recebe quem falta sem duplicar ninguém e sem mexer no seu elenco."
+        ],
+        fotoUnicaCompleta: []
+      },
+      "v1.32.14": {
+        label: "v1.32 · patch 14",
+        novidades: [
+          "Foto única na Série B: 473 jogadores ganharam caricatura própria, no mesmo padrão da Série A — o jogo passou de 2.700 fotos únicas. Faltam só 10 jogadores em 6 clubes, que chegam numa próxima atualização; até lá eles seguem no avatar desenhado.",
+          "Mini-mapa sincronizado com a narração: os jogadores se mexem conforme o lance — escanteio, falta com barreira, pênalti, cartão, impedimento, lesão e substituição têm cena própria, e a posse anda entre um lance e outro.",
+          "Animação de gol refeita: refletores, fitas nas cores do clube, rede deformando e o artilheiro com assistência e minuto na tela.",
+          "VAR na tela: lance de checagem agora aparece como na TV — checagem, tela do VAR e decisão com carimbo, com o relógio esperando a revisão.",
+          "Pênalti estilo Elifoot: o juiz marca, o VAR confere se precisar, e a cobrança vem num popup com cobrador e goleiro, etapa por etapa até gol, defesa, fora ou trave.",
+          "Elencos reais da Série C e da Série D: a C foi de 294 pra 463 jogadores e a D ganhou 1.499 jogadores reais nomeados nos 64 clubes. Sua carreira recebe quem falta sem duplicar e sem mexer no seu elenco; as fotos da C e da D vêm depois."
+        ],
+        fotoUnicaCompleta: []
+      },
+      "v1.32.15": {
+        label: "v1.32 · patch 15",
+        novidades: [
+          "Novidades dos patches na caixa de entrada: até aqui só versão nova do aplicativo gerava esta mensagem, e tudo que chegou por patch ficava sem lista. Agora cada patch chega com as novidades dele — e as mensagens que você recebeu junto listam tudo que entrou desde a v1.32: escudos paródia, empréstimo com análise, caixa clicável, elencos da B, fotos da Série B, mini-mapa sincronizado, gol, VAR, pênalti e elencos reais da C e da D.",
+          "Versão completa nos créditos: Configurações agora mostra a base e o patch aplicado, igual à tela de início."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
+    /* versão efetiva pra notas: base + patch aplicado no aparelho
+       (chave v1.32.14 = patch 14 da base v1.32). Sem loader
+       (Space), vale a maior entrada de patch desta base, se
+       houver — no fonte a base é antiga e nada muda. */
+    function patchNotesEffectiveVersion() {
+      try {
+        var st = window.MBPatch && window.MBPatch.state &&
+          window.MBPatch.state();
+        if (st && st.appliedVersion) {
+          return GAME_VERSION + "." + st.appliedVersion;
+        }
+        if (window.MBPatch) return GAME_VERSION;
+      } catch (e) {}
+      var keys = Object.keys(PATCH_NOTES).filter(function (v) {
+        return v.indexOf(GAME_VERSION + ".") === 0;
+      }).sort(function (a, b) { return versionNewer(a, b) ? 1 : -1; });
+      return keys.length ? keys[keys.length - 1] : GAME_VERSION;
+    }
     function patchNotesSeen() {
       try { return localStorage.getItem(PATCH_NOTES_KEY); } catch (e) { return null; }
     }
     function patchNotesMarkSeen() {
-      try { localStorage.setItem(PATCH_NOTES_KEY, GAME_VERSION); } catch (e) {}
+      try {
+        localStorage.setItem(PATCH_NOTES_KEY, patchNotesEffectiveVersion());
+      } catch (e) {}
     }
     function initPatchNotes() {
       var seen = patchNotesSeen();
+      var effective = patchNotesEffectiveVersion();
       var versions = Object.keys(PATCH_NOTES).filter(function (v) {
-        return !versionNewer(v, GAME_VERSION);
+        return !versionNewer(v, effective);
       }).sort(function (a, b) { return versionNewer(a, b) ? 1 : -1; });
       if (!seen) {
         var hasSave = !!(saveIndex.auto || saveIndex.slots.length ||
           saveStorageGet(SAVE_AUTO_KEY) || saveSlotKeys().length);
         if (!hasSave) { patchNotesMarkSeen(); return; }
-        /* atualizou de versão anterior a este sistema: só a atual */
-        if (PATCH_NOTES[GAME_VERSION]) patchNotesPending = [GAME_VERSION];
+        /* atualizou de versão anterior a este sistema: a base
+           atual e os patches dela, pra lista ficar completa */
+        patchNotesPending = versions.filter(function (v) {
+          return v === GAME_VERSION ||
+            v.indexOf(GAME_VERSION + ".") === 0;
+        });
+        if (!patchNotesPending.length && PATCH_NOTES[effective]) {
+          patchNotesPending = [effective];
+        }
         return;
       }
-      if (!versionNewer(GAME_VERSION, seen)) return;
+      if (!versionNewer(effective, seen)) return;
       patchNotesPending = versions.filter(function (v) {
         return versionNewer(v, seen);
       });
@@ -16091,7 +16155,8 @@
     }
     function patchNotesText(version) {
       var notes = PATCH_NOTES[version];
-      var lines = ["Chegou a " + version + " do Mister Brasil!", "", "Novidades:"];
+      var lines = ["Chegou a " + (notes.label || version) +
+        " do Mister Brasil!", "", "Novidades:"];
       notes.novidades.forEach(function (item) { lines.push("• " + item); });
       if (notes.fotoUnicaCompleta && notes.fotoUnicaCompleta.length) {
         lines.push("", "Elenco completo em foto única:");
@@ -16109,7 +16174,9 @@
       if (!Array.isArray(S.inbox)) S.inbox = [];
       patchNotesPending.forEach(function (version) {
         S.inbox.unshift({
-          title: "Novidades da " + version + " — Mister Brasil",
+          title: "Novidades da " +
+            ((PATCH_NOTES[version] || {}).label || version) +
+            " — Mister Brasil",
           text: patchNotesText(version),
           from: "Equipe Mister Brasil",
           patchVersion: version,
@@ -37560,7 +37627,7 @@
         '<div class="credits-box">' + mbLockup("", { tag: true, light: true }) +
          '<p class="credits-by">Criado por<b>Everton Alves</b></p>' +
         '<p class="credits-music">' + icon("music") + 'Trilhas: <b>\u201cOne Team, One Dream\u201d</b> e <b>\u201cRun It Up\u201d</b></p>' +
-        '<p class="credits-version">Mister Brasil · ' + GAME_VERSION + "</p>" +
+        '<p class="credits-version">Mister Brasil · ' + introVersionLabel() + "</p>" +
         '<div class="credits-actions">' +
         '<button class="btn" data-replay-intro>' + icon("play") + "Rever a abertura</button>" +
         '<button class="btn ghost" data-check-update>' + icon("download") + "Verificar atualização</button>" +
