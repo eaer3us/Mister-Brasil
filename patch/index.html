@@ -349,12 +349,27 @@
   }
 
   if (alreadyPatched) {
-    /* já estamos rodando o patch: confirma boot e segue o jogo */
+    /* já estamos rodando o patch: só confirma boot quando a
+       abertura/login ou o jogo renderizar de verdade — marcar
+       ok no DOMContentLoaded deixou o patch 14 quebrado
+       (tela preta listrada) passar como bom e nunca descartar.
+       Sem render em ~8s, não marca: a próxima abertura
+       descarta o patch e volta pra base. A checagem de patch
+       novo roda de qualquer jeito, então um corretivo baixa
+       mesmo com a tela travada. */
+    var bootTries = 0;
+    (function waitRender() {
+      var app = document.getElementById("app");
+      if (document.querySelector(".intro-login, .intro") ||
+          (app && app.children.length)) {
+        markBootOk();
+      } else if (++bootTries <= 16) {
+        setTimeout(waitRender, 500);
+      }
+    })();
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", function () {
-        setTimeout(markBootOk, 400); startCheckWhenLogin();
-      });
-    } else { setTimeout(markBootOk, 400); startCheckWhenLogin(); }
+      document.addEventListener("DOMContentLoaded", startCheckWhenLogin);
+    } else startCheckWhenLogin();
     return;
   }
 
@@ -16100,6 +16115,13 @@
         label: "v1.32 \u00b7 patch 16",
         novidades: [
           "Corre\u00e7\u00e3o urgente da abertura: uma v\u00edrgula faltando na lista de fotos da S\u00e9rie B derrubava o jogo na tela preta listrada. Corrigida, com trava pra entrada malformada nunca mais travar a abertura."
+        ],
+        fotoUnicaCompleta: []
+      },
+      "v1.32.17": {
+        label: "v1.32 \u00b7 patch 17",
+        novidades: [
+          "Trava de seguran\u00e7a da abertura refor\u00e7ada: patch s\u00f3 \u00e9 dado como bom quando a tela de in\u00edcio renderiza de verdade. Se um patch futuro travar a abertura, o jogo descarta ele sozinho na pr\u00f3xima vez e volta pra vers\u00e3o anterior, sem tela preta."
         ],
         fotoUnicaCompleta: []
       }
