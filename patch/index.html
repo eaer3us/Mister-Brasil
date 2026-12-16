@@ -15091,9 +15091,20 @@
       var src = introSrc(path);
       return src.replace(/^data:application\/octet-stream/i, "data:video/mp4");
     }
-    var INTRO_WATCHDOG_MS = 2500; /* sem tocar de verdade até aqui: login */
+    var INTRO_WATCHDOG_MS = 4000; /* sem tocar de verdade até aqui: login (véu cobre a espera) */
     var INTRO_HARD_MS = 10400;    /* fecha o vídeo de qualquer jeito */
     var introState = null;
+    /* versão exibida na abertura: base + patch aplicado, lido
+       direto do estado do loader (o markBootOk dele roda antes
+       deste elemento existir no DOM) */
+    function introVersionLabel() {
+      try {
+        var st = window.MBPatch && window.MBPatch.state && window.MBPatch.state();
+        if (st && st.appliedVersion)
+          return GAME_VERSION + " · " + (st.label || ("patch " + st.appliedVersion));
+      } catch (e) {}
+      return GAME_VERSION;
+    }
     /* tela de início (login): estádio desfocado no grafite, a
        logo oficial exata no centro, o convite pulsando e o
        crédito discreto embaixo */
@@ -15104,7 +15115,7 @@
         '<div class="intro-login-main">' + mbLogo("intro-login-logo") +
         '<p class="intro-tap">Toque na tela para iniciar</p></div>' +
         '<p class="intro-login-credit">Criado por ' + INTRO_CREATOR + "</p>" +
-        '<div class="intro-version" aria-hidden="true">' + GAME_VERSION + "</div>" +
+        '<div class="intro-version" aria-hidden="true">' + introVersionLabel() + "</div>" +
         "</div>";
     }
     /* toque/voltar/tecla na abertura: no vídeo, pula pra tela
@@ -15141,7 +15152,7 @@
           ? '<button type="button" class="intro-sound" aria-label="Ligar o som da abertura">' +
             icon("volumeX") + "</button>"
           : "") +
-        '<div class="intro-version" aria-hidden="true">' + GAME_VERSION + "</div>" +
+        '<div class="intro-version" aria-hidden="true">' + introVersionLabel() + "</div>" +
         '<div class="intro-progress" aria-hidden="true"><i></i></div>' +
         '<button type="button" class="intro-skip" aria-label="Pular para a tela de início">' +
           "Pular" + icon("chev2") + "</button>";
@@ -15196,7 +15207,9 @@
             bar.style.width = Math.max(0, Math.min(100,
               video.currentTime / dur * 100)) + "%";
         });
+        var hasPlayed = false;
         video.addEventListener("playing", function () {
+          hasPlayed = true;
           video.classList.add("playing"); paintSoundBtn();
           /* só agora o véu sai: vídeo tocando de verdade,
              fade suave sem piscar o play nativo */
@@ -15207,33 +15220,51 @@
           }
         });
         video.addEventListener("ended", showLogin);
-        video.addEventListener("error", showLogin);
+        var errorRetried = false;
+        video.addEventListener("error", function () {
+          /* um erro passageiro de carga não mata a abertura:
+             recarrega e tenta tocar mais uma vez */
+          if (!errorRetried && !hasPlayed && st.phase === "video") {
+            errorRetried = true;
+            try { video.load(); } catch (e) {}
+            later(400, tryPlay);
+          } else showLogin();
+        });
         /* travou de verdade (tempo parado): tela de início.
            O respiro evita punir um stalled passageiro do
            carregamento enquanto o vídeo já está andando. */
         var stallCheck = function () {
-          if (st.phase !== "video") return;
+          /* waiting/stalled ANTES do primeiro frame é o
+             carregamento normal do WebView — não é travamento.
+             Só vigia depois que o vídeo já tocou de verdade
+             (era isso que cortava pra tela de login em ~1s). */
+          if (st.phase !== "video" || !hasPlayed) return;
           var t0 = video.currentTime;
-          later(700, function () {
+          later(1500, function () {
             if (st.phase === "video" && video.currentTime - t0 < 0.05)
               showLogin();
           });
         };
         video.addEventListener("stalled", stallCheck);
         video.addEventListener("waiting", stallCheck);
+        var playRetries = 0;
         var tryPlay = function () {
+          if (st.phase !== "video" || hasPlayed) return;
+          video.muted = true; /* autoplay sempre mudo */
           var p;
-          try { p = video.play(); } catch (e) { showLogin(); return; }
+          try { p = video.play(); } catch (e) { p = null; }
           if (p && p.catch) p.catch(function () {
-            if (st.phase !== "video") return;
-            if (!video.muted) {
-              /* autoplay com som recusado: entra mudo, som no botão */
-              video.muted = true;
-              paintSoundBtn();
-              var p2;
-              try { p2 = video.play(); } catch (e) { showLogin(); return; }
-              if (p2 && p2.catch) p2.catch(showLogin);
-            } else showLogin();
+            /* recusa passageira não mata a abertura: tenta de
+               novo quando houver dado (canplay) ou em 700ms;
+               o watchdog é a rede de segurança final */
+            if (st.phase !== "video" || hasPlayed || playRetries >= 3) return;
+            playRetries++;
+            var onCan = function () {
+              video.removeEventListener("canplay", onCan);
+              tryPlay();
+            };
+            video.addEventListener("canplay", onCan);
+            later(700, tryPlay);
           });
         };
         paintSoundBtn();
