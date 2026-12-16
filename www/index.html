@@ -1,6 +1,364 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
+<script>
+/* ============================================================
+   MISTER BRASIL — PATCH DE ATUALIZAÇÃO DENTRO DO JOGO (estilo UFL)
+
+   Como funciona:
+   - Este loader é injetado pelo build-www.py como PRIMEIRO script
+     do www/index.html do APK (não entra no Space).
+   - Na abertura, se existe patch guardado no aparelho (IndexedDB),
+     ele é aplicado por cima do jogo base. Se a abertura anterior
+     com esse patch não confirmou "boot ok", o patch é descartado
+     e o jogo base abre normal (fallback — nunca tela preta).
+   - Na tela de login, consulta o manifesto oficial no GitHub
+     (eaer3us/Mister-Brasil, patch/manifest.json). Se há patch mais
+     novo compatível com a versão base instalada, baixa só os
+     arquivos alterados com barra de progresso, confere o SHA-256
+     de cada um, guarda no aparelho e aplica (recarrega na tela de
+     login; se o jogador já entrou, aplica na próxima abertura).
+   - Offline, erro ou timeout: silêncio total, jogo abre normal.
+     A verificação nunca trava a abertura (timeout duro em tudo).
+   - Mudança nativa (ícone, permissão, plugin) continua sendo APK:
+     o manifesto declara a versão base mínima/máxima e patch
+     incompatível é ignorado (o aviso de APK novo cuida do resto).
+
+   Publicar um patch: ver patch/README.md (scripts/make-patch.py).
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var BASE_VERSION = "v1.32"; /* build-www.py substitui */
+  var MANIFEST_URL =
+    "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/manifest.json";
+  var ALLOWED_PREFIX =
+    "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/";
+  var STATE_KEY = "mb-patch-state-v1";
+  var BOOT_FLAG = "mb-patch-booted"; /* sessionStorage: evita loop */
+  var CHECK_TIMEOUT_MS = 5000;
+  var BOOT_DECISION_MS = 900; /* nunca segurar a abertura além disso */
+
+  /* ---------- estado (localStorage, pequeno) ---------- */
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STATE_KEY) || "{}") || {};
+    } catch (e) { return {}; }
+  }
+  function saveState(st) {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  /* ---------- IndexedDB: arquivos do patch ---------- */
+  function idb() {
+    return new Promise(function (resolve, reject) {
+      var req = indexedDB.open("mb-patch", 1);
+      req.onupgradeneeded = function () {
+        req.result.createObjectStore("files");
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+    });
+  }
+  function idbGet(key) {
+    return idb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var r = db.transaction("files").objectStore("files").get(key);
+        r.onsuccess = function () { resolve(r.result || null); };
+        r.onerror = function () { reject(r.error); };
+      });
+    });
+  }
+  function idbPut(key, val) {
+    return idb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").put(val, key);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { reject(tx.error); };
+      });
+    });
+  }
+  function idbClear() {
+    return idb().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").clear();
+        tx.oncomplete = resolve; tx.onerror = resolve;
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- utilidades ---------- */
+  function versionParts(v) {
+    var m = String(v == null ? "" : v).trim().match(/^v?(\d+(?:\.\d+)*)/i);
+    return m ? m[1].split(".").map(function (n) { return parseInt(n, 10); }) : null;
+  }
+  function versionCmp(a, b) {
+    var x = versionParts(a), y = versionParts(b);
+    if (!x || !y) return 0;
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0) ? 1 : -1;
+    }
+    return 0;
+  }
+  function sha256Hex(buf) {
+    return crypto.subtle.digest("SHA-256", buf).then(function (h) {
+      return Array.from(new Uint8Array(h)).map(function (b) {
+        return b.toString(16).padStart(2, "0");
+      }).join("");
+    });
+  }
+  function fetchTimeout(url, ms) {
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    return fetch(url, ctrl ? { signal: ctrl.signal, cache: "no-store" }
+                           : { cache: "no-store" })
+      .then(function (r) { if (timer) clearTimeout(timer); return r; },
+            function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  /* manifesto válido e compatível com esta base? */
+  function manifestOk(m, state) {
+    if (!m || typeof m.patchVersion !== "number" || !Array.isArray(m.files)) return false;
+    if (m.patchVersion <= (state.appliedVersion || 0)) return false;
+    if (m.patchVersion === state.badVersion) return false;
+    if (m.minBaseVersion && versionCmp(BASE_VERSION, m.minBaseVersion) < 0) return false;
+    if (m.maxBaseVersion && versionCmp(BASE_VERSION, m.maxBaseVersion) > 0) return false;
+    return m.files.length > 0 && m.files.every(function (f) {
+      return f && typeof f.path === "string" && typeof f.sha256 === "string" &&
+        typeof f.url === "string" && f.url.indexOf(ALLOWED_PREFIX) === 0 &&
+        /^(index\.html|assets\/pack-\d+\.js)$/.test(f.path);
+    });
+  }
+
+  /* ---------- UI discreta na tela de login ---------- */
+  var ui = null;
+  function showUi(text, pct) {
+    try {
+      if (!ui) {
+        ui = document.createElement("div");
+        ui.setAttribute("style",
+          "position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));" +
+          "transform:translateX(-50%);z-index:99999;width:min(82vw,340px);" +
+          "background:rgba(16,20,18,.92);border:1px solid rgba(255,255,255,.14);" +
+          "border-radius:14px;padding:12px 14px;color:#e8f0ea;" +
+          "font:600 13px/1.35 system-ui,sans-serif;text-align:center;" +
+          "box-shadow:0 10px 30px rgba(0,0,0,.45)");
+        ui.innerHTML =
+          '<div class="mb-patch-text"></div>' +
+          '<div style="height:6px;border-radius:99px;background:rgba(255,255,255,.14);' +
+          'margin-top:9px;overflow:hidden"><i style="display:block;height:100%;width:0%;' +
+          'border-radius:99px;background:#2fbf71;transition:width .25s"></i></div>';
+        document.body.appendChild(ui);
+      }
+      ui.querySelector(".mb-patch-text").textContent = text;
+      ui.querySelector("i").style.width = Math.max(0, Math.min(100, pct || 0)) + "%";
+      ui.style.display = "block";
+    } catch (e) {}
+  }
+  function hideUi(delay) {
+    setTimeout(function () { if (ui) ui.style.display = "none"; }, delay || 0);
+  }
+  function enteredGame() {
+    var intro = document.querySelector(".intro");
+    return !intro || intro.hidden || intro.classList.contains("leaving");
+  }
+
+  /* ---------- baixar + verificar + guardar ---------- */
+  function downloadFile(file, onProgress) {
+    return fetchTimeout(file.url, 120000).then(function (res) {
+      if (!res.ok) throw new Error("http " + res.status);
+      if (!res.body || !res.body.getReader) {
+        return res.arrayBuffer().then(function (buf) {
+          onProgress(buf.byteLength); return buf;
+        });
+      }
+      var reader = res.body.getReader(), chunks = [], got = 0;
+      function step() {
+        return reader.read().then(function (r) {
+          if (r.done) {
+            var buf = new Uint8Array(got), off = 0;
+            chunks.forEach(function (c) { buf.set(c, off); off += c.length; });
+            return buf.buffer;
+          }
+          chunks.push(r.value); got += r.value.length; onProgress(got);
+          return step();
+        });
+      }
+      return step();
+    }).then(function (buf) {
+      return sha256Hex(buf).then(function (hash) {
+        if (hash !== file.sha256.toLowerCase()) throw new Error("hash");
+        return new TextDecoder("utf-8").decode(buf);
+      });
+    });
+  }
+
+  var checking = false;
+  function checkForPatch(manual) {
+    if (checking) return Promise.resolve(false);
+    checking = true;
+    var state = loadState();
+    return fetchTimeout(MANIFEST_URL + "?t=" + Date.now(), CHECK_TIMEOUT_MS)
+      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (m) {
+        if (!manifestOk(m, state)) {
+          if (manual) { showUi("Você já está na versão mais recente.", 100); hideUi(2200); }
+          return false;
+        }
+        var total = m.files.reduce(function (s, f) { return s + (f.size || 0); }, 0) || 1;
+        var doneBytes = 0, texts = {};
+        showUi("Baixando atualização…", 0);
+        return m.files.reduce(function (chain, file) {
+          return chain.then(function () {
+            var base = doneBytes;
+            return downloadFile(file, function (got) {
+              showUi("Baixando atualização… " +
+                Math.round(((base + got) / total) * 100) + "%",
+                ((base + got) / total) * 100);
+            }).then(function (text) {
+              texts[file.path] = text;
+              doneBytes += file.size || text.length;
+            });
+          });
+        }, Promise.resolve()).then(function () {
+          /* só grava depois de TODOS os arquivos íntegros */
+          return idbClear().then(function () {
+            return Promise.all(Object.keys(texts).map(function (p) {
+              return idbPut(p, texts[p]);
+            }));
+          });
+        }).then(function () {
+          state = loadState();
+          state.appliedVersion = m.patchVersion;
+          state.label = m.label || ("patch " + m.patchVersion);
+          state.pendingVersion = 0; state.okVersion = 0;
+          saveState(state);
+          if (enteredGame()) {
+            showUi("Atualização baixada — aplica na próxima abertura.", 100);
+            hideUi(3200);
+          } else {
+            showUi("Atualização pronta — aplicando…", 100);
+            setTimeout(function () { location.reload(); }, 700);
+          }
+          return true;
+        });
+      })
+      .catch(function () {
+        /* offline/erro/hash: silêncio, jogo normal, tenta de novo depois */
+        if (manual) { showUi("Não deu pra verificar agora. Tente de novo com internet.", 0); hideUi(2600); }
+        else hideUi(0);
+        return false;
+      })
+      .then(function (r) { checking = false; return r; });
+  }
+
+  /* ---------- aplicar patch guardado na abertura ---------- */
+  function applyStoredPatch() {
+    var state = loadState();
+    if (!state.appliedVersion) return Promise.resolve(false);
+    if (state.pendingVersion === state.appliedVersion &&
+        state.okVersion !== state.appliedVersion) {
+      /* abertura anterior com esse patch não confirmou: descarta */
+      state.badVersion = state.appliedVersion;
+      state.appliedVersion = 0; state.pendingVersion = 0;
+      saveState(state);
+      return idbClear().then(function () { return false; });
+    }
+    return idbGet("index.html").then(function (html) {
+      if (!html || html.indexOf("Mister Brasil") < 0) return false;
+      /* packs alterados entram inline no lugar das tags locais */
+      var packPaths = [];
+      html.replace(/assets\/(pack-\d+\.js)/g, function (all, name) {
+        if (packPaths.indexOf(name) < 0) packPaths.push(name);
+        return all;
+      });
+      return Promise.all(packPaths.map(function (name) {
+        return idbGet("assets/" + name).then(function (text) {
+          if (text) {
+            html = html.replace(
+              new RegExp('<script src="assets/' + name.replace(".", "\\.") + '"><\\/script>'),
+              "<script>" + text.replace(/<\/script>/g, "<\\/script>") + "<\/script>");
+          }
+        });
+      })).then(function () {
+        state.pendingVersion = state.appliedVersion;
+        saveState(state);
+        try { sessionStorage.setItem(BOOT_FLAG, String(state.appliedVersion)); } catch (e) {}
+        document.open();
+        document.write(html);
+        document.close();
+        return true;
+      });
+    }).catch(function () { return false; });
+  }
+
+  function markBootOk() {
+    var state = loadState();
+    if (state.appliedVersion && state.okVersion !== state.appliedVersion) {
+      state.okVersion = state.appliedVersion;
+      saveState(state);
+    }
+    /* versão visível discreta na tela de login */
+    try {
+      var el = document.querySelector(".intro-version");
+      if (el && state.appliedVersion) {
+        el.textContent = BASE_VERSION + " · " + (state.label || ("patch " + state.appliedVersion));
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- boot ---------- */
+  var alreadyPatched = false;
+  try { alreadyPatched = !!sessionStorage.getItem(BOOT_FLAG); } catch (e) {}
+
+  window.MBPatch = {
+    baseVersion: BASE_VERSION,
+    check: function () { return checkForPatch(true); },
+    state: loadState,
+    /* só pra teste simulado */
+    _internals: { manifestOk: manifestOk, versionCmp: versionCmp,
+                  sha256Hex: sha256Hex, applyStoredPatch: applyStoredPatch }
+  };
+
+  function startCheckWhenLogin() {
+    var tries = 0;
+    (function wait() {
+      if (document.querySelector(".intro-login") || enteredGame() || ++tries > 40) {
+        checkForPatch(false);
+      } else setTimeout(wait, 500);
+    })();
+  }
+
+  if (alreadyPatched) {
+    /* já estamos rodando o patch: confirma boot e segue o jogo */
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(markBootOk, 400); startCheckWhenLogin();
+      });
+    } else { setTimeout(markBootOk, 400); startCheckWhenLogin(); }
+    return;
+  }
+
+  /* segura a pintura por no máximo BOOT_DECISION_MS enquanto decide
+     se aplica o patch — timeout duro revela o jogo base */
+  var hideStyle = document.createElement("style");
+  hideStyle.textContent = "html{visibility:hidden!important}";
+  (document.head || document.documentElement).appendChild(hideStyle);
+  var revealed = false;
+  function reveal() {
+    if (revealed) return; revealed = true;
+    hideStyle.remove();
+    startCheckWhenLogin();
+  }
+  setTimeout(reveal, BOOT_DECISION_MS);
+  applyStoredPatch().then(function (applied) {
+    if (!applied) reveal();
+    /* se aplicou, o document.write substituiu a página inteira */
+  }, reveal);
+})();
+
+</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -2715,69 +3073,43 @@
       }
 
       /* ================================================================
-         ABERTURA EM VÍDEO + LOGO OFICIAL
-         Primeira vez (sem nenhum save): o vídeo de abertura
-         original inteiro — o Mister de terno e gravata de
-         costas, a câmera gira ao redor dele, ele cruza os
-         braços e o logo MB surge no meio, com o crédito do
-         criador no trecho final. Com save: só o trecho final
-         do logo, curto.
-         Pulável com um toque em qualquer lugar ou no botão Pular.
-         O logo oficial (o mesmo do vídeo) assina também a
-         escolha de clube, os créditos e o carregamento.
+         ABERTURA NOVA (v1.31): vídeo único de apresentação +
+         tela de início tipo login.
+         O vídeo (Mister em verde e amarelo, com som de torcida,
+         sem logo) roda inteiro; ao terminar — ou num toque, ou
+         se ele não ligar — corta pra tela escura e cai na tela
+         de início: estádio desfocado no fundo grafite, a logo
+         oficial exata no centro e "Toque na tela para iniciar"
+         pulsando de leve. Toque na tela de início entra no jogo.
+         Com save ou sem save, o caminho é o mesmo.
          ================================================================ */
       body.intro-lock { overflow: hidden; }
       .intro {
         position: fixed; inset: 0; z-index: 200; overflow: hidden;
         width: 100%; height: 100vh; height: 100dvh;
-        background: #0a0d10; color: #fff; cursor: pointer;
+        background:
+          radial-gradient(90% 60% at 50% 38%, #16211b 0%, #0a0d10 62%),
+          #0a0d10;
+        color: #fff; cursor: pointer;
         opacity: 1; transition: opacity .55s ease;
         -webkit-tap-highlight-color: transparent;
       }
       .intro[hidden] { display: none; }
       .intro.leaving { opacity: 0; pointer-events: none; }
-      /* vídeo de abertura (vertical): no celular cobre a tela; em
-         janela larga entra inteiro no centro, com o poster desfocado
-         atrás preenchendo as laterais — sem cortar rosto nem logo */
-      .intro-video-bg {
-        position: absolute; inset: -4%; width: 108%; height: 108%;
-        object-fit: cover; display: block;
-        filter: blur(26px) brightness(.5) saturate(1.05);
-      }
+      .intro:focus { outline: none; }
+      /* vídeo de apresentação (vertical 720×1280): no celular
+         cobre a tela; em janela larga entra inteiro no centro
+         sobre o fundo grafite — sem cortar o Mister */
       .intro-video {
         position: absolute; inset: 0; width: 100%; height: 100%;
         object-fit: contain; display: block; background: transparent;
       }
-      .intro-video, .intro-video-bg { transition: opacity .3s ease; }
-      /* filme e trecho do logo são arquivos separados, cada um com
-         o poster do seu próprio primeiro frame: a abertura toca
-         do zero, sem seek e sem frame errado piscando */
       @media (max-aspect-ratio: 3/4) {
         .intro-video { object-fit: cover; }
-        .intro-video-bg { display: none; }
       }
-      /* crédito do criador sobre o trecho final do vídeo */
-      .intro-credit-overlay {
-        position: absolute; z-index: 6; left: 0; right: 0; text-align: center;
-        bottom: calc(64px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        opacity: 0; transform: translateY(12px); pointer-events: none;
-        transition: opacity .7s ease, transform .7s ease;
-        text-shadow: 0 2px 14px rgba(0, 0, 0, .85);
-      }
-      .intro-credit-overlay.show { opacity: 1; transform: none; }
-      .intro-credit-overlay small {
-        display: block; color: rgba(255, 255, 255, .78); font-weight: 700;
-        letter-spacing: .38em; text-transform: uppercase; font-size: .68rem;
-        text-indent: .38em;
-      }
-      .intro-credit-overlay b {
-        display: block; margin-top: 3px; color: #fff;
-        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
-        font-size: clamp(1.25rem, 4.6vw, 1.7rem); letter-spacing: .04em;
-        text-transform: uppercase;
-      }
-      /* botão de som da abertura (autoplay entra mudo; o som só
-         liga com toque, respeitando a configuração do jogo) */
+      /* botão de som da abertura: o vídeo tenta entrar com a
+         torcida; se o navegador recusar, entra mudo e o som
+         liga aqui, com toque */
       .intro-sound {
         position: absolute; z-index: 8;
         left: calc(clamp(14px, 4vw, 30px) + env(safe-area-inset-left, 0px));
@@ -2792,196 +3124,15 @@
         background: rgba(255, 217, 77, .92); color: #241a00; border-color: var(--gold-bright);
       }
       .intro-sound .ic { width: 20px; height: 20px; }
-      /* logo oficial (imagem do vídeo, fundo transparente) */
+      /* logo oficial (arquivo exato, fundo transparente) */
       .mb-official { display: block; height: auto;
         filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .5)); }
       .mb-sr-name {
         position: absolute; width: 1px; height: 1px; overflow: hidden;
         clip: rect(0 0 0 0); white-space: nowrap;
       }
-      .intro-scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
-      .intro.play .intro-scene {
-        animation: intro-scene var(--dur, 2.4s) ease both;
-        animation-delay: var(--d, 0s);
-      }
-      .intro.play .intro-scene.last { animation-name: intro-scene-last; }
-      @keyframes intro-scene {
-        0% { opacity: 0; visibility: visible; }
-        11% { opacity: 1; }
-        85% { opacity: 1; }
-        100% { opacity: 0; visibility: hidden; }
-      }
-      @keyframes intro-scene-last {
-        0% { opacity: 0; visibility: visible; }
-        10% { opacity: 1; }
-        100% { opacity: 1; visibility: visible; }
-      }
-      .intro-bg {
-        position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: center; display: block;
-      }
-      .intro.play .intro-bg {
-        animation: intro-ken var(--dur, 2.4s) ease-out both;
-        animation-delay: var(--d, 0s);
-      }
-      @keyframes intro-ken {
-        from { transform: scale(1.15) translateY(1.6%); }
-        to { transform: scale(1.03) translateY(0); }
-      }
-      .intro-bg.dim { filter: brightness(.52) saturate(.92); }
-      .intro-shade {
-        position: absolute; inset: 0; pointer-events: none;
-        background:
-          radial-gradient(120% 90% at 50% 42%, transparent 44%, rgba(5, 8, 10, .60) 100%),
-          linear-gradient(180deg, rgba(8, 11, 14, .42), transparent 28%, transparent 48%, rgba(8, 11, 14, .88));
-      }
-      /* legenda de transmissão (lower-third) de cada cena */
-      .intro-cap {
-        position: absolute; z-index: 4; left: clamp(18px, 6vw, 72px);
-        bottom: calc(clamp(34px, 7vh, 64px) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        max-width: min(640px, calc(100vw - 130px));
-      }
-      .intro.play .intro-cap {
-        animation: intro-cap .85s cubic-bezier(.2, .8, .25, 1) both;
-        animation-delay: calc(var(--d, 0s) + .4s);
-      }
-      @keyframes intro-cap {
-        from { opacity: 0; transform: translateY(28px); }
-        to { opacity: 1; transform: none; }
-      }
-      .intro-kicker {
-        display: flex; align-items: center; gap: 10px;
-        color: var(--gold-bright); font-weight: 800; font-size: .78rem;
-        letter-spacing: .34em; text-transform: uppercase;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
-      }
-      .intro-kicker::before {
-        content: ""; width: 34px; height: 3px; border-radius: 99px;
-        background: linear-gradient(90deg, var(--pitch-bright), var(--gold-bright));
-      }
-      .intro-cap h2 {
-        font-family: "Saira Condensed", "Barlow Condensed", sans-serif;
-        font-style: italic; font-weight: 800; text-transform: uppercase;
-        font-size: clamp(2.1rem, 7.5vw, 4.4rem); line-height: .98;
-        margin-top: 8px; text-shadow: 0 4px 22px rgba(0, 0, 0, .65);
-      }
-      .intro-cap p {
-        margin: 10px 0 0; color: rgba(255, 255, 255, .92);
-        font-size: clamp(.98rem, 2.6vw, 1.15rem); font-weight: 600;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, .75); max-width: 34em;
-      }
-      /* cena dos escudos */
-      .intro-crests {
-        position: absolute; inset: 0; z-index: 3;
-        display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
-        gap: clamp(10px, 2.6vw, 22px); padding: 8vh 6vw 30vh;
-      }
-      .intro-crest { opacity: 0; line-height: 0; }
-      .intro-crest .crest {
-        width: clamp(46px, 10vw, 74px); height: auto;
-        filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .55));
-      }
-      .intro.play .intro-crest {
-        animation: intro-pop .55s cubic-bezier(.2, 1.4, .35, 1) both;
-        animation-delay: calc(var(--d, 0s) + .3s + var(--i, 0) * 55ms);
-      }
-      /* cena das taças */
-      .intro-trophies {
-        position: absolute; inset: 0; z-index: 3;
-        display: flex; flex-wrap: wrap; align-content: center; align-items: flex-end;
-        justify-content: center; gap: clamp(12px, 3.4vw, 34px);
-        padding: 8vh 5vw 30vh;
-      }
-      .intro-trophy { opacity: 0; margin: 0; text-align: center; }
-      .intro-trophy .trophy-art {
-        width: clamp(58px, 13vw, 104px); margin: 0 auto;
-        filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .6)) drop-shadow(0 0 22px rgba(255, 217, 77, .28));
-      }
-      .intro-trophy.big .trophy-art { width: clamp(72px, 16vw, 128px); }
-      .intro-trophy figcaption {
-        margin-top: 8px; font-family: "Barlow Condensed", sans-serif;
-        font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
-        font-size: clamp(.72rem, 2.4vw, .95rem); color: rgba(255, 255, 255, .92);
-        text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
-      }
-      .intro.play .intro-trophy {
-        animation: intro-pop .6s cubic-bezier(.2, 1.4, .35, 1) both;
-        animation-delay: calc(var(--d, 0s) + .3s + var(--i, 0) * 130ms);
-      }
-      @keyframes intro-pop {
-        from { opacity: 0; transform: translateY(26px) scale(.72); }
-        to { opacity: 1; transform: none; }
-      }
-      /* cena final: logo animada + créditos */
-      .intro-logo-scene { background: #0a0d10; }
-      .intro-logo-bg {
-        position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: center; display: block;
-        filter: brightness(.58) saturate(.95);
-      }
-      .intro.play .intro-logo-bg {
-        animation: intro-ken var(--dur, 3.4s) ease-out both;
-        animation-delay: var(--d, 0s);
-      }
-      .intro-glow {
-        position: absolute; inset: 0; pointer-events: none;
-        background:
-          radial-gradient(58% 42% at 50% 44%, rgba(255, 217, 77, .20), transparent 70%),
-          radial-gradient(80% 55% at 50% 108%, rgba(31, 157, 92, .30), transparent 70%),
-          radial-gradient(120% 90% at 50% 42%, transparent 42%, rgba(5, 8, 10, .72) 100%);
-      }
-      .intro-beams i {
-        position: absolute; top: -12%; width: 36vw; height: 125%;
-        pointer-events: none; opacity: .55;
-        background: linear-gradient(180deg, rgba(255, 233, 168, .30), rgba(255, 233, 168, 0) 72%);
-        clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-        transform-origin: 50% 0;
-      }
-      .intro-beams i:first-child { left: -4vw; }
-      .intro-beams i:last-child { right: -4vw; }
-      .intro.play .intro-beams i:first-child { animation: intro-beam-l 3.6s ease-in-out infinite alternate; }
-      .intro.play .intro-beams i:last-child { animation: intro-beam-r 3.6s ease-in-out infinite alternate; }
-      @keyframes intro-beam-l { from { transform: rotate(-7deg); } to { transform: rotate(5deg); } }
-      @keyframes intro-beam-r { from { transform: rotate(7deg); } to { transform: rotate(-5deg); } }
-      .intro-logo-wrap {
-        position: absolute; inset: 0; z-index: 4;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        text-align: center; padding: 6vh 18px calc(6vh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      }
-      .intro-rule {
-        width: min(420px, 72vw); height: 3px; border-radius: 99px; margin-top: 16px;
-        background: linear-gradient(90deg, transparent, var(--pitch-bright) 30%, var(--gold-bright) 70%, transparent);
-      }
-      .intro.play .intro-rule {
-        animation: intro-rule .9s cubic-bezier(.2, .8, .25, 1) both;
-        animation-delay: calc(var(--d, 0s) + 1.2s);
-      }
-      @keyframes intro-rule {
-        from { opacity: 0; transform: scaleX(0); }
-        to { opacity: 1; transform: scaleX(1); }
-      }
-      .intro-credit { margin-top: clamp(20px, 4.5vh, 36px); }
-      .intro-credit small {
-        display: block; color: rgba(255, 255, 255, .72); font-weight: 700;
-        letter-spacing: .38em; text-transform: uppercase; font-size: .72rem;
-        text-indent: .38em;
-      }
-      .intro-credit b {
-        display: block; margin-top: 5px;
-        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
-        font-size: clamp(1.45rem, 5.5vw, 2.1rem); letter-spacing: .04em;
-        text-transform: uppercase; color: #fff;
-        text-shadow: 0 3px 16px rgba(0, 0, 0, .7);
-      }
-      .intro.play .intro-credit {
-        animation: intro-fade-up .85s ease both;
-        animation-delay: calc(var(--d, 0s) + 1.8s);
-      }
-      @keyframes intro-fade-up {
-        from { opacity: 0; transform: translateY(16px); }
-        to { opacity: 1; transform: none; }
-      }
-      /* botão Pular + progresso do filme */
+      /* botão Pular (vai pra tela de início, não direto pro jogo)
+         + progresso do vídeo */
       .intro-skip {
         position: absolute; z-index: 8;
         right: clamp(14px, 4vw, 30px);
@@ -3003,6 +3154,10 @@
         bottom: 0;
         background: rgba(255, 255, 255, .14); pointer-events: none;
       }
+      .intro-progress i {
+        display: block; height: 100%; width: 0;
+        background: linear-gradient(90deg, var(--pitch-bright), var(--gold-bright));
+      }
       /* versão discreta no canto da abertura */
       .intro-version {
         position: absolute; z-index: 8; pointer-events: none;
@@ -3015,31 +3170,75 @@
         text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
         -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
       }
-      .intro-progress i {
-        display: block; height: 100%; width: 0;
-        background: linear-gradient(90deg, var(--pitch-bright), var(--gold-bright));
+      /* ---- tela de início (login): entra depois do corte pro
+         escuro, com um respiro de tela preta antes de acender ---- */
+      .intro-login {
+        position: absolute; inset: 0; overflow: hidden;
+        animation: intro-login-in .5s ease .14s both;
       }
-      .intro.play .intro-progress i {
-        animation: intro-progress var(--total, 3s) linear both;
+      @keyframes intro-login-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
-      @keyframes intro-progress { from { width: 0; } to { width: 100%; } }
-      @media (max-width: 560px) {
-        .intro-cap { max-width: calc(100vw - 36px); bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-        .intro-crests { padding-bottom: 34vh; }
-        .intro-trophies { padding-bottom: 34vh; }
+      .intro-login-bg {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 38%; display: block;
+        transform: scale(1.18);
+        filter: blur(20px) brightness(.42) saturate(.95);
       }
-      /* celular em pé: a imagem de fundo cobre a tela inteira no
-         formato da tela (cover, sem tarja nem quadro pequeno); o
-         ponto focal vai um pouco pra direita pra manter camisas
-         do vestiário e a academia do CT dentro do corte */
-      @media (max-aspect-ratio: 4/5) {
-        .intro-bg { object-position: 64% 50%; }
-        .intro-logo-bg { object-position: 50% 50%; }
+      .intro-login-shade {
+        position: absolute; inset: 0; pointer-events: none;
+        background:
+          radial-gradient(62% 44% at 50% 42%, rgba(255, 217, 77, .16), transparent 70%),
+          radial-gradient(85% 55% at 50% 110%, rgba(31, 157, 92, .32), transparent 70%),
+          radial-gradient(125% 95% at 50% 42%, transparent 40%, rgba(5, 8, 10, .78) 100%),
+          linear-gradient(180deg, rgba(8, 11, 14, .55), transparent 30%, transparent 55%, rgba(8, 11, 14, .9));
+      }
+      .intro-login-main {
+        position: absolute; inset: 0; z-index: 4;
+        display: flex; flex-direction: column; align-items: center;
+        justify-content: center; text-align: center;
+        padding: calc(6vh + var(--safe-top, 0px)) 18px
+          calc(12vh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .intro-login-logo {
+        width: min(78vw, 380px);
+        animation: intro-login-logo-in .9s cubic-bezier(.2, .9, .3, 1.1) .2s both;
+      }
+      @keyframes intro-login-logo-in {
+        0% { opacity: 0; transform: translateY(-22px) scale(.82);
+          filter: blur(6px) drop-shadow(0 14px 26px rgba(0, 0, 0, .5)); }
+        60% { opacity: 1; transform: translateY(0) scale(1.03);
+          filter: blur(0) drop-shadow(0 0 34px rgba(255, 217, 77, .45)); }
+        100% { opacity: 1; transform: none;
+          filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .5)); }
+      }
+      .intro-tap {
+        margin: clamp(34px, 7vh, 62px) 0 0;
+        color: #fff; font-weight: 700;
+        font-size: clamp(1.12rem, 5.2vw, 1.45rem); letter-spacing: .01em;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, .85);
+        animation: intro-tap-pulse 1.7s ease-in-out .9s infinite;
+      }
+      @keyframes intro-tap-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .45; }
+      }
+      .intro-login-credit {
+        position: absolute; z-index: 4; left: 0; right: 0; margin: 0;
+        bottom: calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        text-align: center; color: rgba(255, 255, 255, .78);
+        font-size: .92rem; font-weight: 500;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, .85);
+      }
+      /* celular deitado / janela baixa: a logo encolhe pra caber */
+      @media (max-height: 540px) {
+        .intro-login-logo { width: min(52vh, 240px); }
+        .intro-tap { margin-top: 18px; }
+        .intro-login-main { padding-bottom: calc(64px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       }
       @media (prefers-reduced-motion: reduce) {
         .intro, .intro * { animation: none !important; transition: none !important; }
-        .intro-scene { display: none; }
-        .intro-scene.last { display: block; opacity: 1; visibility: visible; }
         .intro-progress { display: none; }
       }
 
@@ -3164,46 +3363,15 @@
       .mb-tag::after { background: linear-gradient(90deg, currentColor, transparent); }
       /* tamanhos por contexto */
       .picker-hero .mb-official { width: clamp(205px, 44vw, 295px); }
-      .intro-logo-wrap .mb-official { width: clamp(225px, 56vw, 325px); }
       .credits-box .mb-official { width: 185px; margin: 0 auto; }
       .credits-box .mb-tag { color: var(--gold); font-size: .86rem; text-shadow: none; }
       .boot-splash .mb-official { width: 205px; margin: 0 auto; }
       .boot-splash .mb-tag { color: var(--gold); font-size: .88rem; text-shadow: none; }
-      /* entrada da logo na intro: o escudo pousa, o nome sobe */
-      .intro.play .intro-mb {
-        animation: intro-mb-in 1.1s cubic-bezier(.2, .9, .3, 1.12) both;
-        animation-delay: calc(var(--d, 0s) + .1s);
-      }
-      @keyframes intro-mb-in {
-        0% { opacity: 0; transform: translateY(-30px) scale(.76) rotate(-3deg);
-          filter: blur(6px) drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
-        58% { opacity: 1; transform: translateY(0) scale(1.045) rotate(0deg);
-          filter: blur(0) drop-shadow(0 0 34px rgba(255, 217, 77, .5)); }
-        100% { opacity: 1; transform: none;
-          filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
-      }
-      .intro.play .intro-mb-name {
-        animation: intro-mb-name-in 1s cubic-bezier(.2, .8, .25, 1) both;
-        animation-delay: calc(var(--d, 0s) + .62s);
-      }
-      @keyframes intro-mb-name-in {
-        from { opacity: 0; transform: translateY(20px) scale(1.05); filter: blur(5px) drop-shadow(0 4px 14px rgba(0, 0, 0, .5)); }
-        to { opacity: 1; transform: none; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .5)); }
-      }
-      .intro.play .intro-mb-tag {
-        animation: intro-fade-up .8s ease both;
-        animation-delay: calc(var(--d, 0s) + 1.38s);
-      }
       @media (max-width: 560px) {
         .mb-tag { font-size: .8rem; letter-spacing: .24em; gap: 10px; }
         .mb-tag span { margin-right: -.24em; }
         .mb-tag::before, .mb-tag::after { width: min(44px, 10vw); }
         .credits-box .mb-tag, .boot-splash .mb-tag { font-size: .76rem; }
-      }
-      /* celular deitado / janela baixa: a assinatura encolhe pra caber */
-      @media (max-height: 540px) {
-        .intro-logo-wrap .mb-official { width: 165px; }
-        .intro-credit { margin-top: 14px; }
       }
 
       /* ================================================================
@@ -3214,8 +3382,8 @@
          continua até o topo da tela; só o conteúdo desce pra baixo
          da barra. No celular há um respiro mínimo de reserva, pra
          aparelhos/WebViews que não reportam env(safe-area-inset-top).
-         A intro segue em tela cheia — logo, créditos, legendas e o
-         botão Pular é que respeitam a área segura.
+         A abertura segue em tela cheia — logo, crédito e o botão
+         Pular é que respeitam a área segura.
          ================================================================ */
       :root {
         --safe-top: max(env(safe-area-inset-top, 0px), var(--top-padding, 0px));
@@ -3224,16 +3392,11 @@
       .picker-hero { padding-top: calc(42px + var(--safe-top)); }
       .div-cards { top: var(--safe-top); }
       .sheet { max-height: min(88vh, calc(100dvh - var(--safe-top) - 24px)); }
-      .intro-logo-wrap { padding-top: calc(6vh + var(--safe-top)); }
-      .intro-crests, .intro-trophies { padding-top: calc(8vh + var(--safe-top)); }
-      .intro-cap { left: calc(clamp(18px, 6vw, 72px) + env(safe-area-inset-left, 0px)); }
       .intro-skip { right: calc(clamp(14px, 4vw, 30px) + env(safe-area-inset-right, 0px)); }
       @media (max-width: 560px) {
         .topbar { padding-top: calc(12px + max(var(--safe-top), 28px)); }
         .picker-hero { padding-top: calc(32px + max(var(--safe-top), 28px)); }
         .div-cards { top: calc(6px + max(var(--safe-top), 28px)); }
-        .intro-logo-wrap { padding-top: calc(6vh + max(var(--safe-top), 28px)); }
-        .intro-crests, .intro-trophies { padding-top: calc(8vh + max(var(--safe-top), 28px)); }
       }
     
       /* ================================================================
@@ -5497,7 +5660,6 @@
 <script src="assets/pack-69.js"></script>
 <script src="assets/pack-70.js"></script>
 <script src="assets/pack-71.js"></script>
-<script src="assets/pack-72.js"></script>
 
 <script>
 /* assets em pacotes de texto (qualidade total): troca assets/... pelo
@@ -10678,7 +10840,7 @@
       var layers = navLayers();
       if (!layers.length) return false;
       var top = layers[0];
-      if (top === "intro") { finishIntro(); }
+      if (top === "intro") { introAdvance(); }
       else if (top === "sheet") { closeSheet(); }
       else if (top === "notif") {
         ui.notifOpen = false;
@@ -14141,11 +14303,12 @@
         /* tutorial guiado: só o primeiro save (nenhum save no
            aparelho) nasce com os popups ligados */
         ensureTutorialState(hasSave);
-        /* abertura: sem nenhum save, o vídeo completo; com
-           save, só o trecho final do logo. O jogo carrega por
-           baixo da intro e já está pronto quando ela termina
-           ou é pulada. */
-        playIntro(hasSave ? "logo" : "film");
+        /* abertura nova: vídeo de apresentação inteiro e, no
+           fim dele (ou num toque), a tela de início com a logo
+           — toque nela entra no jogo. Com save ou sem save, o
+           caminho é o mesmo. O jogo carrega por baixo e já está
+           pronto quando o toque chega. */
+        playIntro();
         if (auto && !auto.broken && saveStorageGet(SAVE_AUTO_KEY)) {
           var app = document.getElementById("app");
           app.innerHTML = '<div class="boot-splash">' +
@@ -14170,27 +14333,31 @@
       });
     }
 
-    /* ============ ABERTURA EM VÍDEO + LOGO OFICIAL ============
-       Primeira vez (nenhum save no aparelho): o vídeo em desenho
-       aprovado inteiro — o Mister de terno e gravata de costas
-       contra os refletores, a câmera gira ao redor dele, ele
-       cruza os braços, a cena escurece e o logo oficial exato
-       surge centrado, com o crédito do criador sobre o trecho
-       final. Com save: só o trecho final do logo (a partir de
-       6,4s, ele de frente antes do logo surgir), curto. Um toque em qualquer
-       lugar (ou o botão Pular, ou Esc/Espaço/Enter, ou o
-       gesto de voltar) encerra na hora.
-       Autoplay entra mudo (regra do navegador); o som do vídeo
-       só liga com interação — rever pelas Configurações ou o
-       botão de som da abertura — e sempre respeitando a
-       configuração de som e o volume geral do jogo. Quem pede
-       menos movimento, ou se o vídeo falhar, vê a cena parada
-       com o logo oficial e o crédito. */
-    var INTRO_CREATOR = "Everton Alves de Araujo";
+    /* ============ ABERTURA NOVA: VÍDEO ÚNICO + TELA DE INÍCIO ============
+       Aprovada pelo Everton (v1.31, plano limpo): um arquivo de
+       vídeo só — o Mister em verde e amarelo, com som de
+       torcida e sem logo — roda inteiro como apresentação, com
+       ou sem carreira salva, sem trecho cortado e sem seek. Ao
+       terminar, corta pra tela escura e cai na tela de início
+       tipo login: fundo escuro de estádio desfocado, a logo
+       oficial exata no centro e "Toque na tela para iniciar"
+       pulsando de leve. Toque durante o vídeo pula direto pra
+       tela de início (não direto pro jogo); toque na tela de
+       início entra no jogo — e é esse toque que libera o áudio
+       do jogo (música dos menus) depois.
+       Watchdog anti-tela-preta (a v1.29 travou no aparelho):
+       se em 2,5s o vídeo não estiver tocando de verdade, ou
+       der erro, ou o play for recusado, ou travar, cai direto
+       na tela de início; um timer duro fecha o vídeo em ~10,4s
+       de qualquer jeito. A tela de início nunca trava: o toque
+       sempre entra. Som: tenta tocar com a torcida; se o
+       navegador/WebView recusar autoplay com som, toca mudo em
+       vez de travar (botão de som liga com toque). */
+    var INTRO_CREATOR = "Everton Alves";
     /* versão do jogo: atualizar SÓ aqui a cada subida em lote pro
        APK — aparece discreta na abertura e nos Créditos das
        Configurações */
-    var GAME_VERSION = "v1.30";
+    var GAME_VERSION = "v1.32";
     /* aviso de atualização: ao abrir, consulta a última release
        publicada no GitHub (assíncrono, sem travar a abertura nem
        a intro). Se for maior que a instalada, a tela inicial
@@ -14716,6 +14883,19 @@
           "Correção de emergência da abertura: a versão anterior podia travar numa tela preta ao abrir no aparelho, por causa da tentativa de ligar o filme da intro dentro do aplicativo. Revertido pro comportamento que abria normalmente — o jogo volta a abrir direto, carreira intacta. A intro em desenho volta numa próxima versão, do jeito certo e testado."
         ],
         fotoUnicaCompleta: ["Al Ahly", "Al Ain", "Al-Hilal", "Al-Nassr", "Alianza Lima", "Always Ready", "América de Cali", "América-MEX", "Argentinos Juniors", "Arsenal", "Athletico-PR", "Atlético Nacional", "Atlético de Madrid", "Atlético-MG", "Auckland City", "Bahia", "Barcelona", "Barcelona-EQU", "Bayer Leverkusen", "Bayern de Munique", "Benfica", "Blooming", "Bolívar", "Boca Juniors", "Borussia Dortmund", "Botafogo", "Caracas", "Cerro Porteño", "Chapecoense", "Chelsea", "Colo-Colo", "Coquimbo Unido", "Corinthians", "Coritiba", "Cruz Azul", "Cruzeiro", "Cusco FC", "Danubio", "Defensor Sporting", "Deportivo Táchira", "El Nacional", "Emelec", "Espérance", "Estudiantes", "Flamengo", "Fluminense", "Godoy Cruz", "Grêmio", "Guaraní", "Huracán", "Independiente", "Independiente Medellín", "Independiente del Valle", "Inter Miami", "Inter de Milão", "Internacional", "Junior Barranquilla", "Juventus", "Kawasaki Frontale", "LDU Quito", "Lanús", "Libertad", "Liverpool", "Liverpool-URU", "Los Angeles FC", "Mamelodi Sundowns", "Manchester City", "Melgar", "Metropolitanos", "Millonarios", "Mirassol", "Monagas", "Monterrey", "Nacional-PAR", "Nacional-URU", "Napoli", "Olimpia", "Pachuca", "Palmeiras", "Palestino", "Paris Saint-Germain", "Peñarol", "Porto", "Pyramids", "RB Bragantino", "Racing", "Real Madrid", "Remo", "River Plate", "Rosario Central", "San Lorenzo", "Santa Fe", "Santos", "Seattle Sounders", "Sporting", "Sporting Cristal", "São Paulo", "Talleres", "The Strongest", "Tigres", "Universidad Católica", "Universidad de Chile", "Ulsan HD", "Universitario", "Urawa Red Diamonds", "Vasco", "Vitória", "Vélez Sarsfield", "Wydad Casablanca"]
+      },
+      /* v1.31 acumulando: nova logo oficial (detalhe amarelo)
+         em tudo + crédito "Everton Alves" + abertura nova
+         (vídeo único verde/amarelo com torcida e tela de
+         início "Toque na tela para iniciar") + patch dentro
+         do jogo (atualizações pequenas na tela de início). */
+      "v1.32": {
+        novidades: [
+          "Nova logo oficial do Mister Brasil: o detalhe vermelho virou amarelo, verde e amarelo como o nome pede. Ela aparece na abertura, na escolha de clube, nos créditos e no ícone do aplicativo.",
+          "Abertura nova: o Mister em verde e amarelo, com o som da torcida, apresenta o jogo e cai na tela de início com a logo oficial — toque na tela pra entrar. Com ou sem carreira salva, o caminho é o mesmo; um toque durante o vídeo pula direto pra tela de início, e dá pra rever quando quiser em Configurações, nos Créditos, em Rever a abertura.",
+          "Atualizações pequenas sem baixar o jogo inteiro: no aplicativo, correções e novidades pequenas agora baixam sozinhas na tela de início, em segundos — sem precisar baixar o jogo todo de novo."
+        ],
+        fotoUnicaCompleta: ["Al Ahly", "Al Ain", "Al-Hilal", "Al-Nassr", "Alianza Lima", "Always Ready", "América de Cali", "América-MEX", "Argentinos Juniors", "Arsenal", "Athletico-PR", "Atlético Nacional", "Atlético de Madrid", "Atlético-MG", "Auckland City", "Bahia", "Barcelona", "Barcelona-EQU", "Bayer Leverkusen", "Bayern de Munique", "Benfica", "Blooming", "Bolívar", "Boca Juniors", "Borussia Dortmund", "Botafogo", "Caracas", "Cerro Porteño", "Chapecoense", "Chelsea", "Colo-Colo", "Coquimbo Unido", "Corinthians", "Coritiba", "Cruz Azul", "Cruzeiro", "Cusco FC", "Danubio", "Defensor Sporting", "Deportivo Táchira", "El Nacional", "Emelec", "Espérance", "Estudiantes", "Flamengo", "Fluminense", "Godoy Cruz", "Grêmio", "Guaraní", "Huracán", "Independiente", "Independiente Medellín", "Independiente del Valle", "Inter Miami", "Inter de Milão", "Internacional", "Junior Barranquilla", "Juventus", "Kawasaki Frontale", "LDU Quito", "Lanús", "Libertad", "Liverpool", "Liverpool-URU", "Los Angeles FC", "Mamelodi Sundowns", "Manchester City", "Melgar", "Metropolitanos", "Millonarios", "Mirassol", "Monagas", "Monterrey", "Nacional-PAR", "Nacional-URU", "Napoli", "Olimpia", "Pachuca", "Palmeiras", "Palestino", "Paris Saint-Germain", "Peñarol", "Porto", "Pyramids", "RB Bragantino", "Racing", "Real Madrid", "Remo", "River Plate", "Rosario Central", "San Lorenzo", "Santa Fe", "Santos", "Seattle Sounders", "Sporting", "Sporting Cristal", "São Paulo", "Talleres", "The Strongest", "Tigres", "Universidad Católica", "Universidad de Chile", "Ulsan HD", "Universitario", "Urawa Red Diamonds", "Vasco", "Vitória", "Vélez Sarsfield", "Wydad Casablanca"]
       }
     };
     var patchNotesPending = [];
@@ -14851,175 +15031,204 @@
         if (timer) clearTimeout(timer);
       }
     }
-    /* intro em desenho aprovada (intro-desenho-final-oficial,
-       720×1280, 10s, sem narração; logo oficial exato composto
-       na edição, nunca desenhado por gerador). Nome de arquivo
-       inédito de propósito: nunca reusar nome de intro anterior,
-       pro cache do aparelho não servir os bytes de outro vídeo.
-       Na exportação pro APK estes caminhos viram data URI com os
-       bytes deste arquivo (conferir o hash do embutido). */
-    var INTRO_VIDEO = "assets/intro-desenho.mp4";
-    var INTRO_POSTER = "assets/emb-4dcff974e9fe.jpg";
-    /* trecho do logo pré-cortado (6,4s→fim do filme): com save a
-       abertura toca ESTE arquivo do zero, sem seek. Seek em vídeo
-       embutido (data URI no APK) é o que fazia piscar o primeiro
-       frame — as costas do técnico — antes de pular pro logo.
-       O poster de cada arquivo é o seu próprio primeiro frame. */
-    var INTRO_LOGO_VIDEO = "assets/intro-logo.mp4";
-    var INTRO_LOGO_POSTER = "assets/emb-635c3bd5eaf6.jpg";
+    /* vídeo único da abertura nova (720×1280, 10s, torcida,
+       sem logo, paleta verde/amarelo). Nome de arquivo inédito
+       de propósito: nunca reusar nome de intro anterior, pro
+       cache do aparelho não servir os bytes de outro vídeo.
+       Na exportação pro APK este caminho vira o arquivo real
+       do vídeo (plano limpo: um arquivo só, nada de trecho). */
+    var INTRO_VIDEO = "intro-mister.mp4";
     /* cache-busting só quando é arquivo de verdade; data URI
        (exportação do APK) entra como está */
     function introSrc(path) {
-      return path.indexOf("data:") === 0 ? path : path + "?v=202612145";
+      return path.indexOf("data:") === 0 ? path : path + "?v=20261216v131";
     }
-    /* a exportação pro APK embute o mp4 como
+    /* a exportação pro APK pode embutir o mp4 como
        data:application/octet-stream — o WebView do Android não
-       toca vídeo com esse MIME (fica no poster e cai no fallback).
-       Corrige o tipo na hora de montar o <video>. */
+       toca vídeo com esse MIME. Corrige o tipo na hora de
+       montar o <video>. */
     function introVideoSrc(path) {
       var src = introSrc(path);
       return src.replace(/^data:application\/octet-stream/i, "data:video/mp4");
     }
-    var INTRO_CREDIT_AT = 7.9; /* filme: crédito com o logo já sólido na tela */
-    var INTRO_LOGO_CREDIT_AT = 1.5; /* trecho: 7,9s − 6,4s do corte */
+    var INTRO_WATCHDOG_MS = 2500; /* sem tocar de verdade até aqui: login */
+    var INTRO_HARD_MS = 10400;    /* fecha o vídeo de qualquer jeito */
     var introState = null;
-    function introStaticHTML() {
-      return '<div class="intro-scene intro-logo-scene last" style="--d:0s;--dur:3s">' +
-        '<img class="intro-logo-bg" src="assets/emb-415fbf10658f.jpg" alt="">' +
-        '<div class="intro-beams" aria-hidden="true"><i></i><i></i></div>' +
-        '<div class="intro-glow" aria-hidden="true"></div>' +
-        '<div class="intro-logo-wrap">' + mbLogo("intro-mb") +
-        '<div class="intro-rule" aria-hidden="true"></div>' +
-        '<div class="mb-tag intro-mb-tag"><span>Do estadual ao Mundial</span></div>' +
-        '<div class="intro-credit"><small>Criado por</small><b>' + INTRO_CREATOR + "</b></div>" +
-        "</div></div>";
+    /* tela de início (login): estádio desfocado no grafite, a
+       logo oficial exata no centro, o convite pulsando e o
+       crédito discreto embaixo */
+    function introLoginHTML() {
+      return '<div class="intro-login">' +
+        '<img class="intro-login-bg" src="assets/emb-415fbf10658f.jpg" alt="">' +
+        '<div class="intro-login-shade" aria-hidden="true"></div>' +
+        '<div class="intro-login-main">' + mbLogo("intro-login-logo") +
+        '<p class="intro-tap">Toque na tela para iniciar</p></div>' +
+        '<p class="intro-login-credit">Criado por ' + INTRO_CREATOR + "</p>" +
+        '<div class="intro-version" aria-hidden="true">' + GAME_VERSION + "</div>" +
+        "</div>";
     }
-    /* mode: "film" (primeira vez / rever: vídeo inteiro) ou
-       "logo" (com save: trecho final). opts.fromUser: já houve
-       toque (rever nas Configurações), então o som pode entrar
-       junto, se estiver ligado nas configurações. */
-    function playIntro(mode, opts) {
+    /* toque/voltar/tecla na abertura: no vídeo, pula pra tela
+       de início; na tela de início, entra no jogo */
+    function introAdvance() {
+      var st = introState;
+      if (!st || st.done) return;
+      if (st.phase === "video" && st.showLogin) st.showLogin();
+      else finishIntro();
+    }
+    /* opts.fromUser: rever pelas Configurações (já houve toque,
+       o som da torcida pode entrar junto). Sem save ou com
+       save, o fluxo é o mesmo: vídeo inteiro → tela de início
+       → toque → jogo. Quem pede menos movimento vai direto
+       pra tela de início, sem vídeo e sem pulso. */
+    function playIntro(opts) {
       opts = opts || {};
       if (introState) finishIntro(true);
       var reduced = false;
       try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-      var isLogo = mode === "logo";
-      var videoPath = isLogo ? INTRO_LOGO_VIDEO : INTRO_VIDEO;
-      var posterPath = isLogo ? INTRO_LOGO_POSTER : INTRO_POSTER;
-      var creditAt = isLogo ? INTRO_LOGO_CREDIT_AT : INTRO_CREDIT_AT;
-      var total = reduced ? 1.9 : isLogo ? 3.9 : 10.4;
       var el = document.createElement("div");
       el.className = "intro";
       el.setAttribute("role", "dialog");
-      el.setAttribute("aria-label", mode === "film"
-        ? "Abertura do Mister Brasil. Toque para pular."
-        : "Mister Brasil, criado por " + INTRO_CREATOR + ". Toque para pular.");
-      el.style.setProperty("--total", total + "s");
-      el.innerHTML =
-        (reduced ? introStaticHTML()
-          : '<img class="intro-video-bg" src="' + introSrc(posterPath) + '" alt="">' +
-            '<video class="intro-video" src="' + introVideoSrc(videoPath) +
-              '" poster="' + introSrc(posterPath) + '" muted playsinline preload="auto"></video>' +
-            '<div class="intro-credit-overlay"><small>Criado por</small><b>' +
-              INTRO_CREATOR + "</b></div>" +
-            (settings.sound
-              ? '<button type="button" class="intro-sound" aria-label="Ligar o som da abertura">' +
-                icon("volumeX") + "</button>"
-              : "")) +
+      el.setAttribute("tabindex", "-1");
+      el.setAttribute("aria-label",
+        "Abertura do Mister Brasil. Toque para ir à tela de início.");
+      el.innerHTML = reduced ? "" :
+        '<video class="intro-video" src="' + introVideoSrc(INTRO_VIDEO) +
+          '" playsinline preload="auto"></video>' +
+        (settings.sound
+          ? '<button type="button" class="intro-sound" aria-label="Ligar o som da abertura">' +
+            icon("volumeX") + "</button>"
+          : "") +
         '<div class="intro-version" aria-hidden="true">' + GAME_VERSION + "</div>" +
         '<div class="intro-progress" aria-hidden="true"><i></i></div>' +
-        '<button type="button" class="intro-skip" aria-label="Pular a abertura">' +
+        '<button type="button" class="intro-skip" aria-label="Pular para a tela de início">' +
           "Pular" + icon("chev2") + "</button>";
       document.body.appendChild(el);
       document.body.classList.add("intro-lock");
-      var st = { el: el, timers: [], done: false, video: null, fellBack: false };
+      var st = { el: el, timers: [], done: false, video: null,
+        phase: reduced ? "login" : "video", onKey: null, showLogin: null };
       introState = st;
-      void el.offsetWidth;
-      el.classList.add("play");
-      var skipBtn = el.querySelector(".intro-skip");
-      if (skipBtn) skipBtn.focus({ preventScroll: true });
       function later(ms, fn) { st.timers.push(setTimeout(fn, ms)); }
       var video = el.querySelector(".intro-video");
       var bar = el.querySelector(".intro-progress i");
-      var credit = el.querySelector(".intro-credit-overlay");
       var soundBtn = el.querySelector(".intro-sound");
+      /* corta pro escuro e cai na tela de início — destino de
+         todo caminho: fim do vídeo, toque, watchdog, erro.
+         Idempotente e nunca trava: daqui, o toque entra. */
+      function showLogin() {
+        if (st.done || st.phase === "login") return;
+        st.phase = "login";
+        st.timers.forEach(function (t) { clearTimeout(t); });
+        st.timers = [];
+        if (video) {
+          try { video.pause(); } catch (e) {}
+          video.removeAttribute("src");
+          try { video.load(); } catch (e) {}
+          video.remove();
+          st.video = null;
+        }
+        el.innerHTML = introLoginHTML();
+        el.classList.add("login");
+        el.setAttribute("aria-label", "Mister Brasil, criado por " +
+          INTRO_CREATOR + ". Toque na tela para iniciar.");
+        try { el.focus({ preventScroll: true }); } catch (e) {}
+      }
+      st.showLogin = showLogin;
       function paintSoundBtn() {
         if (!soundBtn || !video) return;
         soundBtn.innerHTML = icon(video.muted ? "volumeX" : "volume");
         soundBtn.setAttribute("aria-label",
           video.muted ? "Ligar o som da abertura" : "Desligar o som da abertura");
       }
-      function fallback() {
-        if (st.done || st.fellBack) return;
-        st.fellBack = true;
-        var bg = el.querySelector(".intro-video-bg");
-        if (bg) bg.remove();
-        if (video) { try { video.pause(); } catch (e) {} video.remove(); }
-        if (credit) credit.remove();
-        if (soundBtn) soundBtn.remove();
-        el.insertAdjacentHTML("afterbegin", introStaticHTML());
-        later(2400, function () { finishIntro(); });
-      }
       if (video) {
         st.video = video;
-        video.muted = true;
+        /* tenta com a torcida (respeitando o som do jogo); se o
+           autoplay com som for recusado, entra mudo */
+        video.muted = !settings.sound;
         video.volume = Math.max(0, Math.min(1, settings.volMaster / 100));
         video.addEventListener("timeupdate", function () {
-          var dur = video.duration || total;
-          if (bar && dur > 0)
+          var dur = video.duration;
+          if (bar && dur > 0 && isFinite(dur))
             bar.style.width = Math.max(0, Math.min(100,
               video.currentTime / dur * 100)) + "%";
-          if (credit && video.currentTime >= creditAt) credit.classList.add("show");
         });
-        video.addEventListener("ended", function () { finishIntro(); });
-        video.addEventListener("error", fallback);
+        video.addEventListener("playing", paintSoundBtn);
+        video.addEventListener("ended", showLogin);
+        video.addEventListener("error", showLogin);
+        /* travou de verdade (tempo parado): tela de início.
+           O respiro evita punir um stalled passageiro do
+           carregamento enquanto o vídeo já está andando. */
+        var stallCheck = function () {
+          if (st.phase !== "video") return;
+          var t0 = video.currentTime;
+          later(700, function () {
+            if (st.phase === "video" && video.currentTime - t0 < 0.05)
+              showLogin();
+          });
+        };
+        video.addEventListener("stalled", stallCheck);
+        video.addEventListener("waiting", stallCheck);
         var tryPlay = function () {
-          var p = video.play();
+          var p;
+          try { p = video.play(); } catch (e) { showLogin(); return; }
           if (p && p.catch) p.catch(function () {
+            if (st.phase !== "video") return;
             if (!video.muted) {
               /* autoplay com som recusado: entra mudo, som no botão */
               video.muted = true;
               paintSoundBtn();
-              var p2 = video.play();
-              if (p2 && p2.catch) p2.catch(fallback);
-            } else fallback();
+              var p2;
+              try { p2 = video.play(); } catch (e) { showLogin(); return; }
+              if (p2 && p2.catch) p2.catch(showLogin);
+            } else showLogin();
           });
         };
-        if (opts.fromUser && settings.sound) video.muted = false;
         paintSoundBtn();
-        /* os dois arquivos tocam do zero: filme inteiro sem save,
-           trecho do logo pré-cortado com save — sem seek, sem
-           frame errado piscando antes */
         tryPlay();
-        /* rede lenta / vídeo travado no poster: cena do logo */
-        later(4500, function () {
-          if (!st.done && !st.fellBack && video.readyState < 2) fallback();
+        /* watchdog anti-tela-preta: em 2,5s o vídeo tem que
+           estar tocando de verdade (frame pronto, tempo
+           andando, sem pausa) — senão, tela de início */
+        later(INTRO_WATCHDOG_MS, function () {
+          if (st.phase !== "video") return;
+          var playing = video.readyState >= 2 && !video.paused &&
+            video.currentTime > 0.01;
+          if (!playing) showLogin();
         });
+        /* timer duro: o vídeo fecha em ~10,4s de qualquer
+           jeito, mesmo se o ended nunca vier */
+        later(INTRO_HARD_MS, showLogin);
       }
       if (soundBtn) {
         soundBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
         soundBtn.addEventListener("click", function (e) {
           e.stopPropagation();
-          if (!video || st.done) return;
+          if (!video || st.done || st.phase !== "video") return;
           video.muted = !video.muted;
           paintSoundBtn();
-          if (!video.muted) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+          if (!video.muted) {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          }
         });
       }
       el.addEventListener("pointerdown", function (e) {
         if (e.target.closest && e.target.closest(".intro-sound")) return;
         e.preventDefault();
-        finishIntro();
+        introAdvance();
       });
       st.onKey = function (e) {
         if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
           e.preventDefault();
-          finishIntro();
+          introAdvance();
         }
       };
       document.addEventListener("keydown", st.onKey, true);
-      later(total * 1000, function () { finishIntro(); });
-      syncNav(); /* voltar durante a abertura pula a intro */
+      var skipBtn = el.querySelector(".intro-skip");
+      if (skipBtn) skipBtn.focus({ preventScroll: true });
+      if (reduced) {
+        st.phase = "video"; /* showLogin faz a transição completa */
+        showLogin();
+      }
+      syncNav(); /* voltar durante a abertura avança o fluxo */
     }
     function finishIntro(instant) {
       var st = introState;
@@ -15027,17 +15236,15 @@
       st.done = true;
       introState = null;
       syncNav();
-      maybeShowTutorial(); /* aba esperando apresentação atrás da intro */
+      maybeShowTutorial(); /* aba esperando apresentação atrás da abertura */
       st.timers.forEach(function (t) { clearTimeout(t); });
-      document.removeEventListener("keydown", st.onKey, true);
+      if (st.onKey) document.removeEventListener("keydown", st.onKey, true);
       document.body.classList.remove("intro-lock");
       if (st.video) { try { st.video.pause(); } catch (e) {} }
       if (instant) { st.el.remove(); return; }
       st.el.classList.add("leaving");
       setTimeout(function () { st.el.remove(); }, 600);
     }
-
-
 
     /* ============ ESTILOS DE JOGO (jogador e time) ============
        No espírito do eFootball: cada jogador tem um estilo próprio,
@@ -26369,8 +26576,8 @@
        Desenho único, reusado na intro, na escolha de clube, nos
        créditos e no carregamento — e é o que vai pro ícone. */
     function mbLogo(cls) {
-      return '<img class="mb-official ' + cls + '" src="assets/emb-e80c8262c488.webp" ' +
-        'alt="Mister Brasil" width="880" height="874">';
+      return '<img class="mb-official ' + cls + '" src="assets/emb-5e5ada9eb369.webp" ' +
+        'alt="Mister Brasil" width="873" height="867">';
     }
     /* Assinatura completa: logo oficial (já traz MISTER BRASIL
        na faixa) + lema. opts: { heading: título pra leitores de
@@ -35363,12 +35570,12 @@
         "</div>" +
         '<div class="card themed-soft theme-stadium"><h2>' + icon("trophy") + "Créditos</h2>" +
         '<div class="credits-box">' + mbLockup("", { tag: true, light: true }) +
-        '<p class="credits-by">Criado por<b>' + INTRO_CREATOR + "</b></p>" +
+         '<p class="credits-by">Criado por<b>Everton Alves</b></p>' +
         '<p class="credits-music">' + icon("music") + 'Trilhas: <b>\u201cOne Team, One Dream\u201d</b> e <b>\u201cRun It Up\u201d</b></p>' +
         '<p class="credits-version">Mister Brasil · ' + GAME_VERSION + "</p>" +
         '<div class="credits-actions">' +
-        '<button class="btn" data-replay-intro="film">' + icon("play") + "Rever a abertura</button>" +
-        '<button class="btn ghost" data-replay-intro="logo">' + icon("star") + "Trecho do logo</button>" +
+        '<button class="btn" data-replay-intro>' + icon("play") + "Rever a abertura</button>" +
+        '<button class="btn ghost" data-check-update>' + icon("download") + "Verificar atualização</button>" +
         "</div></div></div>" +
         '<div class="card themed-soft theme-kit"><h2>' + icon("save") + "Saves da carreira</h2>" +
         configRow("save", "Autosave e saves nomeados",
@@ -35440,7 +35647,25 @@
       document.querySelectorAll("[data-replay-intro]").forEach(function (el) {
         el.addEventListener("click", function () {
           closeSheet();
-          playIntro(el.getAttribute("data-replay-intro"), { fromUser: true });
+          playIntro({ fromUser: true });
+        });
+      });
+      document.querySelectorAll("[data-check-update]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          /* patch dentro do jogo: no app instalado, o carregador
+             de patch expõe window.MBPatch e a verificação baixa
+             só o que mudou; aqui no Space ele não existe — aviso
+             discreto de que vale no app, sem erro */
+          if (window.MBPatch && typeof window.MBPatch.check === "function") {
+            try {
+              window.MBPatch.check();
+              toast("Verificando atualização…");
+            } catch (e) {
+              toast("Não consegui verificar agora. Tente de novo em instantes.");
+            }
+          } else {
+            toast("A atualização automática vale no aplicativo instalado.");
+          }
         });
       });
       var reset = document.querySelector("[data-config-reset]");
