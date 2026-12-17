@@ -1350,6 +1350,8 @@
       .youth-opp-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
       .youth-opp-actions .btn { white-space: nowrap; }
       .youth-market-note { margin: 6px 0 4px; }
+      .youth-kid-highlight { background: rgba(34,197,94,.14); border-radius: 10px;
+        box-shadow: inset 0 0 0 1px rgba(34,197,94,.55); padding-left: 8px; padding-right: 8px; }
       @media (max-width: 560px) {
         .youth-opp-actions { margin-left: 0; width: 100%; }
         .youth-opp-actions .btn { flex: 1 1 auto; }
@@ -2796,6 +2798,20 @@
       .guide-chip-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
       .guide-chip-txt b { font-weight: 800; }
       .guide-chip-txt small { color: var(--ink-2); font-size: .72rem; font-weight: 600; }
+      /* título de seção dentro de uma aba: agrupa os cards por
+         assunto (o card continua sendo a entrada; isto é o rótulo
+         do grupo, sempre visível mesmo com os cards fechados) */
+      .menu-section {
+        display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap;
+        margin: 24px 2px 0;
+      }
+      .menu-section h3 {
+        margin: 0; font-size: 1.02rem; display: flex;
+        align-items: center; gap: 7px;
+      }
+      .menu-section h3 .ic { width: 17px; height: 17px; color: var(--pitch); }
+      .menu-section > span { color: var(--ink-2); font-size: .8rem; font-weight: 600; }
+      .menu-section + .card { margin-top: 9px; }
       @media (max-width: 760px) {
         .subtab .tab-tile { width: 36px; height: 36px; }
         .subtab { font-size: .7rem; }
@@ -4403,57 +4419,6 @@
         .intro, .intro * { animation: none !important; transition: none !important; }
         .intro-progress { display: none; }
       }
-
-      /* créditos nas Configurações */
-      .credits-box { text-align: center; padding: 8px 6px 2px; }
-      .credits-by { margin-top: 16px; color: var(--ink-2); font-size: .95rem; }
-      .credits-by b {
-        display: block; margin-top: 3px; color: var(--ink);
-        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
-        font-size: 1.55rem; letter-spacing: .04em; text-transform: uppercase;
-      }
-      .credits-version {
-        display: inline-block; margin-top: 10px; padding: 4px 12px;
-        border-radius: 999px; color: var(--ink-2);
-        border: 1px solid var(--line); background: var(--card-2);
-        font-size: .78rem; font-weight: 800; letter-spacing: .06em;
-      }
-      .credits-music {
-        margin-top: 12px; color: var(--ink-2); font-size: .9rem;
-        display: flex; gap: 7px; align-items: center; justify-content: center;
-      }
-      .credits-music .ic { width: 16px; height: 16px; flex: none; }
-      .credits-music b { color: var(--ink); }
-      .credits-actions {
-        display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px;
-      }
-
-      /* aviso discreto de nova versão na tela inicial */
-      .update-notice {
-        display: flex; align-items: stretch; gap: 4px;
-        margin: 14px 0 12px; border-radius: 12px;
-        background: var(--green-soft); border: 1px solid var(--pitch);
-      }
-      .update-notice a {
-        flex: 1; min-width: 0;
-        display: flex; align-items: center; gap: 9px;
-        padding: 11px 6px 11px 14px; color: var(--ink);
-        font-weight: 700; font-size: .95rem; text-decoration: none;
-      }
-      .update-notice a .ic { flex: 0 0 auto; color: var(--pitch); }
-      .update-notice a .update-go { margin-left: auto; display: inline-flex; }
-      .update-notice a:hover, .update-notice a:focus-visible { color: var(--pitch); }
-      .update-notice-x {
-        flex: 0 0 auto; align-self: center; margin-right: 6px;
-        display: inline-grid; place-items: center;
-        width: 34px; height: 34px; border-radius: 999px;
-        background: transparent; border: 0; color: var(--ink-2); cursor: pointer;
-      }
-      .update-notice-x:hover, .update-notice-x:focus-visible {
-        color: var(--ink); background: var(--card);
-      }
-      .update-notice-x .ic { width: 16px; height: 16px; }
-
 
       /* ================================================================
          LOGO MB — monograma em destaque, em alto-relevo
@@ -6928,6 +6893,32 @@
         font-size: .76rem; font-weight: 600; color: rgba(255,255,255,.72);
       }
       .tv-legend .crest.xs { display: inline-block; vertical-align: -6px; margin-right: 5px; }
+      /* ida + agregado na volta de mata-mata: faixa fina da
+         transmissão (ao vivo/intervalo/fim) e bloco do card de
+         próximo jogo — texto quebra em linhas, nunca rola de lado */
+      .tv-agg {
+        margin-top: 8px; text-align: center; line-height: 1.35;
+        background: rgba(255, 217, 77, .1);
+        border: 1px solid color-mix(in srgb, var(--gold-bright, #ffd94d) 45%, transparent);
+        border-radius: 10px; padding: 6px 10px;
+        font-size: .8rem; font-weight: 600; color: #ffe9a8;
+        overflow-wrap: anywhere;
+      }
+      .scoreboard .tv-agg { max-width: 640px; margin-left: auto; margin-right: auto; }
+      .tie-info {
+        display: flex; flex-direction: column; gap: 2px;
+        max-width: 640px; margin: 0 auto 12px; text-align: center;
+        background: rgba(12, 15, 18, .45);
+        border: 1px solid color-mix(in srgb, var(--gold-bright, #ffd94d) 55%, transparent);
+        border-radius: 12px; padding: 8px 12px; line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .tie-info-ida { font-weight: 800; color: #ffe9a8; }
+      .tie-info-ida .ic { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; }
+      .tie-info-agg { font-size: .88rem; color: rgba(255,255,255,.94); }
+      /* placar da chave com ida/volta/agregado quebra em linhas
+         no celular em vez de empurrar os nomes pra fora */
+      .result-line .sc { white-space: normal; line-height: 1.3; }
       @media (max-width: 560px) {
         .tv-card { padding: 8px; border-radius: 18px; }
         .tv-bug { padding: 1px 2px 8px; }
@@ -6940,6 +6931,9 @@
         .tv-score { font-size: 1.95rem; }
         .tv-card .minimap { margin-top: 8px; }
         .tv-ticker { font-size: .8rem; padding: 5px 9px; margin-top: 8px; }
+        .tv-agg { font-size: .76rem; padding: 5px 8px; margin-top: 7px; }
+        .tie-info { padding: 7px 10px; }
+        .tie-info-agg { font-size: .84rem; }
         .tv-actions .btn { font-size: .84rem; padding: 9px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .tv-actions .btn.big { font-size: .86rem; padding: 9px 4px; letter-spacing: .02em; }
       }
@@ -7367,6 +7361,730 @@
         .kpi-row.kpi-4 .kpi b, .kpi-row.kpi-8 .kpi b,
         .coach-stats .kpi b { font-size: 1.68rem !important; }
       }
+
+      /* ================================================================
+         JOGO FAMOSO — linguagem visual aprovada na prévia do Menu de
+         teste, aplicada ao jogo inteiro (acumulado no Espaço, sem
+         patch). Grafite profundo, luz de estádio (dourado no topo,
+         verde embaixo), cards com profundidade, CTA verde evidente,
+         filete dourado e navegação marcada. Só apresentação: menus,
+         destinos, gameplay, balanceamento e saves não mudam; as
+         cartinhas e a logo oficial ficam exatamente como estavam, e
+         o tamanho aprovado de partida/mini-mapa/narração também.
+         A prévia comparativa (Atual guardada / Jogo famoso /
+         Simplificada) continua no Menu de teste como referência e
+         caminho de volta visual. Tema: "Noite de estádio" é o
+         grafite da prévia; "Dia de jogo" é a mesma linguagem em
+         versão clara; "Automático" segue o aparelho.
+         ================================================================ */
+      :root {
+        --bg: #d9dee4; --bg-soft: #c7cfd7;
+        --card: #f8f9fb; --card-2: #e9edf1;
+        --ink: #14181e; --ink-2: #46515c; --ink-3: #66727f;
+        --line: #b9c2cc;
+        --pitch: #0f7a43; --pitch-dark: #0a5c2e; --pitch-bright: #17a55c;
+        --gold: #9a6b00; --gold-bright: #ffd94d;
+        --red: #b3372a; --red-soft: #fbeae8;
+        --green-soft: #dff0e4;
+        --amber: #9a6206; --amber-soft: #f8ecd2;
+        --night: #11161d; --night-2: #232b36;
+        --stripe: rgba(20, 28, 36, .05);
+        --shadow: 0 2px 5px rgba(16, 22, 28, .10), 0 12px 28px rgba(16, 22, 28, .14);
+        --shadow-lg: 0 4px 10px rgba(13, 18, 24, .16), 0 22px 48px rgba(13, 18, 24, .24);
+        --radius: 18px;
+        --famous-glow-gold: rgba(255, 217, 77, .20);
+        --famous-glow-green: rgba(23, 165, 92, .16);
+        --famous-diag: rgba(20, 28, 36, .035);
+        --famous-surface: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--card) 86%, var(--bg-soft)));
+        --famous-surface-2: linear-gradient(160deg, var(--card-2), color-mix(in srgb, var(--card-2) 82%, var(--bg-soft)));
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0e12; --bg-soft: #11161d;
+          --card: #1b212a; --card-2: #232b36;
+          --ink: #f4f6f8; --ink-2: #b3bec9; --ink-3: #93a1ae;
+          --line: rgba(255, 255, 255, .14);
+          --pitch: #25b96b; --pitch-dark: #0d7a43; --pitch-bright: #55df93;
+          --gold: #ffd94d; --gold-bright: #ffd94d;
+          --red: #ff9a8a; --red-soft: #3a201c;
+          --green-soft: #14301f;
+          --amber: #f0c04a; --amber-soft: #38300f;
+          --night: #0b0e12; --night-2: #232b36;
+          --stripe: rgba(255, 255, 255, .025);
+          --shadow: 0 14px 34px rgba(0, 0, 0, .42);
+          --shadow-lg: 0 24px 56px rgba(0, 0, 0, .55);
+          --famous-glow-gold: rgba(255, 217, 77, .16);
+          --famous-glow-green: rgba(37, 185, 107, .20);
+          --famous-diag: rgba(255, 255, 255, .025);
+          --famous-surface: linear-gradient(160deg, var(--card-2), var(--card));
+          --famous-surface-2: linear-gradient(160deg, #2a333f, var(--card-2));
+        }
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #d9dee4; --bg-soft: #c7cfd7;
+        --card: #f8f9fb; --card-2: #e9edf1;
+        --ink: #14181e; --ink-2: #46515c; --ink-3: #66727f;
+        --line: #b9c2cc;
+        --pitch: #0f7a43; --pitch-dark: #0a5c2e; --pitch-bright: #17a55c;
+        --gold: #9a6b00; --gold-bright: #ffd94d;
+        --red: #b3372a; --red-soft: #fbeae8;
+        --green-soft: #dff0e4;
+        --amber: #9a6206; --amber-soft: #f8ecd2;
+        --night: #11161d; --night-2: #232b36;
+        --stripe: rgba(20, 28, 36, .05);
+        --shadow: 0 2px 5px rgba(16, 22, 28, .10), 0 12px 28px rgba(16, 22, 28, .14);
+        --shadow-lg: 0 4px 10px rgba(13, 18, 24, .16), 0 22px 48px rgba(13, 18, 24, .24);
+        --famous-glow-gold: rgba(255, 217, 77, .20);
+        --famous-glow-green: rgba(23, 165, 92, .16);
+        --famous-diag: rgba(20, 28, 36, .035);
+        --famous-surface: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--card) 86%, var(--bg-soft)));
+        --famous-surface-2: linear-gradient(160deg, var(--card-2), color-mix(in srgb, var(--card-2) 82%, var(--bg-soft)));
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0b0e12; --bg-soft: #11161d;
+        --card: #1b212a; --card-2: #232b36;
+        --ink: #f4f6f8; --ink-2: #b3bec9; --ink-3: #93a1ae;
+        --line: rgba(255, 255, 255, .14);
+        --pitch: #25b96b; --pitch-dark: #0d7a43; --pitch-bright: #55df93;
+        --gold: #ffd94d; --gold-bright: #ffd94d;
+        --red: #ff9a8a; --red-soft: #3a201c;
+        --green-soft: #14301f;
+        --amber: #f0c04a; --amber-soft: #38300f;
+        --night: #0b0e12; --night-2: #232b36;
+        --stripe: rgba(255, 255, 255, .025);
+        --shadow: 0 14px 34px rgba(0, 0, 0, .42);
+        --shadow-lg: 0 24px 56px rgba(0, 0, 0, .55);
+        --famous-glow-gold: rgba(255, 217, 77, .16);
+        --famous-glow-green: rgba(37, 185, 107, .20);
+        --famous-diag: rgba(255, 255, 255, .025);
+        --famous-surface: linear-gradient(160deg, var(--card-2), var(--card));
+        --famous-surface-2: linear-gradient(160deg, #2a333f, var(--card-2));
+      }
+      html { background: #0b0e12; }
+      body { background: var(--bg); }
+      /* luz de estádio atrás de tudo: dourado no topo, verde embaixo,
+         diagonais finas — o mesmo fundo da prévia, sem animação */
+      body::before {
+        background:
+          radial-gradient(920px 440px at 50% -140px, color-mix(in srgb, var(--club) 16%, transparent), transparent 66%),
+          radial-gradient(76% 34% at 50% -8%, var(--famous-glow-gold), transparent 68%),
+          radial-gradient(90% 42% at 50% 112%, var(--famous-glow-green), transparent 70%),
+          repeating-linear-gradient(118deg, var(--famous-diag) 0 1px, transparent 1px 34px),
+          linear-gradient(180deg, var(--bg-soft), var(--bg) 46%);
+      }
+      ::selection { background: var(--gold-bright); color: #241a00; }
+      :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+
+      /* ---------- superfícies: cards, folhas, painéis ---------- */
+      .card {
+        border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent), var(--shadow);
+      }
+      .card:not(.themed):not(.themed-soft):not(.match-hero):not(.event-card) {
+        background: var(--famous-surface);
+      }
+      .card.themed, .fac.themed, .offer.themed, .comp-card.themed,
+      .offer-card.themed, .contract.themed {
+        border-color: rgba(255, 217, 77, .34);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), var(--shadow);
+      }
+      .card.event-card {
+        border: 1px solid color-mix(in srgb, var(--gold) 65%, var(--line));
+        background: linear-gradient(160deg, var(--amber-soft), var(--card));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent), var(--shadow);
+      }
+      .card h2, .sheet h2, .picker-section h2 {
+        letter-spacing: .035em; text-transform: uppercase;
+      }
+      .card h2 > .ic, .sheet h2 > .ic, .picker-section h2 > .ic,
+      .cfg-head > .ic, .fac h3 .ic {
+        border-radius: 11px;
+        background: color-mix(in srgb, var(--pitch) 16%, var(--card));
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pitch) 38%, transparent);
+      }
+      .card.themed h2 > .ic, .fac.themed h3 .ic, .match-hero h2 > .ic {
+        background: rgba(255, 217, 77, .16); color: var(--gold-bright);
+        box-shadow: inset 0 0 0 1px rgba(255, 217, 77, .45);
+      }
+      .fold-title { letter-spacing: .03em; text-transform: uppercase; }
+      .fold-head:active { background: color-mix(in srgb, var(--pitch) 9%, transparent); }
+      .menu-section h3, .nav-guide-cat h3 {
+        font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 700;
+        font-size: 1.16rem; letter-spacing: .035em; text-transform: uppercase;
+      }
+      .menu-section h3 .ic, .nav-guide-cat h3 .ic { color: var(--pitch); }
+      .notif-panel.open, .patch-note, .tut-pop {
+        background: var(--famous-surface); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: var(--shadow);
+      }
+      .overlay { background: rgba(5, 8, 10, .72); -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .sheet {
+        border: 1px solid var(--line); border-radius: 24px 24px 0 0;
+        background:
+          linear-gradient(180deg, color-mix(in srgb, var(--card) 97%, transparent),
+            color-mix(in srgb, var(--card) 92%, transparent)),
+          url("assets/emb-415fbf10658f.jpg") 50% 30% / cover no-repeat;
+        box-shadow: 0 -18px 48px rgba(0, 0, 0, .45);
+      }
+      @media (min-width: 640px) { .sheet { border-radius: 24px; } }
+      .sheet::before { background: color-mix(in srgb, var(--gold) 70%, var(--line)); }
+      .toast {
+        background: linear-gradient(160deg, #232b36, #11161d); color: #f4f6f8;
+        border: 1px solid rgba(255, 217, 77, .5); border-radius: 15px;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, .5); font-weight: 700;
+      }
+      .empty {
+        color: var(--ink-2); font-weight: 600;
+        background: color-mix(in srgb, var(--card-2) 55%, transparent);
+        border: 1px dashed var(--line); border-radius: 16px;
+      }
+      .champ-banner, .award-banner {
+        border: 1px solid rgba(255, 217, 77, .55); border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* ---------- botões e controles ---------- */
+      .btn {
+        border: 1px solid rgba(255, 217, 77, .45); border-radius: 14px;
+        background: linear-gradient(180deg, #2bb673, #159a54 52%, #0d7a43);
+        color: #fff; font-weight: 800;
+        box-shadow: 0 10px 24px rgba(13, 122, 67, .34), inset 0 1px 0 rgba(255, 255, 255, .24);
+      }
+      .btn:hover {
+        background: linear-gradient(180deg, #32c878, #1cab5c 52%, #0d7a43);
+        filter: brightness(1.05);
+      }
+      .btn:active { transform: translateY(1px) scale(.995); }
+      .btn.big {
+        min-height: 52px; border-radius: 15px;
+        font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 700;
+        letter-spacing: .04em; text-transform: uppercase;
+        box-shadow: 0 12px 26px rgba(13, 122, 67, .38), inset 0 1px 0 rgba(255, 255, 255, .24);
+      }
+      .btn.ghost {
+        background: var(--famous-surface); color: var(--ink);
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .btn.ghost:hover { background: var(--famous-surface-2); border-color: var(--pitch); color: var(--ink); filter: none; }
+      .btn.danger {
+        background: linear-gradient(180deg, #d84a3a, #a52a1e); color: #fff;
+        border-color: rgba(255, 255, 255, .25);
+        box-shadow: 0 10px 24px rgba(165, 42, 30, .32), inset 0 1px 0 rgba(255, 255, 255, .22);
+      }
+      .btn.sm { border-radius: 11px; }
+      .btn:disabled, .btn[disabled] { opacity: .48; filter: grayscale(.4); box-shadow: none; }
+      .themed .btn.ghost, .scoreboard .btn.ghost, .tv-card .btn.ghost {
+        background: rgba(15, 18, 22, .55); color: #f4f6f8;
+        border-color: rgba(255, 255, 255, .34); box-shadow: none;
+      }
+      .themed .btn.ghost:hover, .scoreboard .btn.ghost:hover, .tv-card .btn.ghost:hover {
+        background: rgba(255, 217, 77, .16); border-color: var(--gold-bright); color: #fff;
+      }
+      .scoreboard .btn.ghost.active-speed, .tv-card .btn.ghost.active-speed,
+      .panel-controls .btn.ghost.active-speed {
+        background: var(--gold-bright); border-color: var(--gold-bright); color: #241a00;
+      }
+      .seg {
+        background: color-mix(in srgb, var(--card-2) 88%, var(--bg-soft));
+        border: 1px solid var(--line); border-radius: 14px; padding: 4px;
+        box-shadow: inset 0 1px 4px rgba(10, 14, 18, .18);
+      }
+      .seg button {
+        min-height: 44px; border-radius: 11px; font-weight: 800; color: var(--ink-2);
+      }
+      .seg button:hover { color: var(--ink); }
+      .seg button.active {
+        background: linear-gradient(180deg, #2bb673, #159a54 55%, #0d7a43);
+        color: #fff; box-shadow: 0 6px 16px rgba(13, 122, 67, .36),
+          inset 0 0 0 1px rgba(255, 217, 77, .4);
+      }
+      .themed .seg { background: rgba(10, 13, 16, .55); border-color: rgba(255, 255, 255, .16); }
+      .themed .seg button { color: rgba(255, 255, 255, .78); }
+      .themed .seg button.active { color: #fff; }
+      .role-picks button, .fifa-nav button {
+        border-radius: 999px; font-weight: 800;
+      }
+      .role-picks button { background: var(--famous-surface); border: 1px solid var(--line); color: var(--ink-2); }
+      .role-picks button:hover { border-color: var(--pitch); color: var(--pitch); }
+      .role-picks button.active {
+        background: linear-gradient(180deg, #2bb673, #0d7a43);
+        border-color: rgba(255, 217, 77, .45); color: #fff;
+      }
+      select, textarea,
+      input[type="text"], input[type="number"], input[type="search"],
+      input[type="password"], input[type="email"], input[type="tel"] {
+        font: inherit; min-height: 44px; padding: 10px 12px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--famous-surface); color: var(--ink);
+        box-shadow: inset 0 1px 3px rgba(10, 14, 18, .12);
+      }
+      select:focus, textarea:focus,
+      input[type="text"]:focus, input[type="number"]:focus,
+      input[type="search"]:focus, input[type="password"]:focus,
+      input[type="email"]:focus, input[type="tel"]:focus {
+        outline: 3px solid color-mix(in srgb, var(--pitch) 38%, transparent);
+        border-color: var(--pitch);
+      }
+      .themed select, .themed input[type="text"], .themed input[type="number"] {
+        background: rgba(15, 18, 22, .78); color: #f4f6f8;
+        border-color: rgba(255, 255, 255, .32);
+      }
+      input[type="range"] { accent-color: var(--pitch); }
+      input[type="checkbox"], input[type="radio"] { accent-color: var(--pitch); }
+      .field-label { letter-spacing: .07em; }
+      .swatch { border-radius: 15px; border: 2px solid var(--line); box-shadow: var(--shadow); }
+      .swatch.active {
+        border-color: var(--gold-bright);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-bright) 55%, transparent), var(--shadow);
+      }
+      .cfg-row { border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent); }
+
+      /* ---------- chips, selos e etiquetas ---------- */
+      .tag, .mod-chip, .nation-chip, .style-tag, .tier-tag {
+        border-radius: 999px; font-weight: 800;
+        border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+      }
+      .alert-chip {
+        background: linear-gradient(160deg, var(--amber-soft), var(--card));
+        border: 1px solid color-mix(in srgb, var(--amber) 50%, var(--line));
+        border-radius: 13px; box-shadow: var(--shadow); font-weight: 700;
+      }
+      .alert-chip:hover { border-color: var(--amber); transform: translateY(-1px); }
+      .hero-chips span {
+        background: rgba(15, 18, 22, .58); border: 1px solid rgba(255, 217, 77, .38);
+        color: #f4f6f8; border-radius: 999px; font-weight: 700;
+      }
+      .div-tag {
+        background: linear-gradient(180deg, var(--gold-bright), #e0aa12);
+        color: #241a00; border-radius: 999px; font-weight: 900;
+      }
+      .tab .badge {
+        background: var(--gold-bright); color: #241a00;
+        border: 2px solid #14181e; font-weight: 900;
+      }
+
+      /* ---------- cabeçalho e navegação ---------- */
+      .topbar { background-color: #0b0e12; }
+      html.head-compact .topbar {
+        border-bottom-color: rgba(255, 217, 77, .55);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .42);
+      }
+      .tabs-bar {
+        background-color: #0b0e12;
+        border-bottom-color: rgba(255, 217, 77, .55);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .42);
+      }
+      .club-line h1 { text-shadow: 0 2px 12px rgba(0, 0, 0, .55); }
+      .club-line .season { color: rgba(255, 255, 255, .86); }
+      .hud .chip {
+        background: rgba(10, 13, 17, .58);
+        border: 1px solid rgba(255, 217, 77, .28); border-radius: 14px;
+        color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+      }
+      .hud .chip small { color: var(--gold-bright); }
+      .btn-newgame, .hero-config {
+        background: rgba(15, 18, 22, .55); border: 1px solid rgba(255, 255, 255, .3);
+        color: #fff; border-radius: 13px; font-weight: 800;
+      }
+      .btn-newgame:hover, .hero-config:hover {
+        background: rgba(255, 217, 77, .92); color: #241a00; border-color: var(--gold-bright);
+      }
+      .tab { color: rgba(255, 255, 255, .72); border-radius: 15px; }
+      .tab:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+      .tab-tile { filter: saturate(.62) brightness(.93); }
+      .tab.active, .tab.open-cat {
+        color: #fff;
+        background: linear-gradient(160deg, rgba(37, 185, 107, .34), rgba(37, 185, 107, .14));
+        box-shadow: inset 0 0 0 1px rgba(37, 185, 107, .5);
+      }
+      .tab.open-cat { background: linear-gradient(160deg, rgba(255, 217, 77, .22), rgba(255, 217, 77, .08));
+        box-shadow: inset 0 0 0 1px rgba(255, 217, 77, .42); }
+      .tab.active .tab-tile, .tab.open-cat .tab-tile, .tab:hover .tab-tile { filter: saturate(1.02); }
+      .tab.active .tab-tile {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42),
+          inset 0 -10px 16px rgba(0, 0, 0, .18),
+          0 0 0 2px rgba(85, 223, 147, .92), 0 8px 16px rgba(0, 0, 0, .42);
+      }
+      .tab.active .tab-label::after { background: var(--gold-bright); }
+      .subtabs {
+        background: rgba(10, 13, 17, .52);
+        border: 1px solid rgba(255, 255, 255, .09); border-radius: 18px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+      }
+      .tab.guide-chip {
+        background: var(--famous-surface); border: 1px solid var(--line);
+        border-radius: 15px; color: var(--ink); box-shadow: var(--shadow);
+        transition: border-color .14s ease, transform .14s ease;
+      }
+      .tab.guide-chip:hover {
+        background: var(--famous-surface-2); border-color: var(--pitch);
+        color: var(--ink); transform: translateY(-1px);
+      }
+      .tab.guide-chip .tab-tile { filter: saturate(.88); }
+
+      /* ---------- indicadores e próximo jogo ---------- */
+      .kpi {
+        border: 1px solid rgba(255, 217, 77, .24); border-radius: 18px; color: #f4f6f8;
+        background:
+          radial-gradient(240px 110px at 85% -40px, color-mix(in srgb, var(--club) 40%, transparent), transparent 72%),
+          linear-gradient(160deg, var(--night-2), var(--night));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), var(--shadow);
+      }
+      .kpi small { color: rgba(255, 217, 77, .94); }
+      .kpi small .ic { color: var(--gold-bright); }
+      .kpi b { color: #fff; }
+      .kpi .pos-num { color: #7ee2a8; }
+      .kpi .neg-num { color: #ff9a8a; }
+      button.kpi-notif { cursor: pointer; }
+      .team-info-card {
+        background: var(--famous-surface-2); border: 1px solid var(--line);
+        border-radius: 15px; box-shadow: var(--shadow);
+      }
+      .card.match-hero {
+        border: 1px solid rgba(255, 217, 77, .42); border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+      }
+      .match-hero .vs-x {
+        background: rgba(15, 18, 22, .6); border: 1.5px solid var(--gold-bright);
+        color: var(--gold-bright);
+      }
+      .match-hero .btn.big, .scoreboard .btn.big {
+        background: linear-gradient(180deg, #32c878, #159a54 52%, #0d7a43);
+        border: 1px solid rgba(255, 217, 77, .55); color: #fff;
+        box-shadow: 0 12px 26px rgba(13, 122, 67, .42), inset 0 1px 0 rgba(255, 255, 255, .24);
+      }
+      .match-hero .btn.big:hover, .scoreboard .btn.big:hover {
+        background: linear-gradient(180deg, #32c878, #1cab5c 52%, #0d7a43);
+        filter: brightness(1.06);
+      }
+      .date-bar {
+        border: 1px solid var(--line); border-radius: 16px;
+        background:
+          linear-gradient(160deg, color-mix(in srgb, var(--card) 96%, transparent),
+            color-mix(in srgb, var(--card) 90%, transparent)),
+          url("assets/emb-415fbf10658f.jpg") 50% 38% / cover no-repeat;
+        box-shadow: var(--shadow);
+      }
+      .date-summary {
+        background: var(--green-soft); border: 1px solid color-mix(in srgb, var(--pitch) 38%, transparent);
+        border-radius: 12px;
+      }
+
+      /* ---------- listas, tabelas e linhas ---------- */
+      th {
+        color: var(--ink-2); letter-spacing: .07em;
+        border-bottom: 2px solid color-mix(in srgb, var(--pitch) 42%, var(--line));
+      }
+      td { border-bottom: 1px solid color-mix(in srgb, var(--line) 72%, transparent); }
+      tr.me { background: var(--green-soft); box-shadow: inset 3px 0 0 var(--pitch); }
+      .result-line { border-radius: 12px; }
+      .result-line:hover { background: color-mix(in srgb, var(--card-2) 72%, transparent); }
+      .result-line .sc {
+        background: var(--famous-surface-2); border: 1px solid var(--line);
+        border-radius: 10px; font-variant-numeric: tabular-nums;
+      }
+      .news-open { border-radius: 12px; }
+      .news-open:hover, button.news-open:active { background: color-mix(in srgb, var(--card-2) 72%, transparent); }
+      .news-ic, .ev-ic {
+        background: color-mix(in srgb, var(--pitch) 15%, var(--card));
+        color: var(--pitch); border-radius: 11px;
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pitch) 32%, transparent);
+      }
+      .news-ic.new {
+        background: var(--amber-soft); color: var(--amber);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 45%, transparent);
+      }
+      .fin-row, .ledger-row, .hist-row, .life-list li {
+        border-bottom-color: color-mix(in srgb, var(--line) 72%, transparent);
+      }
+      .fin-row .ic, .contract > .ic { color: var(--pitch); }
+      .pos-num { color: var(--pitch); }
+      .neg-num { color: var(--red); }
+
+      /* ---------- cards internos de cada área ---------- */
+      .fac, .offer, .comp-card, .form-card, .scheme-card, .ts-card,
+      .sub-pick, .role-opt, .save-slot, .award-row, .group-box,
+      .selecao-cell, .club-card, .div-card, .cal-day, .trophy-item,
+      .offer-card, .player-head, .play-style-box, .legacy-box,
+      .team-player-row, .press-card, .med-card {
+        border: 1px solid var(--line); border-radius: 17px;
+        box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), var(--shadow);
+      }
+      .fac:not(.themed), .offer:not(.themed), .comp-card:not(.themed),
+      .club-card, .cal-day, .offer-card, .player-head, .team-player-row {
+        background: var(--famous-surface);
+      }
+      .scheme-card, .form-card, .ts-card {
+        background:
+          linear-gradient(160deg, color-mix(in srgb, var(--card) 96%, transparent),
+            color-mix(in srgb, var(--card) 89%, transparent)),
+          url("assets/emb-dfe05dae2e82.jpg") 56% 46% / cover no-repeat;
+      }
+      .sub-pick, .legacy-level, .play-style-box, .squad-window {
+        background:
+          linear-gradient(160deg, color-mix(in srgb, var(--card) 96%, transparent),
+            color-mix(in srgb, var(--card) 89%, transparent)),
+          url("assets/emb-ba1486518414.jpg") 68% 42% / cover no-repeat;
+      }
+      .save-slot, .award-row, .group-box, .selecao-cell,
+      .div-card:not(.active) {
+        background:
+          linear-gradient(160deg, color-mix(in srgb, var(--card) 96%, transparent),
+            color-mix(in srgb, var(--card) 90%, transparent)),
+          url("assets/emb-415fbf10658f.jpg") 50% 38% / cover no-repeat;
+      }
+      .trophy-item {
+        border-color: color-mix(in srgb, var(--gold) 42%, var(--line));
+        background:
+          linear-gradient(160deg, color-mix(in srgb, var(--amber-soft) 66%, transparent),
+            color-mix(in srgb, var(--card) 90%, transparent)),
+          url("assets/emb-415fbf10658f.jpg") 50% 30% / cover no-repeat;
+      }
+      .legacy-box {
+        background:
+          linear-gradient(160deg, color-mix(in srgb, var(--amber-soft) 68%, transparent),
+            color-mix(in srgb, var(--card) 91%, transparent)),
+          url("assets/emb-ba1486518414.jpg") 68% 42% / cover no-repeat;
+      }
+      .fac:hover, .offer:hover, .comp-card:hover, .form-card:hover,
+      .sub-pick:hover:not(:disabled), .role-opt:hover, .cal-day:hover,
+      .team-player-row:hover {
+        border-color: color-mix(in srgb, var(--pitch) 62%, var(--line));
+        box-shadow: var(--shadow-lg);
+      }
+      .form-card.active, .scheme-card.active, .role-opt.active {
+        border-color: var(--pitch);
+        background: linear-gradient(160deg, var(--green-soft), var(--card));
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--pitch) 42%, transparent), var(--shadow);
+      }
+      .comp-card.mine, .save-slot.auto, .award-row.mine {
+        border-color: color-mix(in srgb, var(--gold) 62%, var(--line));
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 32%, transparent), var(--shadow);
+      }
+      .club-card:hover { border-color: var(--cc1, var(--pitch)); box-shadow: var(--shadow-lg); }
+      .club-card .go {
+        background: linear-gradient(180deg, #2bb673, #0d7a43); color: #fff;
+        border: 1px solid rgba(255, 217, 77, .45); border-radius: 12px; font-weight: 900;
+      }
+      .div-card.active {
+        border-color: rgba(255, 217, 77, .6);
+        box-shadow: 0 12px 28px rgba(13, 122, 67, .36), inset 0 1px 0 rgba(255, 255, 255, .22);
+      }
+      .cal-day.today {
+        border-color: var(--gold);
+        box-shadow: inset 0 0 0 1.5px var(--gold), var(--shadow);
+      }
+      .cal-day.sel {
+        background: linear-gradient(160deg, #159a54, #0d7a43);
+        border-color: rgba(255, 217, 77, .55); color: #fff;
+      }
+      .contract {
+        border: 1px solid color-mix(in srgb, var(--pitch) 42%, var(--line));
+        border-radius: 16px;
+        background: linear-gradient(160deg, var(--green-soft), var(--card));
+      }
+      .swap-banner, .ht-note, .ultimatum-banner {
+        border-radius: 15px; box-shadow: var(--shadow);
+      }
+      .squad-window { border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+      .squad-window.starters { border-color: color-mix(in srgb, var(--club) 55%, var(--line)); }
+      .squad-window-head { letter-spacing: .03em; }
+      .squad-window.reserves .squad-window-head { background: var(--famous-surface-2); }
+      .fifa-head {
+        border: 1px solid rgba(255, 217, 77, .34); border-radius: 18px;
+        background:
+          radial-gradient(420px 160px at 85% -50px, color-mix(in srgb, var(--club) 36%, transparent), transparent 72%),
+          linear-gradient(155deg, #232b36, #11161d 72%);
+        box-shadow: var(--shadow);
+      }
+      .picker-hero {
+        border: 1px solid rgba(255, 217, 77, .42); border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+      }
+      .save-continue {
+        border: 1px solid rgba(255, 217, 77, .55); border-radius: 19px;
+        background: linear-gradient(155deg, rgba(42, 52, 65, .98), rgba(15, 20, 26, .99));
+        color: #fff; box-shadow: 0 18px 38px rgba(0, 0, 0, .42),
+          inset 0 1px 0 rgba(255, 255, 255, .12);
+      }
+      .save-continue .sc-title { color: #fff; }
+      .save-continue .sc-meta { color: rgba(255, 255, 255, .78); }
+
+      /* ---------- partida: transmissão, narração e controles ----------
+         Mesmo tamanho aprovado; só a moldura acompanha a prévia. */
+      .scoreboard, .tv-card {
+        border: 1px solid rgba(255, 217, 77, .4); border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+      }
+      .tv-bug { border-bottom: 2px solid rgba(255, 217, 77, .55); }
+      .scoreboard .clock, .tv-clock { color: var(--gold-bright); }
+      .minimap, .pitch {
+        border: 1px solid rgba(255, 217, 77, .28);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), var(--shadow);
+      }
+      .feed .ev {
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--card-2) 68%, transparent);
+      }
+      .feed .ev.goal {
+        background: linear-gradient(90deg, var(--green-soft),
+          color-mix(in srgb, var(--green-soft) 38%, transparent));
+        box-shadow: inset 3px 0 0 var(--pitch);
+      }
+      .feed .ev .min {
+        background: var(--green-soft); color: var(--pitch-dark);
+        border-radius: 8px; font-weight: 800;
+      }
+      :root[data-theme="dark"] .feed .ev .min { color: var(--pitch-bright); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .feed .ev .min { color: var(--pitch-bright); }
+      }
+      .sub-pill, .pen-plate, .var-card {
+        border: 1px solid var(--line); border-radius: 14px;
+        background: var(--famous-surface); box-shadow: var(--shadow);
+      }
+
+      /* ---------- abertura, login e menu principal ---------- */
+      .intro-login-shade {
+        background:
+          radial-gradient(68% 36% at 50% 24%, rgba(255, 217, 77, .18), transparent 70%),
+          radial-gradient(92% 48% at 50% 112%, rgba(37, 185, 107, .30), transparent 72%),
+          repeating-linear-gradient(118deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 34px),
+          linear-gradient(180deg, rgba(5, 8, 10, .42), transparent 34%, rgba(5, 8, 10, .94));
+      }
+      .intro-tap {
+        width: fit-content; max-width: calc(100vw - 36px);
+        white-space: nowrap; text-align: center;
+        padding: 10px 22px; border-radius: 999px;
+        background: rgba(11, 14, 18, .62);
+        border: 1px solid rgba(255, 217, 77, .5);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+        font-size: clamp(1rem, 4.6vw, 1.32rem);
+        letter-spacing: .04em; text-transform: uppercase;
+        font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 700;
+      }
+      .intro-skip, .intro-sound, .intro-version {
+        background: rgba(11, 14, 18, .62); color: #fff;
+        border: 1px solid rgba(255, 217, 77, .45);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .42);
+      }
+      .intro-skip:hover, .intro-skip:focus-visible {
+        background: var(--gold-bright); color: #241a00; border-color: var(--gold-bright);
+      }
+      .main-menu-logo { width: min(54vw, 248px); }
+      .main-menu .main-menu-nav {
+        width: min(560px, 100%);
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px; margin-top: clamp(18px, 3.4vh, 30px);
+      }
+      .menu-btn {
+        border-radius: 16px; color: #fff;
+        border: 1px solid rgba(255, 255, 255, .2);
+        background: linear-gradient(160deg, rgba(35, 43, 54, .96), rgba(17, 22, 29, .97));
+        box-shadow: 0 14px 32px rgba(0, 0, 0, .46), inset 0 1px 0 rgba(255, 255, 255, .1);
+      }
+      .menu-btn:hover, .menu-btn:focus-visible {
+        border-color: rgba(255, 217, 77, .72); filter: brightness(1.08);
+        transform: translateY(-1px); outline: none;
+      }
+      .menu-btn .mb-ic {
+        color: var(--gold-bright); border-radius: 13px;
+        background: rgba(255, 255, 255, .08);
+        border: 1px solid rgba(255, 255, 255, .18);
+      }
+      .menu-btn .mb-title { letter-spacing: .025em; }
+      .menu-btn .mb-meta { color: rgba(255, 255, 255, .74); }
+      .main-menu .menu-btn.primary {
+        grid-column: 1 / -1; padding: 15px 16px; border-radius: 20px;
+        background: linear-gradient(155deg, rgba(42, 52, 65, .97), rgba(15, 20, 26, .98));
+        border: 1px solid rgba(255, 217, 77, .52);
+        box-shadow: 0 18px 38px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .12);
+      }
+      .main-menu .menu-btn.primary .mb-title { font-size: 1.46rem; line-height: .98; }
+      .main-menu .menu-btn.primary .mb-meta { color: rgba(255, 255, 255, .8); }
+      .main-menu .menu-btn.primary .mb-go {
+        width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%;
+        display: grid; place-items: center; color: #fff;
+        background: linear-gradient(180deg, #32c878, #0d7a43);
+        border: 1px solid rgba(255, 217, 77, .55);
+        box-shadow: 0 10px 22px rgba(13, 122, 67, .44);
+      }
+      .main-menu .menu-btn.primary .mb-ic {
+        color: #fff; background: linear-gradient(180deg, #32c878, #0d7a43);
+        border-color: rgba(255, 217, 77, .5);
+      }
+      .main-menu .menu-btn:not(.primary) {
+        min-height: 66px; padding: 11px 12px; gap: 9px; align-items: flex-start;
+      }
+      /* ícone solto dourado, sem caixa: sobra largura pro texto
+         e o botão da grade não cresce à toa no celular */
+      .main-menu .menu-btn:not(.primary) .mb-ic {
+        width: auto; height: auto; padding-top: 2px; flex: 0 0 auto;
+        background: none; border: none; border-radius: 0;
+      }
+      .main-menu .menu-btn:not(.primary) .mb-ic .ic { width: 21px; height: 21px; }
+      .main-menu .menu-btn:not(.primary) .mb-title { font-size: 1.04rem; line-height: 1; }
+      .main-menu .menu-btn:not(.primary) .mb-meta {
+        margin-top: 3px; font-size: .76rem; line-height: 1.28;
+      }
+      .main-menu .menu-btn:not(.primary) .mb-go { display: none; }
+      .menu-panel {
+        background: linear-gradient(180deg, var(--bg-soft), var(--bg) 46%);
+        border: 1px solid rgba(255, 217, 77, .34); border-radius: 22px;
+        box-shadow: 0 26px 62px rgba(0, 0, 0, .58);
+      }
+      .menu-panel-head {
+        background: linear-gradient(135deg, #232b36, #11161d);
+        border-bottom: 1px solid rgba(255, 217, 77, .4);
+      }
+      .menu-back {
+        background: rgba(255, 255, 255, .08); color: #fff;
+        border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; font-weight: 900;
+      }
+      .menu-back:hover, .menu-back:focus-visible {
+        background: var(--gold-bright); color: #241a00; border-color: var(--gold-bright);
+      }
+      .patch-note h3 { letter-spacing: .03em; }
+      .update-notice {
+        background: var(--famous-surface); border: 1px solid color-mix(in srgb, var(--gold) 48%, var(--line));
+        border-radius: 15px; box-shadow: var(--shadow);
+      }
+      /* melhor da partida: o selo pode quebrar em vez de cortar
+         na borda em telas estreitas */
+      .rt-mvp-hero { gap: 12px; padding: 12px 14px; }
+      .rt-mvp-card { padding: 0 8px; }
+      .rt-mvp-label { white-space: normal; }
+      .tut-bar { background: color-mix(in srgb, var(--line) 72%, transparent); }
+      .tut-bar i { background: linear-gradient(90deg, #159a54, #32c878); }
+      .tut-tips .ic, .tut-entry h3 .ic, .tut-cat > .ic { color: var(--pitch); }
+
+      /* celular: mesma linguagem, respiro e alvos de toque intactos */
+      @media (max-width: 560px) {
+        .card { border-radius: 18px; }
+        .main-menu-logo { width: min(58vw, 228px); }
+        .main-menu .main-menu-nav { gap: 8px; }
+        .main-menu .menu-btn.primary { padding: 13px 14px; }
+        .main-menu .menu-btn.primary .mb-title { font-size: 1.34rem; }
+        .main-menu .menu-btn:not(.primary) { min-height: 62px; padding: 10px; gap: 8px; }
+        .main-menu .menu-btn:not(.primary) .mb-title { font-size: .96rem; }
+        .main-menu .menu-btn:not(.primary) .mb-meta { font-size: .72rem; }
+        .sheet { border-radius: 22px 22px 0 0; }
+      }
+      @media (max-height: 620px) {
+        .main-menu-logo { width: min(40vh, 190px); }
+        .main-menu .main-menu-nav { margin-top: 14px; gap: 8px; }
+        .main-menu .menu-btn.primary { padding: 11px 14px; }
+        .main-menu .menu-btn:not(.primary) { min-height: 54px; padding: 9px 10px; }
+      }
+
+            @media (prefers-reduced-motion: reduce) {
+        .menu-btn, .btn, .tab, .tab-tile, .alert-chip, .tab.guide-chip {
+          transition: none !important;
+        }
+        .menu-btn:hover, .alert-chip:hover, .tab.guide-chip:hover { transform: none; }
+      }
     </style>
   <script>
 /* ============================================================
@@ -7602,7 +8320,7 @@
           alt="" width="873" height="867">
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.32 · patch 35</div>
+      <div class="intro-version" aria-hidden="true">v1.32 · patch 36</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -7621,7 +8339,7 @@
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
            Espaço, e vale a versão em teste (patch dormente) */
-        var versionLabel = "v1.32 · patch 35";
+        var versionLabel = "v1.32 · patch 36";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -12695,10 +13413,23 @@
         if (p.look) kid.look = p.look;
         if (p.playStyle) kid.playStyle = p.playStyle;
         /* alguma base brasileira das Séries A-C, pesada pela força
-           do clube: base boa revela mais joia que base fraca */
+           do clube: base boa revela mais joia que base fraca.
+           Só entra quem tem vaga na BASE (a sua: 14; adversária:
+           10) — regen anunciado nunca some nem cai no profissional */
         var cands = S.teams.filter(function (t) {
-          return !t.foreign && !t.estOnly && t.div <= 3 && t.players.length < 34;
+          if (t.foreign || t.estOnly || t.div > 3) return false;
+          if (t.idx === S.my) return S.youth.length < 14;
+          return !t.youthGenerated || !Array.isArray(t.youth) || t.youth.length < 10;
         });
+        if (!cands.length) {
+          /* todas as bases cheias (raríssimo): a menos cheia recebe,
+             pra promessa anunciada nunca sumir */
+          cands = S.teams.filter(function (t) {
+            return !t.foreign && !t.estOnly && t.div <= 3 && t.idx !== S.my;
+          }).sort(function (a, b) {
+            return ((a.youth || []).length) - ((b.youth || []).length);
+          }).slice(0, 5);
+        }
         if (!cands.length) return;
         var total = cands.reduce(function (sum, t) {
           return sum + Math.max(6, t.str - 58);
@@ -12711,16 +13442,27 @@
         if (!kid.regenPhoto)
           assignBasePhoto(kid, [S.youth, dest.youth, dest.players]);
         kid.sal = Math.max(20, Math.round(salaryFor(ovr, dest.div) * 0.6));
-        var mine = dest.idx === S.my && S.youth.length < 14;
+        var mine = dest.idx === S.my;
         if (mine) {
+          kid.youthClubIdx = S.my;
           S.youth.push(kid);
           var rec = legacyRecord(kid, S.my, true);
           rec.org = 1; rec.seeded = 1; rec.joined = S.season;
           kid.legacy.homeIdx = S.my;
         } else {
-          dest.players.push(kid);
-          ensureNumbers(dest);
-          noteLegacyJoin(kid, dest, { origin: true });
+          /* na BASE do clube sorteado (team.youth), igual a todo
+             garoto adversário: aparece na janela do clube, no
+             relatório do olheiro de base e dá pra sondar/propor.
+             Antes caía no elenco profissional e sumia da base */
+          ensureOpponentYouth(dest);
+          kid.youthClubIdx = dest.idx;
+          kid.starter = false;
+          dest.youth.push(kid);
+          dest.youth.sort(function (a, b) { return b.pot - a.pot; });
+          var recD = legacyRecord(kid, dest.idx, true);
+          recD.org = 1; recD.seeded = 1; recD.joined = S.season;
+          kid.legacy.homeIdx = dest.idx;
+          autosaveDirty = true;
         }
         addNews("Surgiu um regen de " + p.n + "!",
           name + " (" + ROLES[p.natRole].label + ", " + age +
@@ -12729,7 +13471,37 @@
           "é a paródia do recém-aposentado " + p.n + ", na mesma posição" +
           (mine ? " — e caiu na SUA base. Cuida bem da joia."
                 : ". Se quiser caçar a promessa, o caminho é negociar com o " +
-                  dest.n + " antes que ele estoure."));
+                  dest.n + " antes que ele estoure."),
+          mine ? "base" : "team:" + dest.idx + ":base",
+          { regenPid: kid.id, regenClubIdx: dest.idx });
+      });
+    }
+    /* reparo (patch 36): regen de estrela anunciado na base mas
+       caído no elenco profissional do clube adversário volta pra
+       base dele. Só garoto identificável — regenOf, até 18 anos,
+       sem youthClubIdx (promoção/assinatura legítima grava o
+       campo) e regen desta ou da última temporada. Quem já foi
+       promovido, comprado ou transferido não é mexido. */
+    function repairStarRegens() {
+      if (!S || !Array.isArray(S.teams)) return;
+      S.teams.forEach(function (tm) {
+        if (!tm || tm.idx === S.my || tm.foreign || tm.estOnly ||
+            !Array.isArray(tm.players)) return;
+        tm.players.slice().forEach(function (p) {
+          if (!p || !p.regenOf || (p.age || 99) > 18) return;
+          if (p.youthClubIdx != null) return;
+          if (p.regenSeason != null && p.regenSeason < S.season - 1) return;
+          ensureOpponentYouth(tm);
+          var i = tm.players.indexOf(p);
+          if (i >= 0) tm.players.splice(i, 1);
+          if (!tm.youth.some(function (x) { return x && x.id === p.id; })) {
+            p.youthClubIdx = tm.idx;
+            p.starter = false;
+            tm.youth.push(p);
+            tm.youth.sort(function (a, b) { return b.pot - a.pot; });
+          }
+          autosaveDirty = true;
+        });
       });
     }
     function closeLegacySeason(oldSeason) {
@@ -13667,19 +14439,19 @@
       { id: "inicio", label: "Início", icon: "home", tabs: [
         ["home", "Início", "Próximo jogo e caixa de entrada"] ] },
       { id: "time", label: "Meu Time", icon: "squad", tabs: [
-        ["squad", "Elenco", "Titulares e reservas"],
+        ["squad", "Elenco", "Titulares, reservas e funções"],
         ["tactics", "Táticas", "Formação e estilo"],
-        ["training", "Treino", "Foco da semana"],
-        ["base", "Base", "Juniores e olheiros"] ] },
+        ["training", "Treino", "Treino do dia e da semana"],
+        ["base", "Base", "Juniores, olheiros e Copinha"] ] },
       { id: "clube", label: "Clube", icon: "club", tabs: [
-        ["club", "Clube", "Estrutura, DM, comissão e ídolos"],
-        ["market", "Mercado", "Contratar e vender"],
-        ["fin", "Finanças", "Caixa e bilheteria"] ] },
+        ["club", "Clube", "Estrutura, patrocínios e ídolos"],
+        ["market", "Mercado", "Propostas, empréstimos e busca"],
+        ["fin", "Finanças", "Caixa, folhas e extrato"] ] },
       { id: "comp", label: "Competições", icon: "trophy", tabs: [
         ["table", "Tabela", "Todas as competições"],
         ["calendar", "Calendário", "Jogos e datas"] ] },
       { id: "carreira", label: "Carreira", icon: "whistle", tabs: [
-        ["coach", "Técnico", "Moral e propostas"],
+        ["coach", "Técnico", "Moral, propostas e troféus"],
         ["config", "Configurações", "Saves e ajustes", "Config."] ] }
     ];
     function navCatOf(tab) {
@@ -13718,12 +14490,13 @@
       home: { title: "Bem-vindo ao Mister Brasil!",
         text: "Você comanda o clube inteiro: escala, tática, contratações, base, finanças e a sua carreira de técnico. No topo ficam <b>5 categorias</b> — Início, Meu Time, Clube, Competições e Carreira — e tocar numa abre as abas dela. Na primeira vez que você abrir cada aba, aparece uma explicação curtinha como esta.",
         tips: ["Aqui no Início ficam o próximo jogo e o card Caixa de entrada, com os alertas e todas as mensagens juntos.",
-               "Os dias entre partidas são seus: avance 1 dia, 1 semana ou vá direto ao dia do jogo pelo botão amarelo.",
+               "Os dias entre partidas são seus: avance 1 dia, 1 semana ou vá direto ao dia do jogo pelo botão verde.",
                "No apito final, abaixo da narração, aparecem os resultados da rodada inteira.",
                "No fim desta tela tem o Mapa do jogo, com atalho pra todas as áreas."] },
       squad: { text: "Seu plantel completo: titulares, reservas, moral, forma e condição de cada jogador. Toque num nome pra abrir a ficha dele — atributos, estilo de jogo, contrato e o patamar dele no clube, de recém-chegado a ídolo.",
         tips: ["Insatisfeito, lesionado ou suspenso aparece sinalizado na lista.",
                "No botão ⋯ de cada jogador dá pra vender ou emprestar.",
+               "Abaixo da lista ficam as Funções do time (capitão e cobradores) e a Hierarquia do elenco.",
                "Banco sem jogar derruba a moral: rode o elenco de vez em quando."] },
       tactics: { text: "Onde o time ganha forma: escolha a formação, o estilo coletivo (posse, contra-ataque, pressão...) e a função de cada vaga no desenho. As cartinhas no campo mostram quem joga onde — e as linhas entre elas, o entrosamento.",
         tips: ["Toque longo numa cartinha pra trocar a função daquela vaga.",
@@ -13744,7 +14517,7 @@
                "Ídolo se constrói com temporadas, jogos, gols e títulos."] },
       market: { text: "Contratar, vender e emprestar: busque por posição, idade, estilo e preço, negocie com o clube dono e feche acordos. Contratação só se conclui nas janelas (jan–mar e jul–set); fora delas, o acordo fechado espera a janela abrir.",
         tips: ["Quem está em fim de contrato assina pré-contrato de graça.",
-               "Propostas pelos seus jogadores chegam aqui também — responda a tempo.",
+               "Propostas pelos seus jogadores ficam no grupo Seus jogadores, antes da busca — responda a tempo.",
                "Empréstimo pode ter taxa, divisão de salário e opção de compra."] },
       fin: { text: "O caixa do clube em detalhes: bilheteria, patrocínios, TV e loja entrando por rodada; manutenção e juros saindo por rodada. Salário é mensal: a folha do elenco, dos olheiros e da comissão cai inteira todo dia 1º, discriminada no extrato.",
         tips: ["Ingresso caro enche o caixa, mas esvazia a arquibancada.",
@@ -13760,7 +14533,7 @@
       coach: { text: "A sua carreira: moral com diretoria e torcida (a da diretoria pesa mais), estatísticas, sala de troféus e propostas de outros clubes. Se a moral desabar, vem ultimato — e pode vir demissão.",
         tips: ["Proposta boa de clube maior pode ser o próximo passo da carreira.",
                "Título e campanha boa levantam a sua reputação."] },
-      config: { text: "Ajustes do jogo e os seus saves: tema, som e vibração, dificuldade, velocidade da partida e o backup em arquivo pra levar a carreira pra outro aparelho. A carreira salva sozinha neste aparelho — saves nomeados guardam fotos dela pra voltar quando quiser.",
+      config: { text: "Os seus saves e os ajustes do jogo, nessa ordem: primeiro os saves e o backup em arquivo pra levar a carreira pra outro aparelho, depois partida (velocidade, narração e substituição automática), som e vibração, tema e dificuldade. A carreira salva sozinha neste aparelho — saves nomeados guardam fotos dela pra voltar quando quiser.",
         tips: ["É aqui, no card Tutorial, que você revê todas as explicações.",
                "Exporte o backup de vez em quando pra não perder a carreira."] }
     };
@@ -17928,7 +18701,7 @@
       ui.coachName = coachName();
       if (dayMigrated && !S.seasonOver) addNews("Novo: avanço de data, dia a dia",
         "Agora o calendário anda dia a dia e os dias entre partidas são seus: use Avançar 1 dia " +
-        "ou Avançar 1 semana no card de data — e, pra ir direto ao dia da partida, o botão amarelo " +
+        "ou Avançar 1 semana no card de data — e, pra ir direto ao dia da partida, o botão verde " +
         "da tela inicial (no Mercado e no Calendário, o atalho Ir ao próximo jogo). " +
         "Cada dia que passa mexe com o clube — propostas chegam e vencem, contrapropostas têm " +
         "resposta no dia seguinte, o elenco recupera condição, lesionado conta os dias pra voltar " +
@@ -18125,6 +18898,9 @@
          base, sondagem e proposta fora da regra (mais de 20
          anos ou fora de qualquer base) saem de cena já na carga */
       try { pruneBaseRuleViolations(); } catch (e) {}
+      /* regen anunciado na base mas caído no profissional do
+         clube adversário volta pra base dele (patch 36) */
+      try { repairStarRegens(); } catch (e) {}
       /* nomes gerados não podem repetir quem já existe no mundo */
       genNames = {};
       collectPlayerEntries(S).forEach(function (e) { genNames[e.p.n] = 1; });
@@ -20001,6 +20777,38 @@
           "Placar elástico amarra o jogo: se um time abre vantagem larga no primeiro tempo, o segundo muda de cara como no futebol de verdade — quem está perdendo fecha a casinha, protege a área e amarra o ritmo pra não deixar virar absurdo tipo 9 a 1, e quem está ganhando administra a vantagem sem seguir atacando como se estivesse 0 a 0. O freio é gradual: diferença de 1 gol não muda nada, de 2 pra cima ele cresce com a diferença e com o relógio, caindo a criação de chances, o ritmo e o risco dos dois lados (mais o de quem vence, que passa a bater na retranca). Vale pros dois lados — você goleando ou sendo goleado —, nas partidas simuladas da rodada e na Copinha. Força dos elencos, tática, cansaço, substituições e expulsões continuam pesando como sempre, e virada ou goleada ocasional seguem possíveis: o jogo amarra, não trava. Com 3 ou mais de diferença no intervalo, a narração avisa que o time que perde voltou fechado."
         ],
         fotoUnicaCompleta: []
+      },
+      /* v1.32.36 (2026-12-17, "Pode subir pro patch a lista
+         acumulada"): entra só o que o Everton testou e aprovou
+         no Espaço — critérios da substituição automática
+         escondidos com ela desligada, menus reorganizados sem
+         remover funcionalidade, visual "Jogo famoso" no jogo
+         inteiro (temas Noite de estádio/Dia de jogo/Automático)
+         placar da ida/agregado nas voltas de mata-mata e o
+         reajuste de calendário pedido na publicação ("o
+         intercontinental esta rolando antes do brasileirao
+         acabar"): Brasileirão 22 mar–6 dez, finais de novembro
+         em sequência (Copa 11, Sula 18, Lib 25) e
+         Intercontinental 10–17 dez, só depois da rodada 38 e
+         com o campeão da Libertadores da temporada; a temporada
+         fecha depois dela.
+         Menu de teste e as prévias (Atual guardada/Simplificada,
+         Animações, verso das cartinhas, escalação animada,
+         árbitros, postura rápida) continuam somente no Espaço,
+         fora do app/patch, sem citação nestas notas. Abertura
+         HQ sem elemento de vídeo intacta; vídeo antigo segue
+         guardado em backup. */
+      "v1.32.36": {
+        label: "v1.32 · patch 36",
+        novidades: [
+          "Substituição automática mais limpa nas Configurações: com ela desligada, os critérios somem da tela e sobra só o que importa. Ao ligar de novo, os 9 critérios voltam exatamente com as escolhas que você tinha marcado — no menu principal e dentro do jogo, em todas as telas de Configurações.",
+          "Menus reorganizados sem perder nada: cada aba agora agrupa as opções por assunto, com títulos de seção, pra achar tudo sem caçar. O Mapa do jogo ficou completo, com atalho pra cada tela caindo direto no card certo, e os selos de pendência avisam onde tem algo esperando você. Nenhuma funcionalidade foi removida — só mudou de lugar pra ficar mais fácil.",
+          "Novo visual Jogo famoso no jogo inteiro: grafite premium com luz de estádio, botão principal verde com detalhe dourado e moldura de transmissão no próximo jogo e na partida, no clima dos jogos famosos. Nas Configurações dá pra escolher o tema: Noite de estádio, Dia de jogo ou Automático.",
+          "Volta de mata-mata com o confronto na tela: nas partidas de volta, as informações do jogo mostram o placar da ida, o agregado e a situação do confronto — quem está classificando, quantos gols faltam pra levar pros pênaltis e quantos faltam pra classificar. Aparece no próximo jogo, no Calendário, na Tabela, na narração inicial, numa faixa discreta durante a partida e no pós-jogo, com o agregado atualizando a cada gol. Vale pra Copa do Brasil, Libertadores, Sul-Americana e mata-mata da Série D; jogo único e ida não mostram bloco vazio.",
+          "Calendário reajustado na ordem do futebol de verdade: o Brasileirão agora vai de 22 de março a 6 de dezembro, as finais fecham novembro em sequência — Copa do Brasil dia 11, Sul-Americana dia 18 e Libertadores dia 25 — e a Copa Intercontinental só acontece depois que o Brasileirão acaba, de 10 a 17 de dezembro, com o campeão da Libertadores deste ano. Nada de Intercontinental no meio da reta final do campeonato. Carreira em andamento não perde nada: resultado já jogado fica como está e o restante do calendário se encaixa nas datas novas.",
+          "Regen de estrela agora existe de verdade na base anunciada: quando a mensagem avisa que surgiu um regen, o garoto está na base daquele clube — aparece na janela do clube pela Tabela, no relatório do olheiro de base e dá pra sondar e fazer proposta. O botão da mensagem abre direto a base do clube do garoto, com ele destacado; se caiu na sua base, abre a sua. Carreira em andamento se repara sozinha ao abrir: regen que tinha caído no elenco profissional volta pra base do clube dele."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -20303,45 +21111,10 @@
        elemento de video em nenhum caminho */
     var introWebpPreviewSeq = 0;
     function introWebpPreviewSrc(variant) {
-      /* consulta unica por abertura: sem isso o navegador
-         retoma a imagem animada do meio ao reabrir a previa;
-         com ela, cada abertura comeca do primeiro quadro */
-      return (variant === "hq"
-        ? "assets/intro-mister-quadros-hq.webp"
-        : variant === "720"
-        ? "data:image/gif;base64,R0lGODlhAQABAAAAACw="
-        : "data:image/gif;base64,R0lGODlhAQABAAAAACw=") +
-        "?r=" + (++introWebpPreviewSeq);
+      return "";
     }
     function introAnimPreviewHTML(soundOn, variant) {
-      var isWebp = variant === "540" || variant === "720" ||
-        variant === "hq";
-      var scene = isWebp
-        ? '<div class="intro-webp" aria-hidden="true">' +
-          '<img class="intro-webp-img" src="' +
-          introWebpPreviewSrc(variant) + '" alt=""></div>'
-        : '<div class="intro-anim" aria-hidden="true">' +
-        '<img class="intro-anim-bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">' +
-        '<img class="intro-layer intro-layer-1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">' +
-        '<img class="intro-layer intro-layer-2" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">' +
-        '<img class="intro-layer intro-layer-3" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">' +
-        '<div class="intro-anim-shade"></div>' +
-        '<div class="intro-ribbon green"></div>' +
-        '<div class="intro-ribbon gold"></div>' +
-        '<div class="intro-sweep"></div>' +
-        mbLogo("intro-anim-logo") + "</div>";
-      return scene +
-        (soundOn
-          ? '<button type="button" class="intro-sound intro-anim-sound" aria-label="Ligar o som da prévia">' +
-            icon("volumeX") + "</button>"
-          : "") +
-        '<div class="intro-version" aria-hidden="true">Prévia · Menu de teste' +
-          (variant === "hq" ? " · Quadros HQ"
-            : isWebp ? " · WebP " + variant : "") + "</div>" +
-        '<div class="intro-progress" aria-hidden="true"><i></i></div>' +
-        '<button type="button" class="intro-skip intro-anim-skip" ' +
-          'aria-label="Pular a prévia e voltar ao Menu de teste">' +
-          "Pular" + icon("chev2") + "</button>";
+      return "";
     }
     var introState = null;
     /* carregamento do autosave na abertura: o menu principal usa
@@ -20548,119 +21321,7 @@
           star: isMediaStar(p) });
     }
     function cardPreviewHTML() {
-      var cor = { n: "Corinthians", s: "COR", c1: "#f6f6f2", c2: "#161616" };
-      var fla = { n: "Flamengo", s: "FLA", c1: "#d9232e", c2: "#161616" };
-      var pal = { n: "Palmeiras", s: "PAL", c1: "#006437", c2: "#f6f6f2" };
-      function sample(n, pos, role, ovr, age, num, nation) {
-        return { n: n, pos: pos, natRole: role, ovr: ovr, pot: ovr,
-          age: age, num: num, nation: nation };
-      }
-      var memphis = sample("Memphis Depay", "ATA", "SA", 84, 32, 10, "NL");
-      var arrascaeta = sample("Arrascaeta", "MEI", "ARM", 86, 31, 0, "UY");
-      var desenhado = sample("Enzo Martins", "ATA", "CA", 82, 24, 9, "BR");
-      var mbappe = sample("Kylian Mbappé", "ATA", "CA", 91, 27, 0, "FR");
-      var real = { n: "Real Madrid", s: "RMA", c1: "#f6f6f2", c2: "#c9a227" };
-      /* escada completa com os cortes propostos pra aprovação:
-         bronze alaranjado, prata, ouro até perto de 90, Especial
-         branca/dourada 90+ pros famosos e o Ídolo nas 3 variantes
-         de metal (preto + bronze/prata/ouro da faixa) */
-      var raridades = [
-        [62, false, "Bronze comum", "overall até 64 · bronze alaranjado, 1 estrela, filete discreto"],
-        [67, false, "Bronze especial", "65–69 · 1 estrela, filete interno duplo, cantos trabalhados e brilho diagonal, sem asinha"],
-        [72, false, "Prata comum", "70–74 · 2 estrelas, filete discreto"],
-        [77, false, "Prata especial", "75–78 · 2 estrelas, filete interno duplo, cantos trabalhados e brilho diagonal, sem asinha"],
-        [82, false, "Ouro comum", "79–83 · 3 estrelas, filete discreto"],
-        [86, false, "Ouro especial", "84–89 · 3 estrelas, ouro até perto de 90, filete duplo e brilho diagonal, sem asinha"],
-        [91, false, "Especial", "90+ · branca/dourada, pros famosos, 4 estrelas", true],
-        [67, true, "Ídolo bronze", "status de ídolo · preto + bronze alaranjado, 5 estrelas"],
-        [77, true, "Ídolo prata", "status de ídolo · preto + prata, 5 estrelas"],
-        [86, true, "Ídolo ouro", "status de ídolo · preto + ouro, 5 estrelas, coroa só na ficha grande"]
-      ];
-      var gallery = raridades.map(function (r) {
-        var famoso = !!r[4];
-        var p = famoso ? mbappe
-          : sample(memphis.n, memphis.pos, memphis.natRole, r[0],
-            memphis.age, memphis.num, memphis.nation);
-        var team = famoso ? real : cor;
-        return '<figure class="pcv-cell"><span class="pcv-pair">' +
-          pcvCardHTML(p, team, r[0], r[1], "md", famoso) +
-          pcvCardHTML(p, team, r[0], r[1], "mini", famoso) +
-          "</span><figcaption>" + r[2] + "<small>" + r[3] +
-          " · ao lado, a mini das listas</small></figcaption></figure>";
-      }).join("");
-      return '<div class="pcv-wrap">' +
-        '<section class="pcv-sec"><h3>Cartinha aplicada' +
-        '<span class="pcv-tag">Ficha · mini · gol · campo · reservas</span></h3>' +
-        "<p>A cartinha aprovada já está no jogo inteiro: ficha do jogador, " +
-        "mini-cartinhas das listas, cartinha do autor do gol, campo das " +
-        "Táticas e reservas. Ela junta o " +
-        "escudo de moldura trabalhada das cartas do EA FC com o fundo " +
-        "temático e a placa do nome inclinada do POTM/POTS do eFootball — " +
-        "sem copiar nenhum dos dois: raridade fora na moldura, cor do " +
-        "clube dentro, faixas verde/amarelo e o nome do jogo na vertical. " +
-        "Estrelas por raridade: bronze 1, prata 2, ouro 3, Especial 4 e " +
-        "Ídolo 5 — na mini a fileira some pra ela seguir limpa.</p>" +
-        '<div class="pcv-stage">' +
-        '<figure class="pcv-fig">' + pcvCardHTML(memphis, cor, 84, false, "lg") +
-        "<figcaption>Ficha e gol<small>escudo + fundo temático do clube</small>" +
-        "</figcaption></figure>" +
-        '<figure class="pcv-fig">' + pcvCardHTML(memphis, cor, 84, false, "mini") +
-        "<figcaption>Mini<small>limpa, no tamanho das listas</small>" +
-        "</figcaption></figure>" +
-        '<figure class="pcv-fig">' +
-        pitchCardHTML(memphis, cor, 84, "SA") +
-        "<figcaption>Campo<small>função e overall da vaga</small>" +
-        "</figcaption></figure>" +
-        '<figure class="pcv-fig">' + benchCardHTML(memphis, cor) +
-        "<figcaption>Reserva<small>embaixo do campo das Táticas</small>" +
-        "</figcaption></figure></div></section>" +
-        '<section class="pcv-sec"><h3>Escada de raridades</h3>' +
-        "<p>Os cortes aprovados: " +
-        "<b>bronze alaranjado</b> comum até 64 e especial 65–69; " +
-        "<b>prata</b> comum 70–74 e especial 75–78; <b>ouro</b> comum " +
-        "79–83 e especial 84–89, até perto de 90; acima disso, a " +
-        "<b>Especial branca/dourada</b> dos famosos, 90+. Acima de todas, " +
-        "por status e não por overall, o <b>Ídolo</b>: preto + o metal " +
-        "da faixa dele — bronze, prata ou ouro conforme o overall, " +
-        "nunca preto/dourado pra todo mundo.</p>" +
-        "<p>Comum tem filete discreto. A especial bronze, prata e ouro " +
-        "não usa asinha — no escudo ela não combinava — e se diferencia " +
-        "da normal pelo <b>filete interno duplo</b> (duas linhas de metal " +
-        "separadas por um sulco escuro), pelos <b>cantos trabalhados</b> e " +
-        "pelo <b>brilho diagonal</b> atravessando a carta, além do brilho " +
-        "varrendo. A asinha fica só nas cartas acima dela: a Especial " +
-        "branca/dourada e o Ídolo, que ganha a coroinha só na cartinha " +
-        "grande da ficha e a asinha maior. Não há selo ÍDOLO escrito em " +
-        "tamanho nenhum, e a mini segue limpa.</p>" +
-        '<div class="pcv-grid">' + gallery + "</div></section>" +
-        '<section class="pcv-sec"><h3>Fundo temático de cada clube</h3>' +
-        "<p>Por dentro, o fundo veste as cores do clube — refletores, " +
-        "faixas diagonais, gramado e anel de pedestal — e a moldura " +
-        "continua sendo a da raridade. O terceiro exemplo é um jogador " +
-        "sem foto única, com o avatar desenhado de hoje no mesmo " +
-        "enquadramento.</p>" +
-        '<div class="pcv-stage">' +
-        '<figure class="pcv-fig">' + pcvCardHTML(memphis, cor, 84, false, "md") +
-        "<figcaption>Corinthians<small>preto e branco por dentro</small></figcaption></figure>" +
-        '<figure class="pcv-fig">' + pcvCardHTML(arrascaeta, fla, 86, false, "md") +
-        "<figcaption>Flamengo<small>vermelho e preto por dentro</small></figcaption></figure>" +
-        '<figure class="pcv-fig">' + pcvCardHTML(desenhado, pal, 82, false, "md") +
-        "<figcaption>Palmeiras<small>avatar desenhado, sem foto única</small></figcaption></figure>" +
-        "</div></section>" +
-        '<section class="pcv-sec"><h3>Onde entrou</h3><ul>' +
-        "<li><b>No jogo inteiro:</b> a cartinha escudo vale na ficha do " +
-        "jogador, nas mini-cartinhas das listas, na cartinha do autor " +
-        "do gol, no campo das Táticas e nos reservas — e nos campinhos " +
-        "da janela do time e da Escalação do Mês. No campo, a função e " +
-        "o overall impressos são os da vaga; arrastar, segurar pra mudar " +
-        "a função e trocar com reserva seguem do mesmo jeito.</li>" +
-        "<li><b>Especial 90+:</b> a branca/dourada é pros famosos de 90 " +
-        "pra cima; o Ídolo continua acima dela por status, mesmo com " +
-        "overall menor, preto com o metal da faixa dele.</li>" +
-        "<li><b>Corpo inteiro:</b> as fotos de hoje são de busto, então a " +
-        "carta usa o busto grande, no estilo EA FC. Corpo inteiro igual " +
-        "ao POTM pede arte nova pra base inteira de jogadores.</li>" +
-        "</ul></section></div>";
+      return "";
     }
     /* prévia do portfólio de fotos da base no menu principal:
        as 100 caras jovens aprovadas, do jeito que entram na
@@ -20676,51 +21337,7 @@
         '" loading="lazy" decoding="async" draggable="false">';
     }
     function basePhotosPreviewHTML() {
-      var cor = { n: "Corinthians", s: "COR", c1: "#f6f6f2", c2: "#161616" };
-      function sample(n, num) {
-        return { n: "Garoto da Base", pos: "ATA", natRole: "CA", ovr: 67,
-          pot: 84, age: 17, num: num, nation: "BR", basePhoto: n };
-      }
-      var cells = "";
-      for (var i = 1; i <= 100; i++) {
-        cells += '<figure class="base-photo-cell">' + basePhotoImgHTML(i) +
-          "<figcaption>Nº " + (i < 10 ? "00" : i < 100 ? "0" : "") + i +
-          "</figcaption></figure>";
-      }
-      return '<div class="pcv-wrap">' +
-        '<section class="pcv-sec"><h3>Fotos da base' +
-        '<span class="pcv-tag">100 rostos jovens</span></h3>' +
-        "<p>Portfólio aprovado dos garotos da base: rostos de " +
-        "<b>15 a 19 anos</b>, sem barba pesada nem feição de mais " +
-        "velho, camisa grafite lisa e fundo transparente — a mesma " +
-        "leitura das fotos únicas. Cada garoto comum gerado (sua " +
-        "base, base adversária, peneira, olheiro de base e fornada " +
-        "anual) nasce com uma destas caras gravada nele: é a mesma " +
-        "ao subir pro profissional, transferir, envelhecer e " +
-        "recarregar o save, na mini-cartinha, na ficha, nas " +
-        "Táticas, na janela do time, no Mercado e na cartinha do " +
-        "gol. Regen de famoso aposentado não usa o portfólio: ele " +
-        "renasce com nome paródia e a <b>mesma foto única</b> do " +
-        "jogador original. Jogador real que ainda não tem foto " +
-        "única segue no avatar desenhado, sem cara fictícia.</p>" +
-        '<div class="pcv-stage">' +
-        '<figure class="pcv-fig">' + pcvCardHTML(sample(1, 9), cor, 67, false, "lg") +
-        "<figcaption>Ficha e gol<small>foto nº 001 na cartinha grande</small>" +
-        "</figcaption></figure>" +
-        '<figure class="pcv-fig">' + pcvCardHTML(sample(2, 11), cor, 67, false, "mini") +
-        "<figcaption>Mini<small>foto nº 002 nas listas</small>" +
-        "</figcaption></figure>" +
-        '<figure class="pcv-fig">' + pitchCardHTML(sample(3, 7), cor, 67, "CA") +
-        "<figcaption>Campo<small>foto nº 003 nas Táticas</small>" +
-        "</figcaption></figure>" +
-        '<figure class="pcv-fig">' + benchCardHTML(sample(4, 19), cor) +
-        "<figcaption>Reserva<small>foto nº 004 embaixo do campo</small>" +
-        "</figcaption></figure></div></section>" +
-        '<section class="pcv-sec"><h3>As 100 caras</h3>' +
-        "<p>Na ordem do portfólio, do nº 001 ao nº 100. A " +
-        "distribuição evita repetir a mesma cara dentro da mesma " +
-        "base ou elenco.</p>" +
-        '<div class="base-photo-grid">' + cells + "</div></section></div>";
+      return "";
     }
     function mainMenuHTML() {
       var auto = saveIndex.auto;
@@ -20770,7 +21387,7 @@
             ? "Comece do zero — seus saves ficam guardados"
             : "Escolha um clube das Séries A, B, C ou D") +
         menuBtn("config", "gear", "Configurações",
-          "Som, tema, dificuldade, saves e créditos") +
+          "Saves, partida, som, tema e dificuldade") +
         menuBtn("notes", "file", "Patch Notes",
           esc(latestPatchLabel()) + " — o que mudou em cada atualização") +
         /* Menu de teste: SO no Espaco (mbTestMenuVisible). No app
@@ -20778,7 +21395,7 @@
            teste/previa entra no menu principal dele. */
         (mbTestMenuVisible()
           ? menuBtn("testmenu", "flask", "Menu de teste",
-              "Prévias em teste no Espaço — Cartinhas, Fotos da base, aberturas e simulação do loader")
+              "Prévias em teste no Espaço — novo layout, animações, Cartinhas, Fotos da base, aberturas e simulação do loader")
           : "") +
         "</nav>" +
         '<p class="main-menu-credit">Criado por ' + INTRO_CREATOR + "</p>" +
@@ -20821,75 +21438,43 @@
        entra como item aqui dentro — nunca solto no menu
        principal, e nunca no app instalado. */
     function testMenuHTML() {
-      function item(action, ic, title, meta) {
-        return '<button type="button" class="menu-btn" data-test-action="' +
-          action + '"><span class="mb-ic">' + icon(ic) + "</span>" +
-          '<span class="mb-main"><span class="mb-title">' + title + "</span>" +
-          '<span class="mb-meta">' + meta + "</span></span>" +
-          '<span class="mb-go">' + icon("chev1") + "</span></button>";
-      }
-      return '<nav class="main-menu-nav" aria-label="Menu de teste">' +
-        item("preview", "layers", "Cartinhas",
-          "Escada de raridades — ficha, mini, gol, campo e reservas") +
-        item("basephotos", "base", "Fotos da base",
-          "Portfólio de 100 rostos jovens dos garotos da base") +
-        item("introanim", "play", "Abertura animada",
-          "Prévia antiga da abertura sem vídeo nativo — só no Espaço, pra comparação") +
-        item("introwwebp540", "play", "Abertura WebP 540",
-          "Vídeo convertido em WebP animado, 540×960, 15fps, ~4,3 MB, sem play") +
-        item("introwwebp720", "play", "Abertura WebP 720",
-          "Vídeo convertido em WebP animado, 720×1280, 15fps, ~5,8 MB, sem play") +
-        item("introhq", "play", "Abertura quadros HQ",
-          "A abertura aprovada do jogo — quadros 720×1280, 24fps, qualidade alta, ~16 MB, sem vídeo e sem play") +
-        item("maquetes", "building", "Maquetes da Estrutura",
-          "Conferência visual — 5 áreas × 5 níveis, 6 faixas de estádio e Análise") +
-        item("loadersim", "download", "Atualização (loader)",
-          "Simulação do loader (patch 34) — cache, download parcial, boot e descarte") +
-        "</nav>" +
-        '<p class="muted" style="margin:14px 2px 0">Itens de teste do ' +
-        "Espaço: não fazem parte do aplicativo instalado. As " +
-        "cartinhas e as fotos da base em si seguem no jogo " +
-        "normalmente, e a abertura quadros HQ aprovada já é a " +
-        "abertura do jogo.</p>";
+      return "";
     }
     /* galeria de conferência das maquetes da Estrutura (Menu de
        teste, só Espaço): todas as áreas × níveis + as 6 faixas do
        estádio + Análise, tingidas no acento escolhido nos chips —
        pra aprovar proporção, recorte e tingimento de uma vez */
     function maquetesGalleryHTML() {
-      function cell(src, cap) {
-        return '<figure class="maq-cell">' +
-          modelImgHTML(src, cap, "fac-model", 'data-model-hue="neutro"') +
-          "<figcaption>" + cap + "</figcaption></figure>";
-      }
-      function sec(title, cells) {
-        return '<section class="maq-sec"><h3>' + title + '</h3>' +
-          '<div class="maq-grid">' + cells + "</div></section>";
-      }
-      var areas = [["medico", "Departamento Médico"], ["ct", "CT"],
-        ["base", "Base"], ["loja", "Loja / Marketing + Jurídico"],
-        ["analise", "Análise (dentro do CT)"]];
-      var html = '<p class="muted" style="margin:2px 2px 0">Todas as maquetes ' +
-        "da Estrutura do jeito que entram no jogo: arte inteira, sem recorte " +
-        "nem deformação, com o acento tingido na cor do clube e o gramado " +
-        "sempre verde. Troque o acento pra conferir cada leitura.</p>" +
-        '<div class="maq-chips" role="group" aria-label="Acento da maquete">' +
-        [["neutro", "Neutro · Corinthians"], ["0", "Vermelho · Flamengo"],
-         ["140", "Verde · Palmeiras"], ["215", "Azul · Grêmio"]].map(function (c, i) {
-          return '<button type="button" class="maq-chip' + (i === 0 ? " on" : "") +
-            '" data-maq-hue="' + c[0] + '">' + c[1] + "</button>";
-        }).join("") + "</div>";
-      html += sec("Estádio · 6 faixas de capacidade", STADIUM_BANDS.map(function (b) {
-        return cell(b.img, "<b>" + esc(b.label) + "</b>");
-      }).join(""));
-      areas.forEach(function (a) {
-        var cells = "";
-        for (var lvl = 1; lvl <= 5; lvl++)
-          cells += cell(facModelSrc(a[0], lvl),
-            "<b>Nível " + lvl + "</b> · " + esc(facModelLabel(a[0], lvl)));
-        html += sec(a[1] + " · níveis 1–5", cells);
-      });
-      return html;
+      return "";
+    }
+    /* prévia de layout (Menu de teste, só Espaço): as mesmas
+       cinco telas representativas em três modos comparáveis —
+       atual guardada (fallback), jogo famoso (aprovada pelo
+       Everton e aplicada ao jogo inteiro no Espaço) e
+       simplificada (proposta leve). A comparação fica guardada
+       como referência e caminho de volta visual; a prévia em si
+       não lê nem altera carreira, save, menus ou gameplay. */
+    function layoutPreviewHTML() {
+      return "";
+    }
+    /* prévia de animações (Menu de teste, só Espaço): galeria
+       clicável das animações propostas pras ações do menu —
+       contratação/assinatura, menu vivo, abas, números, proposta,
+       renovação, base, título, prêmio, estrutura e treino. É só
+       palco de aprovação: nenhuma ação real do jogo chama isto
+       ainda, nenhum estado/save é lido ou gravado, e os jogadores
+       são os exemplos já usados nas outras prévias. Cada cena é
+       curta, pulável ao tocar, repetível e cai no estado final
+       com a alternância Reduzida (ou prefers-reduced-motion). */
+    function animPreviewHTML() {
+      return "";
+    }
+    /* liga a galeria de animações (só DOM da prévia): tocar cena,
+       pular ao tocar no palco, repetir, continuar pra próxima e
+       alternar Normal/Reduzida. guarded() é a trava anti-vazamento
+       do clique que abriu o painel. */
+    function bindAnimPreview(root, guarded) {
+      /* somente no Espaco */
     }
     /* simulação do carregador de atualização (Menu de teste,
        só Espaço): roda os cenários da correção do patch 34
@@ -20901,137 +21486,10 @@
        primeira abertura, duas aberturas quebradas, arquivo de
        mesmo tamanho com hash errado e falha visível com retry. */
     function loaderSimRun() {
-      var lines = [];
-      function check(name, cond, detail) {
-        lines.push({ name: name, ok: !!cond, detail: detail });
-      }
-      /* 1. ordem + cache-bust + retry: packs primeiro, index
-         por último; index velho do cache (hash errado) tenta
-         de novo com bust diferente e aplica */
-      var files = ["index.html", "assets/pack-" + 245 + ".js",
-        "assets/pack-" + 246 + ".js"];
-      var ordered = files.filter(function (p) { return p !== "index.html"; })
-        .concat(files.filter(function (p) { return p === "index.html"; }));
-      var bust1 = "?v=34-abc123abc123", bust2 = bust1 + "-r1-xyz";
-      var serverIndex = "velho", attempts = 0, applied = 33;
-      while (attempts < 2) {
-        attempts++;
-        if (serverIndex === "novo") { applied = 34; break; }
-        serverIndex = "novo"; /* retry fura o cache e vem o novo */
-      }
-      check("Index velho no cache não mata o patch",
-        ordered[ordered.length - 1] === "index.html" &&
-          bust1 !== bust2 && attempts === 2 && applied === 34,
-        "packs primeiro e index por último; hash errado gera nova " +
-          "tentativa com cache-bust diferente e o patch 34 aplica.");
-      /* 2. download interrompido no meio: estado íntegro,
-         abertura antiga continua, próxima tentativa completa */
-      var st = { applied: 33, storedIndex: 33, downloading: 0 };
-      st.downloading = 34;
-      var visibleFailure = true, retryIn30s = true;
-      var afterInterrupt = st.applied === 33 && st.storedIndex === 33;
-      st.storedIndex = 34; st.applied = 34; st.downloading = 0;
-      check("Download interrompido não corrompe o estado",
-        afterInterrupt && visibleFailure && retryIn30s &&
-          st.applied === 34,
-        "parou no meio: segue o patch 33 com a abertura antiga, " +
-          "aviso visível e nova tentativa em 30s; ao completar, " +
-          "aplica o 34.");
-      /* 3. index parcial gravado sem concluir nunca aplica */
-      var partialApplies = false;
-      check("Index parcial nunca entra por cima",
-        !partialApplies,
-        "index de download não concluído (packs faltando) é " +
-          "recusado na abertura — só aplica o index do patch " +
-          "registrado como aplicado.");
-      /* 4. fechar na primeira abertura do patch novo */
-      var boot = { pending: 34, ok: 0, failures: 0, discarded: false,
-        packs: 169 };
-      boot.failures++; /* fechou antes do boot-ok */
-      var secondChance = boot.failures < 2 && !boot.discarded;
-      boot.ok = 34; boot.failures = 0; /* casca pinta e confirma */
-      check("Fechar na 1ª abertura não descarta",
-        secondChance && boot.ok === 34 && boot.packs === 169,
-        "primeira abertura interrompida ganha segunda chance; a " +
-          "casca da abertura confirma o boot ao pintar e os " +
-          "packs ficam intactos.");
-      /* 5. duas aberturas quebradas seguidas: descarta só o
-         index, packs intactos, manual rebaixa o mesmo número */
-      var broken = { applied: 34, failures: 1, bad: 0,
-        idb: { "index.html": 34 } };
-      broken.idb["assets/pack-" + 1 + ".js"] = 1;
-      broken.failures++;
-      if (broken.failures >= 2) {
-        broken.bad = broken.applied; broken.applied = 0;
-        delete broken.idb["index.html"];
-      }
-      var packsKept = broken.idb["assets/pack-" + 1 + ".js"] === 1;
-      broken.bad = 0; /* Verificar atualização limpa o bloqueio */
-      broken.applied = 34; broken.idb["index.html"] = 34;
-      check("Duas aberturas quebradas: descarte sem castigo",
-        packsKept && broken.applied === 34,
-        "descarta só o index (fotos intactas, nada de apagar " +
-          "tudo) e a verificação manual rebaixa o mesmo número.");
-      /* 6. mesmo tamanho, hash errado: não pula */
-      var stored = { size: 1600119, hash: "errado" };
-      var wanted = { size: 1600119, hash: "certo" };
-      var skip = stored.hash === wanted.hash;
-      check("Arquivo de mesmo tamanho não é pulado no escuro",
-        !skip,
-        "o pulo é pelo SHA-256 conferido, não pelo tamanho — " +
-          "parte da abertura HQ errada/corrompida baixa de novo.");
-      /* 8. causa raiz do play gigante COM rótulo patch 33: quem
-         aplica o patch a cada abertura é o loader velho da base
-         v1.32; se o index guardado traz referências literais a
-         packs (a lista literal do patch 33 tinha 338), ele lê
-         todos os packs do IndexedDB antes de trocar o
-         documento, passa dos 900 ms, revela a base e o vídeo
-         embutido dela pinta com o play nativo — já com o
-         rótulo do patch aplicado. Lista compacta em tuplas
-         [número, hash, tamanho], expandida no loader, zera as
-         referências e a troca acontece antes da revelação. */
-      var tuple = [245, "abc123", 1600119];
-      var packName = "pack-" + tuple[0] + ".js";
-      var expandedPath = "assets/" + packName;
-      var storedIndexSample = "PACK_FILES=[[" + tuple.join(",") + "]]";
-      var literalRefs = (storedIndexSample.match(
-        /assets\/(pack-\d+\.js)/g) || []).length;
-      check("Play gigante era o vídeo da base, não a HQ",
-        literalRefs === 0 && expandedPath === "assets/pack-" + 245 + ".js",
-        "o patch 33 tinha aplicado (rótulo certo), mas o loader " +
-          "da base lia centenas de MB de packs antes de trocar " +
-          "o documento e revelava o vídeo antigo com o play. " +
-          "Com a lista compacta, zero referências literais: só " +
-          "o index é lido e a abertura HQ entra sem play.");
-      /* 7. offline sem nunca ter começado: silêncio */
-      var started = false;
-      check("Offline sem começar continua silencioso",
-        !started,
-        "sem barra na tela, sem aviso e sem retry: o jogo abre " +
-          "normal. Aviso só quando o download já tinha começado.");
-      var passed = lines.filter(function (l) { return l.ok; }).length;
-      return '<section class="patch-note"><h3>' +
-        icon(passed === lines.length ? "check" : "alert") +
-        "Simulação do loader" +
-        '<span class="pn-tag">' + passed + "/" + lines.length +
-        " cenários</span></h3><ul>" +
-        lines.map(function (l) {
-          return "<li><strong>" + esc(l.name) + "</strong> — " +
-            esc(l.detail) + "</li>";
-        }).join("") + "</ul></section>";
+      /* somente no Espaco */
     }
     function loaderSimHTML() {
-      return '<p class="muted" style="margin:2px 2px 12px">' +
-        "Correção do carregador de atualização (patch 34 " +
-        "dormente, ainda não publicado) rodando isolada aqui no " +
-        "Espaço: não baixa nada e não mexe na sua carreira. É o " +
-        "conserto do play gigante que continuou no aparelho " +
-        "mesmo com o rótulo patch 33: era o vídeo da base " +
-        "aparecendo enquanto o loader antigo lia os packs.</p>" +
-        '<button type="button" class="btn" data-loader-sim-run>' +
-        icon("refresh") + "Rodar simulação de novo</button>" +
-        '<div data-loader-sim-results style="margin-top:14px">' +
-        loaderSimRun() + "</div>";
+      return "";
     }
     function menuPanelHTML(kind) {
       var isConfig = kind === "config";
@@ -21040,27 +21498,36 @@
       var isBasePhotos = kind === "basephotos";
       var isMaquetes = kind === "maquetes";
       var isLoaderSim = kind === "loadersim";
+      var isLayoutPreview = kind === "layoutpreview";
+      var isAnimPreview = kind === "animpreview";
       var title = isConfig ? "Configurações"
         : isTestMenu ? "Menu de teste"
         : isPreview ? "Cartinhas"
         : isBasePhotos ? "Fotos da base"
         : isMaquetes ? "Maquetes"
-        : isLoaderSim ? "Atualização" : "Patch Notes";
+        : isLoaderSim ? "Atualização"
+        : isLayoutPreview ? "Novo layout"
+        : isAnimPreview ? "Animações" : "Patch Notes";
       return '<div class="intro-login">' +
         '<img class="intro-login-bg" src="assets/emb-415fbf10658f.jpg" alt="">' +
         '<div class="intro-login-shade" aria-hidden="true"></div>' +
-        '<div class="menu-panel-wrap"><div class="menu-panel" role="dialog" aria-label="' +
+        '<div class="menu-panel-wrap"><div class="menu-panel' +
+          (isLayoutPreview ? " menu-panel-layout" : "") +
+          '" role="dialog" aria-label="' +
           title + '">' +
         '<div class="menu-panel-head">' +
         '<button type="button" class="menu-back" data-menu-back>' +
           icon("arrowL") +
-          ((isPreview || isBasePhotos || isMaquetes || isLoaderSim) ? "Menu de teste" : "Menu") +
+          ((isPreview || isBasePhotos || isMaquetes || isLoaderSim ||
+            isLayoutPreview || isAnimPreview) ? "Menu de teste" : "Menu") +
           "</button>" +
         "<h2>" + icon(isConfig ? "gear" : isTestMenu ? "flask"
           : isPreview ? "layers"
           : isBasePhotos ? "base"
           : isMaquetes ? "building"
-          : isLoaderSim ? "download" : "file") +
+          : isLoaderSim ? "download"
+          : isLayoutPreview ? "palette"
+          : isAnimPreview ? "wand" : "file") +
           title + "</h2>" +
         '<span class="menu-panel-version">' + introVersionLabel() + "</span>" +
         "</div>" +
@@ -21071,6 +21538,8 @@
             : isBasePhotos ? basePhotosPreviewHTML()
             : isMaquetes ? maquetesGalleryHTML()
             : isLoaderSim ? loaderSimHTML()
+            : isLayoutPreview ? layoutPreviewHTML()
+            : isAnimPreview ? animPreviewHTML()
             : patchNotesListHTML()) +
         "</div></div></div></div>";
     }
@@ -21086,7 +21555,9 @@
       else if (st.phase === "hq" && st.showLogin) st.showLogin();
       else if (st.phase === "login" && st.showMenu) st.showMenu();
       else if ((st.phase === "preview" || st.phase === "basephotos" ||
-          st.phase === "maquetes" || st.phase === "loadersim") && st.showPanel)
+          st.phase === "maquetes" || st.phase === "loadersim" ||
+          st.phase === "layoutpreview" || st.phase === "animpreview") &&
+          st.showPanel)
         st.showPanel("testmenu");
       else if ((st.phase === "config" || st.phase === "notes" ||
         st.phase === "testmenu") && st.showMenu)
@@ -21106,7 +21577,9 @@
       }
       if (st.phase === "hq" && st.showLogin) { st.showLogin(); return true; }
       if ((st.phase === "preview" || st.phase === "basephotos" ||
-          st.phase === "maquetes" || st.phase === "loadersim") && st.showPanel) {
+          st.phase === "maquetes" || st.phase === "loadersim" ||
+          st.phase === "layoutpreview" || st.phase === "animpreview") &&
+          st.showPanel) {
         st.showPanel("testmenu"); return true;
       }
       if ((st.phase === "config" || st.phase === "notes" ||
@@ -21365,7 +21838,8 @@
            no app instalado, nem por chamada direta */
         if ((kind === "testmenu" || kind === "preview" ||
              kind === "basephotos" || kind === "maquetes" ||
-             kind === "loadersim") &&
+             kind === "loadersim" || kind === "layoutpreview" ||
+             kind === "animpreview") &&
             !mbTestMenuVisible())
           kind = "notes";
         st.phase = kind;
@@ -21379,7 +21853,9 @@
             : kind === "preview" ? "Cartinhas"
             : kind === "basephotos" ? "Fotos da base"
             : kind === "maquetes" ? "Maquetes da Estrutura"
-            : kind === "loadersim" ? "Atualização (loader)" : "Patch Notes");
+            : kind === "loadersim" ? "Atualização (loader)"
+            : kind === "layoutpreview" ? "Prévia do novo layout"
+            : kind === "animpreview" ? "Prévia de animações" : "Patch Notes");
         var panel = el.querySelector(".menu-panel");
         if (panel) panel.addEventListener("click", function (e) {
           if (st.menuGuard) {
@@ -21393,7 +21869,8 @@
             if (st.menuGuard) return;
             /* item de teste volta pro Menu de teste; o resto, pro menu */
             if (kind === "preview" || kind === "basephotos" ||
-                kind === "maquetes" || kind === "loadersim")
+                kind === "maquetes" || kind === "loadersim" ||
+                kind === "layoutpreview" || kind === "animpreview")
               showPanel("testmenu");
             else showMenu();
           });
@@ -21446,6 +21923,70 @@
             var out = el.querySelector("[data-loader-sim-results]");
             if (out) out.innerHTML = loaderSimRun();
           });
+        }
+        if (kind === "layoutpreview") {
+          /* prévia isolada: trocar modo/tela mexe só no DOM da
+             galeria — nenhum estado do jogo é lido ou gravado */
+          var lpRoot = el.querySelector("[data-mb-preview-off]");
+          if (lpRoot) {
+            var lpModes = {
+              current: ["shieldCheck", "Atual guardada selecionada",
+                "<b>Atual guardada:</b> a aparência anterior, preservada " +
+                "como fallback. Se a Jogo famoso não agradar, o caminho de volta é este."],
+              famous: ["trophy", "Jogo famoso selecionado",
+                "<b>Jogo famoso:</b> grafite profundo, luz de estádio, " +
+                "profundidade e CTA evidente — aplicada ao jogo inteiro."],
+              simple: ["layers", "Simplificada selecionada",
+                "<b>Simplificada:</b> menos efeitos e brilho, superfícies " +
+                "planas e leitura ainda mais direta."]
+            };
+            var lpSetScreen = function (screen) {
+              lpRoot.setAttribute("data-screen", screen);
+              lpRoot.querySelectorAll("[data-lp-screen]").forEach(function (btn) {
+                var on = btn.getAttribute("data-lp-screen") === screen;
+                btn.classList.toggle("is-on", on);
+                btn.setAttribute("aria-pressed", on ? "true" : "false");
+              });
+              lpRoot.querySelectorAll("[data-lp-panel]").forEach(function (panel) {
+                panel.classList.toggle("is-active",
+                  panel.getAttribute("data-lp-panel") === screen);
+              });
+            };
+            lpRoot.querySelectorAll("[data-lp-mode]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                if (st.menuGuard) return;
+                var mode = btn.getAttribute("data-lp-mode");
+                if (!lpModes[mode]) return;
+                lpRoot.setAttribute("data-mode", mode);
+                lpRoot.querySelectorAll("[data-lp-mode]").forEach(function (b) {
+                  var on = b === btn;
+                  b.classList.toggle("is-on", on);
+                  b.setAttribute("aria-pressed", on ? "true" : "false");
+                });
+                var modeName = lpRoot.querySelector("[data-lp-mode-name]");
+                if (modeName) modeName.textContent = lpModes[mode][1];
+                var status = lpRoot.querySelector("[data-lp-status]");
+                if (status)
+                  status.innerHTML = icon(lpModes[mode][0]) +
+                    "<span>" + lpModes[mode][2] + "</span>";
+              });
+            });
+            lpRoot.querySelectorAll("[data-lp-screen]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                if (st.menuGuard) return;
+                lpSetScreen(btn.getAttribute("data-lp-screen"));
+              });
+            });
+            lpRoot.querySelectorAll("[data-lp-jump]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                if (st.menuGuard) return;
+                lpSetScreen(btn.getAttribute("data-lp-jump"));
+              });
+            });
+          }
+        }
+        if (kind === "animpreview") {
+          bindAnimPreview(el, function () { return st.menuGuard; });
         }
         if (kind === "config") {
           var body = el.querySelector(".menu-panel-body");
@@ -22872,6 +23413,161 @@
       return leg === 2 ? validScore(tie.gh2) !== null && validScore(tie.ga2) !== null
                        : validScore(tie.gh) !== null && validScore(tie.ga) !== null;
     }
+    /* ============ PLACAR DA IDA + AGREGADO (ida e volta) ============
+       Informação da volta em todo mata-mata de dois jogos (Copa do
+       Brasil das oitavas em diante, Libertadores/Sul-Americana até
+       as semifinais e o mata-mata da Série D; estadual, Mundial e
+       Intercontinental são jogo único e não mostram bloco nenhum).
+       Tudo sai do confronto real do save — tie.h/tie.a são os times
+       da IDA (tie.h mandou a ida, tie.gh × tie.ga é o placar dela)
+       e na volta o mando inverte (tie.a em casa). Por isso o
+       agregado soma os gols de hoje trocados: os do mandante da
+       volta são do tie.a, os do visitante são do tie.h. Sem gol
+       fora de casa em nenhuma competição: empate no agregado leva
+       aos pênaltis, igual ao resolveTieWinner. Carreira antiga no
+       meio do mata-mata funciona igual: nenhum campo novo é exigido,
+       só o placar da ida já gravado no confronto. */
+    function tieLegSnapshot(tie, leg, legs, isFinal) {
+      if (!tie || leg !== 2 || legs !== 2 || !S || !S.teams) return null;
+      var gh = validScore(tie.gh), ga = validScore(tie.ga);
+      if (gh === null || ga === null) return null; /* ida sem placar: não inventa */
+      if (!S.teams[tie.h] || !S.teams[tie.a]) return null;
+      return { h: tie.h, a: tie.a, gh: gh, ga: ga, leg: 2, final: !!isFinal };
+    }
+    /* ida + agregado + situação. leg2Home/leg2Away são os gols de
+       HOJE (volta): mandante = tie.a, visitante = tie.h. opts:
+       short (siglas, pra faixa ao vivo), pre (antes do apito),
+       done (apito final). Devolve null sem ida válida. */
+    function tieAggInfo(snap, leg2Home, leg2Away, opts) {
+      opts = opts || {};
+      if (!snap || !S || !S.teams) return null;
+      var ht = S.teams[snap.h], at = S.teams[snap.a];
+      if (!ht || !at) return null;
+      var nameH = opts.short ? ht.s : ht.n, nameA = opts.short ? at.s : at.n;
+      var aggH = snap.gh + (validScore(leg2Away) || 0);
+      var aggA = snap.ga + (validScore(leg2Home) || 0);
+      var ida = "Jogo de ida: " + nameH + " " + snap.gh + " × " + snap.ga + " " + nameA;
+      var agg = "Agregado: " + nameH + " " + aggH + " × " + aggA + " " + nameA;
+      var sit;
+      if (aggH === aggA) {
+        sit = opts.done ? "Empate no agregado: decisão nos pênaltis"
+          : opts.pre ? "Empate no agregado: quem vencer hoje " +
+              (snap.final ? "é campeão" : "classifica") + "; novo empate leva aos pênaltis"
+          : "Empate no agregado: se terminar assim, decisão nos pênaltis";
+      } else {
+        var leader = aggH > aggA ? nameH : nameA;
+        var trailer = aggH > aggA ? nameA : nameH;
+        var diff = Math.abs(aggH - aggA);
+        var gol = diff === 1 ? "gol" : "gols";
+        if (opts.done) sit = leader + (snap.final ? " campeão" : " classificado");
+        else if (opts.pre) sit = leader +
+          (snap.final ? " está na frente na disputa do título" : " está classificando") +
+          " · " + trailer + " precisa vencer por " + diff + " " + gol +
+          " para levar aos pênaltis e por " + (diff + 1) + " para " +
+          (snap.final ? "ser campeão" : "classificar");
+        else sit = leader +
+          (snap.final ? " levantando a taça" : " classificando") + " neste momento · " +
+          trailer + " precisa de " + diff + " " + gol +
+          " para empatar (pênaltis) e " + (diff + 1) + " para " +
+          (snap.final ? "ser campeão" : "classificar");
+      }
+      return { ida: ida, agg: agg, sit: sit, aggH: aggH, aggA: aggA,
+               text: ida + " · " + agg + " · " + sit };
+    }
+    /* bloco do card de próximo jogo (pré-partida da volta) */
+    function tieInfoHTML(snap) {
+      var info = tieAggInfo(snap, 0, 0, { pre: true });
+      if (!info) return "";
+      return '<div class="tie-info" role="note"><span class="tie-info-ida">' +
+        icon("trophy") + esc(info.ida) + '</span><span class="tie-info-agg">' +
+        esc(info.agg) + " · " + esc(info.sit) + "</span></div>";
+    }
+    /* frase da narração inicial da volta, no mesmo padrão */
+    function tieAggNarration(snap) {
+      var info = tieAggInfo(snap, 0, 0, { pre: true });
+      return info ? " " + info.text + "." : "";
+    }
+    /* confronto da partida em andamento: primeiro o retrato da ida
+       guardado no ctx ao apitar; sem ele (save antigo, caminho
+       novo), procura o confronto real ainda aberto com o mando
+       invertido em relação à ida — ida gravada, volta ainda sem
+       placar e sem vencedor. Jogo único nunca casa aqui. */
+    function matchTieSnapshot(m) {
+      if (!m || !m.res || !S || !S.teams) return null;
+      var ctx = m.res.ctx;
+      if (ctx && ctx.tieLeg) {
+        var s = tieLegSnapshot(ctx.tieLeg, 2, 2, ctx.tieLeg.final);
+        if (s && s.a === m.res.h && s.h === m.res.a) return s;
+      }
+      var pools = [];
+      if (S.copa) pools.push({ type: "copa", phases: S.copa.phases });
+      if (S.cont) {
+        pools.push({ type: "cont", phases: S.cont.lib.ko });
+        pools.push({ type: "cont", phases: S.cont.sula.ko });
+      }
+      if (S.serieD) pools.push({ type: "d-ko", phases: S.serieD.phases });
+      if (ctx && ctx.type) pools.sort(function (x, y) {
+        return (y.type === ctx.type ? 1 : 0) - (x.type === ctx.type ? 1 : 0);
+      });
+      for (var i = 0; i < pools.length; i++) {
+        var phases = pools[i].phases || [];
+        for (var j = 0; j < phases.length; j++) {
+          var ph = phases[j];
+          if (!ph || ph.legs !== 2 || !ph.ties) continue;
+          for (var k = 0; k < ph.ties.length; k++) {
+            var tie = ph.ties[k];
+            if (tie && tie.a === m.res.h && tie.h === m.res.a &&
+                tie.winner == null && validScore(tie.gh2) === null)
+              return tieLegSnapshot(tie, 2, 2, ph.key === "final");
+          }
+        }
+      }
+      return null;
+    }
+    /* faixa discreta da transmissão (ao vivo, intervalo e apito
+       final): ida, agregado ao vivo e situação, sem mexer no
+       tamanho do placar, do mini-mapa nem da narração */
+    function tvAggText(m) {
+      var snap = matchTieSnapshot(m);
+      if (!snap) return "";
+      var sc = scoreNow(m);
+      var info = tieAggInfo(snap, sc.gh, sc.ga, { short: true, done: !!m.done });
+      return info ? info.text : "";
+    }
+    function tvAggHTML(m) {
+      var text = "";
+      try { text = tvAggText(m); } catch (e) { text = ""; }
+      if (!text) return "";
+      return '<div class="tv-agg" id="tv-agg" role="status">' + esc(text) + "</div>";
+    }
+    /* nota do Calendário pro compromisso da volta: antes do jogo,
+       ida + agregado + o que cada um precisa; depois, ida +
+       agregado final + quem passou (e os pênaltis, se houve) */
+    function tieCalNote(tie, leg, legs, isFinal) {
+      var snap = tieLegSnapshot(tie, leg, legs, isFinal);
+      if (!snap) return null;
+      var played2 = validScore(tie.gh2) !== null && validScore(tie.ga2) !== null;
+      var info = tieAggInfo(snap, played2 ? tie.gh2 : 0, played2 ? tie.ga2 : 0,
+        { pre: !played2, done: played2 });
+      if (!info) return null;
+      return info.text + (played2 && tie.pens ? " · pênaltis " + tie.pens : "");
+    }
+    /* placar do confronto na chave (aba Tabela), sempre na ordem
+       da linha (tie.h à esquerda, tie.a à direita): a volta entra
+       invertida em relação ao mando dela (ga2 × gh2), senão o
+       placar lido da esquerda pra direita troca os gols de dono */
+    function tieScoreHTML(tie, legs) {
+      var gh = validScore(tie && tie.gh), ga = validScore(tie && tie.ga);
+      if (gh === null || ga === null) return "×";
+      var pens = tie.pens ? ' <span class="muted small">pênaltis ' + tie.pens + "</span>" : "";
+      if (legs !== 2) return gh + " × " + ga + pens;
+      var gh2 = validScore(tie.gh2), ga2 = validScore(tie.ga2);
+      if (gh2 === null || ga2 === null)
+        return gh + " × " + ga + ' <span class="muted small">(ida)</span>';
+      return '<span class="muted small">ida</span> ' + gh + " × " + ga +
+        ' <span class="muted small">· volta</span> ' + ga2 + " × " + gh2 +
+        ' <span class="muted small">· agg</span> ' + (gh + ga2) + " × " + (ga + gh2) + pens;
+    }
     /* vencedor do confronto pelo agregado; empate vai pros pênaltis,
        com leve favoritismo ao clube mais forte */
     function resolveTieWinner(tie) {
@@ -23022,16 +23718,24 @@
       sula: { "Argentina":6, "Uruguai":2, "Colômbia":3, "Chile":2, "Paraguai":3, "Equador":2, "Peru":3, "Bolívia":2, "Venezuela":3 }
     };
     /* semana do calendário (S.round) de cada noite continental */
+    /* reajuste de calendário (patch 36): o mata-mata continental
+       ocupa as quartas livres da Copa do Brasil e as finais fecham
+       novembro em sequência — Copa do Brasil (volta, semana da
+       rodada 34), Sul-Americana (35) e Libertadores (36) —, antes
+       do fim do Brasileirão (rodada 38, 6 de dezembro) e da Copa
+       Intercontinental (10–17 de dezembro). Save antigo em
+       andamento: fase/perna já jogada é pulada pelo estado das
+       chaves, o restante só muda de semana. */
     var CONT_CAL = {
       1:{ stage:"group", md:0 }, 3:{ stage:"group", md:1 }, 4:{ stage:"group", md:2 },
       6:{ stage:"group", md:3 }, 7:{ stage:"group", md:4 }, 9:{ stage:"group", md:5 },
-      12:{ stage:"ko", lib:null, sula:0, leg:1 }, 13:{ stage:"ko", lib:null, sula:0, leg:2 },
-      15:{ stage:"ko", lib:0, sula:1, leg:1 }, 16:{ stage:"ko", lib:0, sula:1, leg:2 },
-      18:{ stage:"ko", lib:1, sula:2, leg:1 }, 20:{ stage:"ko", lib:1, sula:2, leg:2 },
-      23:{ stage:"ko", lib:2, sula:3, leg:1 }, 25:{ stage:"ko", lib:2, sula:3, leg:2 },
-      30:{ stage:"ko", lib:null, sula:4, leg:1 }, 33:{ stage:"ko", lib:3, sula:null, leg:1 }
+      15:{ stage:"ko", lib:null, sula:0, leg:1 }, 16:{ stage:"ko", lib:null, sula:0, leg:2 },
+      18:{ stage:"ko", lib:0, sula:1, leg:1 }, 20:{ stage:"ko", lib:0, sula:1, leg:2 },
+      23:{ stage:"ko", lib:1, sula:2, leg:1 }, 25:{ stage:"ko", lib:1, sula:2, leg:2 },
+      28:{ stage:"ko", lib:2, sula:3, leg:1 }, 30:{ stage:"ko", lib:2, sula:3, leg:2 },
+      35:{ stage:"ko", lib:null, sula:4, leg:1 }, 36:{ stage:"ko", lib:3, sula:null, leg:1 }
     };
-    function dateForCont(round) { return calAddDays(4, 5, (round - 1) * 7 + 3); }
+    function dateForCont(round) { return calAddDays(3, 22, (round - 1) * 7 + 3); }
     function addContPoints(idx, pts) {
       if (!S.contPoints) S.contPoints = {};
       S.contPoints[idx] = (S.contPoints[idx] || 0) + pts;
@@ -23112,7 +23816,7 @@
           var rivals = comp.groups[g].filter(function (i) { return i !== S.my; })
             .map(function (i) { return S.teams[i].n + " (" + contCountry(S.teams[i]) + ")"; }).join(", ");
           addNews(myTeam().n + " na " + comp.short + " " + seasonYear() + "!",
-            "Grupo " + "ABCDEFGH"[g] + " com " + rivals + ". A fase de grupos começa em abril, " +
+            "Grupo " + "ABCDEFGH"[g] + " com " + rivals + ". A fase de grupos começa no fim de março, " +
             "nas quartas-feiras entre as rodadas do Brasileirão, e na estreia cai a cota de " +
             "participação da CONMEBOL: " + fmtMoney(comp.prizes.participacao) + ". " +
             (comp.key === "lib"
@@ -23491,13 +24195,12 @@
           var played = cal.leg === 2 ? tie.gh2 !== null : tie.gh !== null;
           if (played) continue;
           var fx = cal.leg === 2 ? { h: tie.a, a: tie.h } : { h: tie.h, a: tie.a };
-          return { compKey: comp.key, h: fx.h, a: fx.a,
+          var tieLeg = tieLegSnapshot(tie, cal.leg, ph.legs, ph.key === "final");
+          return { compKey: comp.key, h: fx.h, a: fx.a, tieLeg: tieLeg,
             label: comp.short + " · " + ph.name +
               (ph.legs === 2 ? (cal.leg === 1 ? " · jogo de ida" : " · jogo de volta") : " · final única"),
             intro: "por " + contPhaseLabel(comp, ph) + " da " + comp.name,
-            agg: cal.leg === 2
-              ? " No agregado, " + S.teams[tie.h].n + " " + tie.gh + " × " + tie.ga + " " +
-                S.teams[tie.a].n + " — empate leva aos pênaltis."
+            agg: tieLeg ? tieAggNarration(tieLeg)
               : ph.legs === 1 ? " Final em jogo único: empate leva aos pênaltis." : "" };
         }
       }
@@ -23676,7 +24379,7 @@
     function checkMundialCalendar() {
       var comp = S.mundial;
       if (!comp || comp.started || S.mundialPending || S.seasonOver) return;
-      if (S.round < 10) return;
+      if (S.round < 13) return; /* semana da rodada 13: 14 de junho, véspera da estreia */
       comp.started = true;
       if (comp.participants.indexOf(S.my) >= 0) {
         payCota("mundial", "Mundial de Clubes da FIFA", MUNDIAL_PRIZES.participacao,
@@ -23732,7 +24435,10 @@
        o Dérbi das Américas contra o campeão da Concacaf, depois a
        decisão contra a Europa. */
     function buildIntercontinental() {
-      var libChamp = S.cont && S.cont.lib.champion ? S.cont.lib.champion.idx : S.lastLibChampion;
+      /* representante é o campeão da Libertadores DESTA temporada:
+         sem final decidida, não há Intercontinental (nada de usar o
+         campeão do ano anterior) */
+      var libChamp = S.cont && S.cont.lib.champion ? S.cont.lib.champion.idx : null;
       if (libChamp == null) { S.inter = null; return; }
       var concacaf = pickWorldClubs("Concacaf", 1)[0];
       var europe = pickWorldClubs("UEFA", 1)[0];
@@ -23788,34 +24494,55 @@
           "Intercontinental da FIFA.");
       }
     }
+    /* Intercontinental só depois do fim do Brasileirão (rodada 38,
+       6 de dezembro) e da final da Libertadores (25 de novembro):
+       semi em 10 de dezembro, final em 17. Devolve true enquanto
+       aguarda o seu jogo — a temporada só fecha depois dela.
+       Save antigo com a Intercontinental já em andamento (disparo
+       antigo) segue como está, sem reescrever o que já rolou. */
+    /* resolve a Intercontinental sem o seu clube (semi + final
+       simuladas) — só na data da final, 17 de dezembro, pra notícia
+       do campeão não sair antes do jogo acontecer no calendário */
+    function simInterRest() {
+      var inter = S.inter;
+      if (!inter) return;
+      if (!tieLegPlayed(inter.semi, 1)) {
+        var r1 = safeSimMatch(inter.semi.h, inter.semi.a, "inter");
+        recordTieLeg(inter.semi, 1, r1.gh, r1.ga);
+        pushForm(S.teams[r1.h], r1.gh, r1.ga); pushForm(S.teams[r1.a], r1.ga, r1.gh);
+      }
+      try { resolveInterSemi(); } catch (e) {}
+      if (inter.final && !tieLegPlayed(inter.final, 1)) {
+        var r2 = safeSimMatch(inter.final.h, inter.final.a, "inter");
+        recordTieLeg(inter.final, 1, r2.gh, r2.ga);
+        pushForm(S.teams[r2.h], r2.gh, r2.ga); pushForm(S.teams[r2.a], r2.ga, r2.gh);
+      }
+      try { resolveInterFinal(); } catch (e) {}
+    }
     function checkInterCalendar() {
-      if (S.interPending || S.seasonOver || S.round < 36) return;
+      if (S.interPending || S.interSimPending) return true;
+      if (S.seasonOver || S.round < 38) return false;
+      if (S.inter && !S.inter.started && S.cont && S.cont.lib.champion &&
+          S.inter.libChamp !== S.cont.lib.champion.idx) S.inter = null;
       if (!S.inter) buildIntercontinental();
       var inter = S.inter;
-      if (!inter || inter.started) return;
+      if (!inter || inter.started) return false;
       inter.started = true;
       if (inter.libChamp === S.my) {
         payCota("inter", "Copa Intercontinental da FIFA", INTER_PRIZES.participacao,
           "da FIFA na entrada do campeão da Libertadores na Copa Intercontinental.");
         S.interPending = { stage: "semi" };
         addNews("Copa Intercontinental da FIFA",
-          "Dezembro chegou e o campeão da Libertadores entra em campo: o " + myTeam().n +
-          " encara o " + S.teams[inter.concacaf].n + " no Dérbi das Américas. Quem passar decide " +
-          "o título contra o " + S.teams[inter.europe].n + ", campeão europeu.");
-      } else {
-        if (!tieLegPlayed(inter.semi, 1)) {
-          var r1 = safeSimMatch(inter.semi.h, inter.semi.a, "inter");
-          recordTieLeg(inter.semi, 1, r1.gh, r1.ga);
-          pushForm(S.teams[r1.h], r1.gh, r1.ga); pushForm(S.teams[r1.a], r1.ga, r1.gh);
-        }
-        try { resolveInterSemi(); } catch (e) {}
-        if (inter.final && !tieLegPlayed(inter.final, 1)) {
-          var r2 = safeSimMatch(inter.final.h, inter.final.a, "inter");
-          recordTieLeg(inter.final, 1, r2.gh, r2.ga);
-          pushForm(S.teams[r2.h], r2.gh, r2.ga); pushForm(S.teams[r2.a], r2.ga, r2.gh);
-        }
-        try { resolveInterFinal(); } catch (e) {}
+          "O Brasileirão acabou e o campeão da Libertadores entra em campo: o " + myTeam().n +
+          " encara o " + S.teams[inter.concacaf].n + " no Dérbi das Américas, dia 10 de dezembro. " +
+          "Quem passar decide o título dia 17 contra o " + S.teams[inter.europe].n + ", campeão europeu.");
+        return true;
       }
+      /* campeão da Libertadores é outro clube: a Intercontinental
+         rola nas datas dela e a temporada fecha depois da final */
+      if (todayOrdinal() < ordinalOf(12, 17)) { S.interSimPending = true; return true; }
+      simInterRest();
+      return false;
     }
     function myInterStatus() {
       var inter = S.inter;
@@ -23957,14 +24684,14 @@
         }
         try { resolveInterSemi(); } catch (e) {}
         if (inter.semi.winner === S.my) S.interPending = { stage: "final" };
-        else {
-          if (inter.final && !tieLegPlayed(inter.final, 1)) {
-            var r = safeSimMatch(inter.final.h, inter.final.a, "inter");
-            recordTieLeg(inter.final, 1, r.gh, r.ga);
-            pushForm(S.teams[r.h], r.gh, r.ga); pushForm(S.teams[r.a], r.ga, r.gh);
-          }
-          try { resolveInterFinal(); } catch (e) {}
-          try { checkCalendar(); } catch (e) {}
+        else if (todayOrdinal() < ordinalOf(12, 17)) {
+          /* a final entre Concacaf e Europa rola dia 17: a
+             temporada fecha depois dela, no avanço de data */
+          S.interSimPending = true;
+        } else {
+          simInterRest();
+          if (S.round >= 38 && !S.seasonOver) { try { endSeason(); } catch (e) {} }
+          else { try { checkCalendar(); } catch (e) {} }
         }
       } else {
         if (inter.final && !tieLegPlayed(inter.final, 1)) {
@@ -23973,7 +24700,8 @@
           pushForm(S.teams[res.a], res.ga, res.gh);
         }
         try { resolveInterFinal(); } catch (e) {}
-        try { checkCalendar(); } catch (e) {}
+        if (S.round >= 38 && !S.seasonOver) { try { endSeason(); } catch (e) {} }
+        else { try { checkCalendar(); } catch (e) {} }
       }
     }
     function startContMatch() {
@@ -23981,7 +24709,7 @@
       var fx = myContFixture(pend.round);
       if (!fx) { S.contPending = null; render(); return; }
       startMatch(fx, { type:"cont", compKey: fx.compKey, label: fx.label,
-                       intro: fx.intro, agg: fx.agg || "" });
+                       intro: fx.intro, agg: fx.agg || "", tieLeg: fx.tieLeg || null });
     }
     function startMundialMatch() {
       var pend = S.mundialPending; if (!pend) return;
@@ -24372,7 +25100,7 @@
         S.estaduais.active = false;
         addNews("Estaduais encerrados: pré-temporada do Brasileirão",
           "Os 27 campeonatos estaduais terminaram e agora o calendário vira para o Brasileirão " +
-          compOfDiv(myDiv()).short + ", que estreia em 5 de abril, com a Copa do Brasil intercalada " +
+          compOfDiv(myDiv()).short + ", que estreia em 22 de março, com a Copa do Brasil intercalada " +
           "nas quartas-feiras. A janela de transferências segue aberta até 3 de março: aproveite os " +
           "dias até lá pra negociar avançando dia a dia — depois do fechamento, acordo novo só se " +
           "conclui na janela do meio do ano (10 de julho).");
@@ -24425,7 +25153,8 @@
 
     /* ============ CALENDÁRIO REAL DA TEMPORADA ============
        Temporada 1 = 2026. Estaduais em janeiro/fevereiro, Brasileirão
-       de 5 de abril a 20 de dezembro (38 domingos), Copa do Brasil nas
+       de 22 de março a 6 de dezembro (38 domingos, como no calendário
+       real), Copa do Brasil nas
        quartas-feiras entre rodadas e as duas janelas de transferência
        do futebol brasileiro: pré-temporada (5 de jan a 3 de mar) e
        meio do ano (10 de jul a 2 de set). */
@@ -24444,9 +25173,9 @@
       return [calDate(1, 18), calDate(1, 25), calDate(2, 1),
               calDate(2, 8), calDate(2, 15), calDate(2, 22)][Math.min(w, 5)];
     }
-    function dateForRoundIdx(i) { return calAddDays(4, 5, i * 7); } /* rodada 1: 5 de abril */
+    function dateForRoundIdx(i) { return calAddDays(3, 22, i * 7); } /* rodada 1: 22 de março; rodada 38: 6 de dezembro */
     function dateForCopa(ph, leg) {
-      return calAddDays(4, 5, (ph.round - 1) * 7 + 3 + (leg === 2 ? 14 : 0));
+      return calAddDays(3, 22, (ph.round - 1) * 7 + 3 + (leg === 2 ? 14 : 0));
     }
     /* ============ AVANÇO DE DATA (dia a dia) ============
        O clube tem um "hoje" de verdade (S.day, dias desde 1º de
@@ -24454,7 +25183,7 @@
        marcada (o jogo do estadual, a noite de Copa/continente, a
        rodada do Brasileirão ou a semana de folga). O técnico avança
        o tempo de 1 dia ou 1 semana pelo card de data e vai direto
-       ao dia do jogo pelo botão amarelo da tela inicial (no Mercado
+       ao dia do jogo pelo botão verde da tela inicial (no Mercado
        e no Calendário, pelo atalho verde do card) — e cada dia que
        passa processa o que é diário:
        propostas chegando e vencendo, resposta de contraproposta,
@@ -24462,7 +25191,7 @@
        de lesão e abertura/fechamento das janelas na data certa.
        O avanço PARA no dia do compromisso: jogo seu nunca é pulado.
        Partida em data futura não se joga antes da hora: o botão
-       amarelo vira "Avançar para o dia do jogo" (avança processando
+       verde vira "Avançar para o dia do jogo" (avança processando
        cada dia e para no dia da partida) e só no dia do jogo ele
        volta a ser "Jogar partida". A trava mora também em
        startMatch: qualquer caminho que tente entrar em campo antes
@@ -24496,8 +25225,9 @@
                  label: ms.date + " de " + seasonYear(), short: ms.date };
       }
       if (S.interPending) return S.interPending.stage === "semi" ? calDate(12, 10) : calDate(12, 17);
-      if (S.seasonOver) return calDate(12, 20);
-      return dateForRoundIdx(Math.min(S.round, 37)); /* rodada 1: 5 de abril */
+      if (S.interSimPending) return calDate(12, 17);
+      if (S.seasonOver) return calDate(12, 17); /* fecha depois da final da Intercontinental */
+      return dateForRoundIdx(Math.min(S.round, 37)); /* rodada 1: 22 de março */
     }
     /* a data que o jogo mostrava antes do avanço diário: serve pra
        carreira antiga entrar no sistema sem ganhar nem perder dia
@@ -24566,6 +25296,8 @@
       } else if (S.interPending) {
         label = S.interPending.stage === "semi"
           ? "Intercontinental · Dérbi das Américas" : "Intercontinental · Final";
+      } else if (S.interSimPending) {
+        label = "Intercontinental · Final (sem o seu clube)"; kind = "week";
       } else {
         var fx = myFixture();
         if (fx) label = fx.dCtx ? fx.dCtx.label : compOfDiv(myDiv()).short + " · Rodada " + (S.round + 1);
@@ -24723,6 +25455,14 @@
       expireCoachOffers(summary);
       /* vida fora de campo: Data FIFA, Copinha e coletiva pré-jogo */
       processLifeDay(summary);
+      /* final da Intercontinental sem o seu clube: resolve em 17 de
+         dezembro e só então a temporada fecha */
+      if (S.interSimPending && S.day >= ordinalOf(12, 17)) {
+        S.interSimPending = false;
+        try { simInterRest(); } catch (e) {}
+        summary.push("a Copa Intercontinental foi decidida");
+        if (S.round >= 38 && !S.seasonOver) { try { endSeason(); } catch (e) {} }
+      }
     }
     /* avança n dias, um a um, parando no dia do próximo compromisso */
     function advanceDays(n, opts) {
@@ -24767,7 +25507,7 @@
       var ci = commitmentInfo();
       return ci.kind === "match" && ci.daysLeft > 0;
     }
-    /* botão amarelo da próxima partida: antes da data ele avança
+    /* botão verde da próxima partida: antes da data ele avança
        até o dia do jogo; no dia do jogo, joga */
     function playBtnHTML(id, iconName, label) {
       var fut = matchInFuture();
@@ -24785,7 +25525,7 @@
        de avanço — 1 dia e 1 semana sempre; o atalho verde "Ir ao
        próximo jogo" só onde ele não duplica outro botão na mesma
        tela (Mercado e Calendário). Na tela inicial quem leva ao dia
-       da partida é o botão amarelo contextual (Avançar para o dia
+       da partida é o botão verde contextual (Avançar para o dia
        do jogo / Jogar partida), então lá o verde não aparece —
        nem ativo com jogo futuro, nem desabilitado no dia do jogo. */
     function renderDateBar(hideMatchBtn) {
@@ -24978,22 +25718,24 @@
           detail: "Contratações se concluem na hora" },
         { md: 118, date: "18 jan – 22 fev", title: "Campeonatos estaduais",
           detail: "27 estaduais abrindo o ano" },
-        { md: 405, date: "5 abr", title: "Brasileirão começa",
+        { md: 322, date: "22 mar", title: "Brasileirão começa",
           detail: "Séries A, B, C e D em paralelo" },
-        { md: 415, date: "15 abr", title: "Copa do Brasil começa",
+        { md: 401, date: "1 abr", title: "Copa do Brasil começa",
           detail: "Quartas-feiras entre as rodadas" },
-        { md: 408, date: "8 abr – 3 jun", title: "Libertadores e Sul-Americana: grupos",
+        { md: 325, date: "25 mar – 20 mai", title: "Libertadores e Sul-Americana: grupos",
           detail: "Noites continentais nas quartas livres" },
         { md: 710, date: "10 jul – 2 set", title: "Janela do meio do ano",
           detail: "Acordos pendentes se concluem" },
-        { md: 1125, date: "25 nov", title: "Final da Copa do Brasil",
+        { md: 1111, date: "11 nov", title: "Final da Copa do Brasil",
           detail: "Jogo de volta do mata-mata" },
-        { md: 1118, date: "18 nov", title: "Final da Libertadores",
+        { md: 1118, date: "18 nov", title: "Final da Sul-Americana",
+          detail: "Campeão garante vaga na Libertadores do ano que vem" },
+        { md: 1125, date: "25 nov", title: "Final da Libertadores",
           detail: "Campeão vai à Intercontinental em dezembro" },
+        { md: 1206, date: "6 dez", title: "Rodada 38 e fim do Brasileirão",
+          detail: "Título, acesso, rebaixamento e fim dos contratos de " + y },
         { md: 1217, date: "10–17 dez", title: "Copa Intercontinental da FIFA",
-          detail: "Campeão da Libertadores x caminho até a Europa" },
-        { md: 1220, date: "20 dez", title: "Rodada 38 e fim do Brasileirão",
-          detail: "Título, acesso, rebaixamento e fim dos contratos de " + y }
+          detail: "Depois do Brasileirão: campeão da Libertadores x caminho até a Europa" }
       ]).sort(function (a, b) { return a.md - b.md; });
     }
     function renderCalendarCard() {
@@ -25028,10 +25770,10 @@
     function buildCalEntries() {
       var byMd = {}, todayMd = currentCalDate().md;
       function add(dt, e) { e.md = dt.md; (byMd[dt.md] = byMd[dt.md] || []).push(e); }
-      function match(dt, color, comp, abbr, phase, h, a, gh, ga, pens, trophy) {
+      function match(dt, color, comp, abbr, phase, h, a, gh, ga, pens, trophy, note) {
         add(dt, { kind:"match", color:color, comp:comp, abbr:abbr, phase:phase,
           h:h, a:a, gh:(gh == null ? null : gh), ga:(ga == null ? null : ga),
-          pens:pens || null, trophy:trophy || null });
+          pens:pens || null, trophy:trophy || null, note:note || null });
       }
       function maybe(dt, color, comp, abbr, phase, trophy) {
         if (dt.md < todayMd) return;
@@ -25114,7 +25856,8 @@
               match(dt, CAL_COLORS.liga, comp.name, comp.short, ph.name + " · " + legTxt,
                 fx.h, fx.a, cal.leg === 2 ? tie.gh2 : tie.gh, cal.leg === 2 ? tie.ga2 : tie.ga,
                 cal.leg === 2 ? tie.pens : null,
-                ph.key === "final" && cal.leg === 2 ? "serieD" : null);
+                ph.key === "final" && cal.leg === 2 ? "serieD" : null,
+                tieCalNote(tie, cal.leg, 2, ph.key === "final"));
             } else if (ph.key === "final" && cal.leg === 2)
               event(dt, CAL_COLORS.liga, comp.short, "Final da Série D · jogo de volta",
                 S.serieD.champion ? "Campeão: " + S.serieD.champion.n + "."
@@ -25123,7 +25866,7 @@
           }
         });
       }
-      event(calDate(12, 20), CAL_COLORS.fim, "Brasileirão", "Rodada 38 · fim do Brasileirão",
+      event(calDate(12, 6), CAL_COLORS.fim, "Brasileirão", "Rodada 38 · fim do Brasileirão",
         "Título, acesso, rebaixamento e fim dos contratos de " + seasonYear() + ".", "flag");
       /* Copa do Brasil */
       if (S.copa) {
@@ -25144,7 +25887,8 @@
               match(dt, CAL_COLORS.copa, "Copa do Brasil", "Copa BR", ph.name + " · " + legTxt,
                 fx.h, fx.a, leg === 2 ? tie.gh2 : tie.gh, leg === 2 ? tie.ga2 : tie.ga,
                 leg === ph.legs ? tie.pens : null,
-                ph.key === "final" && leg === 2 ? "copa" : null);
+                ph.key === "final" && leg === 2 ? "copa" : null,
+                tieCalNote(tie, leg, ph.legs, ph.key === "final"));
             } else if (ph.key === "final" && leg === 2)
               event(dt, CAL_COLORS.copa, "Copa BR", "Final da Copa do Brasil · jogo de volta",
                 S.copa.champion ? "Campeão: " + S.copa.champion.n + " (vice: " + S.copa.runnerUp.n + ")."
@@ -25188,7 +25932,8 @@
               match(dt, color, ccomp.name, abbr, ph.name + " · " + legTxt, fx.h, fx.a,
                 cal.leg === 2 ? tie.gh2 : tie.gh, cal.leg === 2 ? tie.ga2 : tie.ga,
                 cal.leg === ph.legs ? tie.pens : null,
-                ph.key === "final" ? trKey : null);
+                ph.key === "final" ? trKey : null,
+                tieCalNote(tie, cal.leg, ph.legs, ph.key === "final"));
             } else if (ph.key === "final")
               event(dt, color, abbr, "Final da " + ccomp.short,
                 ccomp.champion ? "Campeão: " + ccomp.champion.n + " (vice: " + ccomp.runnerUp.n + ")."
@@ -25301,11 +26046,13 @@
           "<span>" + esc(at.n) + "</span>" + crest(at, "sm") + "</div>" +
           '<div class="small muted">' + (played
             ? (calResultCls(e) === "w" ? "Vitória" : calResultCls(e) === "l" ? "Derrota" : "Empate") +
-              (e.pens ? " · pênaltis " + e.pens : "") + " · " + (e.h === S.my ? "em casa" : "fora de casa")
+              (e.pens && !e.note ? " · pênaltis " + e.pens : "") + " · " + (e.h === S.my ? "em casa" : "fora de casa")
             : past ? "Jogo disputado · " + (e.h === S.my ? "em casa" : "fora de casa")
             : (e.h === S.my ? "Em casa" : "Fora de casa") +
               (e.md === commitmentInfo().cal.md ? " · é o próximo compromisso" : "")) +
-          "</div></div></div>";
+          "</div>" +
+          (e.note ? '<div class="small muted">' + esc(e.note) + "</div>" : "") +
+          "</div></div>";
       }
       var trainBtn = "";
       if (e.kind === "training" && e.md === currentCalDate().md &&
@@ -26910,12 +27657,12 @@
         var rivals0 = est0.groups[g0].filter(function (i) { return i !== S.my; })
           .map(function (i) { return S.teams[i].n; }).join(", ");
         addNews(est0.champ + " abre a temporada",
-          "Antes do Brasileirão (que estreia em 5 de abril), o " + t.n + " disputa o " + est0.champ +
+          "Antes do Brasileirão (que estreia em 22 de março), o " + t.n + " disputa o " + est0.champ +
           " no Grupo " + EST_GROUP_LETTERS[g0] + ", contra " + rivals0 + ". Turno único nos grupos e " +
           "mata-mata em jogo único: o campeão fatura " + fmtMoney(estPrize(est0, "campeao")) +
           ". Hoje é 5 de janeiro e a janela de pré-temporada acabou de abrir (vai até 3 de março): " +
           "você tem 13 dias pra negociar antes da estreia. Use Avançar 1 dia, Avançar 1 semana ou " +
-          "o botão amarelo Avançar para o dia do jogo na tela inicial — cada dia pode trazer proposta " +
+          "o botão verde Avançar para o dia do jogo na tela inicial — cada dia pode trazer proposta " +
           "pelos seus jogadores. " +
           "Reforce o elenco e renove quem está em fim de contrato antes que outro clube assine pré-contrato de graça.");
       }
@@ -28024,9 +28771,11 @@
     }
 
     /* ============ CAIXA DE ENTRADA / NOTÍCIAS ============ */
-    function addNews(title, text, dest) {
-      S.inbox.unshift({ title: title, text: text, round: S.round + 1, season: S.season,
-        when: currentCalDate().label, read: false, dest: dest || null });
+    function addNews(title, text, dest, extra) {
+      var msg = { title: title, text: text, round: S.round + 1, season: S.season,
+        when: currentCalDate().label, read: false, dest: dest || null };
+      if (extra) Object.keys(extra).forEach(function (k) { msg[k] = extra[k]; });
+      S.inbox.unshift(msg);
       if (S.inbox.length > 30) S.inbox.length = 30;
     }
     /* destino de cada mensagem da caixa de entrada: lida a
@@ -28042,9 +28791,35 @@
       "area:medico": "Departamento Médico", "area:ct": "CT e comissão técnica",
       "area:estadio": "Estádio", "area:loja": "Loja e Marketing",
       "area:base": "Categorias de base" };
+    /* mensagem de regen: o botão abre a base do clube DO GAROTO.
+       Mensagem nova guarda clube+pid; antiga é lida do texto
+       ("<nome> (...) apareceu na base do <clube>...") */
+    function regenNewsTarget(n) {
+      if (!n || !S || !Array.isArray(S.teams)) return null;
+      if (n.regenClubIdx != null && S.teams[n.regenClubIdx])
+        return { clubIdx: n.regenClubIdx, pid: n.regenPid != null ? n.regenPid : null };
+      if (String(n.title || "").indexOf("Surgiu um regen de ") !== 0) return null;
+      var m = String(n.text || "").match(/^(.+?) \([^)]*\) apareceu na base do (.+?) com potencial/);
+      if (!m) return null;
+      var team = S.teams.filter(function (t) { return t.n === m[2]; })[0];
+      if (!team) return null;
+      var pools = [team.youth || [], team.players || [], S.youth || []];
+      var kid = null;
+      pools.forEach(function (pool) {
+        if (!kid) kid = pool.filter(function (p) { return p && p.n === m[1]; })[0] || null;
+      });
+      return { clubIdx: team.idx, pid: kid ? kid.id : null };
+    }
+    function newsDestLabel(n) {
+      var target = regenNewsTarget(n);
+      if (target && target.clubIdx !== S.my)
+        return "Base do " + S.teams[target.clubIdx].n;
+      if (target) return "sua Base";
+      return NEWS_DEST_LABEL[newsDest(n)] || "Início";
+    }
     function newsDest(n) {
       if (!n) return "home";
-      if (n.dest && NEWS_DEST_LABEL[n.dest]) return n.dest;
+      if (n.dest && (NEWS_DEST_LABEL[n.dest] || n.dest.indexOf("team:") === 0)) return n.dest;
       if (n.patchVersion) return "config";
       var t = ((n.title || "") + " " + (n.text || "")).toLowerCase();
       function has() {
@@ -28099,7 +28874,25 @@
     function newsGo(index) {
       var n = S && S.inbox[index];
       if (!n) { closeSheet(); return; }
+      var target = regenNewsTarget(n);
+      if (target && target.clubIdx !== S.my) {
+        openTeamSheet(target.clubIdx, null, target.pid);
+        return;
+      }
+      if (target) {
+        /* seu garoto: Base se ele está nela; se já subiu/foi
+           comprado pro profissional, Elenco */
+        var inBase = target.pid != null && (S.youth || []).some(function (p) {
+          return p && p.id === target.pid;
+        });
+        gotoTab(inBase || target.pid == null ? "base" : "squad");
+        return;
+      }
       var dest = newsDest(n);
+      if (dest.indexOf("team:") === 0) {
+        openTeamSheet(parseInt(dest.split(":")[1], 10), null, null);
+        return;
+      }
       if (dest.indexOf("area:") === 0) { gotoArea(dest.slice(5)); return; }
       gotoTab(dest);
     }
@@ -28122,7 +28915,7 @@
         '<span class="news-sheet-read">' + icon("checkCheck") + "Lida</span></div>" +
         '<div class="news-sheet-text">' + esc(n.text).replace(/\n/g, "<br>") + "</div>" +
         '<div class="row-btns"><button class="btn" onclick="newsGo(' + index + ')">' +
-        icon("arrowR") + "Ir para " + NEWS_DEST_LABEL[newsDest(n)] + "</button>" +
+        icon("arrowR") + "Ir para " + esc(newsDestLabel(n)) + "</button>" +
         '<button class="btn ghost" onclick="closeSheet()">' +
         icon("check") + "Voltar pra caixa de entrada</button></div>",
         "news");
@@ -28575,7 +29368,7 @@
       return ords;
     }
     function trainingSessionFor(ord, matchOrds) {
-      if (ord < 4 || ord > 353) return null; /* fora da temporada (5 jan–20 dez) */
+      if (ord < 4 || ord > 350) return null; /* fora da temporada (5 jan–17 dez) */
       var prev = null, next = null;
       matchOrds.forEach(function (o) {
         if (o <= ord) prev = o;
@@ -30017,7 +30810,7 @@
       var rows = kids.map(function (p) {
         var est = youthEstimate(p), scout = myYouthScout(p.id), sent = sentYouthOffer(p.id);
         var rivals = ensureYouthMarket().aiScouts.filter(function (r) { return r.pid === p.id; }).length;
-        return '<div class="report-line youth-opp-row">' +
+        return '<div class="report-line youth-opp-row" data-youth-row="' + p.id + '">' +
           playerCardHTML(p, team, "mini", { ovr: est.ovrShown }) +
           '<span class="grow"><button class="player-link" data-youth-player="' + p.id + '">' +
           esc(p.n) + '</button> <span class="pos ' + p.pos + '">' + p.natRole + "</span>" +
@@ -30094,7 +30887,7 @@
         html += '<p class="small muted youth-market-note">Aos 20 sem subir, a assinatura é disputada.</p>' +
           scouted.map(function (x) {
             var est = youthEstimate(x.p), sent = sentYouthOffer(x.p.id);
-            return '<div class="report-line youth-opp-row">' +
+            return '<div class="report-line youth-opp-row" data-youth-row="' + p.id + '">' +
               playerCardHTML(x.p, x.team, "mini", { ovr: est.ovrShown }) +
               '<span class="grow"><button class="player-link" data-player="' + x.p.id + '">' + esc(x.p.n) +
               '</button> <span class="muted small">· base do ' + esc(x.team.n) + " · " + x.p.age +
@@ -31883,8 +32676,12 @@
       try { if (currentCalDate().md >= 710) openMidWindow(null); } catch (e) {}
       try { aiContractInterest(); } catch (e) {}
       try {
-        if (S.round >= 38) endSeason();
-        else checkCalendar(); /* quartas-feiras: Copa, continente, Mundial, Intercontinental */
+        if (S.round >= 38) {
+          /* Brasileirão acabou: a Intercontinental (10–17 de
+             dezembro) vem antes do fechamento da temporada */
+          if (!checkInterCalendar() && !S.seasonOver) endSeason();
+        }
+        else checkCalendar(); /* quartas-feiras: Copa, continente, Mundial */
       } catch (e) {}
     }
     function endSeason() {
@@ -32135,7 +32932,7 @@
       Object.keys(S.contPoints || {}).forEach(function (k) {
         S.contPoints[k] = Math.round(S.contPoints[k] * 0.7);
       });
-      S.inter = null; S.interPending = null; S.mundialPending = null; S.contPending = null;
+      S.inter = null; S.interPending = null; S.interSimPending = false; S.mundialPending = null; S.contPending = null;
       var serieAByStr2 = divTeams(1).slice().sort(function (a, b) { return b.str - a.str; });
       buildContinental(
         (S.nextLibBR && S.nextLibBR.length === 7) ? S.nextLibBR
@@ -32498,7 +33295,7 @@
       co.history.push({ clubIdx: newIdx, club: t.n, from: seasonYear(), to: null,
                         games: 0, w: 0, d: 0, l: 0, titles: 0, note: "" });
       S.fired = false;
-      S.copaPending = null; S.contPending = null; S.mundialPending = null; S.interPending = null;
+      S.copaPending = null; S.contPending = null; S.mundialPending = null; S.interPending = null; S.interSimPending = false;
       autoXI(t, S.formation);
       seedTacticSchemes();
       ensureNumbers(t); ensureClubRoles(); refreshMarket();
@@ -43648,7 +44445,7 @@
         var res = foldResultText(card);
         if (res) return foldTrunc(res, 112);
       }
-      if (/mapa do jogo/i.test(title)) return "5 categorias · toque numa área pra ir direto";
+      if (/mapa do jogo/i.test(title)) return "Todas as áreas do jogo · toque pra ir direto";
       if (pTxt.length > 12) return foldTrunc(pTxt.split(". ")[0], 112);
       var kpis = card.querySelectorAll(".kpi");
       if (kpis.length) {
@@ -43679,7 +44476,7 @@
         case "fin":
           return titles.some(function (x) { return /resumo/i.test(x); })
             ? /resumo/i.test(t) : t.indexOf("bilheteria") === 0;
-        case "config": return t === "tutorial"; /* o guia abre de cara; o resto é entrada */
+        case "config": return t === "saves da carreira"; /* saves abrem de cara; o resto é entrada */
         default: return false; /* Início: tudo como entrada */
       }
     }
@@ -43953,10 +44750,18 @@
       var unread = unreadNews();
       var coH = ensureCoach();
       function tabBadge(tabId) {
+        /* selo = pendência esperando decisão naquela aba: mensagens
+           e coletiva no Início, ultimato/propostas no Técnico,
+           propostas pelos seus jogadores no Mercado e relatórios
+           de olheiro na Base. O selo sobe pra categoria também. */
         return tabId === "home" && unread ? '<span class="badge">' + unread + "</span>"
           : tabId === "home" && S.pendingPress ? '<span class="badge">!</span>'
           : tabId === "coach" && coH && coH.ultimatum ? '<span class="badge">!</span>'
-          : tabId === "coach" && coH && coH.offers.length ? '<span class="badge">' + coH.offers.length + "</span>" : "";
+          : tabId === "coach" && coH && coH.offers.length ? '<span class="badge">' + coH.offers.length + "</span>"
+          : tabId === "market" && (S.incomingOffers || []).length
+            ? '<span class="badge">' + S.incomingOffers.length + "</span>"
+          : tabId === "base" && (S.reports || []).length
+            ? '<span class="badge">' + S.reports.length + "</span>" : "";
       }
       var curCat = navCatOf(ui.tab);
       var openCat = navBrowsing() ? ui.navCat : curCat;
@@ -43996,7 +44801,7 @@
         (estActive()
           ? weekdayOfOrdinal(todayOrdinal()) + ", " + currentCalDate().label + " · " + myEst().champ + " · Semana " + (S.estaduais.week + 1) + " de " + S.estaduais.totalWeeks +
             " · " + estGroupPos(myEst(), t) + "º no Grupo " + EST_GROUP_LETTERS[estGroupOf(myEst(), S.my)] +
-            " · Brasileirão estreia em 5 de abril"
+            " · Brasileirão estreia em 22 de março"
           : weekdayOfOrdinal(todayOrdinal()) + ", " + currentCalDate().label + " · " + compOfDiv(t.div).name + " · Rodada " + Math.min(S.round + 1, 38) + " de 38 · " + myPos() + (t.div === 4 ? "º no Grupo " + D_GROUP_LETTERS[t.group] : "º na tabela")) +
         " · Técnico: " + esc(coachName()) + "</div></div>" +
         '<div class="hud">' +
@@ -44041,9 +44846,10 @@
       var played = cal.leg === 2 ? tie.gh2 !== null : tie.gh !== null;
       if (played) return null;
       var fx = cal.leg === 2 ? { h: tie.a, a: tie.h } : { h: tie.h, a: tie.a };
-      fx.dCtx = { type: "d-ko", phase: cal.phase, leg: cal.leg,
+      var tieLeg = tieLegSnapshot(tie, cal.leg, 2, ph.key === "final");
+      fx.dCtx = { type: "d-ko", phase: cal.phase, leg: cal.leg, tieLeg: tieLeg,
         label: "Série D · " + ph.name + (cal.leg === 1 ? " · jogo de ida" : " · jogo de volta"),
-        agg: cal.leg === 2 ? " No agregado, " + S.teams[tie.h].n + " " + tie.gh + " × " + tie.ga + " " + S.teams[tie.a].n + " — empate leva aos pênaltis." : "" };
+        agg: tieLeg ? tieAggNarration(tieLeg) : "" };
       return fx;
     }
     /* temporada encerrada pra você: fora da D e fora da Copa */
@@ -44099,12 +44905,7 @@
     function copaTieLine(tie, ph) {
       var ht = S.teams[tie.h], at = S.teams[tie.a];
       var mine = tie.h === S.my || tie.a === S.my;
-      var score;
-      if (tie.gh === null) score = "×";
-      else if (ph.legs === 2 && tie.gh2 === null) score = tie.gh + " × " + tie.ga + ' <span class="muted small">(ida)</span>';
-      else if (ph.legs === 2) score = tie.gh + " × " + tie.ga + ' <span class="muted small">/ volta</span> ' + tie.gh2 + " × " + tie.ga2;
-      else score = tie.gh + " × " + tie.ga;
-      if (tie.pens) score += ' <span class="muted small">pênaltis ' + tie.pens + "</span>";
+      var score = tieScoreHTML(tie, ph.legs);
       function nm(t) {
         var b = tie.winner === t.idx;
         return (b ? "<b>" : "") + esc(t.n) + (b ? "</b>" : "") + (b ? ' <span class="win-ic">' + icon("trophy") + "</span>" : "") +
@@ -44157,12 +44958,7 @@
     function contTieLine(comp, tie, ph) {
       var ht = S.teams[tie.h], at = S.teams[tie.a];
       var mine = tie.h === S.my || tie.a === S.my;
-      var score;
-      if (tie.gh === null) score = "×";
-      else if (ph.legs === 2 && tie.gh2 === null) score = tie.gh + " × " + tie.ga + ' <span class="muted small">(ida)</span>';
-      else if (ph.legs === 2) score = tie.gh + " × " + tie.ga + ' <span class="muted small">/ volta</span> ' + tie.gh2 + " × " + tie.ga2;
-      else score = tie.gh + " × " + tie.ga;
-      if (tie.pens) score += ' <span class="muted small">pênaltis ' + tie.pens + "</span>";
+      var score = tieScoreHTML(tie, ph.legs);
       function nm(t) {
         var b = tie.winner === t.idx;
         return (b ? "<b>" : "") + esc(t.n) + (b ? "</b>" : "") +
@@ -44268,11 +45064,7 @@
     function dTieLine(tie) {
       var ht = S.teams[tie.h], at = S.teams[tie.a];
       var mine = tie.h === S.my || tie.a === S.my;
-      var score;
-      if (tie.gh === null) score = "×";
-      else if (tie.gh2 === null) score = tie.gh + " × " + tie.ga + ' <span class="muted small">(ida)</span>';
-      else score = tie.gh + " × " + tie.ga + ' <span class="muted small">/ volta</span> ' + tie.gh2 + " × " + tie.ga2;
-      if (tie.pens) score += ' <span class="muted small">pênaltis ' + tie.pens + "</span>";
+      var score = tieScoreHTML(tie, 2);
       function nm(t) {
         var b = tie.winner === t.idx;
         return (b ? "<b>" : "") + esc(t.n) + (b ? "</b>" : "") + (b ? ' <span class="win-ic">' + icon("trophy") + "</span>" : "") +
@@ -44415,7 +45207,7 @@
         if (champ) return "Campeão: " + champ.n;
         var table = sortedTable(divOf), leader = table[0];
         var played = leader ? leader.w + leader.d + leader.l : 0;
-        if (!played) return "20 clubes · estreia em 5 de abril";
+        if (!played) return "20 clubes · estreia em 22 de março";
         var minePos = divOf === myDiv()
           ? " · você em " + (table.indexOf(myTeam()) + 1) + "º" : "";
         return "Líder: " + leader.n + " · rodada " + played + "/38" + minePos;
@@ -44922,7 +45714,7 @@
         if (S.teams[i] && S.teams[i].idx === idx) return i;
       return S.teams[idx] ? idx : -1;
     }
-    function openTeamSheet(idx, compKey) {
+    function openTeamSheet(idx, compKey, highlightPid) {
       idx = resolveTeamIdx(idx);
       var team = idx >= 0 ? S.teams[idx] : null;
       if (!team) return;
@@ -44931,7 +45723,7 @@
           team.players = team.players.map(sanitizeSheetPlayer).filter(Boolean);
         if (Array.isArray(team.youth))
           team.youth = team.youth.map(sanitizeSheetPlayer).filter(Boolean);
-        openTeamSheetInner(idx, compKey);
+        openTeamSheetInner(idx, compKey, highlightPid);
       } catch (e) {
         try {
           var rows = (team.players || []).map(function (p) {
@@ -44951,7 +45743,7 @@
         }
       }
     }
-    function openTeamSheetInner(idx, compKey) {
+    function openTeamSheetInner(idx, compKey, highlightPid) {
       idx = resolveTeamIdx(idx);
       var team = idx >= 0 ? S.teams[idx] : null;
       if (!team) return;
@@ -45073,6 +45865,17 @@
         icon("x") + "Fechar</button></div>";
       openSheet(html, "team:" + team.idx + ":" + (compKey || "geral"));
       bindYouthMarketButtons(document.getElementById("sheet"));
+      if (highlightPid != null) {
+        var row = document.querySelector(
+          '#sheet [data-youth-row="' + highlightPid + '"]');
+        if (row) {
+          row.classList.add("youth-kid-highlight");
+          setTimeout(function () {
+            try { row.scrollIntoView({ block: "center", behavior: "smooth" }); }
+            catch (e) { row.scrollIntoView(); }
+          }, 60);
+        }
+      }
       document.querySelectorAll("#sheet [data-team-player]").forEach(function (el) {
         el.addEventListener("click", function () {
           var id = el.getAttribute("data-team-player");
@@ -45247,6 +46050,12 @@
         (S.fired ? "" : '<button class="btn ghost" onclick="refuseCoachOffer(' + offer.id + ')">' + icon("x") + "Recusar</button>") +
         "</div></div>";
     }
+    /* título de seção dentro da aba: agrupa cards por assunto sem
+       esconder nada — o card segue sendo a entrada dobrável */
+    function menuSection(iconName, title, sub) {
+      return '<div class="menu-section"><h3>' + icon(iconName) + title + "</h3>" +
+        (sub ? "<span>" + sub + "</span>" : "") + "</div>";
+    }
     function renderCoach() {
       var co = ensureCoach(), t = myTeam();
       var trust = combinedTrust();
@@ -45254,7 +46063,8 @@
       var titles = co.trophies.filter(function (x) {
         return !x.kind || x.kind === "titulo";
       }).length;
-      var html = '<div class="card themed-soft theme-stadium"><h2>' + icon("whistle") + "Técnico " + esc(co.name) +
+      var html = menuSection("whistle", "Seu emprego", "Moral, ultimato e propostas") +
+        '<div class="card themed-soft theme-stadium"><h2>' + icon("whistle") + "Técnico " + esc(co.name) +
         '<span class="right">' + repLabel(co.rep) + " · reputação " + Math.round(co.rep) + "</span></h2>" +
         '<div class="hist-row">' + crest(t) + '<div class="hist-main"><b>' + esc(t.n) + "</b> · " +
         compOfDiv(t.div).short + " · força " + t.str + '<br><span class="small muted">Objetivo da diretoria: ' +
@@ -45284,6 +46094,7 @@
         (co.offers.length ? co.offers.map(offerCardHTML).join("")
           : '<p class="small muted">Nenhuma proposta no momento.</p>') +
         "</div>";
+      html += menuSection("trophy", "Sua história", "Números, troféus, premiações e clubes");
       /* estatisticas */
       function stat(label, value) {
         return '<div class="kpi kpi-img theme-stadium"><small>' + label + "</small><b>" + value + "</b></div>";
@@ -45478,7 +46289,7 @@
             "</b> · Forma recente: " +
             (eopp.form.length ? formDots(eopp) : "—") + ". " + esc(estStH.text) + "</p>" +
             playBtnHTML("btn-play-est", "pin", "Jogar pelo " + estH.short) +
-            '<p class="small muted" style="margin:10px 0 0">' + playHintText("Brasileirão estreia em 5 de abril.") + '</p>' + renderDateBar(true) + '</div></div>';
+            '<p class="small muted" style="margin:10px 0 0">' + playHintText("Brasileirão estreia em 22 de março.") + '</p>' + renderDateBar(true) + '</div></div>';
         } else {
           html += '<div class="card match-hero"><h2>' + icon("pin") + estH.champ +
             ' <span class="right">semana ' + (S.estaduais.week + 1) + " de " + S.estaduais.totalWeeks +
@@ -45512,10 +46323,11 @@
           '<div class="vs-team">' + crest(S.teams[pendFx.h], "lg") + "<b>" + S.teams[pendFx.h].n + "</b></div>" +
           '<div class="vs-x">×</div>' +
           '<div class="vs-team">' + crest(S.teams[pendFx.a], "lg") + "<b>" + S.teams[pendFx.a].n + "</b></div></div>" +
+          tieInfoHTML(pendFx.tieLeg) +
           '<p class="muted small" style="margin:0 0 12px">Adversário: força ' + pendOpp.str + " · " +
           contCountry(pendOpp) + " · joga no <b>" + esc(pendOpp.formAI || DEFAULT_FORMATION) +
           "</b> · estilo <b>" + teamStyleDef(pendOpp).label + "</b> · Forma recente: " + (pendOpp.form.length ? formDots(pendOpp) : "—") + ". " +
-          esc(pendStatus ? pendStatus.text : "") + (pendFx.agg ? esc(pendFx.agg) : "") + "</p>" +
+          esc(pendStatus ? pendStatus.text : "") + "</p>" +
           playBtnHTML(pendBtn, pendIcon, "Jogar " +
             (S.contPending ? "pela " + S.cont[S.contPending.compKey].short
               : S.mundialPending ? "pelo Mundial" : "pela Intercontinental")) +
@@ -45534,10 +46346,9 @@
           '<div class="vs-team">' + crest(S.teams[cfx.h], "lg") + "<b>" + S.teams[cfx.h].n + "</b></div>" +
           '<div class="vs-x">×</div>' +
           '<div class="vs-team">' + crest(S.teams[cfx.a], "lg") + "<b>" + S.teams[cfx.a].n + "</b></div></div>" +
-          (S.copaPending.leg === 2
-            ? '<p class="muted small" style="margin:0 0 12px">Ida: ' + S.teams[ctie.h].n + " " + ctie.gh + " × " + ctie.ga + " " + S.teams[ctie.a].n + ". Empate no agregado leva aos pênaltis.</p>"
-            : '<p class="muted small" style="margin:0 0 12px">Adversário: força ' + copp.str + " · " + compOfDiv(copp.div).short + " · joga no <b>" + esc(copp.formAI || DEFAULT_FORMATION) + "</b> · estilo <b>" + teamStyleDef(copp).label + "</b>. " +
-              (cph.legs === 1 ? "Jogo único: empatou, é pênalti. " : "") + "Avançar paga " + fmtMoney(COPA_PRIZES[cph.key] || COPA_PRIZES.campeao) + " de premiação.</p>") +
+          tieInfoHTML(tieLegSnapshot(ctie, S.copaPending.leg, cph.legs, cph.key === "final")) +
+          '<p class="muted small" style="margin:0 0 12px">Adversário: força ' + copp.str + " · " + compOfDiv(copp.div).short + " · joga no <b>" + esc(copp.formAI || DEFAULT_FORMATION) + "</b> · estilo <b>" + teamStyleDef(copp).label + "</b>. " +
+          (cph.legs === 1 ? "Jogo único: empatou, é pênalti. " : "") + "Avançar paga " + fmtMoney(COPA_PRIZES[cph.key] || COPA_PRIZES.campeao) + " de premiação.</p>" +
           playBtnHTML("btn-play-copa", "trophy", "Jogar pela Copa do Brasil") +
           '<p class="small muted" style="margin:10px 0 0">' + playHintText("Rodada da liga depois deste jogo.") + '</p>' + renderDateBar(true) + '</div></div>';
       } else if (fx) {
@@ -45548,10 +46359,27 @@
           '<div class="vs-team">' + crest(S.teams[fx.h], "lg") + "<b>" + S.teams[fx.h].n + "</b></div>" +
           '<div class="vs-x">×</div>' +
           '<div class="vs-team">' + crest(S.teams[fx.a], "lg") + "<b>" + S.teams[fx.a].n + "</b></div></div>" +
+          tieInfoHTML(fx.dCtx ? fx.dCtx.tieLeg : null) +
           '<p class="muted small" style="margin:0 0 12px">Adversário: força ' + opp.str + " · joga no <b>" + esc(opp.formAI || DEFAULT_FORMATION) + "</b> · estilo <b>" + teamStyleDef(opp).label + "</b> · Forma recente: " + (opp.form.length ? formDots(opp) : "—") + "</p>" +
           playBtnHTML("btn-play", "play", "Jogar partida") +
           (matchInFuture() ? '<p class="small muted" style="margin:10px 0 0">' + playHintText("") + "</p>" : "") +
           renderDateBar(true) + '</div></div>';
+      } else if (S.interSimPending) {
+        /* Brasileirão acabou e seu clube não é o campeão da
+           Libertadores: a Intercontinental fecha a temporada dia
+           17 de dezembro — avance a data até lá */
+        var interSt = myInterStatus();
+        html += '<div class="card match-hero"><h2>' + icon("globe") +
+          'Copa Intercontinental da FIFA <span class="right">Final · 17 de dezembro</span></h2>' +
+          '<p style="margin:8px 0 0">' + esc(interSt ? interSt.text : "") + "</p>" +
+          '<p class="small muted" style="margin:6px 0 12px">O Brasileirão terminou. ' +
+          "A temporada fecha depois da final intercontinental, dia 17 de dezembro.</p>" +
+          renderDateBar(true) + "</div>";
+      } else if (S.round >= 38 && !S.seasonOver) {
+        html += '<div class="card match-hero"><h2>' + icon("flag") +
+          'Fim do Brasileirão <span class="right">reta final da temporada</span></h2>' +
+          '<p class="small muted" style="margin:6px 0 12px">Avance a data para fechar a temporada.</p>' +
+          renderDateBar(true) + "</div>";
       } else if (S.round < 38) {
         /* semana de folga da Série D (mata-mata quinzenal) ou temporada
            encerrada pro seu clube: o resto do futebol anda sem você */
@@ -45601,6 +46429,60 @@
        os outros do Início: fechado é uma linha, aberto é o mapa. */
     function renderNavGuide() {
       var tabIcons = { config: "gear", coach: "whistle" };
+      /* além das abas, os destinos que moram dentro delas: áreas
+         da Estrutura, Caixa de entrada, saves, tutorial e cards
+         importantes — o mapa mostra o jogo inteiro, e cada chip
+         cai exatamente no lugar (aba + card aberto, ou área). */
+      function chip(attrs, ic, label, hint) {
+        return '<button class="tab guide-chip" ' + attrs +
+          ' aria-label="Ir para ' + escQ(label) + '">' +
+          '<span class="tab-tile">' + icon(ic) + "</span>" +
+          '<span class="guide-chip-txt"><b>' + label + "</b><small>" + hint +
+          "</small></span></button>";
+      }
+      function foldChip(tab, fold, ic, label, hint) {
+        return chip('data-goto="' + tab + '" data-goto-fold="' + fold + '"',
+          ic, label, hint);
+      }
+      var extras = {
+        inicio:
+          chip('data-goto="inbox"', "mail", "Caixa de entrada",
+            "Alertas e mensagens"),
+        time:
+          foldChip("squad", "Funções do time", "crown", "Funções do time",
+            "Capitão e cobradores · no Elenco") +
+          foldChip("tactics", "Esquemas salvos", "layers", "Esquemas salvos",
+            "Até 3 desenhos · nas Táticas") +
+          foldChip("training", "Evolução do elenco", "trending",
+            "Evolução do elenco", "Potencial e progresso · no Treino") +
+          foldChip("base", "Copinha sub-20", "base", "Copinha sub-20",
+            "Janeiro, automática · na Base") +
+          foldChip("base", "Olheiros", "file", "Olheiros e relatórios",
+            "Missões e o que encontraram · na Base"),
+        clube:
+          FACILITIES.map(function (f) {
+            return chip('data-area-open="' + f.key + '"', f.icon, f.name,
+              "Área da Estrutura · no Clube");
+          }).join("") +
+          foldChip("club", "Patrocínios", "medal", "Patrocínios",
+            "Contratos por rodada · no Clube") +
+          foldChip("club", "Ídolos e referências", "star",
+            "Ídolos e referências", "Registro histórico · no Clube") +
+          foldChip("market", "Buscar jogadores", "search", "Buscar jogadores",
+            "Reforços · no Mercado"),
+        comp:
+          chip('data-goto="table" data-goto-comp="monthxi"', "compass",
+            "Escalação do Mês", "Melhores do mês · na Tabela"),
+        carreira:
+          foldChip("coach", "Propostas de clubes", "mail",
+            "Propostas de clubes", "Convites pra você · no Técnico") +
+          foldChip("coach", "Sala de troféus", "trophy", "Sala de troféus",
+            "Suas conquistas · no Técnico") +
+          foldChip("config", "Saves da carreira", "save", "Saves da carreira",
+            "Autosave, nomeados e backup · nas Configurações") +
+          foldChip("config", "Tutorial", "compass", "Tutorial",
+            "Guia de todas as abas · nas Configurações")
+      };
       var cats = NAV_CATS.map(function (cat) {
         var chips = cat.tabs.map(function (tb) {
           return '<button class="tab guide-chip" data-tab="' + tb[0] +
@@ -45608,12 +46490,16 @@
             '<span class="tab-tile">' + icon(tabIcons[tb[0]] || tb[0]) + "</span>" +
             '<span class="guide-chip-txt"><b>' + tb[1] + "</b><small>" + tb[2] +
             "</small></span></button>";
-        }).join("");
+        }).join("") + (extras[cat.id] || "");
         return '<div class="nav-guide-cat"><h3>' + icon(cat.icon) + cat.label +
           '</h3><div class="nav-guide-chips">' + chips + "</div></div>";
       }).join("");
       return '<div class="card themed-soft theme-stadium"><h2>' + icon("layers") +
-        "Mapa do jogo</h2>" + cats + "</div>";
+        "Mapa do jogo</h2>" +
+        '<p class="small muted" style="margin:4px 0 0">Todas as áreas do ' +
+        "jogo, categoria por categoria. Toque num atalho pra ir direto — " +
+        "inclusive pras áreas da Estrutura, saves e tutorial.</p>" +
+        cats + "</div>";
     }
     /* ---------- Troca de posição: seleção (clique longo / ⇄) ---------- */
     function swapSelPlayer() {
@@ -45830,14 +46716,16 @@
         '<div class="kpi kpi-img theme-kit"><small>' + icon("heart") + 'Moral média</small><b>' + Math.round(t.players.reduce(function (s, p) { return s + p.mor; }, 0) / t.players.length) + "</b></div>" +
         '<div class="kpi kpi-img theme-kit"><small>' + icon("chat") + 'Relação com você</small><b>' + Math.round(t.players.reduce(function (s, p) { return s + p.rel; }, 0) / t.players.length) + "</b></div>" +
         '<div class="kpi kpi-img theme-medical"><small>' + icon("cross") + 'Lesionados</small><b>' + t.players.filter(function (p) { return p.inj > 0; }).length + "</b></div></div>" +
-        rolesHTML +
-        legacyPyramidHTML(t) +
         '<div class="card squad-card themed-soft theme-kit"><h2>' + icon("squad") + 'Elenco <span class="right">' + t.players.length + " jogadores · Folha: " + fmtMoney(payroll(t)) + '/mês</span></h2>' +
         '<p class="small muted" style="margin:4px 0 12px">Toque no nome pra ficha · clique longo (ou ⇄) pra trocar de posição · ⋯ pra vender/emprestar.</p>' +
         swapBannerHTML() +
         squadWindow("starters", "Escalação titular", starters, "Esquema " + S.formation, "Nenhum titular escalado.") +
         squadWindow("reserves", "Reservas", reserves, "", "Nenhum reserva no elenco.") +
-        '<button class="btn ghost" id="btn-auto" style="margin-top:12px">' + icon("wand") + 'Escalação automática (melhor encaixe por função)</button></div>';
+        '<button class="btn ghost" id="btn-auto" style="margin-top:12px">' + icon("wand") + 'Escalação automática (melhor encaixe por função)</button></div>' +
+        menuSection("crown", "Liderança e hierarquia",
+          "Capitão, cobradores e o patamar de cada um no clube") +
+        rolesHTML +
+        legacyPyramidHTML(t);
     }
     /* ---------- VARIAÇÕES TÁTICAS: exibição ---------- */
     function fmtMod(v) {
@@ -46074,7 +46962,7 @@
         '<nav class="fifa-nav" aria-label="Seções das táticas">' +
         '<button type="button" class="active" data-tac-jump="#tactics-pitch">Campo</button>' +
         '<button type="button" data-tac-jump="Esquemas salvos">Esquemas</button>' +
-        '<button type="button" data-tac-jump="Estilo e força">Táticas</button>' +
+        '<button type="button" data-tac-jump="Estilo e força">Estilo</button>' +
         '<button type="button" data-tac-jump="Variações táticas">Variações</button></nav></div>';
       /* reservas embaixo do campo: toque no ⇄ (ou segure) e depois no
          titular da vaga; com um titular selecionado, tocar no reserva
@@ -46451,6 +47339,17 @@
           }).join("");
       }
       html += "</div>";
+      /* agrupamento da aba: primeiro o que é dos seus jogadores
+         (propostas, retorno, empréstimos, contratos), depois a
+         busca por reforços. O título só aparece se houver card
+         do grupo pra mostrar. */
+      var ownGroup = (S.incomingOffers || []).length ||
+        ensureYouthMarket().received.length ||
+        (S.homecomingOffers || []).length ||
+        loanedInPlayers().length || loanedOutPlayers().length ||
+        t.players.some(function (pl) { return pl.contract <= 0 && !pl.loan; });
+      if (ownGroup) html += menuSection("mail", "Seus jogadores",
+        "Propostas, empréstimos e contratos pra resolver");
       /* propostas recebidas pelos seus jogadores, com prazo e
          contraproposta respondida no dia seguinte */
       if ((S.incomingOffers || []).length) {
@@ -46549,6 +47448,8 @@
       var styleOptions = [["all", "Todos os estilos"]].concat(
         Object.keys(PLAY_STYLES).filter(function (k) { return styleCounts[k]; })
           .map(function (k) { return [k, PLAY_STYLES[k].label + " (" + styleCounts[k] + ")"]; }));
+      html += menuSection("search", "Buscar reforços",
+        "Contratar, emprestar ou pré-contrato");
       html += '<div class="card themed-soft theme-commercial"><h2>' + icon("search") + "Buscar jogadores" +
         ' <span class="right">clubes A–D, estrangeiros, mercado e livres</span></h2>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
@@ -46685,6 +47586,7 @@
         (saldoRodada >= 0 ? "pos-num" : "neg-num") + '">' +
         (saldoRodada >= 0 ? "+ " + fmtMoney(saldoRodada) : "− " + fmtMoney(-saldoRodada)) +
         "</b></div></div>";
+      html += menuSection("ticket", "Pra decidir", "Ingresso, estádio e banco");
       html += '<div class="grid-2"><div class="card themed theme-stadium"><h2>' + icon("ticket") + 'Bilheteria</h2>' +
         '<div class="field-label">' + icon("ticket") + 'Preço do ingresso: <span class="num" id="ticket-val">R$ ' + S.ticket + "</span></div>" +
         '<input type="range" id="ticket" min="10" max="300" step="5" value="' + S.ticket + '">' +
@@ -46716,6 +47618,8 @@
         }).join("") + "</div>" +
         '<p class="small muted" style="margin:8px 0 0">Limite de crédito de ' + fmtMoney(creditLimit()) +
         ' conforme receita e divisão; a dívida atual consome o limite. A solicitação passa por análise de 2 a 4 dias e a resposta chega na caixa de entrada. Juros de 5% embutidos. Por rodada: 10% da dívida cobrada, 8% amortizada.</p></div></div>';
+      html += menuSection("receipt", "Contas do clube",
+        "Resumo da rodada, folhas mensais e extrato");
       if (f) {
         html += '<div class="card themed-soft theme-commercial"><h2>' + icon("trending") + (S.lastFinLabel || "Resumo da última rodada") + "</h2>" +
           '<div class="fin-row"><span>' + icon("ticket") + 'Receita de bilheteria' + (f.publico ? " (" + fmtNum(f.publico) + " torcedores)" : " (jogo fora de casa)") + '</span><b class="num pos-num">+ ' + fmtMoney(f.receita) + "</b></div>" +
@@ -46734,7 +47638,7 @@
         monthByCat[e.cat] = (monthByCat[e.cat] || 0) + e.amount;
       });
       html += '<div class="card themed-soft theme-medical"><h2>' + icon("clipboard") +
-        'Folhas mensais e departamento médico <span class="right">resumo do mês</span></h2>' +
+        'Folhas mensais e custos do mês <span class="right">resumo do mês</span></h2>' +
         '<div class="fin-row"><span>' + icon("squad") + 'Folha do elenco</span><b class="num neg-num">− ' +
         fmtMoney(payroll(t)) + "/mês</b></div>" +
         '<div class="fin-row"><span>' + icon("eye") + 'Folha dos olheiros</span><b class="num neg-num">− ' +
@@ -46761,7 +47665,7 @@
         '<button class="btn ghost sm" data-area-open="ct">' + icon("dumbbell") + 'Comissão do CT</button>' +
         '<button class="btn ghost sm" data-area-open="base">' + icon("base") + 'Treinador de goleiros</button></div></div>';
       html += '<div class="card themed-soft theme-commercial"><h2>' + icon("receipt") +
-        'Extrato recente <span class="right">folhas mensais e departamento médico</span></h2>' +
+        'Extrato recente <span class="right">últimos lançamentos</span></h2>' +
         ((S.finLedger && S.finLedger.length)
           ? S.finLedger.slice(0, 18).map(function (e) {
               return '<div class="ledger-row"><span class="lg-main">' + esc(e.label) +
@@ -46801,39 +47705,15 @@
         (test ? '<button class="btn ghost sm" data-test-sound="' + test + '">' + icon("play") + "Testar</button>" : "") +
         "</div></div>";
     }
-    function renderConfig(inSheet) {
-      var t = S ? myTeam() : null;
-      var accents = [
-        ["club", t ? t.n : "Clube", t ? "linear-gradient(135deg," + t.c1 + "," + t.c2 + ")" : "linear-gradient(135deg,#0e7c42,#07512b)"],
-        ["#0e7c42", "Verde", "#0e7c42"], ["#c99300", "Dourado", "#c99300"],
-        ["#2563eb", "Azul", "#2563eb"], ["#c0392b", "Vermelho", "#c0392b"],
-        ["#7c3aed", "Roxo", "#7c3aed"], ["#ea580c", "Laranja", "#ea580c"],
-        ["#db2777", "Rosa", "#db2777"], ["#0891b2", "Ciano", "#0891b2"]
-      ];
-      var swatches = '<div class="swatch-row">' + accents.map(function (a) {
-        return '<span class="swatch-wrap"><button class="swatch' + (settings.accent === a[0] ? " active" : "") +
-          '" data-accent="' + a[0] + '" style="background:' + a[2] + '" aria-label="Acento ' + esc(a[1]) +
-          '" aria-pressed="' + (settings.accent === a[0]) + '"></button><small>' + esc(a[1]) + "</small></span>";
-      }).join("") + "</div>";
-      return (inSheet ? "<h2>" + icon("gear") + "Configurações</h2>" +
-          "" : "") +
-        tutorialCardHTML() +
-        '<div class="card themed-soft theme-kit"><h2>' + icon("palette") + "Aparência</h2>" +
-        configRow("sun", "Tema", "Automático segue o aparelho.",
-          configSeg("theme", [["auto", "Automático", "refresh"], ["light", "Dia de jogo", "sun"], ["dark", "Noite de estádio", "moon"]])) +
-        configRow("palette", "Cor de acento", "Nas cores do seu clube ou numa cor sua.",
-          swatches) +
-        "</div>" +
-        '<div class="card themed-soft theme-stadium"><h2>' + icon("ball") + "Partida</h2>" +
-        configRow("squad", "Nomes no mini-mapa", "Sobrenome embaixo da bolinha na partida.",
-          configSeg("mmNames", [["on", "Mostrar", "eye"], ["off", "Esconder", "ban"]])) +
-        configRow("gauge", "Velocidade padrão", "Velocidade ao entrar em campo.",
-          configSeg("speed", [[1, "Lento", "chev1"], [2, "Normal", "chev2"], [3, "Rápido", "chev3"]])) +
-        configRow("mic", "Narração", "Resumida: só gols, lesões e substituições.",
-          configSeg("narration", [["detalhada", "Detalhada", "mic"], ["resumida", "Resumida", "file"]])) +
-        configRow("swap", "Substituição automática", "No intervalo e em qualquer momento do 2º tempo, assim que um critério abaixo for atendido — sempre dentro das 5 trocas e 3 janelas. Lesão continua sendo escolha sua.",
-          configSeg("autoSub", [["on", "Ligada", "swap"], ["off", "Desligada", "ban"]])) +
-        configRow("activity", "Sai quem está cansado", "Condição caindo com os minutos em campo.",
+    function autoSubDesc() {
+      return settings.autoSub
+        ? "No intervalo e em qualquer momento do 2º tempo, assim que um critério abaixo for atendido — sempre dentro das 5 trocas e 3 janelas. Lesão continua sendo escolha sua."
+        : "No intervalo e em qualquer momento do 2º tempo, sempre dentro das 5 trocas e 3 janelas. Ligue pra escolher os critérios. Lesão continua sendo escolha sua.";
+    }
+    /* critérios da substituição automática: uma fonte só, usada
+       na abertura das Configurações e ao ligar o interruptor */
+    function autoSubOptionsHTML() {
+      return configRow("activity", "Sai quem está cansado", "Condição caindo com os minutos em campo.",
           configSeg("autoSubTired", [["on", "Sim", "check"], ["off", "Não", "ban"]])) +
         configRow("gauge", "Cansado a partir de", "Condição em campo pra considerar o jogador cansado.",
           configSeg("autoSubTiredAt", [[70, "70%", "chev1"], [62, "62%", "chev2"], [55, "55%", "chev3"]])) +
@@ -46850,7 +47730,53 @@
         configRow("flame", "Perdendo, entram os melhores", "Atrás no placar, prioridade máxima ao melhor jogador disponível no banco.",
           configSeg("autoSubBestLosing", [["on", "Sim", "check"], ["off", "Não", "ban"]])) +
         configRow("target", "Respeitar a posição", "Quem entra é da posição/setor de quem sai, sem improviso se houver opção na posição.",
-          configSeg("autoSubPosition", [["on", "Sim", "check"], ["off", "Não", "ban"]])) +
+          configSeg("autoSubPosition", [["on", "Sim", "check"], ["off", "Não", "ban"]]));
+    }
+    function renderConfig(inSheet) {
+      var t = S ? myTeam() : null;
+      var accents = [
+        ["club", t ? t.n : "Clube", t ? "linear-gradient(135deg," + t.c1 + "," + t.c2 + ")" : "linear-gradient(135deg,#0e7c42,#07512b)"],
+        ["#0e7c42", "Verde", "#0e7c42"], ["#c99300", "Dourado", "#c99300"],
+        ["#2563eb", "Azul", "#2563eb"], ["#c0392b", "Vermelho", "#c0392b"],
+        ["#7c3aed", "Roxo", "#7c3aed"], ["#ea580c", "Laranja", "#ea580c"],
+        ["#db2777", "Rosa", "#db2777"], ["#0891b2", "Ciano", "#0891b2"]
+      ];
+      var swatches = '<div class="swatch-row">' + accents.map(function (a) {
+        return '<span class="swatch-wrap"><button class="swatch' + (settings.accent === a[0] ? " active" : "") +
+          '" data-accent="' + a[0] + '" style="background:' + a[2] + '" aria-label="Acento ' + esc(a[1]) +
+          '" aria-pressed="' + (settings.accent === a[0]) + '"></button><small>' + esc(a[1]) + "</small></span>";
+      }).join("") + "</div>";
+      return (inSheet ? "<h2>" + icon("gear") + "Configurações</h2>" +
+          "" : "") +
+        /* ordem pelo uso: saves e partida na frente; som e
+           aparência no meio; dificuldade, tutorial e créditos
+           (consulta) no fim. Nada saiu — só mudou de lugar. */
+        '<div class="card themed-soft theme-kit"><h2>' + icon("save") + "Saves da carreira</h2>" +
+        configRow("save", "Autosave e saves nomeados",
+          "A carreira salva sozinha a cada partida e decisão." +
+          (saveIndex.auto ? " Último autosave: " + fmtSavedAt(saveIndex.auto.savedAt) + "." : ""),
+          S ? '<button class="btn" data-open-saves>' + icon("save") + "Gerenciar saves</button>"
+            : '<p class="small muted" style="margin:0">Entre numa carreira pra criar e gerenciar saves nomeados.</p>') +
+        configRow("share", "Backup em arquivo",
+          "Arquivo com saves e configurações, pra guardar ou levar pra outro aparelho.",
+          backupButtonsHTML("config")) +
+        "</div>" +
+        '<div class="card themed-soft theme-stadium"><h2>' + icon("ball") + "Partida</h2>" +
+        configRow("squad", "Nomes no mini-mapa", "Sobrenome embaixo da bolinha na partida.",
+          configSeg("mmNames", [["on", "Mostrar", "eye"], ["off", "Esconder", "ban"]])) +
+        configRow("gauge", "Velocidade padrão", "Velocidade ao entrar em campo.",
+          configSeg("speed", [[1, "Lento", "chev1"], [2, "Normal", "chev2"], [3, "Rápido", "chev3"]])) +
+        configRow("mic", "Narração", "Resumida: só gols, lesões e substituições.",
+          configSeg("narration", [["detalhada", "Detalhada", "mic"], ["resumida", "Resumida", "file"]])) +
+        /* substituição automática: o interruptor fica sempre
+           visível; os critérios dependentes só existem na tela
+           com ela ligada — desligada, somem de vez, e as escolhas
+           guardadas voltam como estavam ao religar */
+        configRow("swap", "Substituição automática", autoSubDesc(),
+          configSeg("autoSub", [["on", "Ligada", "swap"], ["off", "Desligada", "ban"]])) +
+        (settings.autoSub
+          ? '<div class="cfg-autosub-options">' + autoSubOptionsHTML() + "</div>"
+          : "") +
         "</div>" +
         '<div class="card themed-soft theme-commercial"><h2>' + icon("volume") + "Som e vibração</h2>" +
         configRow("volume", "Som do jogo", "Música, partida e sons de sistema.",
@@ -46870,6 +47796,12 @@
         configRow("activity", "Vibração tátil", "Resposta ao tocar e interagir.",
           configSeg("haptics", [["on", "Ligada", "activity"], ["off", "Desligada", "ban"]])) +
         "</div>" +
+        '<div class="card themed-soft theme-kit"><h2>' + icon("palette") + "Aparência</h2>" +
+        configRow("sun", "Tema", "Automático segue o aparelho.",
+          configSeg("theme", [["auto", "Automático", "refresh"], ["light", "Dia de jogo", "sun"], ["dark", "Noite de estádio", "moon"]])) +
+        configRow("palette", "Cor de acento", "Nas cores do seu clube ou numa cor sua.",
+          swatches) +
+        "</div>" +
         '<div class="card themed-soft theme-training"><h2>' + icon("gauge") + "Dificuldade e carreira</h2>" +
         configRow("flame", "Dificuldade", "Adversários, preços e paciência da diretoria. Vale na hora.",
           configSeg("difficulty", [["facil", "Fácil", "smile"], ["normal", "Normal", "scale"], ["dificil", "Difícil", "flame"]])) +
@@ -46877,9 +47809,8 @@
           configSeg("injuries", [["poucas", "Poucas", "feather"], ["normal", "Normal", "activity"], ["muitas", "Muitas", "cross"]])) +
         configRow("wallet", "Orçamento inicial", "Vale ao começar uma nova carreira.",
           configSeg("budget", [["apertado", "Apertado", "wallet"], ["normal", "Normal", "scale"], ["rico", "Rico", "fin"]])) +
-        '<div class="cfg-foot"><button class="btn ghost" data-config-reset>' + icon("refresh") + "Restaurar padrões</button>" +
         "</div>" +
-        "</div>" +
+        tutorialCardHTML() +
         '<div class="card themed-soft theme-stadium"><h2>' + icon("trophy") + "Créditos</h2>" +
         '<div class="credits-box">' + mbLockup("", { tag: true, light: true }) +
          '<p class="credits-by">Criado por<b>Everton Alves</b></p>' +
@@ -46889,43 +47820,62 @@
         '<button class="btn" data-replay-intro>' + icon("play") + "Rever a abertura</button>" +
         '<button class="btn ghost" data-check-update>' + icon("download") + "Verificar atualização</button>" +
         "</div></div></div>" +
-        '<div class="card themed-soft theme-kit"><h2>' + icon("save") + "Saves da carreira</h2>" +
-        configRow("save", "Autosave e saves nomeados",
-          "A carreira salva sozinha a cada partida e decisão." +
-          (saveIndex.auto ? " Último autosave: " + fmtSavedAt(saveIndex.auto.savedAt) + "." : ""),
-          S ? '<button class="btn" data-open-saves>' + icon("save") + "Gerenciar saves</button>"
-            : '<p class="small muted" style="margin:0">Entre numa carreira pra criar e gerenciar saves nomeados.</p>') +
-        configRow("share", "Backup em arquivo",
-          "Arquivo com saves e configurações, pra guardar ou levar pra outro aparelho.",
-          backupButtonsHTML("config")) +
-        "</div>" +
+        '<div class="cfg-foot"><button class="btn ghost" data-config-reset>' + icon("refresh") + "Restaurar padrões</button>" +
+        '<span class="small muted">Volta todas as configurações pros padrões.</span></div>' +
         (inSheet ? '<div class="row-btns"><button class="btn" onclick="closeSheet()">' + icon("check") + "Pronto</button></div>" : "");
     }
     function bindConfig(refresh) {
       bindTutorialCard(refresh);
-      document.querySelectorAll("[data-set-key]").forEach(function (el) {
-        el.addEventListener("click", function () {
-          var key = el.getAttribute("data-set-key"), val = el.getAttribute("data-set-val");
-          if (key === "speed") { settings.speed = parseInt(val, 10); ui.speed = settings.speed; }
-          else if (key === "autoSubTiredAt" || key === "autoSubRatingAt")
-            settings[key] = parseInt(val, 10);
-          else if (key === "mmNames" || key === "sound" || key === "sysSound" || key === "haptics" || key === "music" ||
-              key.indexOf("autoSub") === 0)
-            settings[key] = val === "on";
-          else settings[key] = val;
-          saveSettings(); applySettings();
-          if (key === "difficulty" && S) refreshMarket();
-          el.parentNode.querySelectorAll("button").forEach(function (b) {
-            var on = b === el;
-            b.classList.toggle("active", on);
-            b.setAttribute("aria-pressed", on);
-          });
-          if (key === "sound" && settings.sound) sndWhistle([0.16]);
-          if (key === "sysSound" && settings.sysSound) sndSys("confirm");
-          if (key === "haptics" && settings.haptics) haptic("confirm");
-          if (key === "music" && settings.music) { musicUnlocked = true; syncMusic(); }
+      /* ligar/desligar a substituição automática mostra/esconde os
+         critérios na hora, sem redesenhar as Configurações: vale
+         igual no menu principal, na folha e na aba Técnico, e as
+         escolhas dos critérios ficam guardadas ao desligar */
+      function syncAutoSubOptions() {
+        document.querySelectorAll('[data-set-key="autoSub"]').forEach(function (btn) {
+          var on = (btn.getAttribute("data-set-val") === "on") === settings.autoSub;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on);
+          var row = btn.closest(".cfg-row");
+          if (!row || !row.parentNode) return;
+          var desc = row.querySelector(".cfg-head p");
+          if (desc) desc.textContent = autoSubDesc();
+          var box = row.parentNode.querySelector(":scope > .cfg-autosub-options");
+          if (settings.autoSub && !box) {
+            box = document.createElement("div");
+            box.className = "cfg-autosub-options";
+            box.innerHTML = autoSubOptionsHTML();
+            row.parentNode.insertBefore(box, row.nextSibling);
+            bindSegButtons(box);
+          } else if (!settings.autoSub && box) box.remove();
         });
-      });
+      }
+      function bindSegButtons(scope) {
+        scope.querySelectorAll("[data-set-key]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            var key = el.getAttribute("data-set-key"), val = el.getAttribute("data-set-val");
+            if (key === "speed") { settings.speed = parseInt(val, 10); ui.speed = settings.speed; }
+            else if (key === "autoSubTiredAt" || key === "autoSubRatingAt")
+              settings[key] = parseInt(val, 10);
+            else if (key === "mmNames" || key === "sound" || key === "sysSound" || key === "haptics" || key === "music" ||
+                key.indexOf("autoSub") === 0)
+              settings[key] = val === "on";
+            else settings[key] = val;
+            saveSettings(); applySettings();
+            if (key === "difficulty" && S) refreshMarket();
+            el.parentNode.querySelectorAll("button").forEach(function (b) {
+              var on = b === el;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-pressed", on);
+            });
+            if (key === "sound" && settings.sound) sndWhistle([0.16]);
+            if (key === "sysSound" && settings.sysSound) sndSys("confirm");
+            if (key === "haptics" && settings.haptics) haptic("confirm");
+            if (key === "music" && settings.music) { musicUnlocked = true; syncMusic(); }
+            if (key === "autoSub") syncAutoSubOptions();
+          });
+        });
+      }
+      bindSegButtons(document);
       document.querySelectorAll("[data-accent]").forEach(function (el) {
         el.addEventListener("click", function () {
           settings.accent = el.getAttribute("data-accent");
@@ -48718,6 +49668,8 @@
         }
         return row;
       }).join("");
+      html += menuSection("base", "Garotos da base",
+        "Juniores, mercado de promessas e Copinha");
       html += '<div class="card base-card themed-soft theme-training"><h2>' + icon("base") + 'Base de juniores <span class="right">' + youthSorted.length + " garotos</span></h2>" +
         '<p class="small muted" style="margin:4px 0 10px">Aos <b>20 anos</b> sem subir, sai vendido com desconto · ⋯ pra promover/dispensar.</p>' +
         (youthSorted.length
@@ -48728,6 +49680,8 @@
       /* Copinha sub-20 automática de janeiro */
       html += copinhaCardHTML();
       /* olheiros */
+      html += menuSection("eye", "Olheiros e relatórios",
+        "Missões pelo mundo e o que eles encontraram");
       html += '<div class="card themed-soft theme-training"><h2>' + icon("eye") + 'Olheiros <span class="right">salários: ' + fmtMoney(scoutSalaries()) + "/mês · dia 1º</span></h2>";
       if (S.scouts.length < 3) {
         html += '<div class="offer-grid">' + SCOUT_TIERS.map(function (tier, i) {
@@ -50127,6 +51081,7 @@
         esc(halftime ? "Intervalo · ajuste o time pro 2º tempo" : possessionText(m)) + "</span>" +
         '<span class="tv-ticker-form">' + esc(ht.s) + " " + esc(String(m.homeForm).split(" ")[0]) + " × " +
         esc(String(m.awayForm).split(" ")[0]) + " " + esc(at.s) + "</span></div>" +
+        tvAggHTML(m) +
         '<div class="panel-controls">' + controlsHTML + "</div>" +
         '<div class="tv-legend"><span title="' + esc(ht.n) + '">' + crest(ht, "xs") +
         esc(ht.s) + " ataca → · " + esc(teamStyleDef(ht).label) + "</span>" +
@@ -50900,7 +51855,8 @@
       }
       return '<div class="scoreboard"><div class="clock">' + icon("cross") + "<span>Jogo pausado · " + ps.min + "'" + (m.compLabel ? " · " + esc(m.compLabel) : "") + "</span></div>" +
         '<div class="score">' + crest(ht, "sm") + "<span>" + sc.gh + " <small>×</small> " + sc.ga + "</span>" + crest(at, "sm") + "</div>" +
-        '<div style="opacity:.85;font-size:.9rem">' + ht.n + " × " + at.n + "</div></div>" +
+        '<div style="opacity:.85;font-size:.9rem">' + ht.n + " × " + at.n + "</div>" +
+        tvAggHTML(m) + "</div>" +
         '<div class="injury-banner"><h2>' + icon("cross") + esc(out.n) + " saiu lesionado</h2>" +
         "<p>Ele não consegue continuar. Diagnóstico inicial do departamento médico: <b>" +
         esc(injuryType(ps.injKey || "musc1").name) + "</b>, previsão de cerca de <b>" +
@@ -50993,6 +51949,7 @@
       return '<div class="scoreboard"><div class="clock">' + icon("swap") + "<span>Jogo pausado · " + m.subSession.minute + "'" + (m.compLabel ? " · " + esc(m.compLabel) : "") + "</span></div>" +
         '<div class="score">' + crest(ht, "sm") + "<span>" + sc.gh + " <small>×</small> " + sc.ga + "</span>" + crest(at, "sm") + "</div>" +
         '<div style="opacity:.85;font-size:.9rem">' + ht.n + " × " + at.n + "</div>" +
+        tvAggHTML(m) +
         '<div class="panel-controls">' +
         '<button class="btn ghost" data-sub-cancel>' + icon("x") + 'Cancelar</button>' +
         '<button class="btn big" data-sub-confirm>' + icon("play") + confirmLabel + "</button></div></div>" +
@@ -51071,7 +52028,10 @@
         return fx;
       }
       function isMine(h, a) { return h === S.my || a === S.my; }
-      function aggNote(tie, fx) {
+      function aggNote(tie, fx, isFinal) {
+        var info = tieAggInfo(tieLegSnapshot(tie, 2, 2, isFinal), fx.gh, fx.ga,
+          { short: true, done: true });
+        if (info) return info.text;
         var aggH = tie.gh + fx.ga, aggA = tie.ga + fx.gh;
         var note = "Agregado: " + S.teams[tie.h].s + " " + aggH + " × " + aggA + " " + S.teams[tie.a].s;
         return note + (aggH === aggA ? " · decisão nos pênaltis"
@@ -51081,13 +52041,13 @@
         return fx.gh === fx.ga ? "Empate · decisão nos pênaltis"
           : S.teams[fx.gh > fx.ga ? fx.h : fx.a].n + " classificado";
       }
-      function tieFixtures(ties, leg, legs, key) {
+      function tieFixtures(ties, leg, legs, key, isFinal) {
         return (ties || []).filter(function (tie) {
           return tie && S.teams[tie.h] && S.teams[tie.a];
         }).map(function (tie) {
           var f = leg === 2 ? { h: tie.a, a: tie.h } : { h: tie.h, a: tie.a };
           var fx = isMine(f.h, f.a) ? mineFx() : otherFx(f.h, f.a, key);
-          fx.note = legs === 2 && leg === 2 ? aggNote(tie, fx)
+          fx.note = legs === 2 && leg === 2 ? aggNote(tie, fx, isFinal)
             : legs === 1 ? singleNote(fx) : null;
           return fx;
         });
@@ -51120,7 +52080,7 @@
         createDTies(ctx.phase);
         title = "Resultados da fase · Série D · " + phD.name +
           (ctx.leg === 2 ? " · jogo de volta" : " · jogo de ida");
-        fixtures = tieFixtures(phD.ties, ctx.leg, 2, "serie-d");
+        fixtures = tieFixtures(phD.ties, ctx.leg, 2, "serie-d", phD.key === "final");
       } else if (ctx && ctx.type === "estadual") {
         var est = myEst(), week = S.estaduais.week;
         if (!est) return null;
@@ -51146,7 +52106,7 @@
         }).map(function (tie) {
           var f = copaTieFixture(tie, ctx.leg);
           var fx = isMine(f.h, f.a) ? mineFx() : otherFx(f.h, f.a, "copa");
-          fx.note = phC.legs === 2 && ctx.leg === 2 ? aggNote(tie, fx)
+          fx.note = phC.legs === 2 && ctx.leg === 2 ? aggNote(tie, fx, phC.key === "final")
             : phC.legs === 1 ? singleNote(fx) : null;
           return fx;
         });
@@ -51163,7 +52123,7 @@
           createContKO(comp, phIdx);
           title = "Resultados da fase · " + comp.short + " · " + phK.name +
             (phK.legs === 2 ? (calC.leg === 2 ? " · jogo de volta" : " · jogo de ida") : "");
-          fixtures = tieFixtures(phK.ties, calC.leg, phK.legs, comp.key);
+          fixtures = tieFixtures(phK.ties, calC.leg, phK.legs, comp.key, phK.key === "final");
         }
       } else if (ctx && ctx.type === "mundial") {
         var pendM = S.mundialPending;
@@ -51351,6 +52311,10 @@
       var sc = scoreNow(m);
       var score = document.getElementById("sb-score");
       if (score) score.innerHTML = sc.gh + " <small>×</small> " + sc.ga;
+      /* agregado da volta anda junto com o placar (depois do
+         spoilerHold acima: pênalti/VAR não vaza o desfecho) */
+      var aggEl = document.getElementById("tv-agg");
+      if (aggEl) { try { aggEl.textContent = tvAggText(m); } catch (e) {} }
       var clock = document.getElementById("sb-clock");
       if (clock) { clock.textContent = (m.minute || 0) + "'"; clock.title = clockLabel(m); }
       var status = document.getElementById("sb-status");
@@ -52536,9 +53500,9 @@
       var fx = copaTieFixture(tie, pend.leg);
       var label = "Copa do Brasil · " + ph.name +
         (ph.legs === 2 ? (pend.leg === 1 ? " · jogo de ida" : " · jogo de volta") : " · jogo único");
-      var agg = "";
-      if (pend.leg === 2) agg = " No agregado, " + S.teams[tie.h].n + " " + tie.gh + " × " + tie.ga + " " + S.teams[tie.a].n + " — empate leva aos pênaltis.";
-      startMatch(fx, { type: "copa", phase: pend.phase, leg: pend.leg, label: label, agg: agg });
+      var tieLeg = tieLegSnapshot(tie, pend.leg, ph.legs, ph.key === "final");
+      var agg = tieLeg ? tieAggNarration(tieLeg) : "";
+      startMatch(fx, { type: "copa", phase: pend.phase, leg: pend.leg, label: label, agg: agg, tieLeg: tieLeg });
     }
     function finishCopaMatch(res) {
       ui.lastAdvance = null;
@@ -53469,6 +54433,8 @@
           if (dest === "inbox") { gotoInbox(); return; }
           ui.tab = dest; ui.clubArea = null;
           if (dest === "calendar") syncCalendarToToday();
+          var gotoComp = el.getAttribute("data-goto-comp");
+          if (gotoComp) ui.tableComp = gotoComp;
           ui.navCat = navCatOf(ui.tab); ui.navCatTab = ui.tab;
           var fold = el.getAttribute("data-goto-fold");
           if (fold) ui.foldOpenPrefix = { tab: ui.tab, prefix: fold };
@@ -53631,7 +54597,7 @@
         try { autosaveDirty = true; flushAutosaveSync(); } catch (e) {}
         if (!S.fired) toast(estActive()
           ? "Semana do estadual avançada. Hoje: " + currentCalDate().label + "."
-          : "Estaduais encerrados. Janela aberta até 3 de março — negocie dia a dia até a estreia do Brasileirão em 5 de abril.");
+          : "Estaduais encerrados. Janela aberta até 3 de março — negocie dia a dia até a estreia do Brasileirão em 22 de março.");
       });
       var simLeague = document.getElementById("btn-sim-league");
       if (simLeague) simLeague.addEventListener("click", function () {
