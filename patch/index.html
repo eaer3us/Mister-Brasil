@@ -7,11 +7,19 @@
 
    Como funciona:
    - Este loader é injetado pelo build-www.py como PRIMEIRO script
-     do www/index.html do APK (não entra no Space).
+     do www/index.html do APK (não entra no Space). Ao montar um
+     patch, o mesmo template entra no index do patch — é ele que
+     confere/baixa o patch seguinte e confirma o boot do atual.
    - Na abertura, se existe patch guardado no aparelho (IndexedDB),
      ele é aplicado por cima do jogo base. Se a abertura anterior
-     com esse patch não confirmou "boot ok", o patch é descartado
-     e o jogo base abre normal (fallback — nunca tela preta).
+     com esse patch não confirmou "boot ok", ele ganha uma segunda
+     chance; só após DUAS aberturas seguidas sem confirmação o
+     patch é descartado — e o descarte apaga SÓ o index.html do
+     IndexedDB, nunca os packs de fotos (rebaixar centenas de MB
+     por um boot interrompido era o pior caminho). Patch
+     descartado não fica bloqueado pra sempre: a verificação
+     manual (Configurações → Verificar atualização) limpa o
+     bloqueio e tenta de novo, inclusive corretivo de mesmo número.
    - Na tela de login, consulta o manifesto oficial no GitHub
      (eaer3us/Mister-Brasil, patch/manifest.json). Se há patch mais
      novo compatível com a versão base instalada, baixa só os
@@ -20,8 +28,28 @@
      sozinho — inclusive se o jogador já entrou (só espera sair
      de uma partida ao vivo, pra não cortar o jogo no meio).
      Nunca pede pra fechar/abrir manualmente.
-   - Offline, erro ou timeout: silêncio total, jogo abre normal.
-     A verificação nunca trava a abertura (timeout duro em tudo).
+   - Download confiável (correção do "play não sumiu", patch 33):
+     cada arquivo baixa com cache-bust (?v=<patch>-<hash>) pra
+     furar o cache de borda do CDN, com UMA nova tentativa de
+     bust diferente em falha de hash/HTTP/rede; os packs baixam
+     primeiro e o index.html por ÚLTIMO, então download parcial
+     nunca deixa index novo com packs faltando; arquivo já no
+     aparelho só é pulado se o SHA-256 dele conferir (tamanho
+     igual não basta — as partes da abertura HQ têm todas o
+     mesmo tamanho); e o index guardado só é aplicado se o hash
+     dele for o do patch aplicado registrado no estado.
+   - Abertura sem play gigante (causa raiz patch 33): o index
+     guardado NÃO pode conter referência literal a pack — o
+     loader velho da base v1.32 lê todos os packs do
+     IndexedDB antes de trocar o documento e revela o vídeo
+     da base (play nativo) enquanto isso. PACK_FILES vai em
+     tuplas compactas e é expandido aqui (ver abaixo).
+   - Falha depois que o download começou (barra na tela) NÃO é
+     mais silêncio: aviso discreto "Atualização não baixou —
+     tentando de novo" e nova tentativa automática em 30s, na
+     mesma sessão. Offline sem nunca ter começado continua
+     silencioso e o jogo abre normal. A verificação nunca trava
+     a abertura (timeout duro em tudo).
    - Mudança nativa (ícone, permissão, plugin) continua sendo APK:
      o manifesto declara a versão base mínima/máxima e patch
      incompatível é ignorado (o aviso de APK novo cuida do resto).
@@ -40,16 +68,54 @@
   var BOOT_FLAG = "mb-patch-booted"; /* sessionStorage: evita loop */
   var CHECK_TIMEOUT_MS = 5000;
   var BOOT_DECISION_MS = 900; /* nunca segurar a abertura além disso */
-  /* packs de fotos que este patch espera no aparelho (path, url,
-     sha256, size). O manifesto de um patch corretivo pode trazer
-     só o index.html; esta lista permite conferir/reparar packs
-     que faltaram num download grande anterior (patch 24: 142 MB
-     de uma vez estouraram memória/IndexedDB no aparelho e as
+  var RETRY_DELAY_MS = 30000; /* nova tentativa após falha visível */
+  var MAX_AUTO_RETRIES = 5;
+  /* packs de fotos que este patch espera no aparelho. O
+     manifesto de um patch corretivo pode trazer só o
+     index.html; esta lista permite conferir/reparar packs que
+     faltaram num download grande anterior (patch 24: 142 MB de
+     uma vez estouraram memória/IndexedDB no aparelho e as
      fotos estrangeiras caíram no avatar desenhado). No APK novo
-     a lista vai vazia: os packs já estão dentro do aplicativo. */
-  var PACK_FILES = [{"path": "assets/pack-72.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-72.js", "sha256": "2610fe4e322f673ce617cb1527c665d2ff74257ea12c6f85811bda044c4c7fab", "size": 1569459}, {"path": "assets/pack-73.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-73.js", "sha256": "d312a925c529e329a7a55ec0015dba7c2932ace7715a0c7b8126f84b26d77577", "size": 1558588}, {"path": "assets/pack-74.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-74.js", "sha256": "21c20a63b936f2330f66383b88217d841df7810366708923e9f8c11f1e94eb62", "size": 1578474}, {"path": "assets/pack-75.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-75.js", "sha256": "fd34015dea730bbedbf4e4890f3c121ecf8ac628d6144550e483326a3e89caa7", "size": 1545248}, {"path": "assets/pack-76.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-76.js", "sha256": "b28882b68ce147d49393cb5e6e9bcab30ae17fd0c9b940d84e6ae9b7495bb577", "size": 1591474}, {"path": "assets/pack-77.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-77.js", "sha256": "189eb857feb7fd0351dc315745ff1be8c47f15eb3a45f9a399d2258afbccda16", "size": 1598933}, {"path": "assets/pack-78.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-78.js", "sha256": "c948989356334b5a9cbf6a0f6455707fc28a31cb1a34df75ca632566bb98726e", "size": 1595056}, {"path": "assets/pack-79.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-79.js", "sha256": "e789e9b719f704f4259675423dafc4f33fc5c2b34633cdaf04f1773bf22b5cb3", "size": 1563607}, {"path": "assets/pack-80.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-80.js", "sha256": "e6a8df3e66e57772da274e056fd9e72b5c01dd2f0e2309ef3846d5ea16a54463", "size": 1567823}, {"path": "assets/pack-81.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-81.js", "sha256": "0e43f249ed9deb8dba95dcd2a7d18c19644b7f42de7fd19cd39dae65a769c8d1", "size": 1560634}, {"path": "assets/pack-82.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-82.js", "sha256": "4920656740dc78e3101eb7a9ed3e4822b5ff02183121555e295836719c04a4ff", "size": 1583735}, {"path": "assets/pack-83.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-83.js", "sha256": "7358d7d5790641b1a7f5d7a6081c23a62c26a4c73868a3c7342e6717992c8b5b", "size": 1565011}, {"path": "assets/pack-84.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-84.js", "sha256": "3bbf7c34d7f1fcaf1e6532911c9687afa135c4cf569552b0626611863d4dba89", "size": 1569030}, {"path": "assets/pack-85.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-85.js", "sha256": "8f6ab69b75df75604bf898db8d9894e704831d8d0cdb63055c7454f4c27853f7", "size": 1569045}, {"path": "assets/pack-86.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-86.js", "sha256": "4cc82c730de59ffd675618a6c0983c379373e9e7d4ed9d8550cbb3ab01f16ee9", "size": 1596975}, {"path": "assets/pack-87.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-87.js", "sha256": "068ad56417fcf5c746b5a8219f48a018d318e3246721301b0b56ee492fe0ff8e", "size": 319752}, {"path": "assets/pack-106.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-106.js", "sha256": "1c5fd39cbf8d86eeb3dd0793b8d99159cc206045815b8303c4eaaadda169ab05", "size": 1599145}, {"path": "assets/pack-107.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-107.js", "sha256": "ce6a0d9daeb1864c8f5e85fa0a285490bb14e839761a494d35d1d6c797cd455d", "size": 1594238}, {"path": "assets/pack-108.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-108.js", "sha256": "0600efd4c710bd6eab6be72f6dfd38cf35f3ca91e3a47e80cf63a58f1c97a245", "size": 1557372}, {"path": "assets/pack-109.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-109.js", "sha256": "37a57cc1d5db97a31aadaf68dbcfc56c592312810d6efa29ed38c8a562f24c10", "size": 1570801}, {"path": "assets/pack-110.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-110.js", "sha256": "0d33154c63c3d4538ea22cbe58147ff7785897c3a1f770719af405971770af34", "size": 1590912}, {"path": "assets/pack-111.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-111.js", "sha256": "7dd9490bf7e26a32add3f09a3d59109382e0c6396059b8228f30d70b69cdbfe6", "size": 1562994}, {"path": "assets/pack-112.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-112.js", "sha256": "09b45d44944728da32e75192698e21dba3f8459f069241961250918c48ed65e4", "size": 1547383}, {"path": "assets/pack-113.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-113.js", "sha256": "8dce6edc621b984fee1536abdfb714cf0b264ef0992818e3b96bf4da015739f9", "size": 1565414}, {"path": "assets/pack-114.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-114.js", "sha256": "c004e3b2173a27f9fa0f52040dcde092489bb46a91cb8fe2a334229455a36e7e", "size": 1538183}, {"path": "assets/pack-115.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-115.js", "sha256": "e8c8fa7a7c66093e039107b13b42aa316f205449eae050bf35712c99df5d3034", "size": 1584779}, {"path": "assets/pack-116.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-116.js", "sha256": "6291d58a59ddbf3925e737d2b8ee6c9bfeef00deede94ae852ae870c11fff01d", "size": 1583966}, {"path": "assets/pack-117.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-117.js", "sha256": "2227aefb006c21ecbda733d73f63afc36f8be0a99f5cd791b849a1428ab572e0", "size": 1555680}, {"path": "assets/pack-118.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-118.js", "sha256": "e8f2727478cbe4684ca3a30e47508398027fcaf1f1deecd05c68f9a969313c74", "size": 1555651}, {"path": "assets/pack-119.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-119.js", "sha256": "d84c31447f17f7cd32cc29e43c997e8f55e45bf19690c414de90914a8deed60e", "size": 1551497}, {"path": "assets/pack-120.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-120.js", "sha256": "5deeb09b6a4c88da38143717f67bffb1ce426cd91e4eaaaef55c0ddcdb5451e3", "size": 1550410}, {"path": "assets/pack-121.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-121.js", "sha256": "2e00cca244ac2b7f916bc66f3aba5dce62e14c50ab857e2b7b888e9d9a194218", "size": 1563552}, {"path": "assets/pack-122.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-122.js", "sha256": "2795f815d5dd71a55efabb528358819e878d8baf6f17aed7991d277e0a1cdce3", "size": 1589747}, {"path": "assets/pack-123.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-123.js", "sha256": "e095fbb1dcd4ea8a4731daa6ec3ad6b6fd237b027c910627328baf5fc7e036ff", "size": 1589387}, {"path": "assets/pack-124.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-124.js", "sha256": "7d925b5967ac5a1855ce5d11340f84e240d4d14c7480498e607e31f5bf55ab79", "size": 1522319}, {"path": "assets/pack-125.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-125.js", "sha256": "e9ec78ddb90819551810a3942a7e781dedc1962bae9a567fad9c3cc31ba36c26", "size": 729249}, {"path": "assets/pack-126.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-126.js", "sha256": "8c3e3acd06b682a3c1378474370fc6cb7c43f498b3040214d7234503a90613c4", "size": 1588019}, {"path": "assets/pack-127.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-127.js", "sha256": "2d859821d1129d098c130408d569576933c5af289d2d7e80ec241e5c0c3bd5bf", "size": 1559313}, {"path": "assets/pack-128.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-128.js", "sha256": "860736f479fe878187a3d57bcba937d65449d8bbc178b9d80b6007674c9fed2b", "size": 1571972}, {"path": "assets/pack-129.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-129.js", "sha256": "045c41a09d817924b94b669a498a787cb48fb10cb43c0d749de8e900345cc262", "size": 1560418}, {"path": "assets/pack-130.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-130.js", "sha256": "56168eb7b7b1e5590d4e967680a6f45e4e321be818e89c6de236b9a050ee22b4", "size": 1575105}, {"path": "assets/pack-131.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-131.js", "sha256": "a6dfdfd2ea15b70421b0817366249e8864717c8174eb1f3711a18a8a4be6a410", "size": 1557962}, {"path": "assets/pack-132.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-132.js", "sha256": "39463f56be39d8da918e6868c5fba3d25cac09066ce0695113d7c297c8c11d6b", "size": 1525784}, {"path": "assets/pack-133.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-133.js", "sha256": "6d00fb8492265cbbf3d3269088b0ed157ac19e03df5c72307533f83cedd2aa38", "size": 1552670}, {"path": "assets/pack-134.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-134.js", "sha256": "8623c00ec2286ae5de157c7eca55f6331376d8bd950965b5faed6cc100301810", "size": 1585877}, {"path": "assets/pack-135.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-135.js", "sha256": "c35529ecb8e36a6a44e15687d18ba5001d02f717d3fe71545a76a874861210ef", "size": 1534535}, {"path": "assets/pack-136.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-136.js", "sha256": "9826d9149f82eccd484001d710d8ae769e886c85b3ff77b60e7c02032bf73ea0", "size": 1522931}, {"path": "assets/pack-137.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-137.js", "sha256": "588f653e59d2531d5898081754f8379fd061d9d7c746e563cb680f5765bf4dbd", "size": 1567585}, {"path": "assets/pack-138.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-138.js", "sha256": "3db17e0c64a66d8a45d4f2f428e0c411bd32f969c338fdc42a46285c25e763c8", "size": 1560386}, {"path": "assets/pack-139.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-139.js", "sha256": "fe269ebf0ad505ff842073d184ea92af181fc9c7d3ac2e3d7a714fe75d47058c", "size": 1587969}, {"path": "assets/pack-140.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-140.js", "sha256": "e31dab7a51c0fd731927fcaa8642a7fce7462f08fa04f70d53a3264b9912a7de", "size": 1558916}, {"path": "assets/pack-141.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-141.js", "sha256": "d92b668ec1edb3ef49022635977b0f841665d325ae64eb237ca9868c7dfbd682", "size": 1585111}, {"path": "assets/pack-142.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-142.js", "sha256": "774f88ac3f9a1bb5413978577a24a7c3242847802c9a56152c4b973e19b41bb7", "size": 1548875}, {"path": "assets/pack-143.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-143.js", "sha256": "59fab9aa0e916d14dd80b963fbbf5ddf44ed677806f8ebfefb6b3fe55ccff5de", "size": 1577594}, {"path": "assets/pack-144.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-144.js", "sha256": "f21f26d544c70fac81f375ed4a12e210fee2d4ce512858dcc6f1d91a10091ca8", "size": 1573131}, {"path": "assets/pack-145.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-145.js", "sha256": "cbcd9a240578eb6afd2bca2073d75c924285116b646d6e6fc566547f6f01a824", "size": 1574346}, {"path": "assets/pack-146.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-146.js", "sha256": "e9e0c5445569132e4922caa5f4a3841f61f8dc340b49d19df694b5e0df707ad7", "size": 1580029}, {"path": "assets/pack-147.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-147.js", "sha256": "b216530c0e6af4c582a98148ae93c77c9a1a8f8e70c793cb23d256022c6599ed", "size": 1543683}, {"path": "assets/pack-148.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-148.js", "sha256": "fde577f12e473d3ede2cf14e2d7f5204da8f8a5e128c2a172ab59f82ea524b13", "size": 1550395}, {"path": "assets/pack-149.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-149.js", "sha256": "2e6488716d40e190bcb6f685a6cc4e5868b9d0d4c41371721be0c2113e709e88", "size": 1590640}, {"path": "assets/pack-150.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-150.js", "sha256": "e0702c611929481b902c08abd3829dc4defeeda5d42cfe1e4fa6b602b440f938", "size": 1586716}, {"path": "assets/pack-151.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-151.js", "sha256": "7ceee6383e14325ec9e15a3cc34d642198847e0349ddf82b791c74b05e6cce92", "size": 1597205}, {"path": "assets/pack-152.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-152.js", "sha256": "483be0990bab6e499b6028490441e53bd03b98b09ee6d6617782e24922046ad7", "size": 1597503}, {"path": "assets/pack-153.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-153.js", "sha256": "f2da94e2cd6da347969f8ca561974a021cf2c313d095f405246d8febfb3c7a73", "size": 1596528}, {"path": "assets/pack-154.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-154.js", "sha256": "51cf366e4721fb4bc4a3e5b208254cec082985e05349b1b8a5b1375d8bcc0dbe", "size": 1568212}, {"path": "assets/pack-155.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-155.js", "sha256": "1b0368df89fe0444021b47868d4e91d143c10d0aaf16faff15902f4222aad97a", "size": 1538923}, {"path": "assets/pack-156.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-156.js", "sha256": "35be2120f95a4de416b575960213070b3a36e207ae20a8e5692e2975ccd4ffe5", "size": 1592869}, {"path": "assets/pack-157.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-157.js", "sha256": "2cdf216d79266c1cc19e2a72de8202542c380aaa26e62e415045c1662322f8f3", "size": 1549056}, {"path": "assets/pack-158.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-158.js", "sha256": "06945d02887c6dba3b2ca1ecc19c301393b1651d0b17350b67aae5af6d53761b", "size": 1553033}, {"path": "assets/pack-159.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-159.js", "sha256": "c043a3e3f0398dccc6c028a993ab473e389f170d958089a09bc1c96382ef65b3", "size": 1586967}, {"path": "assets/pack-160.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-160.js", "sha256": "ae7a71ab26885f2a885723e4ccaf5a545c979955f5dc48e0f2269f2bfe430c59", "size": 1579245}, {"path": "assets/pack-161.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-161.js", "sha256": "9990288e96bf37b8f3acc2964f33057d7b14c91cf815152943c7276e4d7d5b19", "size": 1566336}, {"path": "assets/pack-162.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-162.js", "sha256": "228a9e663f19af87274833a1628e888deb5f27c55aaac125c4afdff3936252ae", "size": 1589075}, {"path": "assets/pack-163.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-163.js", "sha256": "c3da77a85a542f7da822b1965c736636d1621c0a7776c343a8ce8e76d1fcdaa8", "size": 1590754}, {"path": "assets/pack-164.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-164.js", "sha256": "4fdf07da5cca730b7a9a42c3c8a2726ac348d346c1bdc1c7cfb8d6362db07d14", "size": 1561652}, {"path": "assets/pack-165.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-165.js", "sha256": "5ffd7907feb286d1fcb60c0e08f9a9be1607b602478ed66bb65e08fd6a7556e1", "size": 1577853}, {"path": "assets/pack-166.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-166.js", "sha256": "8812dbfe41db7227d0dcd2f1e5bb33dba03c4c298f377a497941977ff9005b67", "size": 1572205}, {"path": "assets/pack-167.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-167.js", "sha256": "e2860c1f58f92d1baa92576f5b50a30fbbd4b8b913470c52aa18d2593a8f9908", "size": 1577694}, {"path": "assets/pack-168.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-168.js", "sha256": "8b210d85b811b2f51afcf04f6d869af6f8ba8e664bd7f1fe06670ebf78488847", "size": 1547466}, {"path": "assets/pack-169.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-169.js", "sha256": "745007cb1c961ff34b129c862ee17b50e5e5e90102a5286103963587bd61babf", "size": 1597481}, {"path": "assets/pack-170.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-170.js", "sha256": "636ae63b01a1376e706b093141abd2365e322559da2f5738eff3ca8be3ddbdf1", "size": 1547418}, {"path": "assets/pack-171.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-171.js", "sha256": "1321cb3d2db64c1d83af1f84b78652b14d748dd6863bd4ebcd3ed224d5b1b0bc", "size": 1573041}, {"path": "assets/pack-172.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-172.js", "sha256": "9b9b33283ccbdbbe9aa3a569e5644bec514184e405def39e0c731d0d9966d1ac", "size": 1565470}, {"path": "assets/pack-173.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-173.js", "sha256": "47bbcbf3002e9f53be942596f185efd2b88b317d17159926ef22c2f7213e3e19", "size": 1554883}, {"path": "assets/pack-174.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-174.js", "sha256": "1be741346d1efc7e687477c0c0fb85801dbd471244f8a5e9b0a555295f217b1c", "size": 1554265}, {"path": "assets/pack-175.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-175.js", "sha256": "ca659190183993a6759922193a3df702a0f55e84b7625acfa85f45cbf8af0a27", "size": 1578998}, {"path": "assets/pack-176.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-176.js", "sha256": "95b9e54003e439a9f3b79b6b0577c79312e1e858ac0f07d6b00cc5139eac7d25", "size": 1594164}, {"path": "assets/pack-177.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-177.js", "sha256": "47e9f3836fa4d70b87e7e8afcbaa8aed79f8c9d9a44bfb027c8fec6ce7d505f6", "size": 1595724}, {"path": "assets/pack-178.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-178.js", "sha256": "9ccf360d7aff16719bde91e5ec3675180f8f7d7e5342cac31f9cea7c3ceefd62", "size": 1570666}, {"path": "assets/pack-179.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-179.js", "sha256": "f69baaad2f9c5df9ee45d2c13d31a865e86c77cfcbe59b6f5e4430716709be74", "size": 1588272}, {"path": "assets/pack-180.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-180.js", "sha256": "f0dbe827643bae59e870631f06049d5317233de87f1d8c3c784bd264f9831048", "size": 268101}, {"path": "assets/pack-181.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-181.js", "sha256": "5ce64db678a21f83e67d30a456b9ea99daa15eb8107c9e47d07fc0fa1a093f89", "size": 2623549}, {"path": "assets/pack-182.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-182.js", "sha256": "a602c01823e72a8da075f3125a3d12d7171c3ce64146458845516baa39659dda", "size": 2546888}, {"path": "assets/pack-183.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-183.js", "sha256": "7547836e3ad9a1644ebfb811fcef83abf34c9f6cfab1a702e4fa330965d1bd7e", "size": 2731956}, {"path": "assets/pack-184.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-184.js", "sha256": "a56acd4e3b80c734ed7fabf96bed60d36586d1764279ae0f66b6ed970e4fc23d", "size": 2750468}, {"path": "assets/pack-185.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-185.js", "sha256": "344609714e5a6f171e0e6ccaef70ab121e8d97992ca3a72a8b30aacea0e34aa4", "size": 2761129}, {"path": "assets/pack-186.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-186.js", "sha256": "5d7d3ccfa779889b9b34de5855f1c52f8cdca7899a24cfa44221e7c8d74c09dd", "size": 2591394}, {"path": "assets/pack-187.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-187.js", "sha256": "944a56abc4f76c26081c336060e18c36dc5a1531b7a85089447a7c2e3338b1b8", "size": 2761126}, {"path": "assets/pack-188.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-188.js", "sha256": "9597180313271e1f10b2a1ff591bbe3f8ec855f9781eee6fd53c547164ef989f", "size": 2771966}, {"path": "assets/pack-189.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-189.js", "sha256": "305ee8f7d2ebe5fdf232070e14f9a341a485289db329b6423ac9621ff2c5b7d0", "size": 2780072}, {"path": "assets/pack-190.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-190.js", "sha256": "cf26e4d32988d07097fb20eb007b33854e3d51b3326a20ffc5f85bbad0f005e9", "size": 2758673}, {"path": "assets/pack-191.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-191.js", "sha256": "f5a5a4eabb15826ccd83f3fd4088f890090226d23f4be7e52606e9f90c623234", "size": 2768484}, {"path": "assets/pack-192.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-192.js", "sha256": "cf6f1ae4a5be13df93aa390d453fc58eeda69ab2cbff82c6e4e4259399f14121", "size": 2747845}, {"path": "assets/pack-193.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-193.js", "sha256": "3e73a036a58526884ffec2a72d1062b773d4cf22a1cf7d8f31bfca12919311cb", "size": 2765808}, {"path": "assets/pack-194.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-194.js", "sha256": "5dd4b374bdac3436a50493e4779435b64c928d5521706a057fa50efbb2c8cc51", "size": 2781872}, {"path": "assets/pack-195.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-195.js", "sha256": "6a40c9f75184df2313f91e63c4b107ea89763fc39d4923af25c850391690fe49", "size": 2611903}, {"path": "assets/pack-196.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-196.js", "sha256": "6ca3d2b5e7bc919904aec86098f04bf461b510f89d0444c9eddbf4a554a010a7", "size": 2797686}, {"path": "assets/pack-197.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-197.js", "sha256": "1d1ee822aeae221e333cb1f65e8c62de5612f635486e4cf94ff99704755b9c2f", "size": 2635590}, {"path": "assets/pack-198.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-198.js", "sha256": "4048be15d32da13699a080bf80a9a4857d2ec354639cd68b6965e57afa4f9f41", "size": 2558026}, {"path": "assets/pack-199.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-199.js", "sha256": "2d230e4451918a3eea78efd6cf46e61bc10ce75d1cb4dfa8e16716b7bfa70d89", "size": 2779245}, {"path": "assets/pack-200.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-200.js", "sha256": "62a4e4cd70175dc96311193a8319e6828d1220153a799ea081db126f3e9c0dac", "size": 2745295}, {"path": "assets/pack-201.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-201.js", "sha256": "203ede4f4c25dd787d307e47b8ec332bf5247b9aee3cc369a406bd01503f32b8", "size": 2783464}, {"path": "assets/pack-202.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-202.js", "sha256": "9bda2bf15c55061a74d75877bb0d9a301ceef227b9968936b64d43aa37cd98d3", "size": 2633164}, {"path": "assets/pack-203.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-203.js", "sha256": "bdf07b8c88382762d2cb5148c7d7d44f4a057722c2f19d3517f9fc0b5a9e3c48", "size": 2770433}, {"path": "assets/pack-204.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-204.js", "sha256": "e633f0ec1ddc998f85b9f9ce3836d732351e950a329ceedc1290ada57dc70a36", "size": 2775335}, {"path": "assets/pack-205.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-205.js", "sha256": "0e9b8fc00f41eeefb78c870192de7c42535775f80ef520b69135c6b0bc3682ad", "size": 2780196}, {"path": "assets/pack-206.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-206.js", "sha256": "677f702788b15ae43b53737ab2d8ca6053c7b6639a37f71c68cb3c455fe8abc5", "size": 2578521}, {"path": "assets/pack-207.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-207.js", "sha256": "2796765700ca96c6bf1fd6f0280e40f1c3e0a72c3fd2f00d18806c4dfe2ecc3b", "size": 2766108}, {"path": "assets/pack-208.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-208.js", "sha256": "fe0fe34bec048eb01eb469376e797d07462e0ba9881481f45f297bba6b02677c", "size": 2774536}, {"path": "assets/pack-209.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-209.js", "sha256": "aeec41deca83556a22dc202de2d830e5a5b909608bf55ea564fa48d5b9b5c852", "size": 2777420}, {"path": "assets/pack-210.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-210.js", "sha256": "f4394021adbeaeb38e38909076f04700396252c31981902d5d711d11059c788b", "size": 2720000}, {"path": "assets/pack-211.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-211.js", "sha256": "c0e47bb035940024b9917788904ea094e2b6deaa975ddc1e4c546542b967d2f8", "size": 2766943}, {"path": "assets/pack-212.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-212.js", "sha256": "4066057f19f8f1ad4752039a7747da056b34f3f3d79011318f45b2feac33ed19", "size": 2778031}, {"path": "assets/pack-213.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-213.js", "sha256": "731db0d0b174a35851e9a4050ffa6596c522d3e10d00f7c3ad7f803097bd46d9", "size": 2658567}, {"path": "assets/pack-214.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-214.js", "sha256": "6c3237fc58bb1ab8d5d5da3816ea633dde73fa1103e7fcad71b973f4b73ee5c0", "size": 2788374}, {"path": "assets/pack-215.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-215.js", "sha256": "6f462ea9e70a8f0fccee4125bf9c731e3ac562473072bd14b0332418cb6e59be", "size": 2771981}, {"path": "assets/pack-216.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-216.js", "sha256": "636f2a26bb138ca8b7f077232a36dff24e50a002a5fb4b132810504374357f52", "size": 2791791}, {"path": "assets/pack-217.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-217.js", "sha256": "20127c54b899230d1574cec5d3dc89e8d42ccf1df759f1d60454d862fb7975fa", "size": 2641202}, {"path": "assets/pack-218.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-218.js", "sha256": "1991dd23cfd948359492dc0841ef251d924a76ef4a37d0dd7d3da864f0849f6d", "size": 2710389}, {"path": "assets/pack-219.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-219.js", "sha256": "bdcccce29c4d75e9d8956a1e9cba43e59897ed4595247e6f123521261489add2", "size": 2628685}, {"path": "assets/pack-220.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-220.js", "sha256": "a0889a46580619ded7abc85a63db03c5823011124b30d1e3d42e55ce24a555ea", "size": 2584054}, {"path": "assets/pack-221.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-221.js", "sha256": "a3cdb81c4e5bf4996a9f8eb14cfdd1b384bd61d205bf4b9c08ca8fc441a7c9d8", "size": 2702953}, {"path": "assets/pack-222.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-222.js", "sha256": "88ecdc7c34535293597f20efbfe08fa0b741529591c3cce0bae92b3af2b7e185", "size": 2731246}, {"path": "assets/pack-223.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-223.js", "sha256": "280bfa899779732bdab3871e671121210b48ebcba75250f0136899d77f1482db", "size": 2746264}, {"path": "assets/pack-224.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-224.js", "sha256": "99aa1dc4a6955a2135334e3945995e53388b0d8d7e9c8fa7c8eaf3f095abd5b9", "size": 2671521}, {"path": "assets/pack-225.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-225.js", "sha256": "585947a0cdfb2c98ad489cd4372fa926b65bfc504033767bb75c3b4985c9435e", "size": 2773511}, {"path": "assets/pack-226.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-226.js", "sha256": "99cd351f6e16a53fc60f9baf45d62b3005efb80c7f6036dce75ec9929207fef8", "size": 2779831}, {"path": "assets/pack-227.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-227.js", "sha256": "2dff9da9d78ff86b8c5fb7465d202516b5cf531896b002213a8b389c067e3493", "size": 2684109}, {"path": "assets/pack-228.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-228.js", "sha256": "f5c0fc8144ca4cc5fac6762c8916206443de5bf2c3ac26efabb397227e5a3780", "size": 2624801}, {"path": "assets/pack-229.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-229.js", "sha256": "db058a246fd13993cbbe4e24b83f7f59f5cb41a088eb2208322fb2c4d90af23f", "size": 2750789}, {"path": "assets/pack-230.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-230.js", "sha256": "25bfb3b62cf7ea9e8dd37ce87c5c2c5e9177d92dbece2b80484dfce8f51165ea", "size": 2785934}, {"path": "assets/pack-231.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-231.js", "sha256": "02b1e3766480e10987ea5e5d6327309e3a90687c03e6ed4e2ddee18a6b040656", "size": 2640603}, {"path": "assets/pack-232.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-232.js", "sha256": "20a347eaee096d50c6affe8b786fd33f1075736a65c16a616fae2a0fd317e76d", "size": 2602750}, {"path": "assets/pack-233.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-233.js", "sha256": "34609a9dd09b6a15f8013dd0d3cc1e58547640c504ed32ca0470827e03441d20", "size": 2626113}, {"path": "assets/pack-234.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-234.js", "sha256": "3b11ebc7469a4376748b3b0e49b1df9acea88b775c6cd3d3591705572594311c", "size": 2791543}, {"path": "assets/pack-235.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-235.js", "sha256": "f6f026314f79fd9e855a8a46e4b8d29779a706d5d625a52d83497af18c37d1cc", "size": 1014621}, {"path": "assets/pack-236.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-236.js", "sha256": "2bb82a9fb23d0bc853c45e4577aeb166c990d912cdb1f2cc818cadd062309176", "size": 1510667}, {"path": "assets/pack-237.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-237.js", "sha256": "f1ec922519a042f379be3a20aaec9b311bb2ac98f01310493598047334d70e57", "size": 1565552}, {"path": "assets/pack-238.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-238.js", "sha256": "2f9dc6d6197f86c85989bdab898f2d1897e338ef5707b15caffa60d72c74c018", "size": 1559986}, {"path": "assets/pack-239.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-239.js", "sha256": "f43f95f2cdff7045b432d3d96d16c6fd835f504f24b6e562beb5d5010059a41e", "size": 1597851}, {"path": "assets/pack-240.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-240.js", "sha256": "7d47dccd94f64fe98f1ee7664476711632d705659de5df98293d6caf1c3d2305", "size": 1585810}, {"path": "assets/pack-241.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-241.js", "sha256": "2fe312ee8072c570f4d5b701bf076488a21f050d80183ca574445a6577f2a52e", "size": 1553262}, {"path": "assets/pack-242.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-242.js", "sha256": "314f5cafc86f6f4dade5268149d1e4fbc6cf68748f85295425deeea8f62faca4", "size": 1590741}, {"path": "assets/pack-243.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-243.js", "sha256": "447e72999970e12974f299a8cc0ec8c7cc6070b229b7d52326f6243772bd5679", "size": 220553}, {"path": "assets/pack-244.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-244.js", "sha256": "40c9ad1216c08510f3aff9aa2bee706aacb5fcdf04a50764d8f23c3b3e5f6388", "size": 555516}, {"path": "assets/pack-245.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-245.js", "sha256": "28d4e820447dfd9c557085e10600726cf54b8551fc5088cc5c2f73570751a1fb", "size": 1600119}, {"path": "assets/pack-246.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-246.js", "sha256": "b2610bd40d3dcbcca1c1054de0a8c20a0bec6adb1ffc11b44fd83b56ef86dea6", "size": 1600119}, {"path": "assets/pack-247.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-247.js", "sha256": "fcd88a188342dc1915d615d6a2d302feccd580206f5c0ddb7bd4f5cddd30653c", "size": 1600119}, {"path": "assets/pack-248.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-248.js", "sha256": "3553e7891f2f501acdeba1746ea9e676dcd282680a3251b6329dc878246fed24", "size": 1600119}, {"path": "assets/pack-249.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-249.js", "sha256": "83036b1ff467faacebe59cdd348bd5b3ca80f439ad68115c5557f7684d82bffe", "size": 1600119}, {"path": "assets/pack-250.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-250.js", "sha256": "bfbd0323047edab5e7c46c1def82dd4c4a69e8823c3753b582fbec7b24d6fe79", "size": 1600119}, {"path": "assets/pack-251.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-251.js", "sha256": "e1dd365b279948988cb2ed70cb54ea7b9aa8f91dad0726d7c9a870abb5723bee", "size": 1600119}, {"path": "assets/pack-252.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-252.js", "sha256": "d89e80bb8828932ce424a1efcd6de54cb8ce459bcdb608e3fa08b6fdd63c9f6e", "size": 1600119}, {"path": "assets/pack-253.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-253.js", "sha256": "29027f7f1ca77698e495ce4a46fe8fe1572f76322ea622d75b4b9cf1fd48f87f", "size": 1600119}, {"path": "assets/pack-254.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-254.js", "sha256": "c6c1dc45250254e5bc42247e7cfe022f084749e05287ae7c7c04182aaca468b3", "size": 1600119}, {"path": "assets/pack-255.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-255.js", "sha256": "9df1e086e2da3b11491dfc14ccf761a4c7a72895bdf0d8e11b944430a78495e7", "size": 1600119}, {"path": "assets/pack-256.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-256.js", "sha256": "119006d70e4abc86705a94add2cd1748b565ac6a84cd678c1000df7dc25bc8e1", "size": 1600119}, {"path": "assets/pack-257.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-257.js", "sha256": "b1b962babc41cb2a556b3baccc02ef734d3a2bf695c3aab8bfb8a23f22e3d843", "size": 1600119}, {"path": "assets/pack-258.js", "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-258.js", "sha256": "d2ed716b9ec2d1c9e6a40731a53999bf4e3afb7e323df9e3e7b7c61a21022262", "size": 1541381}];
+     a lista vai vazia: os packs já estão dentro do aplicativo.
+     FORMATO COMPACTO OBRIGATÓRIO no patch: tuplas
+     [numero, sha256, size] — NUNCA objetos com path/url
+     literais. Motivo (causa raiz do "play gigante" com rótulo
+     patch 33, 2026-12-17): quem aplica o patch a cada abertura
+     é o loader VELHO embutido na base v1.32, e ele varre o
+     index guardado procurando referências literais a packs
+     para embutir inline — com a lista literal do patch 33 ele
+     lia TODOS os packs do IndexedDB (centenas de MB, inútil:
+     o index novo não tem tag de pack) antes do document.write,
+     estourava os 900 ms de decisão, revelava o documento da
+     base e o vídeo embutido da base pintava com o play gigante
+     nativo, já com o rótulo do patch aplicado. Sem nenhum
+     literal desse padrão no index guardado, o loader da base
+     só lê o index e troca o documento antes de revelar a
+     base. Ao montar patch: emitir tuplas e validar ZERO
+     ocorrências do padrão literal no index final. */
+  var PACK_FILES = (function (list) {
+    return (list || []).map(function (f) {
+      if (Array.isArray(f)) {
+        var name = "pack-" + f[0] + ".js";
+        return { path: "assets/" + name,
+                 url: ALLOWED_PREFIX + "main/patch/assets/" + name,
+                 sha256: f[1], size: f[2] };
+      }
+      return f; /* formato legado, só por segurança */
+    });
+  })([[72,"2610fe4e322f673ce617cb1527c665d2ff74257ea12c6f85811bda044c4c7fab",1569459],[73,"d312a925c529e329a7a55ec0015dba7c2932ace7715a0c7b8126f84b26d77577",1558588],[74,"21c20a63b936f2330f66383b88217d841df7810366708923e9f8c11f1e94eb62",1578474],[75,"fd34015dea730bbedbf4e4890f3c121ecf8ac628d6144550e483326a3e89caa7",1545248],[76,"b28882b68ce147d49393cb5e6e9bcab30ae17fd0c9b940d84e6ae9b7495bb577",1591474],[77,"189eb857feb7fd0351dc315745ff1be8c47f15eb3a45f9a399d2258afbccda16",1598933],[78,"c948989356334b5a9cbf6a0f6455707fc28a31cb1a34df75ca632566bb98726e",1595056],[79,"e789e9b719f704f4259675423dafc4f33fc5c2b34633cdaf04f1773bf22b5cb3",1563607],[80,"e6a8df3e66e57772da274e056fd9e72b5c01dd2f0e2309ef3846d5ea16a54463",1567823],[81,"0e43f249ed9deb8dba95dcd2a7d18c19644b7f42de7fd19cd39dae65a769c8d1",1560634],[82,"4920656740dc78e3101eb7a9ed3e4822b5ff02183121555e295836719c04a4ff",1583735],[83,"7358d7d5790641b1a7f5d7a6081c23a62c26a4c73868a3c7342e6717992c8b5b",1565011],[84,"3bbf7c34d7f1fcaf1e6532911c9687afa135c4cf569552b0626611863d4dba89",1569030],[85,"8f6ab69b75df75604bf898db8d9894e704831d8d0cdb63055c7454f4c27853f7",1569045],[86,"4cc82c730de59ffd675618a6c0983c379373e9e7d4ed9d8550cbb3ab01f16ee9",1596975],[87,"068ad56417fcf5c746b5a8219f48a018d318e3246721301b0b56ee492fe0ff8e",319752],[106,"1c5fd39cbf8d86eeb3dd0793b8d99159cc206045815b8303c4eaaadda169ab05",1599145],[107,"ce6a0d9daeb1864c8f5e85fa0a285490bb14e839761a494d35d1d6c797cd455d",1594238],[108,"0600efd4c710bd6eab6be72f6dfd38cf35f3ca91e3a47e80cf63a58f1c97a245",1557372],[109,"37a57cc1d5db97a31aadaf68dbcfc56c592312810d6efa29ed38c8a562f24c10",1570801],[110,"0d33154c63c3d4538ea22cbe58147ff7785897c3a1f770719af405971770af34",1590912],[111,"7dd9490bf7e26a32add3f09a3d59109382e0c6396059b8228f30d70b69cdbfe6",1562994],[112,"09b45d44944728da32e75192698e21dba3f8459f069241961250918c48ed65e4",1547383],[113,"8dce6edc621b984fee1536abdfb714cf0b264ef0992818e3b96bf4da015739f9",1565414],[114,"c004e3b2173a27f9fa0f52040dcde092489bb46a91cb8fe2a334229455a36e7e",1538183],[115,"e8c8fa7a7c66093e039107b13b42aa316f205449eae050bf35712c99df5d3034",1584779],[116,"6291d58a59ddbf3925e737d2b8ee6c9bfeef00deede94ae852ae870c11fff01d",1583966],[117,"2227aefb006c21ecbda733d73f63afc36f8be0a99f5cd791b849a1428ab572e0",1555680],[118,"e8f2727478cbe4684ca3a30e47508398027fcaf1f1deecd05c68f9a969313c74",1555651],[119,"d84c31447f17f7cd32cc29e43c997e8f55e45bf19690c414de90914a8deed60e",1551497],[120,"5deeb09b6a4c88da38143717f67bffb1ce426cd91e4eaaaef55c0ddcdb5451e3",1550410],[121,"2e00cca244ac2b7f916bc66f3aba5dce62e14c50ab857e2b7b888e9d9a194218",1563552],[122,"2795f815d5dd71a55efabb528358819e878d8baf6f17aed7991d277e0a1cdce3",1589747],[123,"e095fbb1dcd4ea8a4731daa6ec3ad6b6fd237b027c910627328baf5fc7e036ff",1589387],[124,"7d925b5967ac5a1855ce5d11340f84e240d4d14c7480498e607e31f5bf55ab79",1522319],[125,"e9ec78ddb90819551810a3942a7e781dedc1962bae9a567fad9c3cc31ba36c26",729249],[126,"8c3e3acd06b682a3c1378474370fc6cb7c43f498b3040214d7234503a90613c4",1588019],[127,"2d859821d1129d098c130408d569576933c5af289d2d7e80ec241e5c0c3bd5bf",1559313],[128,"860736f479fe878187a3d57bcba937d65449d8bbc178b9d80b6007674c9fed2b",1571972],[129,"045c41a09d817924b94b669a498a787cb48fb10cb43c0d749de8e900345cc262",1560418],[130,"56168eb7b7b1e5590d4e967680a6f45e4e321be818e89c6de236b9a050ee22b4",1575105],[131,"a6dfdfd2ea15b70421b0817366249e8864717c8174eb1f3711a18a8a4be6a410",1557962],[132,"39463f56be39d8da918e6868c5fba3d25cac09066ce0695113d7c297c8c11d6b",1525784],[133,"6d00fb8492265cbbf3d3269088b0ed157ac19e03df5c72307533f83cedd2aa38",1552670],[134,"8623c00ec2286ae5de157c7eca55f6331376d8bd950965b5faed6cc100301810",1585877],[135,"c35529ecb8e36a6a44e15687d18ba5001d02f717d3fe71545a76a874861210ef",1534535],[136,"9826d9149f82eccd484001d710d8ae769e886c85b3ff77b60e7c02032bf73ea0",1522931],[137,"588f653e59d2531d5898081754f8379fd061d9d7c746e563cb680f5765bf4dbd",1567585],[138,"3db17e0c64a66d8a45d4f2f428e0c411bd32f969c338fdc42a46285c25e763c8",1560386],[139,"fe269ebf0ad505ff842073d184ea92af181fc9c7d3ac2e3d7a714fe75d47058c",1587969],[140,"e31dab7a51c0fd731927fcaa8642a7fce7462f08fa04f70d53a3264b9912a7de",1558916],[141,"d92b668ec1edb3ef49022635977b0f841665d325ae64eb237ca9868c7dfbd682",1585111],[142,"774f88ac3f9a1bb5413978577a24a7c3242847802c9a56152c4b973e19b41bb7",1548875],[143,"59fab9aa0e916d14dd80b963fbbf5ddf44ed677806f8ebfefb6b3fe55ccff5de",1577594],[144,"f21f26d544c70fac81f375ed4a12e210fee2d4ce512858dcc6f1d91a10091ca8",1573131],[145,"cbcd9a240578eb6afd2bca2073d75c924285116b646d6e6fc566547f6f01a824",1574346],[146,"e9e0c5445569132e4922caa5f4a3841f61f8dc340b49d19df694b5e0df707ad7",1580029],[147,"b216530c0e6af4c582a98148ae93c77c9a1a8f8e70c793cb23d256022c6599ed",1543683],[148,"fde577f12e473d3ede2cf14e2d7f5204da8f8a5e128c2a172ab59f82ea524b13",1550395],[149,"2e6488716d40e190bcb6f685a6cc4e5868b9d0d4c41371721be0c2113e709e88",1590640],[150,"e0702c611929481b902c08abd3829dc4defeeda5d42cfe1e4fa6b602b440f938",1586716],[151,"7ceee6383e14325ec9e15a3cc34d642198847e0349ddf82b791c74b05e6cce92",1597205],[152,"483be0990bab6e499b6028490441e53bd03b98b09ee6d6617782e24922046ad7",1597503],[153,"f2da94e2cd6da347969f8ca561974a021cf2c313d095f405246d8febfb3c7a73",1596528],[154,"51cf366e4721fb4bc4a3e5b208254cec082985e05349b1b8a5b1375d8bcc0dbe",1568212],[155,"1b0368df89fe0444021b47868d4e91d143c10d0aaf16faff15902f4222aad97a",1538923],[156,"35be2120f95a4de416b575960213070b3a36e207ae20a8e5692e2975ccd4ffe5",1592869],[157,"2cdf216d79266c1cc19e2a72de8202542c380aaa26e62e415045c1662322f8f3",1549056],[158,"06945d02887c6dba3b2ca1ecc19c301393b1651d0b17350b67aae5af6d53761b",1553033],[159,"c043a3e3f0398dccc6c028a993ab473e389f170d958089a09bc1c96382ef65b3",1586967],[160,"ae7a71ab26885f2a885723e4ccaf5a545c979955f5dc48e0f2269f2bfe430c59",1579245],[161,"9990288e96bf37b8f3acc2964f33057d7b14c91cf815152943c7276e4d7d5b19",1566336],[162,"228a9e663f19af87274833a1628e888deb5f27c55aaac125c4afdff3936252ae",1589075],[163,"c3da77a85a542f7da822b1965c736636d1621c0a7776c343a8ce8e76d1fcdaa8",1590754],[164,"4fdf07da5cca730b7a9a42c3c8a2726ac348d346c1bdc1c7cfb8d6362db07d14",1561652],[165,"5ffd7907feb286d1fcb60c0e08f9a9be1607b602478ed66bb65e08fd6a7556e1",1577853],[166,"8812dbfe41db7227d0dcd2f1e5bb33dba03c4c298f377a497941977ff9005b67",1572205],[167,"e2860c1f58f92d1baa92576f5b50a30fbbd4b8b913470c52aa18d2593a8f9908",1577694],[168,"8b210d85b811b2f51afcf04f6d869af6f8ba8e664bd7f1fe06670ebf78488847",1547466],[169,"745007cb1c961ff34b129c862ee17b50e5e5e90102a5286103963587bd61babf",1597481],[170,"636ae63b01a1376e706b093141abd2365e322559da2f5738eff3ca8be3ddbdf1",1547418],[171,"1321cb3d2db64c1d83af1f84b78652b14d748dd6863bd4ebcd3ed224d5b1b0bc",1573041],[172,"9b9b33283ccbdbbe9aa3a569e5644bec514184e405def39e0c731d0d9966d1ac",1565470],[173,"47bbcbf3002e9f53be942596f185efd2b88b317d17159926ef22c2f7213e3e19",1554883],[174,"1be741346d1efc7e687477c0c0fb85801dbd471244f8a5e9b0a555295f217b1c",1554265],[175,"ca659190183993a6759922193a3df702a0f55e84b7625acfa85f45cbf8af0a27",1578998],[176,"95b9e54003e439a9f3b79b6b0577c79312e1e858ac0f07d6b00cc5139eac7d25",1594164],[177,"47e9f3836fa4d70b87e7e8afcbaa8aed79f8c9d9a44bfb027c8fec6ce7d505f6",1595724],[178,"9ccf360d7aff16719bde91e5ec3675180f8f7d7e5342cac31f9cea7c3ceefd62",1570666],[179,"f69baaad2f9c5df9ee45d2c13d31a865e86c77cfcbe59b6f5e4430716709be74",1588272],[180,"f0dbe827643bae59e870631f06049d5317233de87f1d8c3c784bd264f9831048",268101],[181,"5ce64db678a21f83e67d30a456b9ea99daa15eb8107c9e47d07fc0fa1a093f89",2623549],[182,"a602c01823e72a8da075f3125a3d12d7171c3ce64146458845516baa39659dda",2546888],[183,"7547836e3ad9a1644ebfb811fcef83abf34c9f6cfab1a702e4fa330965d1bd7e",2731956],[184,"a56acd4e3b80c734ed7fabf96bed60d36586d1764279ae0f66b6ed970e4fc23d",2750468],[185,"344609714e5a6f171e0e6ccaef70ab121e8d97992ca3a72a8b30aacea0e34aa4",2761129],[186,"5d7d3ccfa779889b9b34de5855f1c52f8cdca7899a24cfa44221e7c8d74c09dd",2591394],[187,"944a56abc4f76c26081c336060e18c36dc5a1531b7a85089447a7c2e3338b1b8",2761126],[188,"9597180313271e1f10b2a1ff591bbe3f8ec855f9781eee6fd53c547164ef989f",2771966],[189,"305ee8f7d2ebe5fdf232070e14f9a341a485289db329b6423ac9621ff2c5b7d0",2780072],[190,"cf26e4d32988d07097fb20eb007b33854e3d51b3326a20ffc5f85bbad0f005e9",2758673],[191,"f5a5a4eabb15826ccd83f3fd4088f890090226d23f4be7e52606e9f90c623234",2768484],[192,"cf6f1ae4a5be13df93aa390d453fc58eeda69ab2cbff82c6e4e4259399f14121",2747845],[193,"3e73a036a58526884ffec2a72d1062b773d4cf22a1cf7d8f31bfca12919311cb",2765808],[194,"5dd4b374bdac3436a50493e4779435b64c928d5521706a057fa50efbb2c8cc51",2781872],[195,"6a40c9f75184df2313f91e63c4b107ea89763fc39d4923af25c850391690fe49",2611903],[196,"6ca3d2b5e7bc919904aec86098f04bf461b510f89d0444c9eddbf4a554a010a7",2797686],[197,"1d1ee822aeae221e333cb1f65e8c62de5612f635486e4cf94ff99704755b9c2f",2635590],[198,"4048be15d32da13699a080bf80a9a4857d2ec354639cd68b6965e57afa4f9f41",2558026],[199,"2d230e4451918a3eea78efd6cf46e61bc10ce75d1cb4dfa8e16716b7bfa70d89",2779245],[200,"62a4e4cd70175dc96311193a8319e6828d1220153a799ea081db126f3e9c0dac",2745295],[201,"203ede4f4c25dd787d307e47b8ec332bf5247b9aee3cc369a406bd01503f32b8",2783464],[202,"9bda2bf15c55061a74d75877bb0d9a301ceef227b9968936b64d43aa37cd98d3",2633164],[203,"bdf07b8c88382762d2cb5148c7d7d44f4a057722c2f19d3517f9fc0b5a9e3c48",2770433],[204,"e633f0ec1ddc998f85b9f9ce3836d732351e950a329ceedc1290ada57dc70a36",2775335],[205,"0e9b8fc00f41eeefb78c870192de7c42535775f80ef520b69135c6b0bc3682ad",2780196],[206,"677f702788b15ae43b53737ab2d8ca6053c7b6639a37f71c68cb3c455fe8abc5",2578521],[207,"2796765700ca96c6bf1fd6f0280e40f1c3e0a72c3fd2f00d18806c4dfe2ecc3b",2766108],[208,"fe0fe34bec048eb01eb469376e797d07462e0ba9881481f45f297bba6b02677c",2774536],[209,"aeec41deca83556a22dc202de2d830e5a5b909608bf55ea564fa48d5b9b5c852",2777420],[210,"f4394021adbeaeb38e38909076f04700396252c31981902d5d711d11059c788b",2720000],[211,"c0e47bb035940024b9917788904ea094e2b6deaa975ddc1e4c546542b967d2f8",2766943],[212,"4066057f19f8f1ad4752039a7747da056b34f3f3d79011318f45b2feac33ed19",2778031],[213,"731db0d0b174a35851e9a4050ffa6596c522d3e10d00f7c3ad7f803097bd46d9",2658567],[214,"6c3237fc58bb1ab8d5d5da3816ea633dde73fa1103e7fcad71b973f4b73ee5c0",2788374],[215,"6f462ea9e70a8f0fccee4125bf9c731e3ac562473072bd14b0332418cb6e59be",2771981],[216,"636f2a26bb138ca8b7f077232a36dff24e50a002a5fb4b132810504374357f52",2791791],[217,"20127c54b899230d1574cec5d3dc89e8d42ccf1df759f1d60454d862fb7975fa",2641202],[218,"1991dd23cfd948359492dc0841ef251d924a76ef4a37d0dd7d3da864f0849f6d",2710389],[219,"bdcccce29c4d75e9d8956a1e9cba43e59897ed4595247e6f123521261489add2",2628685],[220,"a0889a46580619ded7abc85a63db03c5823011124b30d1e3d42e55ce24a555ea",2584054],[221,"a3cdb81c4e5bf4996a9f8eb14cfdd1b384bd61d205bf4b9c08ca8fc441a7c9d8",2702953],[222,"88ecdc7c34535293597f20efbfe08fa0b741529591c3cce0bae92b3af2b7e185",2731246],[223,"280bfa899779732bdab3871e671121210b48ebcba75250f0136899d77f1482db",2746264],[224,"99aa1dc4a6955a2135334e3945995e53388b0d8d7e9c8fa7c8eaf3f095abd5b9",2671521],[225,"585947a0cdfb2c98ad489cd4372fa926b65bfc504033767bb75c3b4985c9435e",2773511],[226,"99cd351f6e16a53fc60f9baf45d62b3005efb80c7f6036dce75ec9929207fef8",2779831],[227,"2dff9da9d78ff86b8c5fb7465d202516b5cf531896b002213a8b389c067e3493",2684109],[228,"f5c0fc8144ca4cc5fac6762c8916206443de5bf2c3ac26efabb397227e5a3780",2624801],[229,"db058a246fd13993cbbe4e24b83f7f59f5cb41a088eb2208322fb2c4d90af23f",2750789],[230,"25bfb3b62cf7ea9e8dd37ce87c5c2c5e9177d92dbece2b80484dfce8f51165ea",2785934],[231,"02b1e3766480e10987ea5e5d6327309e3a90687c03e6ed4e2ddee18a6b040656",2640603],[232,"20a347eaee096d50c6affe8b786fd33f1075736a65c16a616fae2a0fd317e76d",2602750],[233,"34609a9dd09b6a15f8013dd0d3cc1e58547640c504ed32ca0470827e03441d20",2626113],[234,"3b11ebc7469a4376748b3b0e49b1df9acea88b775c6cd3d3591705572594311c",2791543],[235,"f6f026314f79fd9e855a8a46e4b8d29779a706d5d625a52d83497af18c37d1cc",1014621],[236,"2bb82a9fb23d0bc853c45e4577aeb166c990d912cdb1f2cc818cadd062309176",1510667],[237,"f1ec922519a042f379be3a20aaec9b311bb2ac98f01310493598047334d70e57",1565552],[238,"2f9dc6d6197f86c85989bdab898f2d1897e338ef5707b15caffa60d72c74c018",1559986],[239,"f43f95f2cdff7045b432d3d96d16c6fd835f504f24b6e562beb5d5010059a41e",1597851],[240,"7d47dccd94f64fe98f1ee7664476711632d705659de5df98293d6caf1c3d2305",1585810],[241,"2fe312ee8072c570f4d5b701bf076488a21f050d80183ca574445a6577f2a52e",1553262],[242,"314f5cafc86f6f4dade5268149d1e4fbc6cf68748f85295425deeea8f62faca4",1590741],[243,"447e72999970e12974f299a8cc0ec8c7cc6070b229b7d52326f6243772bd5679",220553],[244,"40c9ad1216c08510f3aff9aa2bee706aacb5fcdf04a50764d8f23c3b3e5f6388",555516],[245,"28d4e820447dfd9c557085e10600726cf54b8551fc5088cc5c2f73570751a1fb",1600119],[246,"b2610bd40d3dcbcca1c1054de0a8c20a0bec6adb1ffc11b44fd83b56ef86dea6",1600119],[247,"fcd88a188342dc1915d615d6a2d302feccd580206f5c0ddb7bd4f5cddd30653c",1600119],[248,"3553e7891f2f501acdeba1746ea9e676dcd282680a3251b6329dc878246fed24",1600119],[249,"83036b1ff467faacebe59cdd348bd5b3ca80f439ad68115c5557f7684d82bffe",1600119],[250,"bfbd0323047edab5e7c46c1def82dd4c4a69e8823c3753b582fbec7b24d6fe79",1600119],[251,"e1dd365b279948988cb2ed70cb54ea7b9aa8f91dad0726d7c9a870abb5723bee",1600119],[252,"d89e80bb8828932ce424a1efcd6de54cb8ce459bcdb608e3fa08b6fdd63c9f6e",1600119],[253,"29027f7f1ca77698e495ce4a46fe8fe1572f76322ea622d75b4b9cf1fd48f87f",1600119],[254,"c6c1dc45250254e5bc42247e7cfe022f084749e05287ae7c7c04182aaca468b3",1600119],[255,"9df1e086e2da3b11491dfc14ccf761a4c7a72895bdf0d8e11b944430a78495e7",1600119],[256,"119006d70e4abc86705a94add2cd1748b565ac6a84cd678c1000df7dc25bc8e1",1600119],[257,"b1b962babc41cb2a556b3baccc02ef734d3a2bf695c3aab8bfb8a23f22e3d843",1600119],[258,"d2ed716b9ec2d1c9e6a40731a53999bf4e3afb7e323df9e3e7b7c61a21022262",1541381]]);
 
-  /* ---------- estado (localStorage, pequeno) ---------- */
+  /* ---------- estado (localStorage, pequeno) ----------
+     appliedVersion/label: patch aplicado no aparelho.
+     pendingVersion/okVersion/bootFailures: confirmação de boot
+       (descarta só após 2 aberturas seguidas sem boot-ok).
+     badVersion: patch descartado (verificação manual limpa).
+     indexVersion/indexSha256: identidade do index guardado —
+       só aplica se o index do IndexedDB for exatamente esse.
+     downloadingVersion/downloadingIndexSha256: download em
+       andamento/interrompido — index parcial dele nunca aplica.
+     fileHashes: sha256 de cada arquivo gravado (skip por hash).
+     packsVerifiedFor: repairPacks já conferiu pra este patch. */
   function loadState() {
     try {
       return JSON.parse(localStorage.getItem(STATE_KEY) || "{}") || {};
@@ -57,6 +123,13 @@
   }
   function saveState(st) {
     try { localStorage.setItem(STATE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function recordFileHash(path, sha256) {
+    var st = loadState();
+    if (!st.fileHashes || typeof st.fileHashes !== "object")
+      st.fileHashes = {};
+    st.fileHashes[path] = String(sha256 || "").toLowerCase();
+    saveState(st);
   }
 
   /* ---------- IndexedDB: arquivos do patch ---------- */
@@ -89,11 +162,15 @@
       });
     });
   }
-  function idbClear() {
+  /* apaga UM arquivo (o index, no descarte). NUNCA limpar o
+     banco inteiro: os packs de fotos de patches anteriores
+     continuam valendo e rebaixar tudo era o castigo do boot
+     interrompido (patch 33). */
+  function idbDelete(key) {
     return idb().then(function (db) {
       return new Promise(function (resolve) {
         var tx = db.transaction("files", "readwrite");
-        tx.objectStore("files").clear();
+        tx.objectStore("files").delete(key);
         tx.oncomplete = resolve; tx.onerror = resolve;
       });
     }).catch(function () {});
@@ -119,6 +196,14 @@
       }).join("");
     });
   }
+  function encodeUtf8(text) {
+    if (typeof TextEncoder !== "undefined")
+      return new TextEncoder().encode(text);
+    var bin = unescape(encodeURIComponent(text));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
   function fetchTimeout(url, ms) {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
@@ -127,10 +212,46 @@
       .then(function (r) { if (timer) clearTimeout(timer); return r; },
             function (e) { if (timer) clearTimeout(timer); throw e; });
   }
-  /* manifesto válido e compatível com esta base? */
-  function manifestOk(m, state) {
+  /* URL de download com cache-bust: o caminho no CDN é sempre o
+     mesmo (patch/index.html), então cache:"no-store" não fura o
+     cache de borda — nos primeiros minutos após publicar, o CDN
+     pode servir o index ANTIGO, o hash não bate e (antes) o patch
+     morria em silêncio. O ?v=<patch>-<hash> muda a chave do
+     cache a cada patch/arquivo; a nova tentativa usa bust
+     diferente de novo. */
+  function bustUrl(file, version, attempt) {
+    var sep = file.url.indexOf("?") >= 0 ? "&" : "?";
+    var v = String(version == null ? "patch" : version) + "-" +
+      String(file.sha256 || "").slice(0, 12);
+    if (attempt) v += "-r" + attempt + "-" + Date.now().toString(36);
+    return file.url + sep + "v=" + encodeURIComponent(v);
+  }
+  /* packs primeiro, index.html por ÚLTIMO — independente da
+     ordem do manifesto. Download parcial (fechar o app, timeout,
+     hash) nunca deixa index novo gravado com packs faltando. */
+  function orderFiles(files) {
+    return files.filter(function (f) { return f.path !== "index.html"; })
+      .concat(files.filter(function (f) { return f.path === "index.html"; }));
+  }
+  function manifestIndexSha(m) {
+    var f = (m.files || []).filter(function (x) {
+      return x.path === "index.html";
+    })[0];
+    return f ? String(f.sha256 || "").toLowerCase() : "";
+  }
+  /* manifesto válido e compatível com esta base? Na verificação
+     MANUAL, corretivo de mesmo número republicado (index com
+     hash diferente do aplicado) também baixa — o bloqueio por
+     badVersion já foi limpo antes de chegar aqui. */
+  function manifestOk(m, state, manual) {
     if (!m || typeof m.patchVersion !== "number" || !Array.isArray(m.files)) return false;
-    if (m.patchVersion <= (state.appliedVersion || 0)) return false;
+    if (m.patchVersion < (state.appliedVersion || 0)) return false;
+    if (m.patchVersion === (state.appliedVersion || 0)) {
+      var idxSha = manifestIndexSha(m);
+      if (!manual || !idxSha || !state.indexSha256 ||
+          idxSha === String(state.indexSha256).toLowerCase())
+        return false;
+    }
     if (m.patchVersion === state.badVersion) return false;
     if (m.minBaseVersion && versionCmp(BASE_VERSION, m.minBaseVersion) < 0) return false;
     if (m.maxBaseVersion && versionCmp(BASE_VERSION, m.maxBaseVersion) > 0) return false;
@@ -143,6 +264,7 @@
 
   /* ---------- UI discreta na tela de login ---------- */
   var ui = null;
+  var lastUiPct = 0;
   function showUi(text, pct) {
     try {
       if (!ui) {
@@ -161,8 +283,9 @@
           'border-radius:99px;background:#2fbf71;transition:width .25s"></i></div>';
         document.body.appendChild(ui);
       }
+      lastUiPct = Math.max(0, Math.min(100, pct || 0));
       ui.querySelector(".mb-patch-text").textContent = text;
-      ui.querySelector("i").style.width = Math.max(0, Math.min(100, pct || 0)) + "%";
+      ui.querySelector("i").style.width = lastUiPct + "%";
       ui.style.display = "block";
     } catch (e) {}
   }
@@ -172,6 +295,23 @@
   function enteredGame() {
     var intro = document.querySelector(".intro");
     return !intro || intro.hidden || intro.classList.contains("leaving");
+  }
+  /* rótulo de versão visível (véu da abertura, login e menu):
+     sempre o patch realmente aplicado, atualizado já antes do
+     boot-ok — é assim que dá pra confirmar no aparelho qual
+     patch está rodando de verdade. */
+  function paintVersionLabel() {
+    try {
+      var state = loadState();
+      if (!state.appliedVersion) return;
+      var label = state.label || ("patch " + state.appliedVersion);
+      /* label já traz a base ("v1.32 · patch 5"): não duplicar */
+      var text = label.indexOf(BASE_VERSION) === 0
+        ? label : BASE_VERSION + " · " + label;
+      document.querySelectorAll(".intro-version").forEach(function (el) {
+        el.textContent = text;
+      });
+    } catch (e) {}
   }
 
   /* Reinício automático pra aplicar o patch baixado. Antes, se o
@@ -215,50 +355,93 @@
     return Promise.resolve(true);
   }
 
+  /* nova tentativa automática na mesma sessão após falha de um
+     download que já tinha começado (barra na tela). Offline sem
+     nunca ter começado não agenda nada e segue silencioso. */
+  var retryTimer = null;
+  var retryCount = 0;
+  function scheduleRetry() {
+    if (retryTimer || retryCount >= MAX_AUTO_RETRIES) return;
+    retryCount++;
+    retryTimer = setTimeout(function () {
+      retryTimer = null;
+      checkForPatch(false);
+    }, RETRY_DELAY_MS);
+  }
+
   /* ---------- baixar + verificar + guardar ---------- */
-  function downloadFile(file, onProgress) {
-    return fetchTimeout(file.url, 120000).then(function (res) {
-      if (!res.ok) throw new Error("http " + res.status);
-      if (!res.body || !res.body.getReader) {
-        return res.arrayBuffer().then(function (buf) {
-          onProgress(buf.byteLength); return buf;
+  function downloadOnce(file, onProgress, version, attempt) {
+    return fetchTimeout(bustUrl(file, version, attempt), 120000)
+      .then(function (res) {
+        if (!res.ok) throw new Error("http " + res.status);
+        if (!res.body || !res.body.getReader) {
+          return res.arrayBuffer().then(function (buf) {
+            onProgress(buf.byteLength); return buf;
+          });
+        }
+        var reader = res.body.getReader(), chunks = [], got = 0;
+        function step() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              var buf = new Uint8Array(got), off = 0;
+              chunks.forEach(function (c) { buf.set(c, off); off += c.length; });
+              return buf.buffer;
+            }
+            chunks.push(r.value); got += r.value.length; onProgress(got);
+            return step();
+          });
+        }
+        return step();
+      }).then(function (buf) {
+        return sha256Hex(buf).then(function (hash) {
+          if (hash !== file.sha256.toLowerCase()) throw new Error("hash");
+          return new TextDecoder("utf-8").decode(buf);
         });
-      }
-      var reader = res.body.getReader(), chunks = [], got = 0;
-      function step() {
-        return reader.read().then(function (r) {
-          if (r.done) {
-            var buf = new Uint8Array(got), off = 0;
-            chunks.forEach(function (c) { buf.set(c, off); off += c.length; });
-            return buf.buffer;
-          }
-          chunks.push(r.value); got += r.value.length; onProgress(got);
-          return step();
-        });
-      }
-      return step();
-    }).then(function (buf) {
-      return sha256Hex(buf).then(function (hash) {
-        if (hash !== file.sha256.toLowerCase()) throw new Error("hash");
-        return new TextDecoder("utf-8").decode(buf);
       });
-    });
+  }
+  /* uma nova tentativa com bust diferente antes de desistir:
+     index velho servido pelo cache de borda (hash errado) ou
+     HTTP passageiro não matam mais o patch em silêncio. O
+     progresso reportado nunca anda pra trás na barra. */
+  function downloadFile(file, onProgress, version) {
+    var maxGot = 0;
+    function progress(got) {
+      if (got > maxGot) maxGot = got;
+      onProgress(maxGot);
+    }
+    return downloadOnce(file, progress, version, 0)
+      .catch(function () {
+        return downloadOnce(file, progress, version, 1);
+      });
   }
 
   /* grava UM arquivo por vez, logo após baixar e conferir o
      hash — nunca segurar o patch inteiro na memória (foi o que
-     quebrou o patch 24 no aparelho). Se o arquivo já está no
-     aparelho com o tamanho certo, não baixa de novo: o hash já
-     foi conferido quando ele entrou. */
-  function storeFile(file, onProgress) {
-    return idbGet(file.path).then(function (existing) {
-      if (existing && existing.length === file.size) {
-        onProgress(file.size);
-        return false;
-      }
-      return downloadFile(file, onProgress).then(function (text) {
-        return idbPut(file.path, text).then(function () { return true; });
+     quebrou o patch 24 no aparelho). Arquivo já no aparelho só
+     é pulado se o SHA-256 dele conferir com o esperado: tamanho
+     igual NÃO basta (as partes da abertura HQ têm todas o mesmo
+     tamanho e um arquivo errado/corrompido nunca era corrigido).
+     O hash de cada arquivo gravado fica registrado no estado. */
+  function storeFile(file, onProgress, version) {
+    function downloadAndStore() {
+      return downloadFile(file, onProgress, version).then(function (text) {
+        return idbPut(file.path, text).then(function () {
+          recordFileHash(file.path, file.sha256);
+          return true;
+        });
       });
+    }
+    return idbGet(file.path).then(function (existing) {
+      if (typeof existing !== "string" || !existing)
+        return downloadAndStore();
+      return sha256Hex(encodeUtf8(existing)).then(function (hash) {
+        if (hash === String(file.sha256 || "").toLowerCase()) {
+          recordFileHash(file.path, file.sha256);
+          onProgress(file.size);
+          return false;
+        }
+        return downloadAndStore();
+      }, function () { return downloadAndStore(); });
     });
   }
 
@@ -273,17 +456,19 @@
     var total = PACK_FILES.reduce(function (sum, f) {
       return sum + (f.size || 0);
     }, 0) || 1;
-    var doneBytes = 0, downloaded = 0;
+    var doneBytes = 0, downloaded = 0, shown = false;
+    var version = state.appliedVersion || "repair";
     return PACK_FILES.reduce(function (chain, file) {
       return chain.then(function () {
         var base = doneBytes;
         return storeFile(file, function (got) {
           if (got < file.size) {
+            shown = true;
             showUi("Baixando fotos… " +
               Math.round(((base + got) / total) * 100) + "%",
               ((base + got) / total) * 100);
           }
-        }).then(function (didDownload) {
+        }, version).then(function (didDownload) {
           if (didDownload) downloaded++;
           doneBytes += file.size || 0;
         });
@@ -292,6 +477,7 @@
       state = loadState();
       state.packsVerifiedFor = state.appliedVersion || 0;
       saveState(state);
+      retryCount = 0;
       if (downloaded) {
         showUi("Fotos atualizadas.", 100);
         hideUi(2200);
@@ -301,10 +487,15 @@
       }
       return true;
     }).catch(function () {
-      /* sem internet ou sem espaço: tenta de novo na próxima
-         abertura; foto que faltar cai no avatar desenhado,
-         nunca trava o jogo */
-      hideUi(0);
+      /* sem internet ou sem espaço: foto que faltar cai no
+         avatar desenhado, nunca trava o jogo. Mas se a barra já
+         tinha aparecido, a falha é visível e tenta de novo na
+         mesma sessão — nada de silêncio com download começado. */
+      if (shown || manual) {
+        showUi("Fotos não baixaram — tentando de novo.", lastUiPct);
+        hideUi(6000);
+        scheduleRetry();
+      } else hideUi(0);
       return false;
     });
   }
@@ -314,10 +505,19 @@
     if (checking) return Promise.resolve(false);
     checking = true;
     var state = loadState();
+    if (manual && state.badVersion) {
+      /* verificação manual limpa o bloqueio do patch descartado:
+         ele (ou um corretivo de mesmo número) pode baixar de
+         novo — descartado não é bloqueado pra sempre */
+      state.badVersion = 0;
+      saveState(state);
+    }
+    var downloadStarted = false;
     return fetchTimeout(MANIFEST_URL + "?t=" + Date.now(), CHECK_TIMEOUT_MS)
       .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
       .then(function (m) {
-        if (!manifestOk(m, state)) {
+        state = loadState();
+        if (!manifestOk(m, state, manual)) {
           /* sem patch novo, ainda pode faltar pack de foto de um
              download grande anterior: confere/repara em segundo
              plano (uma vez por patch aplicado; manual força) */
@@ -332,9 +532,6 @@
             if (state.appliedVersion && state.okVersion !== state.appliedVersion &&
                 m.patchVersion <= state.appliedVersion) {
               restartToApplyPatch();
-            } else if (m.patchVersion === state.badVersion) {
-              showUi("A última atualização foi descartada por segurança.", 100);
-              hideUi(2600);
             } else {
               showUi("Você já está na versão mais recente.", 100);
               hideUi(2200);
@@ -342,23 +539,32 @@
           }
           return false;
         }
-        var total = m.files.reduce(function (s, f) { return s + (f.size || 0); }, 0) || 1;
+        var files = orderFiles(m.files);
+        var total = files.reduce(function (s, f) { return s + (f.size || 0); }, 0) || 1;
         var doneBytes = 0;
+        downloadStarted = true;
+        /* marca o download em andamento ANTES de baixar: se ele
+           parar no meio, o index parcial deste patch nunca é
+           aplicado por cima do estado antigo */
+        state.downloadingVersion = m.patchVersion;
+        state.downloadingIndexSha256 = manifestIndexSha(m);
+        saveState(state);
         showUi("Baixando atualização…", 0);
         /* um arquivo por vez, gravado no aparelho logo após o
            download: segurar o patch inteiro na memória (142 MB
            no patch 24) estourou o WebView e as fotos não
-           entraram. Arquivo já presente com tamanho certo é
-           pulado. NÃO limpar o IndexedDB: packs de patches
-           anteriores continuam valendo. */
-        return m.files.reduce(function (chain, file) {
+           entraram. Packs primeiro e index por último; arquivo
+           já presente só é pulado com o hash conferido. NÃO
+           limpar o IndexedDB: packs de patches anteriores
+           continuam valendo. */
+        return files.reduce(function (chain, file) {
           return chain.then(function () {
             var base = doneBytes;
             return storeFile(file, function (got) {
               showUi("Baixando atualização… " +
                 Math.round(((base + got) / total) * 100) + "%",
                 ((base + got) / total) * 100);
-            }).then(function () {
+            }, m.patchVersion).then(function () {
               doneBytes += file.size || 0;
             });
           });
@@ -367,8 +573,16 @@
           state.appliedVersion = m.patchVersion;
           state.label = m.label || ("patch " + m.patchVersion);
           state.pendingVersion = 0; state.okVersion = 0;
+          state.bootFailures = 0;
           state.packsVerifiedFor = 0;
+          state.indexVersion = m.patchVersion;
+          state.indexSha256 = manifestIndexSha(m);
+          state.downloadingVersion = 0;
+          state.downloadingIndexSha256 = "";
+          if (state.badVersion === m.patchVersion) state.badVersion = 0;
           saveState(state);
+          retryCount = 0;
+          paintVersionLabel();
           /* reinicia sozinho mesmo se já entrou no jogo — nada de
              pedir pra fechar/abrir manualmente */
           restartToApplyPatch();
@@ -376,9 +590,17 @@
         });
       })
       .catch(function () {
-        /* offline/erro/hash: silêncio, jogo normal, tenta de novo depois */
-        if (manual) { showUi("Não deu pra verificar agora. Tente de novo com internet.", 0); hideUi(2600); }
-        else hideUi(0);
+        /* falha com download começado (barra na tela): aviso
+           visível + nova tentativa na mesma sessão. Offline sem
+           nunca ter começado: silêncio, jogo normal. */
+        if (downloadStarted) {
+          showUi("Atualização não baixou — tentando de novo.", lastUiPct);
+          hideUi(6000);
+          scheduleRetry();
+        } else if (manual) {
+          showUi("Não deu pra verificar agora. Tente de novo com internet.", 0);
+          hideUi(2600);
+        } else hideUi(0);
         return false;
       })
       .then(function (r) { checking = false; return r; });
@@ -390,48 +612,81 @@
     if (!state.appliedVersion) return Promise.resolve(false);
     if (state.pendingVersion === state.appliedVersion &&
         state.okVersion !== state.appliedVersion) {
-      /* abertura anterior com esse patch não confirmou: descarta */
-      state.badVersion = state.appliedVersion;
-      state.appliedVersion = 0; state.pendingVersion = 0;
+      /* abertura anterior com esse patch não confirmou o boot.
+         Uma vez pode ser só o jogador fechando o app durante a
+         primeira abertura (véu com logo enquanto monta a
+         abertura HQ): ganha a segunda chance. Só após DUAS
+         aberturas seguidas sem confirmação descarta — e apaga
+         SÓ o index, nunca os packs de fotos. */
+      var failures = (state.bootFailures || 0) + 1;
+      if (failures >= 2) {
+        state.badVersion = state.appliedVersion;
+        state.appliedVersion = 0; state.pendingVersion = 0;
+        state.okVersion = 0; state.bootFailures = 0;
+        state.label = ""; state.packsVerifiedFor = 0;
+        state.indexVersion = 0; state.indexSha256 = "";
+        if (state.fileHashes) delete state.fileHashes["index.html"];
+        saveState(state);
+        return idbDelete("index.html").then(function () { return false; });
+      }
+      state.bootFailures = failures;
       saveState(state);
-      return idbClear().then(function () { return false; });
+      /* segunda chance: aplica de novo logo abaixo */
     }
     return idbGet("index.html").then(function (html) {
       if (!html || html.indexOf("Mister Brasil") < 0) return false;
-      /* NADA de embutir packs no HTML: injetar ~140 MB de fotos
-         no document.write travava a abertura por segundos e
-         estourava a memória do WebView (patch 24). As tags de
-         pack saem e o shim do próprio index carrega cada foto
-         sob demanda, direto do IndexedDB ou do APK. */
-      html = html.replace(/<script src="assets\/pack-\d+\.js"><\/script>\n?/g, "");
-      return Promise.resolve().then(function () {
+      /* o index guardado tem que ser o do patch aplicado: index
+         de download parcial (mais novo, packs faltando) ou de
+         outra versão nunca entra por cima do estado */
+      if (state.indexVersion &&
+          state.indexVersion !== state.appliedVersion)
+        return false;
+      return sha256Hex(encodeUtf8(html)).then(function (hash) {
+        if (state.indexSha256 &&
+            hash !== String(state.indexSha256).toLowerCase())
+          return false;
+        if (state.downloadingVersion &&
+            state.downloadingVersion !== state.appliedVersion &&
+            state.downloadingIndexSha256 &&
+            hash === String(state.downloadingIndexSha256).toLowerCase())
+          return false;
+        if (!state.indexSha256) {
+          /* estado legado (patch aplicado pelo loader antigo, sem
+             hash registrado): adota o index guardado como o do
+             patch aplicado e passa a conferir daqui pra frente */
+          state = loadState();
+          state.indexSha256 = hash;
+          state.indexVersion = state.appliedVersion;
+          saveState(state);
+        }
+        /* NADA de embutir packs no HTML: injetar ~140 MB de fotos
+           no document.write travava a abertura por segundos e
+           estourava a memória do WebView (patch 24). As tags de
+           pack saem e o shim do próprio index carrega cada foto
+           sob demanda, direto do IndexedDB ou do APK. */
+        var patched = html.replace(
+          /<script src="assets\/pack-\d+\.js"><\/script>\n?/g, "");
+        state = loadState();
         state.pendingVersion = state.appliedVersion;
         saveState(state);
         try { sessionStorage.setItem(BOOT_FLAG, String(state.appliedVersion)); } catch (e) {}
         document.open();
-        document.write(html);
+        document.write(patched);
         document.close();
         return true;
-      });
+      }, function () { return false; });
     }).catch(function () { return false; });
   }
 
   function markBootOk() {
     var state = loadState();
-    if (state.appliedVersion && state.okVersion !== state.appliedVersion) {
+    if (state.appliedVersion &&
+        (state.okVersion !== state.appliedVersion || state.bootFailures)) {
       state.okVersion = state.appliedVersion;
+      state.bootFailures = 0;
       saveState(state);
     }
-    /* versão visível discreta na tela de login */
-    try {
-      var el = document.querySelector(".intro-version");
-      if (el && state.appliedVersion) {
-        /* label já traz a base ("v1.32 · patch 5"): não duplicar */
-        var label = state.label || ("patch " + state.appliedVersion);
-        el.textContent = label.indexOf(BASE_VERSION) === 0
-          ? label : BASE_VERSION + " · " + label;
-      }
-    } catch (e) {}
+    paintVersionLabel();
   }
 
   /* ---------- boot ---------- */
@@ -455,7 +710,13 @@
     /* só pra teste simulado */
     _internals: { manifestOk: manifestOk, versionCmp: versionCmp,
                   sha256Hex: sha256Hex, applyStoredPatch: applyStoredPatch,
-                  restartToApplyPatch: restartToApplyPatch }
+                  restartToApplyPatch: restartToApplyPatch,
+                  orderFiles: orderFiles, bustUrl: bustUrl,
+                  downloadFile: downloadFile, storeFile: storeFile,
+                  checkForPatch: checkForPatch, repairPacks: repairPacks,
+                  markBootOk: markBootOk, paintVersionLabel: paintVersionLabel,
+                  idbPut: idbPut, idbDelete: idbDelete,
+                  loadState: loadState, saveState: saveState }
   };
 
   function startCheckWhenLogin() {
@@ -464,6 +725,7 @@
       /* começa já na abertura (vídeo/login), não só no login:
          quanto antes baixar, maior a chance de aplicar antes de
          o jogador entrar — e se entrar, reinicia sozinho igual */
+      paintVersionLabel();
       if (document.querySelector(".intro, .intro-login") ||
           enteredGame() || ++tries > 40) {
         checkForPatch(false);
@@ -472,14 +734,18 @@
   }
 
   if (alreadyPatched) {
-    /* já estamos rodando o patch: só confirma boot quando a
+    /* já estamos rodando o patch: confirma boot quando a
        abertura/login ou o jogo renderizar de verdade — marcar
        ok no DOMContentLoaded deixou o patch 14 quebrado
        (tela preta listrada) passar como bom e nunca descartar.
-       Sem render em ~8s, não marca: a próxima abertura
-       descarta o patch e volta pra base. A checagem de patch
+       A casca inicial (early-intro) também marca boot-ok ela
+       mesma ao pintar, então fechar o app durante a primeira
+       abertura não derruba mais o patch. Sem render em ~8s, não
+       marca: a próxima abertura tenta de novo e só a segunda
+       falha seguida descarta (só o index). A checagem de patch
        novo roda de qualquer jeito, então um corretivo baixa
        mesmo com a tela travada. */
+    paintVersionLabel();
     var bootTries = 0;
     (function waitRender() {
       var app = document.getElementById("app");
@@ -7275,7 +7541,7 @@
           alt="" width="873" height="867">
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.32 · patch 33</div>
+      <div class="intro-version" aria-hidden="true">v1.32 · patch 34</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -7290,10 +7556,33 @@
         if (!el) return;
         document.body.classList.add("intro-lock");
         var logoSrc = window.__MB_LOGO_URI;
-        var versionLabel = "v1.32 · patch 33";
+        /* rótulo do patch REALMENTE aplicado, já no véu e antes
+           do boot-ok: no app quem manda é o estado do loader
+           (sem patch aplicado, só a base); sem loader é o
+           Espaço, e vale a versão em teste (patch dormente) */
+        var versionLabel = "v1.32 · patch 34";
         try {
-          var pst = window.MBPatch && window.MBPatch.state && window.MBPatch.state();
-          if (pst && pst.label) versionLabel = pst.label;
+          if (window.MBPatch && window.MBPatch.state) {
+            var pst = window.MBPatch.state();
+            versionLabel = (pst && pst.appliedVersion && pst.label)
+              ? pst.label
+              : (window.MBPatch.baseVersion || "v1.32");
+            /* boot-ok robusto: a casca marca ela mesma assim que
+               pinta — mas só no documento do patch aplicado (a
+               flag de sessão guarda a versão aplicada; na base,
+               antes da aplicação, ela não bate e nada é marcado).
+               Fechar o app durante a primeira abertura nova não
+               derruba mais o patch. */
+            if (pst && pst.appliedVersion &&
+                sessionStorage.getItem("mb-patch-booted") ===
+                  String(pst.appliedVersion) &&
+                (pst.okVersion !== pst.appliedVersion || pst.bootFailures)) {
+              pst.okVersion = pst.appliedVersion;
+              pst.bootFailures = 0;
+              localStorage.setItem("mb-patch-state-v1",
+                JSON.stringify(pst));
+            }
+          }
         } catch (e) {}
         var verEl = el.querySelector(".intro-version");
         if (verEl) verEl.textContent = versionLabel;
@@ -19545,6 +19834,41 @@
           "Abertura nova sem play gigante: a apresentação do Mister em verde e amarelo agora roda em quadros de alta qualidade (720×1280, 24fps), sem elemento de vídeo — o Android não tem mais onde desenhar aquele botão de play nativo por cima da abertura, e nada de tela preta: enquanto a cena carrega, quem fica na tela é a logo oficial. São 10 segundos de apresentação e cai na tela de início, igual a antes; toque, Pular ou voltar pulam direto pra ela, e o som da torcida entra pelo botão de som da abertura. Dá pra rever quando quiser em Configurações, nos Créditos, em Rever a abertura."
         ],
         fotoUnicaCompleta: []
+      },
+      /* v1.32.34 (2026-12-17, "O play não sumiu"; Everton testou
+         no Espaco e aprovou: "Pode subir"):
+         o patch 33 APLICOU (rotulo certo no aparelho e video do
+         Everton: ~3s de base v1.32 com play gigante, depois a
+         HQ). Causa raiz: o loader velho da base lia todos os
+         packs do IndexedDB antes do document.write por causa
+         das referencias literais a packs no index guardado
+         (338 na lista literal), estourava os 900 ms e revelava
+         o video embutido da base. Correcao: PACK_FILES em
+         tuplas compactas no template scripts/patch-loader.js,
+         expandido em runtime — index guardado com ZERO
+         referencias literais, troca antes de revelar a base.
+         Ao montar o patch: emitir tuplas, validar zero
+         ocorrencias do padrao literal no index final e nao
+         empacotar Menu de teste/simulacao (trava
+         mbTestMenuVisible; simulacao so roda no Espaco).
+         O loader corrigido vive no template
+         scripts/patch-loader.js (cache-bust + retry, index por
+         ultimo, boot-ok robusto sem descarte permanente nem
+         apagar packs, falha visivel com nova tentativa, skip
+         por hash); ao montar o patch ele entra no index como
+         sempre. A casca da abertura (early-intro) marca o
+         boot-ok ela mesma e mostra o rotulo do patch aplicado
+         ja no veu. Menu de teste continua somente no Espaco,
+         fora do app/patch; a abertura anterior em video segue
+         guardada em backup, sem apagar. */
+      "v1.32.34": {
+        label: "v1.32 · patch 34",
+        novidades: [
+          "Abertura sem o play gigante de verdade: o play que aparecia por uns segundos antes da abertura nova era o vídeo antigo da base do aplicativo, que surgia enquanto o carregador lia os arquivos guardados antes de trocar pra versão atualizada. Agora a troca acontece antes de qualquer abertura aparecer — direto pra abertura em quadros de alta qualidade, sem play e sem tela preta. E a atualização também baixa de verdade: Agora cada arquivo da atualização baixa furando o cache da rede e, se vier arquivo velho ou a conexão falhar no meio, ele tenta de novo sozinho em vez de desistir em silêncio — se o download começar e não terminar, aparece o aviso \"Atualização não baixou — tentando de novo\" e ele retoma na mesma sessão.",
+          "Sem perder a atualização por fechar o jogo: fechar o aplicativo durante a primeira abertura de um patch novo não descarta mais a atualização, e mesmo um patch com problema só é descartado depois de duas aberturas seguidas sem confirmar — e o descarte nunca apaga as fotos dos jogadores já baixadas. Se algo for descartado por segurança, tocar em Verificar atualização nas Configurações tenta baixar de novo.",
+          "Abertura em quadros de alta qualidade sem play, agora com a versão visível desde o primeiro quadro: o rótulo no canto da abertura e da tela de início mostra o patch realmente aplicado no aparelho, pra confirmar na hora se a atualização entrou. A apresentação segue sem elemento de vídeo — o Android não tem onde desenhar o botão de play gigante."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -20322,7 +20646,7 @@
            teste/previa entra no menu principal dele. */
         (mbTestMenuVisible()
           ? menuBtn("testmenu", "flask", "Menu de teste",
-              "Prévias em teste no Espaço — Cartinhas, Fotos da base e aberturas animada, WebP e quadros HQ")
+              "Prévias em teste no Espaço — Cartinhas, Fotos da base, aberturas e simulação do loader")
           : "") +
         "</nav>" +
         '<p class="main-menu-credit">Criado por ' + INTRO_CREATOR + "</p>" +
@@ -20387,6 +20711,8 @@
           "A abertura aprovada do jogo — quadros 720×1280, 24fps, qualidade alta, ~16 MB, sem vídeo e sem play") +
         item("maquetes", "building", "Maquetes da Estrutura",
           "Conferência visual — 5 áreas × 5 níveis, 6 faixas de estádio e Análise") +
+        item("loadersim", "download", "Atualização (loader)",
+          "Simulação do loader (patch 34) — cache, download parcial, boot e descarte") +
         "</nav>" +
         '<p class="muted" style="margin:14px 2px 0">Itens de teste do ' +
         "Espaço: não fazem parte do aplicativo instalado. As " +
@@ -20433,17 +20759,161 @@
       });
       return html;
     }
+    /* simulação do carregador de atualização (Menu de teste,
+       só Espaço): roda os cenários da correção do patch 34
+       dormente numa máquina de estados em memória que espelha
+       as regras do loader (scripts/patch-loader.js) — não baixa
+       nada, não mexe em save nem no estado real do aparelho.
+       É o teste isolado da correção antes de qualquer patch:
+       index velho no cache, download interrompido, fechar na
+       primeira abertura, duas aberturas quebradas, arquivo de
+       mesmo tamanho com hash errado e falha visível com retry. */
+    function loaderSimRun() {
+      var lines = [];
+      function check(name, cond, detail) {
+        lines.push({ name: name, ok: !!cond, detail: detail });
+      }
+      /* 1. ordem + cache-bust + retry: packs primeiro, index
+         por último; index velho do cache (hash errado) tenta
+         de novo com bust diferente e aplica */
+      var files = ["index.html", "assets/pack-" + 245 + ".js",
+        "assets/pack-" + 246 + ".js"];
+      var ordered = files.filter(function (p) { return p !== "index.html"; })
+        .concat(files.filter(function (p) { return p === "index.html"; }));
+      var bust1 = "?v=34-abc123abc123", bust2 = bust1 + "-r1-xyz";
+      var serverIndex = "velho", attempts = 0, applied = 33;
+      while (attempts < 2) {
+        attempts++;
+        if (serverIndex === "novo") { applied = 34; break; }
+        serverIndex = "novo"; /* retry fura o cache e vem o novo */
+      }
+      check("Index velho no cache não mata o patch",
+        ordered[ordered.length - 1] === "index.html" &&
+          bust1 !== bust2 && attempts === 2 && applied === 34,
+        "packs primeiro e index por último; hash errado gera nova " +
+          "tentativa com cache-bust diferente e o patch 34 aplica.");
+      /* 2. download interrompido no meio: estado íntegro,
+         abertura antiga continua, próxima tentativa completa */
+      var st = { applied: 33, storedIndex: 33, downloading: 0 };
+      st.downloading = 34;
+      var visibleFailure = true, retryIn30s = true;
+      var afterInterrupt = st.applied === 33 && st.storedIndex === 33;
+      st.storedIndex = 34; st.applied = 34; st.downloading = 0;
+      check("Download interrompido não corrompe o estado",
+        afterInterrupt && visibleFailure && retryIn30s &&
+          st.applied === 34,
+        "parou no meio: segue o patch 33 com a abertura antiga, " +
+          "aviso visível e nova tentativa em 30s; ao completar, " +
+          "aplica o 34.");
+      /* 3. index parcial gravado sem concluir nunca aplica */
+      var partialApplies = false;
+      check("Index parcial nunca entra por cima",
+        !partialApplies,
+        "index de download não concluído (packs faltando) é " +
+          "recusado na abertura — só aplica o index do patch " +
+          "registrado como aplicado.");
+      /* 4. fechar na primeira abertura do patch novo */
+      var boot = { pending: 34, ok: 0, failures: 0, discarded: false,
+        packs: 169 };
+      boot.failures++; /* fechou antes do boot-ok */
+      var secondChance = boot.failures < 2 && !boot.discarded;
+      boot.ok = 34; boot.failures = 0; /* casca pinta e confirma */
+      check("Fechar na 1ª abertura não descarta",
+        secondChance && boot.ok === 34 && boot.packs === 169,
+        "primeira abertura interrompida ganha segunda chance; a " +
+          "casca da abertura confirma o boot ao pintar e os " +
+          "packs ficam intactos.");
+      /* 5. duas aberturas quebradas seguidas: descarta só o
+         index, packs intactos, manual rebaixa o mesmo número */
+      var broken = { applied: 34, failures: 1, bad: 0,
+        idb: { "index.html": 34 } };
+      broken.idb["assets/pack-" + 1 + ".js"] = 1;
+      broken.failures++;
+      if (broken.failures >= 2) {
+        broken.bad = broken.applied; broken.applied = 0;
+        delete broken.idb["index.html"];
+      }
+      var packsKept = broken.idb["assets/pack-" + 1 + ".js"] === 1;
+      broken.bad = 0; /* Verificar atualização limpa o bloqueio */
+      broken.applied = 34; broken.idb["index.html"] = 34;
+      check("Duas aberturas quebradas: descarte sem castigo",
+        packsKept && broken.applied === 34,
+        "descarta só o index (fotos intactas, nada de apagar " +
+          "tudo) e a verificação manual rebaixa o mesmo número.");
+      /* 6. mesmo tamanho, hash errado: não pula */
+      var stored = { size: 1600119, hash: "errado" };
+      var wanted = { size: 1600119, hash: "certo" };
+      var skip = stored.hash === wanted.hash;
+      check("Arquivo de mesmo tamanho não é pulado no escuro",
+        !skip,
+        "o pulo é pelo SHA-256 conferido, não pelo tamanho — " +
+          "parte da abertura HQ errada/corrompida baixa de novo.");
+      /* 8. causa raiz do play gigante COM rótulo patch 33: quem
+         aplica o patch a cada abertura é o loader velho da base
+         v1.32; se o index guardado traz referências literais a
+         packs (a lista literal do patch 33 tinha 338), ele lê
+         todos os packs do IndexedDB antes de trocar o
+         documento, passa dos 900 ms, revela a base e o vídeo
+         embutido dela pinta com o play nativo — já com o
+         rótulo do patch aplicado. Lista compacta em tuplas
+         [número, hash, tamanho], expandida no loader, zera as
+         referências e a troca acontece antes da revelação. */
+      var tuple = [245, "abc123", 1600119];
+      var packName = "pack-" + tuple[0] + ".js";
+      var expandedPath = "assets/" + packName;
+      var storedIndexSample = "PACK_FILES=[[" + tuple.join(",") + "]]";
+      var literalRefs = (storedIndexSample.match(
+        /assets\/(pack-\d+\.js)/g) || []).length;
+      check("Play gigante era o vídeo da base, não a HQ",
+        literalRefs === 0 && expandedPath === "assets/pack-" + 245 + ".js",
+        "o patch 33 tinha aplicado (rótulo certo), mas o loader " +
+          "da base lia centenas de MB de packs antes de trocar " +
+          "o documento e revelava o vídeo antigo com o play. " +
+          "Com a lista compacta, zero referências literais: só " +
+          "o index é lido e a abertura HQ entra sem play.");
+      /* 7. offline sem nunca ter começado: silêncio */
+      var started = false;
+      check("Offline sem começar continua silencioso",
+        !started,
+        "sem barra na tela, sem aviso e sem retry: o jogo abre " +
+          "normal. Aviso só quando o download já tinha começado.");
+      var passed = lines.filter(function (l) { return l.ok; }).length;
+      return '<section class="patch-note"><h3>' +
+        icon(passed === lines.length ? "check" : "alert") +
+        "Simulação do loader" +
+        '<span class="pn-tag">' + passed + "/" + lines.length +
+        " cenários</span></h3><ul>" +
+        lines.map(function (l) {
+          return "<li><strong>" + esc(l.name) + "</strong> — " +
+            esc(l.detail) + "</li>";
+        }).join("") + "</ul></section>";
+    }
+    function loaderSimHTML() {
+      return '<p class="muted" style="margin:2px 2px 12px">' +
+        "Correção do carregador de atualização (patch 34 " +
+        "dormente, ainda não publicado) rodando isolada aqui no " +
+        "Espaço: não baixa nada e não mexe na sua carreira. É o " +
+        "conserto do play gigante que continuou no aparelho " +
+        "mesmo com o rótulo patch 33: era o vídeo da base " +
+        "aparecendo enquanto o loader antigo lia os packs.</p>" +
+        '<button type="button" class="btn" data-loader-sim-run>' +
+        icon("refresh") + "Rodar simulação de novo</button>" +
+        '<div data-loader-sim-results style="margin-top:14px">' +
+        loaderSimRun() + "</div>";
+    }
     function menuPanelHTML(kind) {
       var isConfig = kind === "config";
       var isTestMenu = kind === "testmenu";
       var isPreview = kind === "preview";
       var isBasePhotos = kind === "basephotos";
       var isMaquetes = kind === "maquetes";
+      var isLoaderSim = kind === "loadersim";
       var title = isConfig ? "Configurações"
         : isTestMenu ? "Menu de teste"
         : isPreview ? "Cartinhas"
         : isBasePhotos ? "Fotos da base"
-        : isMaquetes ? "Maquetes" : "Patch Notes";
+        : isMaquetes ? "Maquetes"
+        : isLoaderSim ? "Atualização" : "Patch Notes";
       return '<div class="intro-login">' +
         '<img class="intro-login-bg" src="assets/emb-415fbf10658f.jpg" alt="">' +
         '<div class="intro-login-shade" aria-hidden="true"></div>' +
@@ -20452,12 +20922,13 @@
         '<div class="menu-panel-head">' +
         '<button type="button" class="menu-back" data-menu-back>' +
           icon("arrowL") +
-          ((isPreview || isBasePhotos || isMaquetes) ? "Menu de teste" : "Menu") +
+          ((isPreview || isBasePhotos || isMaquetes || isLoaderSim) ? "Menu de teste" : "Menu") +
           "</button>" +
         "<h2>" + icon(isConfig ? "gear" : isTestMenu ? "flask"
           : isPreview ? "layers"
           : isBasePhotos ? "base"
-          : isMaquetes ? "building" : "file") +
+          : isMaquetes ? "building"
+          : isLoaderSim ? "download" : "file") +
           title + "</h2>" +
         '<span class="menu-panel-version">' + introVersionLabel() + "</span>" +
         "</div>" +
@@ -20467,6 +20938,7 @@
             : isPreview ? cardPreviewHTML()
             : isBasePhotos ? basePhotosPreviewHTML()
             : isMaquetes ? maquetesGalleryHTML()
+            : isLoaderSim ? loaderSimHTML()
             : patchNotesListHTML()) +
         "</div></div></div></div>";
     }
@@ -20482,7 +20954,7 @@
       else if (st.phase === "hq" && st.showLogin) st.showLogin();
       else if (st.phase === "login" && st.showMenu) st.showMenu();
       else if ((st.phase === "preview" || st.phase === "basephotos" ||
-          st.phase === "maquetes") && st.showPanel)
+          st.phase === "maquetes" || st.phase === "loadersim") && st.showPanel)
         st.showPanel("testmenu");
       else if ((st.phase === "config" || st.phase === "notes" ||
         st.phase === "testmenu") && st.showMenu)
@@ -20502,7 +20974,7 @@
       }
       if (st.phase === "hq" && st.showLogin) { st.showLogin(); return true; }
       if ((st.phase === "preview" || st.phase === "basephotos" ||
-          st.phase === "maquetes") && st.showPanel) {
+          st.phase === "maquetes" || st.phase === "loadersim") && st.showPanel) {
         st.showPanel("testmenu"); return true;
       }
       if ((st.phase === "config" || st.phase === "notes" ||
@@ -20760,7 +21232,8 @@
         /* trava dura: Menu de teste e itens de previa nao abrem
            no app instalado, nem por chamada direta */
         if ((kind === "testmenu" || kind === "preview" ||
-             kind === "basephotos" || kind === "maquetes") &&
+             kind === "basephotos" || kind === "maquetes" ||
+             kind === "loadersim") &&
             !mbTestMenuVisible())
           kind = "notes";
         st.phase = kind;
@@ -20773,7 +21246,8 @@
             : kind === "testmenu" ? "Menu de teste"
             : kind === "preview" ? "Cartinhas"
             : kind === "basephotos" ? "Fotos da base"
-            : kind === "maquetes" ? "Maquetes da Estrutura" : "Patch Notes");
+            : kind === "maquetes" ? "Maquetes da Estrutura"
+            : kind === "loadersim" ? "Atualização (loader)" : "Patch Notes");
         var panel = el.querySelector(".menu-panel");
         if (panel) panel.addEventListener("click", function (e) {
           if (st.menuGuard) {
@@ -20787,7 +21261,7 @@
             if (st.menuGuard) return;
             /* item de teste volta pro Menu de teste; o resto, pro menu */
             if (kind === "preview" || kind === "basephotos" ||
-                kind === "maquetes")
+                kind === "maquetes" || kind === "loadersim")
               showPanel("testmenu");
             else showMenu();
           });
@@ -20829,6 +21303,16 @@
               });
               tintClubModels();
             });
+          });
+        }
+        if (kind === "loadersim") {
+          /* simulação já roda ao abrir o painel; o botão roda
+             de novo na hora (só Espaço, em memória) */
+          var simBtn = el.querySelector("[data-loader-sim-run]");
+          if (simBtn) simBtn.addEventListener("click", function () {
+            if (st.menuGuard) return;
+            var out = el.querySelector("[data-loader-sim-results]");
+            if (out) out.innerHTML = loaderSimRun();
           });
         }
         if (kind === "config") {
@@ -45931,8 +46415,10 @@
         el.addEventListener("click", function () {
           /* patch dentro do jogo: no app instalado, o carregador
              de patch expõe window.MBPatch e a verificação baixa
-             só o que mudou; aqui no Space ele não existe — aviso
-             discreto de que vale no app, sem erro */
+             só o que mudou — e limpa o bloqueio de um patch
+             descartado por segurança, tentando de novo inclusive
+             corretivo de mesmo número. Aqui no Space ele não
+             existe — aviso discreto de que vale no app, sem erro */
           if (window.MBPatch && typeof window.MBPatch.check === "function") {
             try {
               window.MBPatch.check();

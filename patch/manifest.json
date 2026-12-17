@@ -1,6 +1,6 @@
 {
-  "patchVersion": 33,
-  "label": "v1.32 · patch 33",
+  "patchVersion": 34,
+  "label": "v1.32 · patch 34",
   "minBaseVersion": "v1.32",
   "maxBaseVersion": "v1.32",
   "latestBaseVersion": "v1.32",
@@ -8,92 +8,8 @@
     {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "ac26dd2a669be46d952c7f507061abc0021e5cca49e7213233efbdf6cf8902c8",
-      "size": 4428617
-    },
-    {
-      "path": "assets/pack-245.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-245.js",
-      "sha256": "28d4e820447dfd9c557085e10600726cf54b8551fc5088cc5c2f73570751a1fb",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-246.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-246.js",
-      "sha256": "b2610bd40d3dcbcca1c1054de0a8c20a0bec6adb1ffc11b44fd83b56ef86dea6",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-247.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-247.js",
-      "sha256": "fcd88a188342dc1915d615d6a2d302feccd580206f5c0ddb7bd4f5cddd30653c",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-248.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-248.js",
-      "sha256": "3553e7891f2f501acdeba1746ea9e676dcd282680a3251b6329dc878246fed24",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-249.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-249.js",
-      "sha256": "83036b1ff467faacebe59cdd348bd5b3ca80f439ad68115c5557f7684d82bffe",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-250.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-250.js",
-      "sha256": "bfbd0323047edab5e7c46c1def82dd4c4a69e8823c3753b582fbec7b24d6fe79",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-251.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-251.js",
-      "sha256": "e1dd365b279948988cb2ed70cb54ea7b9aa8f91dad0726d7c9a870abb5723bee",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-252.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-252.js",
-      "sha256": "d89e80bb8828932ce424a1efcd6de54cb8ce459bcdb608e3fa08b6fdd63c9f6e",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-253.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-253.js",
-      "sha256": "29027f7f1ca77698e495ce4a46fe8fe1572f76322ea622d75b4b9cf1fd48f87f",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-254.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-254.js",
-      "sha256": "c6c1dc45250254e5bc42247e7cfe022f084749e05287ae7c7c04182aaca468b3",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-255.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-255.js",
-      "sha256": "9df1e086e2da3b11491dfc14ccf761a4c7a72895bdf0d8e11b944430a78495e7",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-256.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-256.js",
-      "sha256": "119006d70e4abc86705a94add2cd1748b565ac6a84cd678c1000df7dc25bc8e1",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-257.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-257.js",
-      "sha256": "b1b962babc41cb2a556b3baccc02ef734d3a2bf695c3aab8bfb8a23f22e3d843",
-      "size": 1600119
-    },
-    {
-      "path": "assets/pack-258.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-258.js",
-      "sha256": "d2ed716b9ec2d1c9e6a40731a53999bf4e3afb7e323df9e3e7b7c61a21022262",
-      "size": 1541381
+      "sha256": "76cf5fe2220b57f5fc412ddb0f766879e7c9de642f29b04dc32c07aea6f42ed2",
+      "size": 4430669
     }
   ]
 }
