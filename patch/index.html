@@ -8079,7 +8079,1567 @@
         .main-menu .menu-btn:not(.primary) { min-height: 54px; padding: 9px 10px; }
       }
 
-            @media (prefers-reduced-motion: reduce) {
+      /* ================================================================
+         ANIMAÇÕES DO JOGO — galeria no Menu de teste (Espaço)
+         As cenas aprovadas aqui estão ligadas às ações reais do jogo
+         (contratação, proposta, título, escalação, postura, árbitros
+         e o resto do pacote); a galeria continua como referência pra
+         rever ritmo e leitura. Tudo escopado em .anim-* e animado
+         só com transform/opacity (sem vídeo, sem blur contínuo).
+         ================================================================ */
+      .anim-wrap { color: var(--ink); }
+      .anim-intro { padding: 2px 2px 10px; }
+      .anim-eyebrow {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 5px 10px; border-radius: 999px;
+        background: var(--green-soft); color: var(--pitch-dark);
+        border: 1px solid var(--pitch);
+        font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+        text-transform: uppercase;
+      }
+      @media (prefers-color-scheme: dark) {
+        .anim-eyebrow { color: var(--pitch-bright); }
+      }
+      .anim-eyebrow .ic { width: 14px; height: 14px; }
+      .anim-intro h3 {
+        margin-top: 8px; font-size: 1.8rem; line-height: .95;
+        font-weight: 700; text-transform: uppercase; letter-spacing: .02em;
+      }
+      .anim-intro p { margin: 6px 0 0; font-size: .94rem; color: var(--ink-2); line-height: 1.5; }
+      .anim-intro p b { color: var(--ink); }
+      .anim-motion {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        margin: 4px 2px 12px;
+      }
+      .anim-motion-label {
+        font-size: .74rem; font-weight: 800; letter-spacing: .07em;
+        text-transform: uppercase; color: var(--ink-2);
+      }
+      .anim-motion-seg {
+        display: inline-flex; padding: 3px; gap: 3px;
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 999px;
+      }
+      .anim-motion-seg button {
+        border: 0; cursor: pointer; padding: 7px 16px; border-radius: 999px;
+        background: transparent; color: var(--ink-2);
+        font: inherit; font-size: .85rem; font-weight: 800;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .anim-motion-seg button.is-on {
+        background: linear-gradient(180deg, #32c878, #0d7a43); color: #fff;
+        box-shadow: 0 4px 12px rgba(13, 122, 67, .35);
+      }
+      .anim-motion-hint { font-size: .8rem; color: var(--ink-2); }
+      /* palco: fica visível enquanto a lista rola por baixo */
+      .anim-stage-sticky {
+        position: static;
+        margin: 0 -4px; padding: 8px 4px 10px;
+        background: var(--bg);
+      }
+      .anim-stage {
+        position: relative; overflow: hidden; isolation: isolate;
+        border-radius: 22px; color: #fff;
+        border: 1px solid rgba(255, 217, 77, .38);
+        background:
+          radial-gradient(90% 46% at 50% -12%, rgba(255, 217, 77, .20), transparent 66%),
+          radial-gradient(70% 40% at 12% 0%, rgba(50, 200, 120, .16), transparent 70%),
+          linear-gradient(180deg, #1d242e, #0c1015 72%);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, .45);
+      }
+      .anim-stage-head {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 13px 15px 4px;
+      }
+      .anim-stage-head-main { flex: 1 1 auto; min-width: 0; }
+      .anim-stage-title {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+        font-size: 1.42rem; line-height: 1; letter-spacing: .03em;
+        text-transform: uppercase;
+      }
+      .anim-stage-where {
+        margin-top: 3px; font-size: .8rem; line-height: 1.35;
+        color: rgba(255, 255, 255, .72);
+      }
+      .anim-stage-status {
+        flex: 0 0 auto; padding: 4px 10px; border-radius: 999px;
+        background: rgba(255, 255, 255, .09);
+        border: 1px solid rgba(255, 255, 255, .24);
+        font-size: .7rem; font-weight: 800; letter-spacing: .07em;
+        text-transform: uppercase; color: rgba(255, 255, 255, .85);
+      }
+      .anim-stage-body { position: relative; padding: 8px 14px 6px; min-height: 292px; }
+      .anim-stage-foot {
+        display: flex; align-items: center; gap: 9px;
+        padding: 8px 14px calc(13px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) * 0);
+      }
+      .anim-btn {
+        display: inline-flex; align-items: center; gap: 7px;
+        border-radius: 999px; cursor: pointer; font: inherit;
+        font-size: .88rem; font-weight: 800; padding: 9px 16px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .anim-btn .ic { width: 16px; height: 16px; }
+      .anim-btn-ghost {
+        background: rgba(255, 255, 255, .08); color: #fff;
+        border: 1px solid rgba(255, 255, 255, .3);
+      }
+      .anim-btn-main {
+        background: linear-gradient(180deg, #32c878, #0d7a43); color: #fff;
+        border: 1px solid rgba(255, 217, 77, .55);
+        box-shadow: 0 8px 20px rgba(13, 122, 67, .42);
+      }
+      .anim-stage-hint {
+        margin-left: auto; font-size: .74rem; text-align: right;
+        color: rgba(255, 255, 255, .6);
+      }
+      /* cenas */
+      .anim-scene { display: none; position: relative; }
+      .anim-scene.is-active { display: block; }
+      .anim-scene .anim-cta { pointer-events: none; }
+      .anim-scene.is-done .anim-cta { pointer-events: auto; }
+      .anim-band {
+        display: block; width: fit-content; max-width: 100%;
+        margin: 2px auto 12px; padding: 7px 20px;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+        font-size: clamp(1.25rem, 6vw, 1.7rem); line-height: 1;
+        letter-spacing: .06em; text-transform: uppercase; text-align: center;
+        color: #fff; border-radius: 6px;
+        background: linear-gradient(90deg, transparent, #0d7a43 14%, #159a54 50%, #0d7a43 86%, transparent);
+        border-top: 1px solid rgba(255, 217, 77, .75);
+        border-bottom: 1px solid rgba(255, 217, 77, .75);
+      }
+      .anim-band-gold {
+        color: #2a1e00;
+        background: linear-gradient(90deg, transparent, #d9a400 14%, #ffd94d 50%, #d9a400 86%, transparent);
+        border-top-color: rgba(255, 255, 255, .8);
+        border-bottom-color: rgba(120, 84, 0, .6);
+      }
+      .anim-chips {
+        display: flex; flex-wrap: wrap; gap: 7px; justify-content: center;
+      }
+      .anim-chip {
+        padding: 5px 12px; border-radius: 999px; font-size: .8rem;
+        font-weight: 800; color: #fff;
+        background: rgba(255, 255, 255, .1);
+        border: 1px solid rgba(255, 255, 255, .26);
+      }
+      .anim-chip b { color: var(--gold-bright, #ffd94d); }
+      .anim-cta {
+        display: inline-flex; align-items: center; gap: 7px;
+        border: 0; cursor: pointer; font: inherit; font-weight: 900;
+        font-size: .95rem; padding: 10px 26px; border-radius: 999px;
+        color: #fff; background: linear-gradient(180deg, #32c878, #0d7a43);
+        border: 1px solid rgba(255, 217, 77, .6);
+        box-shadow: 0 10px 24px rgba(13, 122, 67, .45);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .anim-cta .ic { width: 16px; height: 16px; }
+      /* utilidades de entrada: estado inicial, tocando e final (pulado) */
+      .anim-scene .a-in, .anim-scene .a-pop, .anim-scene .a-flip,
+      .anim-scene .a-band, .anim-scene .a-stamp, .anim-scene .a-drop {
+        opacity: 0; will-change: transform, opacity;
+      }
+      .anim-scene.is-playing .a-in { animation: animIn .55s cubic-bezier(.2, .8, .25, 1) both; animation-delay: var(--d, 0s); }
+      .anim-scene.is-playing .a-pop { animation: animPop .5s cubic-bezier(.2, .9, .3, 1.25) both; animation-delay: var(--d, 0s); }
+      .anim-scene.is-playing .a-flip { animation: animFlip .8s cubic-bezier(.2, .75, .3, 1) both; animation-delay: var(--d, 0s); }
+      .anim-scene.is-playing .a-band { animation: animBand .55s cubic-bezier(.2, .8, .25, 1) both; animation-delay: var(--d, 0s); }
+      .anim-scene.is-playing .a-stamp { animation: animStamp .38s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: var(--d, 0s); }
+      .anim-scene.is-playing .a-drop { animation: animDrop .6s cubic-bezier(.2, .8, .3, 1) both; animation-delay: var(--d, 0s); }
+      .anim-scene.is-done .a-in, .anim-scene.is-done .a-pop,
+      .anim-scene.is-done .a-flip, .anim-scene.is-done .a-band,
+      .anim-scene.is-done .a-drop { opacity: 1; transform: none; }
+      .anim-scene.is-done .a-stamp { opacity: 1; transform: rotate(-8deg); }
+      @keyframes animIn {
+        from { opacity: 0; transform: translateY(15px) scale(.98); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes animPop {
+        0% { opacity: 0; transform: scale(.55); }
+        70% { opacity: 1; transform: scale(1.09); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes animFlip {
+        0% { opacity: 0; transform: perspective(700px) rotateY(88deg) translateY(16px) scale(.9); }
+        60% { opacity: 1; }
+        100% { opacity: 1; transform: perspective(700px) rotateY(0) translateY(0) scale(1); }
+      }
+      @keyframes animBand {
+        from { opacity: 0; transform: scaleX(.35); }
+        to { opacity: 1; transform: scaleX(1); }
+      }
+      @keyframes animStamp {
+        0% { opacity: 0; transform: scale(2.1) rotate(4deg); }
+        100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+      }
+      @keyframes animDrop {
+        0% { opacity: 0; transform: translateY(-26px) scale(.94); }
+        70% { opacity: 1; transform: translateY(3px) scale(1.01); }
+        100% { opacity: 1; transform: none; }
+      }
+      /* flashes de câmera e confete leve */
+      .anim-flash {
+        position: absolute; width: 54px; height: 54px; border-radius: 50%;
+        pointer-events: none; opacity: 0;
+        background: radial-gradient(circle, rgba(255, 255, 255, .95) 0 12%, rgba(255, 255, 255, .35) 34%, transparent 68%);
+      }
+      .anim-scene.is-playing .anim-flash { animation: animFlash .45s ease-out both; animation-delay: var(--d, 0s); }
+      @keyframes animFlash {
+        0% { opacity: 0; transform: scale(.4); }
+        25% { opacity: 1; }
+        100% { opacity: 0; transform: scale(1.5); }
+      }
+      .anim-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      .anim-confetti i {
+        position: absolute; top: -14px; left: var(--x, 50%);
+        width: 7px; height: 11px; border-radius: 2px; opacity: 0;
+        background: var(--c, #ffd94d);
+      }
+      .anim-scene.is-playing .anim-confetti i {
+        animation: animConfetti 2.1s cubic-bezier(.25, .6, .45, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      @keyframes animConfetti {
+        0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+        12% { opacity: 1; }
+        100% { opacity: 0; transform: translate3d(var(--drift, 18px), 300px, 0) rotate(var(--r, 320deg)); }
+      }
+      /* barras animadas (moral, entrosamento, progresso, atributos) */
+      .anim-bar {
+        height: 8px; border-radius: 999px; overflow: hidden;
+        background: rgba(255, 255, 255, .16);
+      }
+      .anim-bar i {
+        display: block; width: 100%; height: 100%; border-radius: inherit;
+        transform-origin: left center;
+        transform: scaleX(var(--from, .2));
+        background: linear-gradient(90deg, #159a54, #32c878);
+      }
+      .anim-bar.gold i { background: linear-gradient(90deg, #d9a400, #ffd94d); }
+      .anim-scene.is-playing .anim-bar i {
+        animation: animBar 1.05s cubic-bezier(.25, .8, .3, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      .anim-scene.is-done .anim-bar i { transform: scaleX(var(--to, .8)); }
+      @keyframes animBar {
+        from { transform: scaleX(var(--from, .2)); }
+        to { transform: scaleX(var(--to, .8)); }
+      }
+      /* contratação / renovação: cartinha + contrato assinando */
+      .anim-sign-row {
+        display: flex; align-items: center; justify-content: center;
+        gap: clamp(10px, 4vw, 26px);
+      }
+      .anim-sign-card { flex: 0 0 auto; padding: 4px 10px; }
+      .anim-contract {
+        position: relative; flex: 0 1 196px; min-width: 0;
+        padding: 12px 14px 10px; border-radius: 10px; color: #20262e;
+        background: linear-gradient(180deg, #fdfdf8, #eceade);
+        box-shadow: 0 16px 34px rgba(0, 0, 0, .45);
+        transform: rotate(1.2deg);
+      }
+      .anim-scene.is-done .anim-contract { transform: rotate(1.2deg); }
+      .anim-contract-head {
+        display: flex; align-items: center; gap: 8px;
+        padding-bottom: 8px; border-bottom: 2px solid #159a54;
+      }
+      .anim-contract-head .crest { width: 26px; height: 30px; flex: 0 0 auto; }
+      .anim-contract-head b {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem;
+        letter-spacing: .08em; text-transform: uppercase; line-height: 1;
+      }
+      .anim-contract-head small { display: block; font-size: .68rem; color: #5c6672; font-weight: 700; }
+      .anim-contract-lines { margin: 10px 0 4px; display: grid; gap: 7px; }
+      .anim-contract-lines i { display: block; height: 5px; border-radius: 3px; background: #c9cdd2; }
+      .anim-contract-lines i:nth-child(2) { width: 82%; }
+      .anim-contract-lines i:nth-child(3) { width: 64%; }
+      .anim-contract-name {
+        margin-top: 8px; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 1.12rem; line-height: 1;
+        text-transform: uppercase; letter-spacing: .03em;
+      }
+      .anim-signature { display: block; width: 128px; height: 34px; margin-top: 1px; }
+      .anim-signature path {
+        fill: none; stroke: #173a6b; stroke-width: 2.6;
+        stroke-linecap: round; stroke-linejoin: round;
+        stroke-dasharray: 340; stroke-dashoffset: 340;
+      }
+      .anim-scene.is-playing .anim-signature path {
+        animation: animSign 1s ease-in-out both; animation-delay: var(--d, 0s);
+      }
+      .anim-scene.is-done .anim-signature path { stroke-dashoffset: 0; }
+      @keyframes animSign { to { stroke-dashoffset: 0; } }
+      .anim-stamp {
+        position: absolute; right: 8px; bottom: 34px;
+        padding: 3px 9px; border: 2.5px solid #0d7a43; border-radius: 6px;
+        color: #0d7a43; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 1rem; letter-spacing: .12em;
+        text-transform: uppercase; background: rgba(255, 255, 255, .55);
+      }
+      .anim-sign-foot {
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: center; gap: 10px 14px; margin-top: 14px;
+      }
+      /* craque: raios dourados atrás da cartinha especial */
+      .anim-star-stage { position: relative; text-align: center; padding-top: 2px; }
+      .anim-rays {
+        position: absolute; left: 50%; top: 46%; width: 430px; height: 430px;
+        margin: -215px 0 0 -215px; border-radius: 50%; pointer-events: none;
+        opacity: 0;
+        background: repeating-conic-gradient(from 0deg,
+          rgba(255, 217, 77, .20) 0 7deg, transparent 7deg 16deg);
+        -webkit-mask-image: radial-gradient(circle, #000 0 34%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0 34%, transparent 68%);
+      }
+      .anim-scene.is-playing .anim-rays { animation: animRays 7s linear both; animation-delay: .25s; }
+      .anim-scene.is-done .anim-rays { opacity: .5; }
+      @keyframes animRays {
+        from { opacity: 0; transform: rotate(0); }
+        18% { opacity: 1; }
+        to { opacity: .55; transform: rotate(38deg); }
+      }
+      .anim-star-card { position: relative; display: inline-block; padding: 2px 14px; }
+      .anim-star-card .pcv-lg { width: 140px; font-size: 10.6px; --wing-w: 25px; }
+      .anim-star-foot { position: relative; margin-top: 12px; display: grid; gap: 11px; justify-items: center; }
+      /* menu principal vivo (maquete) */
+      .anim-menu-mock {
+        position: relative; overflow: hidden; max-width: 340px; margin: 0 auto;
+        padding: 16px 18px 18px; border-radius: 20px; text-align: center;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+        border: 1px solid rgba(255, 255, 255, .16);
+      }
+      .anim-menu-halo {
+        position: absolute; left: 50%; top: -70px; width: 300px; height: 190px;
+        margin-left: -150px; border-radius: 50%; pointer-events: none; opacity: .35;
+        background: radial-gradient(closest-side, rgba(255, 217, 77, .5), transparent);
+      }
+      .anim-scene.is-playing .anim-menu-halo { animation: animHalo 2.6s ease-in-out both; }
+      .anim-scene.is-done .anim-menu-halo { opacity: .55; }
+      @keyframes animHalo {
+        0% { opacity: .15; transform: scale(.85); }
+        45% { opacity: .85; transform: scale(1.08); }
+        100% { opacity: .55; transform: scale(1); }
+      }
+      .anim-menu-logo { position: relative; width: 96px; height: auto; }
+      .anim-menu-btns { position: relative; display: grid; gap: 8px; margin-top: 12px; text-align: left; }
+      .anim-menu-btn {
+        display: flex; align-items: center; gap: 10px;
+        padding: 10px 14px; border-radius: 13px; font-weight: 800; font-size: .92rem;
+        background: rgba(255, 255, 255, .08);
+        border: 1px solid rgba(255, 255, 255, .2); color: #fff;
+      }
+      .anim-menu-btn .ic { width: 18px; height: 18px; color: var(--gold-bright, #ffd94d); }
+      .anim-menu-btn.primary {
+        background: linear-gradient(180deg, #32c878, #0d7a43);
+        border-color: rgba(255, 217, 77, .55); font-size: 1rem;
+      }
+      .anim-menu-btn.primary .ic { color: #fff; }
+      .anim-menu-sweep {
+        position: absolute; inset: 0; pointer-events: none; opacity: 0;
+        background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .22) 50%, transparent 62%);
+        transform: translateX(-110%);
+      }
+      .anim-scene.is-playing .anim-menu-sweep { animation: animSweep 1.15s ease-in-out both; animation-delay: 1.25s; }
+      @keyframes animSweep {
+        0% { opacity: 0; transform: translateX(-110%); }
+        25% { opacity: 1; }
+        100% { opacity: 0; transform: translateX(110%); }
+      }
+      /* transição entre abas + pílula da navegação */
+      .anim-tabs-mock {
+        max-width: 360px; margin: 0 auto; overflow: hidden;
+        border-radius: 20px; border: 1px solid rgba(255, 255, 255, .18);
+        background: linear-gradient(180deg, #171e27, #10151c);
+      }
+      .anim-tab-screen { position: relative; height: 196px; }
+      .anim-tab-panel {
+        position: absolute; inset: 0; padding: 15px 16px; opacity: 0;
+      }
+      .anim-tab-panel h4 {
+        margin: 0 0 11px; font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase;
+      }
+      .anim-tab-card {
+        padding: 11px 13px; border-radius: 13px; margin-bottom: 9px;
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .14);
+        font-size: .88rem; line-height: 1.4; color: rgba(255, 255, 255, .88);
+      }
+      .anim-tab-card b { color: #fff; }
+      .anim-tab-card .anim-tab-big {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.5rem;
+        font-weight: 700; letter-spacing: .03em;
+      }
+      .anim-scene.is-playing .anim-tab-panel.p1 { animation: animPanel1 3s ease both; }
+      .anim-scene.is-playing .anim-tab-panel.p2 { animation: animPanel2 3s ease both; }
+      .anim-scene.is-playing .anim-tab-panel.p3 { animation: animPanel3 3s ease both; }
+      .anim-scene.is-done .anim-tab-panel.p3 { opacity: 1; transform: none; }
+      @keyframes animPanel1 {
+        0% { opacity: 0; transform: translateX(22px); }
+        10%, 27% { opacity: 1; transform: none; }
+        36%, 100% { opacity: 0; transform: translateX(-22px); }
+      }
+      @keyframes animPanel2 {
+        0%, 33% { opacity: 0; transform: translateX(22px); }
+        43%, 60% { opacity: 1; transform: none; }
+        69%, 100% { opacity: 0; transform: translateX(-22px); }
+      }
+      @keyframes animPanel3 {
+        0%, 66% { opacity: 0; transform: translateX(22px); }
+        76%, 100% { opacity: 1; transform: none; }
+      }
+      .anim-tab-nav {
+        position: relative; display: grid; grid-template-columns: repeat(5, 1fr);
+        padding: 8px 6px 10px; border-top: 1px solid rgba(255, 255, 255, .14);
+        background: rgba(0, 0, 0, .28);
+      }
+      .anim-tab-pill {
+        position: absolute; top: 6px; left: 6px; height: calc(100% - 14px);
+        width: calc((100% - 12px) / 5); border-radius: 13px;
+        background: linear-gradient(180deg, rgba(50, 200, 120, .38), rgba(13, 122, 67, .38));
+        border: 1px solid rgba(255, 217, 77, .5);
+      }
+      .anim-scene.is-playing .anim-tab-pill { animation: animPill 3s cubic-bezier(.3, .8, .3, 1) both; }
+      .anim-scene.is-done .anim-tab-pill { transform: translateX(200%); }
+      @keyframes animPill {
+        0%, 27% { transform: translateX(0); }
+        43%, 60% { transform: translateX(100%); }
+        76%, 100% { transform: translateX(200%); }
+      }
+      .anim-tab-item {
+        position: relative; z-index: 1; display: grid; justify-items: center; gap: 2px;
+        font-size: .66rem; font-weight: 800; color: rgba(255, 255, 255, .72);
+      }
+      .anim-tab-item .ic { width: 19px; height: 19px; }
+      .anim-scene.is-done .anim-tab-item:nth-child(4) { color: #fff; }
+      /* números e barras */
+      .anim-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 460px; margin: 0 auto; }
+      .anim-num-card {
+        padding: 13px 15px; border-radius: 16px;
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .15);
+      }
+      .anim-num-card.wide { grid-column: 1 / -1; }
+      .anim-num-card small {
+        display: block; font-size: .72rem; font-weight: 800;
+        letter-spacing: .07em; text-transform: uppercase;
+        color: rgba(255, 255, 255, .66);
+      }
+      .anim-num-value {
+        display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap;
+        margin-top: 3px; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 2rem; line-height: 1;
+      }
+      .anim-delta {
+        padding: 2px 9px; border-radius: 999px; font-size: .78rem;
+        font-family: inherit; font-weight: 900; color: #062b17;
+        background: linear-gradient(180deg, #5ee39a, #32c878);
+      }
+      .anim-num-card .anim-bar { margin-top: 10px; }
+      /* proposta recebida: envelope abrindo */
+      .anim-envelope-wrap { position: relative; max-width: 330px; margin: 26px auto 0; }
+      .anim-envelope { position: relative; height: 224px; }
+      .anim-env-back {
+        position: absolute; left: 0; right: 0; top: 66px; height: 158px;
+        border-radius: 12px; background: linear-gradient(180deg, #2a333f, #1a212b);
+        border: 1px solid rgba(255, 255, 255, .2);
+      }
+      .anim-env-letter {
+        position: absolute; left: 16px; right: 16px; top: 74px; z-index: 1;
+        padding: 13px 15px; border-radius: 10px; color: #20262e;
+        background: linear-gradient(180deg, #fdfdf8, #f0eee2);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, .4);
+        transform: translateY(30px);
+      }
+      .anim-scene.is-playing .anim-env-letter { animation: animLetter .85s cubic-bezier(.2, .8, .3, 1) both; animation-delay: .75s; }
+      .anim-scene.is-done .anim-env-letter { transform: translateY(-52px); }
+      @keyframes animLetter {
+        from { transform: translateY(30px); }
+        to { transform: translateY(-52px); }
+      }
+      .anim-env-letter-head { display: flex; align-items: center; gap: 10px; }
+      .anim-env-letter-head .crest { width: 34px; height: 40px; flex: 0 0 auto; }
+      .anim-env-letter-head b {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.22rem;
+        line-height: 1; text-transform: uppercase; letter-spacing: .03em;
+      }
+      .anim-env-letter-head small { display: block; margin-top: 2px; font-size: .76rem; color: #5c6672; font-weight: 700; }
+      .anim-env-value {
+        margin-top: 9px; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 1.9rem; line-height: 1; color: #0d7a43;
+      }
+      .anim-env-front {
+        position: absolute; left: 0; right: 0; top: 66px; height: 158px; z-index: 2;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #39434f, #232b36);
+        border: 1px solid rgba(255, 255, 255, .22);
+        clip-path: polygon(0 16%, 50% 56%, 100% 16%, 100% 100%, 0 100%);
+      }
+      .anim-env-flap {
+        position: absolute; left: 0; right: 0; top: 66px; height: 88px; z-index: 3;
+        background: linear-gradient(180deg, #46525f, #2c3541);
+        border: 1px solid rgba(255, 255, 255, .22);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: 50% 0;
+      }
+      .anim-scene.is-playing .anim-env-flap { animation: animFlap .7s ease-in-out both; animation-delay: .35s; }
+      .anim-scene.is-done .anim-env-flap { transform: rotateX(180deg); z-index: 0; }
+      @keyframes animFlap {
+        0% { transform: rotateX(0); z-index: 3; }
+        49% { z-index: 3; }
+        50% { z-index: 0; }
+        100% { transform: rotateX(180deg); z-index: 0; }
+      }
+      .anim-env-badge {
+        position: absolute; right: -6px; top: -24px; z-index: 4;
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 6px 13px; border-radius: 999px; font-size: .8rem; font-weight: 900;
+        color: #2a1e00; background: linear-gradient(180deg, #ffd94d, #d9a400);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+      }
+      .anim-env-badge .ic { width: 15px; height: 15px; }
+      .anim-env-foot { display: flex; justify-content: center; margin-top: 14px; }
+      /* promoção da base / prêmio / título: cartinha ou taça no centro */
+      .anim-center { text-align: center; }
+      .anim-center-card { display: inline-block; padding: 2px 12px; }
+      .anim-center-foot { margin-top: 13px; display: grid; gap: 11px; justify-items: center; }
+      .anim-steps {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        flex-wrap: wrap; font-size: .8rem; font-weight: 800;
+        color: rgba(255, 255, 255, .75);
+      }
+      .anim-steps .on { color: #fff; }
+      .anim-steps .ic { width: 14px; height: 14px; color: #32c878; }
+      .anim-trophy-wrap { position: relative; display: inline-grid; place-items: center; margin-top: 2px; }
+      .anim-trophy-ring {
+        width: 132px; height: 132px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: radial-gradient(circle at 50% 32%, rgba(255, 217, 77, .34), rgba(255, 217, 77, .06) 66%);
+        border: 1.5px solid rgba(255, 217, 77, .65);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+      }
+      .anim-trophy-ring .ic { width: 72px; height: 72px; color: var(--gold-bright, #ffd94d); }
+      .anim-trophy-crest { position: absolute; right: -16px; bottom: -8px; }
+      .anim-trophy-crest .crest { width: 46px; height: 54px; }
+      .anim-stars-row {
+        display: flex; justify-content: center; gap: 5px;
+        color: var(--gold-bright, #ffd94d); font-size: 1.25rem; line-height: 1;
+      }
+      /* estrutura concluída */
+      .anim-build { max-width: 440px; margin: 0 auto; }
+      .anim-build-blocks {
+        display: flex; align-items: flex-end; justify-content: center; gap: 9px;
+        height: 118px; margin-bottom: 14px;
+      }
+      .anim-build-blocks i {
+        width: 44px; border-radius: 8px 8px 3px 3px;
+        background: linear-gradient(180deg, #39434f, #232b36);
+        border: 1px solid rgba(255, 255, 255, .22);
+      }
+      .anim-build-blocks i.top {
+        background: linear-gradient(180deg, #32c878, #0d7a43);
+        border-color: rgba(255, 217, 77, .65);
+      }
+      .anim-build-card {
+        position: relative; padding: 14px 16px; border-radius: 16px;
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .16);
+      }
+      .anim-build-card h4 {
+        margin: 0; font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase;
+      }
+      .anim-build-card .anim-bar { margin-top: 11px; }
+      .anim-build-meta {
+        display: flex; justify-content: space-between; gap: 10px;
+        margin-top: 7px; font-size: .82rem; font-weight: 800;
+        color: rgba(255, 255, 255, .78);
+      }
+      .anim-build-stamp {
+        position: absolute; right: 12px; top: 12px;
+        padding: 3px 10px; border: 2.5px solid #32c878; border-radius: 6px;
+        color: #5ee39a; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: .95rem; letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      /* treino concluído */
+      .anim-train { display: flex; gap: clamp(12px, 4vw, 26px); align-items: center; justify-content: center; }
+      .anim-train-main { flex: 1 1 250px; max-width: 320px; min-width: 0; }
+      .anim-train-ovr {
+        display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px;
+      }
+      .anim-train-ovr small {
+        font-size: .72rem; font-weight: 800; letter-spacing: .07em;
+        text-transform: uppercase; color: rgba(255, 255, 255, .66);
+      }
+      .anim-train-ovr b {
+        font-family: "Barlow Condensed", sans-serif; font-size: 2.5rem; line-height: 1;
+      }
+      .anim-attr { margin-bottom: 11px; }
+      .anim-attr-head {
+        display: flex; align-items: center; gap: 8px;
+        font-size: .86rem; font-weight: 800; margin-bottom: 5px;
+      }
+      .anim-attr-head .anim-delta { font-size: .72rem; padding: 1px 8px; }
+      .anim-attr-head span:last-child { margin-left: auto; color: rgba(255, 255, 255, .78); }
+      /* lista de cenas */
+      .anim-list-title {
+        margin: 16px 2px 9px; font-size: .74rem; font-weight: 800;
+        letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2);
+      }
+      .anim-list { display: grid; gap: 9px; }
+      @media (min-width: 560px) { .anim-list { grid-template-columns: 1fr 1fr; } }
+      .anim-item {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        padding: 12px 14px; border-radius: 16px; cursor: pointer;
+        text-align: left; font: inherit; color: var(--ink);
+        background: var(--card); border: 1.5px solid var(--line);
+        box-shadow: var(--shadow);
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color .14s ease, transform .14s ease;
+      }
+      .anim-item:hover { border-color: var(--pitch); }
+      .anim-item:active { transform: translateY(1px); }
+      .anim-item.is-on {
+        border-color: var(--gold, #d9a400);
+        box-shadow: 0 0 0 1px var(--gold, #d9a400), var(--shadow);
+      }
+      .anim-item-ic {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px;
+        display: grid; place-items: center;
+        background: var(--green-soft); color: var(--pitch-dark);
+        border: 1px solid var(--pitch);
+      }
+      @media (prefers-color-scheme: dark) {
+        .anim-item-ic { color: var(--pitch-bright); }
+      }
+      .anim-item-ic .ic { width: 21px; height: 21px; }
+      .anim-item-main { flex: 1 1 auto; min-width: 0; }
+      .anim-item-title {
+        display: block; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 1.14rem; line-height: 1.05;
+        letter-spacing: .03em; text-transform: uppercase;
+      }
+      .anim-item-where {
+        display: block; margin-top: 2px; font-size: .8rem; line-height: 1.35;
+        color: var(--ink-2);
+      }
+      .anim-item-play {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+        display: grid; place-items: center; color: #fff;
+        background: linear-gradient(180deg, #32c878, #0d7a43);
+        border: 1px solid rgba(255, 217, 77, .5);
+      }
+      .anim-item-play .ic { width: 15px; height: 15px; }
+      .anim-note {
+        margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+        background: var(--card); border: 1px solid var(--line);
+        color: var(--ink-2); font-size: .88rem; line-height: 1.5;
+      }
+      .anim-note b { color: var(--ink); }
+      /* reduzida: sem movimento, cena cai direto no estado final */
+      .anim-wrap[data-motion="reduced"] .anim-scene *,
+      .anim-wrap[data-motion="reduced"] .anim-scene *::before,
+      .anim-wrap[data-motion="reduced"] .anim-scene *::after {
+        animation: none !important; transition: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-wrap .anim-scene *, .anim-item { animation: none !important; transition: none !important; }
+      }
+      @media (max-width: 420px) {
+        .anim-stage-body { padding-inline: 10px; min-height: 278px; }
+        .anim-contract { flex-basis: 168px; padding: 10px 11px 8px; }
+        .anim-signature { width: 104px; }
+        .anim-sign-card { padding-inline: 4px; }
+        .anim-stage-hint { display: none; }
+        .anim-train .pcv-md { width: 104px; font-size: 8.4px; }
+      }
+
+      /* verso colecionável das cartinhas: mesma moldura em escudo,
+         metal e acabamento da frente aprovada — a raridade se lê
+         pelo desenho (estampa, filetes, estrelas, asas/coroa),
+         sem nenhum nome de raridade impresso na carta */
+      .anim-cardback {
+        --pcv-clip: polygon(9% 1.6%, 22% 0, 78% 0, 91% 1.6%, 97.5% 6%,
+          99% 14%, 99% 66%, 96.5% 79%, 87% 89.5%, 68% 96.8%, 50% 100%,
+          32% 96.8%, 13% 89.5%, 3.5% 79%, 1% 66%, 1% 14%, 2.5% 6%);
+        position: relative; display: block; width: 100%; height: 100%;
+        aspect-ratio: .72; line-height: 1; color: #fff;
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .5));
+      }
+      .anim-cardback.tier-bronze { --rar-a: #ffc38a; --rar-b: #e07b2a; --rar-c: #7a3c10; }
+      .anim-cardback.tier-bronze.tier-especial { --rar-a: #ffd9ae; --rar-b: #f08c34; --rar-c: #8a4a16; }
+      .anim-cardback.back-famoso { --rar-a: #ffffff; --rar-b: #e8c766; --rar-c: #a87b00; }
+      .anim-cardback.tier-idolo-bronze { --idol-metal: #ffb066; --idol-metal-2: #d96f1e; }
+      .anim-back-frame {
+        position: absolute; inset: 0; clip-path: var(--pcv-clip);
+        background:
+          repeating-linear-gradient(115deg, rgba(255, 255, 255, .13) 0 2px, transparent 2px 6px),
+          linear-gradient(150deg, var(--rar-a), var(--rar-b) 34%, var(--rar-c) 68%, var(--rar-b) 94%);
+      }
+      .anim-cardback.back-famoso .anim-back-frame {
+        background:
+          linear-gradient(115deg, transparent 28%, rgba(255, 217, 77, .65) 45%, transparent 62%),
+          repeating-linear-gradient(115deg, rgba(168, 123, 0, .14) 0 2px, transparent 2px 6px),
+          linear-gradient(150deg, #ffffff, #f3e3b3 34%, #d9a514 68%, #fff6d8 94%);
+      }
+      .anim-cardback.back-idolo .anim-back-frame {
+        background:
+          linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--rar-a) 45%, transparent) 46%, transparent 62%),
+          repeating-linear-gradient(115deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 6px),
+          linear-gradient(150deg, var(--rar-a), #171106 30%, #000000 55%, var(--rar-b) 86%, #000000);
+      }
+      .anim-back-groove {
+        position: absolute; inset: .34em; clip-path: var(--pcv-clip);
+        background: linear-gradient(160deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .4));
+      }
+      .anim-back-fillet {
+        position: absolute; inset: .5em; clip-path: var(--pcv-clip);
+        background: linear-gradient(150deg, color-mix(in srgb, var(--rar-b) 72%, #000000), var(--rar-c));
+      }
+      .anim-cardback.tier-especial .anim-back-fillet,
+      .anim-cardback.back-idolo .anim-back-fillet {
+        background: linear-gradient(150deg, #ffffff, var(--rar-a) 30%, var(--rar-b) 62%, var(--rar-a));
+      }
+      .anim-back-fillet2 {
+        position: absolute; inset: .66em; clip-path: var(--pcv-clip);
+        background: linear-gradient(160deg, rgba(0, 0, 0, .8), rgba(0, 0, 0, .45));
+      }
+      .anim-back-fillet3 {
+        position: absolute; inset: .74em; clip-path: var(--pcv-clip);
+        background: linear-gradient(150deg, #ffffff, var(--rar-a) 30%, var(--rar-b) 62%, var(--rar-a));
+      }
+      .anim-back-inner {
+        position: absolute; inset: .62em; clip-path: var(--pcv-clip);
+        overflow: hidden;
+      }
+      .anim-cardback.tier-especial:not(.back-famoso) .anim-back-inner { inset: .88em; }
+      /* estampas por material */
+      .anim-cardback.back-bronze .anim-back-inner {
+        background:
+          repeating-linear-gradient(115deg, rgba(255, 195, 138, .16) 0 7px, transparent 7px 20px),
+          repeating-linear-gradient(-115deg, rgba(0, 0, 0, .22) 0 5px, transparent 5px 18px),
+          radial-gradient(90% 46% at 50% -8%, rgba(255, 217, 170, .5), transparent 62%),
+          linear-gradient(165deg, #8a4a16, #4a2408 58%, #6e3a10);
+      }
+      .anim-cardback.back-prata .anim-back-inner {
+        background:
+          repeating-linear-gradient(115deg, rgba(255, 255, 255, .2) 0 4px, transparent 4px 16px),
+          repeating-linear-gradient(-65deg, rgba(160, 190, 220, .14) 0 3px, transparent 3px 14px),
+          radial-gradient(90% 48% at 50% -8%, rgba(230, 242, 255, .65), transparent 62%),
+          linear-gradient(165deg, #4a5866, #232d38 58%, #39434f);
+      }
+      .anim-cardback.back-ouro .anim-back-inner {
+        background:
+          repeating-conic-gradient(from -90deg at 50% 38%, rgba(255, 233, 138, .17) 0 5deg, transparent 5deg 13deg),
+          repeating-linear-gradient(115deg, rgba(255, 246, 191, .18) 0 3px, transparent 3px 15px),
+          radial-gradient(90% 48% at 50% -8%, rgba(255, 240, 180, .7), transparent 62%),
+          linear-gradient(165deg, #a87b00, #5c4200 58%, #8a6400);
+      }
+      .anim-cardback.back-famoso .anim-back-inner {
+        background:
+          repeating-conic-gradient(from -90deg at 50% 38%, rgba(217, 164, 20, .14) 0 5deg, transparent 5deg 14deg),
+          repeating-linear-gradient(115deg, rgba(168, 123, 0, .13) 0 9px, transparent 9px 26px),
+          radial-gradient(95% 52% at 50% -6%, rgba(255, 255, 255, .95), transparent 58%),
+          linear-gradient(165deg, #fffdf4, #f3e3b3 88%);
+      }
+      .anim-cardback.back-idolo .anim-back-inner {
+        background:
+          repeating-conic-gradient(from -90deg at 50% 38%, color-mix(in srgb, var(--rar-a) 16%, transparent) 0 5deg, transparent 5deg 13deg),
+          repeating-linear-gradient(115deg, rgba(255, 255, 255, .06) 0 3px, transparent 3px 15px),
+          radial-gradient(90% 48% at 50% -8%, color-mix(in srgb, var(--rar-a) 38%, transparent), transparent 62%),
+          linear-gradient(165deg, #1a1a1a, #000000 58%, #141414);
+      }
+      .anim-back-ring {
+        position: absolute; left: 50%; top: 40%;
+        width: 74%; aspect-ratio: 1; transform: translate(-50%, -50%);
+        border-radius: 50%;
+        border: 1.5px solid color-mix(in srgb, var(--rar-a) 72%, transparent);
+        box-shadow:
+          inset 0 0 0 5px color-mix(in srgb, var(--rar-a) 16%, transparent),
+          inset 0 0 26px color-mix(in srgb, var(--rar-a) 26%, transparent);
+      }
+      .anim-cardback.back-famoso .anim-back-ring {
+        border-color: rgba(168, 123, 0, .65);
+        box-shadow:
+          inset 0 0 0 5px rgba(217, 164, 20, .14),
+          inset 0 0 26px rgba(217, 164, 20, .22);
+      }
+      .anim-back-logo {
+        position: absolute; left: 50%; top: 40%;
+        width: 62%; height: auto; transform: translate(-50%, -50%);
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45));
+      }
+      .anim-cardback.back-famoso .anim-back-logo {
+        filter: drop-shadow(0 8px 14px rgba(120, 84, 0, .35));
+      }
+      .anim-back-crown {
+        position: absolute; left: 50%; top: 4.5%; z-index: 4;
+        transform: translateX(-50%); color: var(--rar-a);
+      }
+      .anim-back-crown .ic { width: 1.5em; height: 1.5em; display: block; }
+      .anim-back-stars {
+        position: absolute; left: 0; right: 0; bottom: 9.5%; z-index: 4;
+        text-align: center; font-size: 1.05em; letter-spacing: .18em;
+        color: var(--rar-a); text-shadow: 0 1px 3px rgba(0, 0, 0, .75);
+      }
+      .anim-back-stars .off { color: rgba(255, 255, 255, .28); text-shadow: none; }
+      .anim-cardback.back-famoso .anim-back-stars {
+        color: #c99300; text-shadow: 0 1px 0 rgba(255, 255, 255, .85);
+      }
+      .anim-cardback.back-famoso .anim-back-stars .off { color: rgba(138, 100, 0, .3); }
+      .anim-back-gem {
+        position: absolute; left: 50%; bottom: 4.2%; z-index: 4;
+        width: .62em; height: .62em; transform: translateX(-50%) rotate(45deg);
+        background: linear-gradient(150deg, #ffffff, var(--rar-a) 45%, var(--rar-b));
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+      }
+      .anim-cardback .card-wing { bottom: 8.5%; z-index: 3; }
+      .anim-cardback .pcv-rivet { z-index: 4; }
+      /* flip verso -> frente (revelação) sem espelhar a frente:
+         a frente já nasce virada 180° dentro do palco 3D */
+      .anim-flipcard {
+        position: relative; display: inline-block; flex: 0 0 auto;
+        width: 126px; aspect-ratio: .72; font-size: 10px; --wing-w: 23px;
+        perspective: 900px;
+      }
+      .anim-flipcard.lg { width: 140px; font-size: 11px; --wing-w: 25px; }
+      .anim-flip-inner {
+        position: absolute; inset: 0; transform-style: preserve-3d;
+      }
+      .anim-face {
+        position: absolute; inset: 0;
+        -webkit-backface-visibility: hidden; backface-visibility: hidden;
+      }
+      .anim-face-front { transform: rotateY(180deg); }
+      .anim-face-front .pcv-card { width: 100%; }
+      .anim-scene.is-playing .anim-flip-inner {
+        animation: animFlipCard 1s cubic-bezier(.25, .75, .3, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      .anim-scene.is-done .anim-flip-inner { transform: rotateY(180deg); }
+      @keyframes animFlipCard {
+        0% { transform: rotateY(0) translateY(16px) scale(.92); }
+        55% { transform: rotateY(108deg) translateY(-4px) scale(1.03); }
+        100% { transform: rotateY(180deg) translateY(0) scale(1); }
+      }
+      /* galeria de versos: toque vira frente <-> verso, repetível */
+      .anim-backs { margin-top: 20px; }
+      .anim-backs h4 {
+        margin: 0 2px 4px; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 1.5rem; letter-spacing: .03em;
+        text-transform: uppercase;
+      }
+      .anim-backs > p { margin: 0 2px 12px; font-size: .92rem; line-height: 1.5; color: var(--ink-2); }
+      .anim-backs > p b { color: var(--ink); }
+      .anim-backs-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px;
+      }
+      @media (max-width: 520px) {
+        .anim-backs-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      .anim-back-cell { margin: 0; text-align: center; }
+      .anim-back-flip {
+        position: relative; display: block; width: min(132px, 100%);
+        margin: 0 auto; padding: 0; border: 0; background: none;
+        cursor: pointer; font: inherit; aspect-ratio: .72;
+        font-size: 10.5px; --wing-w: 24px; perspective: 900px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .anim-back-flip .anim-flip-inner {
+        transition: transform .65s cubic-bezier(.25, .75, .3, 1);
+      }
+      .anim-back-flip.is-front .anim-flip-inner { transform: rotateY(180deg); }
+      .anim-back-flip .pcv-card { width: 100%; }
+      .anim-back-cell figcaption {
+        margin-top: 8px; font-size: .84rem; font-weight: 800; color: var(--ink);
+      }
+      .anim-back-cell figcaption small {
+        display: block; margin-top: 1px; font-size: .74rem;
+        font-weight: 600; color: var(--ink-2);
+      }
+      .anim-wrap[data-motion="reduced"] .anim-back-flip .anim-flip-inner {
+        transition: none !important;
+      }
+      .anim-face-front .pcv-lg, .anim-back-flip .pcv-lg {
+        font-size: 11px; --wing-w: 25px;
+      }
+      /* escalação de jogo importante: transmissão, campinho e os
+         11 entrando por posição; adversário alterna e fecha na faixa */
+      .anim-lineup-variants {
+        display: flex; justify-content: center; gap: 7px; flex-wrap: wrap;
+        margin-bottom: 11px;
+      }
+      .anim-lineup-variants button {
+        border: 1px solid rgba(255, 255, 255, .3); cursor: pointer;
+        padding: 6px 15px; border-radius: 999px; font: inherit;
+        font-size: .82rem; font-weight: 800; color: #fff;
+        background: rgba(255, 255, 255, .08);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .anim-lineup-variants button.is-on {
+        background: linear-gradient(180deg, #32c878, #0d7a43);
+        border-color: rgba(255, 217, 77, .6);
+      }
+      .anim-scene[data-variant="final"] .anim-lineup-variants button.is-on {
+        background: linear-gradient(180deg, #ffd94d, #d9a400); color: #2a1e00;
+      }
+      .anim-lineup-head {
+        display: flex; align-items: center; justify-content: center;
+        gap: clamp(12px, 5vw, 30px); text-align: center;
+      }
+      .anim-lineup-team { display: grid; justify-items: center; gap: 4px; }
+      .anim-lineup-team .crest { width: 52px; height: 61px; }
+      .anim-lineup-team b {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.12rem;
+        letter-spacing: .05em; text-transform: uppercase; line-height: 1;
+      }
+      .anim-lineup-vs { display: grid; justify-items: center; gap: 3px; }
+      .anim-lineup-vs b {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.9rem;
+        line-height: 1; color: var(--gold-bright, #ffd94d);
+      }
+      .anim-lineup-comp {
+        font-size: .72rem; font-weight: 900; letter-spacing: .09em;
+        text-transform: uppercase; color: rgba(255, 255, 255, .78);
+        white-space: nowrap;
+      }
+      .anim-lineup-pitches { position: relative; height: 268px; margin-top: 12px; }
+      .anim-lineup-pitch {
+        position: absolute; inset: 0; overflow: hidden; opacity: 0;
+        border-radius: 18px; border: 1px solid rgba(255, 255, 255, .28);
+        background:
+          repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 34px, transparent 34px 68px),
+          radial-gradient(80% 46% at 50% -10%, rgba(255, 240, 180, .34), transparent 62%),
+          linear-gradient(180deg, #1d7a41, #0d5c2e 72%);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14),
+          0 18px 38px rgba(0, 0, 0, .42);
+      }
+      .anim-scene[data-variant="final"] .anim-lineup-pitch {
+        border-color: rgba(255, 217, 77, .65);
+        box-shadow: inset 0 0 0 2px rgba(255, 217, 77, .22),
+          0 18px 42px rgba(0, 0, 0, .48);
+      }
+      .anim-lineup-pitch::before {
+        content: ""; position: absolute; left: 6%; right: 6%; top: 50%;
+        border-top: 1.5px solid rgba(255, 255, 255, .4);
+      }
+      .anim-lineup-pitch::after {
+        content: ""; position: absolute; left: 50%; top: 50%;
+        width: 92px; height: 92px; border-radius: 50%;
+        transform: translate(-50%, -50%);
+        border: 1.5px solid rgba(255, 255, 255, .4);
+      }
+      .anim-lineup-box {
+        position: absolute; left: 50%; width: 46%; height: 15%;
+        transform: translateX(-50%);
+        border: 1.5px solid rgba(255, 255, 255, .38);
+      }
+      .anim-lineup-box.top { top: 0; border-top: 0; }
+      .anim-lineup-box.bottom { bottom: 0; border-bottom: 0; }
+      .anim-lineup-label {
+        position: absolute; left: 12px; top: 10px; z-index: 3;
+        padding: 4px 11px; border-radius: 999px; font-size: .72rem;
+        font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
+        background: rgba(0, 0, 0, .42); color: #fff;
+        border: 1px solid rgba(255, 255, 255, .3);
+      }
+      .anim-lineup-player {
+        position: absolute; z-index: 2; width: 34px;
+        margin: -25px 0 0 -17px; text-align: center;
+      }
+      .anim-lineup-player .pcv-mini { width: 34px; font-size: 3.8px; --wing-w: 9px; }
+      .anim-lineup-role {
+        display: block; margin-top: 1px; font-size: .58rem; font-weight: 900;
+        letter-spacing: .06em; color: #fff;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+      }
+      .anim-lineup-badge {
+        position: absolute; right: -7px; top: -7px; z-index: 4;
+        width: 17px; height: 17px; border-radius: 50%;
+        display: grid; place-items: center; font-size: .62rem; font-weight: 900;
+        color: #2a1e00; background: linear-gradient(180deg, #ffd94d, #d9a400);
+        border: 1px solid rgba(255, 255, 255, .75);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, .45);
+      }
+      .anim-lineup-badge .ic { width: 11px; height: 11px; }
+      .anim-scene.is-playing .anim-lineup-pitch.own {
+        animation: animLineupOwn 5.4s ease both;
+      }
+      .anim-scene.is-playing .anim-lineup-pitch.opp {
+        animation: animLineupOpp 5.4s ease both;
+      }
+      .anim-scene.is-done .anim-lineup-pitch.own { opacity: 1; transform: none; }
+      .anim-scene.is-done .anim-lineup-pitch.opp { opacity: 0; }
+      @keyframes animLineupOwn {
+        0% { opacity: 0; transform: translateX(26px); }
+        7%, 56% { opacity: 1; transform: none; }
+        64%, 76% { opacity: 0; transform: translateX(-26px); }
+        84% { opacity: 0; transform: translateX(26px); }
+        92%, 100% { opacity: 1; transform: none; }
+      }
+      @keyframes animLineupOpp {
+        0%, 58% { opacity: 0; transform: translateX(26px); }
+        66%, 76% { opacity: 1; transform: none; }
+        84%, 100% { opacity: 0; transform: translateX(-26px); }
+      }
+      .anim-lineup-foot {
+        display: grid; justify-items: center; gap: 10px; margin-top: 13px;
+      }
+      .anim-lineup-foot .anim-band { margin-bottom: 0; }
+      /* intensidade por tipo de jogo: clássico limpo, mata-mata com
+         flashes, final com confete e faixa dourada */
+      .anim-scene[data-variant="classico"] .anim-confetti,
+      .anim-scene[data-variant="classico"] .anim-flash,
+      .anim-scene[data-variant="mata"] .anim-confetti { display: none; }
+      /* nomes legíveis embaixo das mini-cartinhas da escalação */
+      .anim-lineup-pitches { height: 276px; }
+      .anim-lineup-player { width: 58px; margin: -24px 0 0 -29px; }
+      .anim-lineup-player .pcv-mini { margin-inline: auto; }
+      .anim-lineup-name {
+        display: block; margin-top: 2px; padding: 1px 5px;
+        border-radius: 999px; background: rgba(0, 0, 0, .42);
+        font-size: .6rem; font-weight: 900; letter-spacing: .02em;
+        line-height: 1.5; color: #fff; white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+      }
+      .anim-lineup-name b { color: var(--gold-bright, #ffd94d); }
+
+      /* árbitros fictícios (prévia): escala, card do próximo jogo
+         e faixa da escalação — tendência legível, sem número interno */
+      .anim-refs { margin-top: 22px; }
+      .anim-refs h4 {
+        margin: 0 2px 4px; font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 1.5rem; letter-spacing: .03em;
+        text-transform: uppercase;
+      }
+      .anim-refs > p { margin: 0 2px 12px; font-size: .92rem; line-height: 1.5; color: var(--ink-2); }
+      .anim-refs > p b { color: var(--ink); }
+      .anim-next-match {
+        border-radius: 18px; padding: 15px 16px; color: #fff;
+        background:
+          radial-gradient(85% 60% at 50% -18%, rgba(255, 217, 77, .2), transparent 64%),
+          linear-gradient(180deg, #1d242e, #0e1218);
+        border: 1px solid rgba(255, 217, 77, .38);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, .35);
+      }
+      .anim-next-match-top {
+        display: flex; align-items: center; justify-content: center;
+        gap: clamp(12px, 5vw, 28px); text-align: center;
+      }
+      .anim-next-match-top .crest { width: 46px; height: 54px; }
+      .anim-next-match-top b {
+        display: block; margin-top: 4px;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem;
+        letter-spacing: .05em; text-transform: uppercase; line-height: 1;
+      }
+      .anim-next-match-mid { display: grid; justify-items: center; gap: 3px; }
+      .anim-next-match-mid b { margin: 0; font-size: 1.7rem; color: var(--gold-bright, #ffd94d); }
+      .anim-next-match-mid span { font-size: .76rem; font-weight: 800; color: rgba(255, 255, 255, .75); }
+      .anim-ref-row {
+        display: flex; align-items: center; gap: 12px; margin-top: 14px;
+        padding: 10px 12px; border-radius: 14px;
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .16);
+      }
+      .anim-ref-avatar {
+        display: block;
+        flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
+        overflow: hidden; background: linear-gradient(180deg, #2c3541, #171e27);
+        border: 1.5px solid rgba(255, 217, 77, .55);
+      }
+      .anim-ref-avatar svg { display: block; width: 100%; height: 100%; }
+      .anim-ref-main { flex: 1 1 auto; min-width: 0; }
+      .anim-ref-main small {
+        display: block; font-size: .68rem; font-weight: 900;
+        letter-spacing: .09em; text-transform: uppercase;
+        color: rgba(255, 255, 255, .66);
+      }
+      .anim-ref-main b { display: block; font-size: 1rem; line-height: 1.2; }
+      .anim-ref-main span { display: block; font-size: .82rem; color: rgba(255, 255, 255, .8); line-height: 1.35; }
+      .anim-ref-style {
+        flex: 0 0 auto; padding: 5px 11px; border-radius: 999px;
+        font-size: .76rem; font-weight: 900; color: #2a1e00;
+        background: linear-gradient(180deg, #ffd94d, #d9a400);
+      }
+      .anim-lineup-strip {
+        display: flex; align-items: center; gap: 11px; margin-top: 10px;
+        padding: 9px 13px; border-radius: 14px; color: #fff;
+        background: linear-gradient(90deg, rgba(13, 122, 67, .55), rgba(13, 122, 67, .25));
+        border: 1px solid rgba(50, 200, 120, .5);
+      }
+      .anim-lineup-strip .anim-ref-avatar { width: 38px; height: 38px; }
+      .anim-lineup-strip-main { flex: 1 1 auto; min-width: 0; font-size: .84rem; line-height: 1.35; }
+      .anim-lineup-strip-main b {
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.02rem;
+        letter-spacing: .05em; text-transform: uppercase;
+      }
+      .anim-lineup-strip .crest { width: 30px; height: 35px; flex: 0 0 auto; }
+      .anim-refs-grid {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px;
+        margin-top: 12px;
+      }
+      @media (max-width: 460px) { .anim-refs-grid { grid-template-columns: 1fr; } }
+      .anim-ref-card {
+        display: flex; align-items: center; gap: 11px; width: 100%;
+        padding: 10px 12px; border-radius: 15px; cursor: pointer;
+        text-align: left; font: inherit; color: var(--ink);
+        background: var(--card); border: 1.5px solid var(--line);
+        box-shadow: var(--shadow);
+        -webkit-tap-highlight-color: transparent;
+        transition: border-color .14s ease, transform .14s ease;
+      }
+      .anim-ref-card:hover { border-color: var(--pitch); }
+      .anim-ref-card:active { transform: translateY(1px); }
+      .anim-ref-card.is-on {
+        border-color: var(--gold, #d9a400);
+        box-shadow: 0 0 0 1px var(--gold, #d9a400), var(--shadow);
+      }
+      .anim-ref-card .anim-ref-avatar { width: 44px; height: 44px; }
+      .anim-ref-card-main { flex: 1 1 auto; min-width: 0; }
+      .anim-ref-card-main b { display: block; font-size: .95rem; line-height: 1.2; }
+      .anim-ref-card-main span {
+        display: block; font-size: .78rem; line-height: 1.35; color: var(--ink-2);
+      }
+      .anim-ref-card .anim-ref-style { font-size: .7rem; padding: 4px 9px; }
+      /* postura rápida: controle principal ao vivo, compacto e de
+         um toque, sem roubar narração/mini-mapa; pausa é alternativa */
+      .anim-posture-live {
+        border-radius: 18px; padding: 13px 14px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03));
+        border: 1px solid rgba(255, 255, 255, .18);
+      }
+      .anim-posture-tag {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 11px; border-radius: 999px; font-size: .7rem;
+        font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
+        color: #062b17; background: linear-gradient(180deg, #5ee39a, #32c878);
+      }
+      .anim-posture-tag .ic { width: 13px; height: 13px; }
+      .anim-posture-score {
+        display: flex; align-items: center; justify-content: center;
+        gap: 14px; margin-top: 9px; text-align: center;
+      }
+      .anim-posture-score .crest { width: 38px; height: 45px; }
+      .anim-posture-score b {
+        font-family: "Barlow Condensed", sans-serif; font-size: 2rem; line-height: 1;
+      }
+      .anim-posture-clock {
+        padding: 3px 10px; border-radius: 999px; font-weight: 900;
+        font-size: .84rem; color: #2a1e00;
+        background: linear-gradient(180deg, #ffd94d, #d9a400);
+      }
+      .anim-minimap {
+        position: relative; height: 92px; margin-top: 11px; overflow: hidden;
+        border-radius: 13px; border: 1px solid rgba(255, 255, 255, .3);
+        background:
+          repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 36px, transparent 36px 72px),
+          linear-gradient(90deg, #0d5c2e, #1d7a41 55%, #0d5c2e);
+      }
+      .anim-minimap::before {
+        content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+        border-left: 1.5px solid rgba(255, 255, 255, .4);
+      }
+      .anim-minimap::after {
+        content: ""; position: absolute; left: 50%; top: 50%;
+        width: 54px; height: 54px; border-radius: 50%;
+        transform: translate(-50%, -50%);
+        border: 1.5px solid rgba(255, 255, 255, .4);
+      }
+      .anim-minimap i {
+        position: absolute; width: 9px; height: 9px; border-radius: 50%;
+        margin: -4px 0 0 -4px; background: #fff;
+        border: 1.5px solid rgba(0, 0, 0, .55); z-index: 1;
+      }
+      .anim-minimap i.opp { background: #123d24; border-color: rgba(255, 255, 255, .8); }
+      .anim-minimap i.ball {
+        width: 7px; height: 7px; background: var(--gold-bright, #ffd94d);
+        border-color: rgba(0, 0, 0, .6); z-index: 2;
+      }
+      .anim-narration {
+        margin-top: 10px; display: grid; gap: 5px;
+        font-size: .86rem; line-height: 1.4; color: rgba(255, 255, 255, .88);
+      }
+      .anim-narration b { color: #fff; }
+      .anim-narration time {
+        display: inline-block; min-width: 34px; font-weight: 900;
+        color: var(--gold-bright, #ffd94d);
+      }
+      /* pilula compacta e discreta: pouca altura/largura pra nao
+         cobrir narracao, mini-mapa nem placar; toque ainda folgado */
+      .anim-posture-seg {
+        display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 3px;
+        width: min(100%, 332px); margin: 9px auto 0; padding: 3px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, .38);
+        border: 1px solid rgba(255, 255, 255, .18);
+      }
+      .anim-posture-seg button {
+        display: flex; align-items: center; justify-content: center; gap: 4px;
+        min-height: 38px; padding: 5px 2px; border-radius: 999px;
+        border: 1px solid transparent; cursor: pointer; font: inherit;
+        font-size: .76rem; font-weight: 900; letter-spacing: .01em;
+        white-space: nowrap; color: rgba(255, 255, 255, .78);
+        background: transparent; -webkit-tap-highlight-color: transparent;
+        transition: background .15s ease, color .15s ease, transform .15s ease;
+      }
+      .anim-posture-seg button .ic { width: 14px; height: 14px; flex: 0 0 auto; }
+      .anim-posture-seg button:active { transform: translateY(1px); }
+      .anim-posture-seg button.is-on {
+        color: #fff; border-color: rgba(255, 217, 77, .6);
+        background: linear-gradient(180deg, #32c878, #0d7a43);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 3px 9px rgba(13, 122, 67, .4);
+      }
+      .anim-posture-seg button.is-on[data-anim-posture="defensiva"] {
+        background: linear-gradient(180deg, #3d7ea6, #1d4e6e);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 3px 9px rgba(29, 78, 110, .4);
+      }
+      .anim-posture-seg button.is-on[data-anim-posture="ofensiva"] {
+        background: linear-gradient(180deg, #e07b2a, #b3540e);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 3px 9px rgba(179, 84, 14, .4);
+      }
+      .anim-posture-feedback {
+        display: flex; align-items: center; gap: 7px; margin-top: 8px;
+        padding: 7px 11px; border-radius: 11px; font-size: .8rem;
+        line-height: 1.4; color: #fff;
+        background: rgba(255, 217, 77, .13);
+        border: 1px solid rgba(255, 217, 77, .4);
+      }
+      .anim-posture-feedback .ic {
+        width: 15px; height: 15px; flex: 0 0 auto;
+        color: var(--gold-bright, #ffd94d);
+      }
+      .anim-posture-pause {
+        margin-top: 12px; padding: 13px 14px; border-radius: 18px;
+        background: rgba(0, 0, 0, .3);
+        border: 1px dashed rgba(255, 255, 255, .32);
+      }
+      .anim-posture-pause-head {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+        font-size: 1.14rem; letter-spacing: .04em; text-transform: uppercase;
+      }
+      .anim-posture-pause-head .ic { width: 18px; height: 18px; color: var(--gold-bright, #ffd94d); }
+      .anim-posture-pause-head small {
+        font-family: inherit; font-size: .74rem; font-weight: 800;
+        letter-spacing: 0; text-transform: none;
+        color: rgba(255, 255, 255, .68);
+      }
+      .anim-posture-opts { display: grid; gap: 7px; margin-top: 10px; }
+      .anim-posture-opts button {
+        display: flex; align-items: center; gap: 11px; width: 100%;
+        padding: 10px 13px; border-radius: 13px; cursor: pointer;
+        text-align: left; font: inherit; color: #fff;
+        background: rgba(255, 255, 255, .06);
+        border: 1.5px solid rgba(255, 255, 255, .18);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .anim-posture-opts button .ic { width: 20px; height: 20px; flex: 0 0 auto; }
+      .anim-posture-opts button b { display: block; font-size: .94rem; }
+      .anim-posture-opts button span {
+        display: block; font-size: .8rem; line-height: 1.35;
+        color: rgba(255, 255, 255, .76);
+      }
+      .anim-posture-opts button.is-on {
+        border-color: rgba(255, 217, 77, .7);
+        background: rgba(50, 200, 120, .16);
+      }
+      .anim-posture-opts button .anim-posture-check {
+        margin-left: auto; opacity: 0; color: #5ee39a;
+      }
+      .anim-posture-opts button.is-on .anim-posture-check { opacity: 1; }
+
+      /* ajustes da conferência no aparelho */
+      .anim-bar { display: block; }
+      .anim-stage-sticky { margin-inline: 0; padding-inline: 0; }
+      .anim-lineup-head { gap: 8px; max-width: 100%; }
+      .anim-lineup-team { min-width: 0; }
+      .anim-lineup-team .crest { width: 42px; height: 50px; }
+      .anim-lineup-team b { font-size: .98rem; }
+      .anim-lineup-comp { white-space: normal; text-align: center; line-height: 1.35; }
+      .anim-lineup-player { width: 64px; margin-left: -32px; }
+      .anim-lineup-name { font-size: .58rem; }
+      .anim-stamp { bottom: 20px; right: 6px; }
+      @media (max-width: 420px) {
+        .anim-posture-seg { width: min(100%, 318px); }
+        .anim-posture-seg button { font-size: .72rem; min-height: 37px; }
+        .anim-posture-seg button .ic { width: 13px; height: 13px; }
+      }
+
+
+      .anim-lineup-team { flex: 0 1 88px; }
+      .anim-lineup-team b { font-size: .9rem; overflow-wrap: anywhere; }
+      .anim-lineup-vs { flex: 1 1 auto; min-width: 0; }
+      .anim-lineup-comp { font-size: .66rem; }
+
+
+      .anim-lineup-team { flex-basis: 94px; }
+      .anim-lineup-team b { font-size: .8rem; overflow-wrap: normal; white-space: nowrap; }
+
+
+      /* ================================================================
+         ANIMAÇÕES LIGADAS AO JOGO REAL (pacote aprovado na prévia)
+         As cenas reusam o vocabulário .anim-* da galeria; aqui entram
+         só o palco em overlay, o menu vivo, a transição de aba, as
+         barras que enchem, o árbitro no próximo jogo e a postura
+         compacta ao vivo. Sem vídeo, sem blur contínuo: transform e
+         opacity, e tudo para fora da tela / em Reduzida.
+         ================================================================ */
+      .scene-overlay {
+        position: fixed; inset: 0; z-index: 150;
+        display: grid; place-items: center;
+        padding: 12px 12px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: rgba(4, 7, 10, .74);
+      }
+      .scene-overlay .anim-stage {
+        width: min(560px, 100%);
+        max-height: calc(100dvh - 24px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-y: auto; overscroll-behavior: contain;
+        animation: sceneIn .32s cubic-bezier(.2, .8, .25, 1) both;
+      }
+      @keyframes sceneIn {
+        from { opacity: 0; transform: translateY(18px) scale(.985); }
+        to { opacity: 1; transform: none; }
+      }
+      .scene-overlay .anim-stage-body { min-height: 0; padding-bottom: 12px; }
+      .scene-overlay .anim-lineup-pitches { height: 292px; }
+      .scene-overlay .anim-scene .anim-cta { pointer-events: auto; }
+      .scene-foot {
+        display: flex; align-items: center; gap: 9px;
+        padding: 4px 14px 14px;
+      }
+      .scene-foot .anim-stage-hint { margin-left: auto; }
+      /* menu principal vivo: logo, botões em cascata e luz varrendo */
+      .intro-menu .main-menu-logo {
+        animation: menuLogoIn .7s cubic-bezier(.2, .8, .25, 1) both;
+      }
+      @keyframes menuLogoIn {
+        from { opacity: 0; transform: translateY(14px) scale(.96); }
+        to { opacity: 1; transform: none; }
+      }
+      .intro-menu .main-menu-nav .menu-btn {
+        animation: menuBtnIn .55s cubic-bezier(.2, .8, .25, 1) both;
+      }
+      .intro-menu .main-menu-nav .menu-btn:nth-child(1) { animation-delay: .28s; }
+      .intro-menu .main-menu-nav .menu-btn:nth-child(2) { animation-delay: .42s; }
+      .intro-menu .main-menu-nav .menu-btn:nth-child(3) { animation-delay: .56s; }
+      .intro-menu .main-menu-nav .menu-btn:nth-child(4) { animation-delay: .7s; }
+      .intro-menu .main-menu-nav .menu-btn:nth-child(5) { animation-delay: .84s; }
+      @keyframes menuBtnIn {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+      }
+      .intro-menu .intro-login-shade::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        opacity: 0; transform: translateX(-110%);
+        background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .16) 50%, transparent 62%);
+        animation: animSweep 1.3s ease-in-out 1.05s both;
+      }
+      .intro-menu .main-menu-credit {
+        animation: menuBtnIn .55s cubic-bezier(.2, .8, .25, 1) 1s both;
+      }
+      /* transição entre telas/abas: só na troca de aba, sem atrasar */
+      #app.tab-enter > :not(.topbar):not(.tabs-bar) {
+        animation: tabEnter .3s cubic-bezier(.2, .8, .25, 1) both;
+      }
+      #app.tab-enter > :nth-child(3) { animation-delay: .03s; }
+      #app.tab-enter > :nth-child(4) { animation-delay: .06s; }
+      #app.tab-enter > :nth-child(5) { animation-delay: .09s; }
+      @keyframes tabEnter {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+      /* barras que enchem (ficha, legado, médico) — listas não */
+      .legacy-progress i, .attr-row .bar i, .med-progress i, .tut-bar i {
+        transform-origin: left center;
+        animation: barGrow .75s cubic-bezier(.25, .8, .3, 1) both;
+      }
+      @keyframes barGrow {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      /* árbitro no card do próximo jogo (Início) */
+      .next-ref {
+        display: flex; align-items: center; gap: 11px;
+        margin: 0 0 12px; padding: 9px 12px; border-radius: 14px;
+        background: var(--bg-soft); border: 1px solid var(--line);
+        text-align: left;
+      }
+      .next-ref .anim-ref-avatar { width: 44px; height: 44px; }
+      .next-ref-main { flex: 1 1 auto; min-width: 0; }
+      .next-ref-main small {
+        display: block; font-size: .66rem; font-weight: 900;
+        letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3);
+      }
+      .next-ref-main b { display: block; font-size: .98rem; line-height: 1.2; color: var(--ink); }
+      .next-ref-main span { display: block; font-size: .8rem; line-height: 1.35; color: var(--ink-2); }
+      /* postura compacta ao vivo + opções explicadas no pausa */
+      .panel-controls .anim-posture-seg { margin-top: 9px; }
+      .anim-posture-seg button.is-on[data-live-posture="def"] {
+        background: linear-gradient(180deg, #3d7ea6, #1d4e6e);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 3px 9px rgba(29, 78, 110, .4);
+      }
+      .anim-posture-seg button.is-on[data-live-posture="ofe"] {
+        background: linear-gradient(180deg, #e07b2a, #b3540e);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), 0 3px 9px rgba(179, 84, 14, .4);
+      }
+      .match-posture-opts button {
+        color: var(--ink); background: var(--bg-soft);
+        border-color: var(--line);
+      }
+      .match-posture-opts button span { color: var(--ink-2); }
+      .match-posture-opts button.is-on {
+        border-color: var(--pitch);
+        background: var(--green-soft);
+      }
+      .match-posture-opts button .anim-posture-check { color: var(--pitch); }
+      /* Reduzida (Configurações) e preferência do aparelho:
+         cena cai no estado final, menu/aba/barra sem movimento */
+      body[data-motion="reduced"] .scene-overlay .anim-scene *,
+      body[data-motion="reduced"] .scene-overlay .anim-scene *::before,
+      body[data-motion="reduced"] .scene-overlay .anim-scene *::after,
+      body[data-motion="reduced"] .scene-overlay .anim-stage,
+      body[data-motion="reduced"] .intro-menu .main-menu-logo,
+      body[data-motion="reduced"] .intro-menu .main-menu-nav .menu-btn,
+      body[data-motion="reduced"] .intro-menu .main-menu-credit,
+      body[data-motion="reduced"] .intro-menu .intro-login-shade::after,
+      body[data-motion="reduced"] #app.tab-enter > *,
+      body[data-motion="reduced"] .legacy-progress i,
+      body[data-motion="reduced"] .attr-row .bar i,
+      body[data-motion="reduced"] .med-progress i,
+      body[data-motion="reduced"] .tut-bar i {
+        animation: none !important; transition: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .scene-overlay .anim-scene *, .scene-overlay .anim-stage,
+        .intro-menu .main-menu-logo,
+        .intro-menu .main-menu-nav .menu-btn,
+        .intro-menu .main-menu-credit,
+        .intro-menu .intro-login-shade::after,
+        #app.tab-enter > *,
+        .legacy-progress i, .attr-row .bar i,
+        .med-progress i, .tut-bar i {
+          animation: none !important; transition: none !important;
+        }
+      }
+      @media (max-width: 420px) {
+        .scene-overlay { padding-inline: 8px; }
+        .scene-overlay .anim-lineup-pitches { height: 276px; }
+        .next-ref .anim-ref-style { display: none; }
+      }
+
+      /* ================================================================
+         UM ÚNICO CONTINUAR POR CENA + ESCALAÇÃO REAL EM TEMPOS IGUAIS
+         O botão de avançar mora só no rodapé do overlay (Pular
+         durante a cena, Continuar no fim) e fica grudado embaixo,
+         sempre visível mesmo com a cena rolando. Nenhuma cena
+         desenha botão próprio dentro do corpo.
+         Na escalação real, meu time e adversário têm a mesma janela
+         de apresentação e o mesmo ritmo por jogador; ao terminar
+         (ou pular, ou em Reduzida) a cena para na conferência: os
+         dois campinhos empilhados + as listas dos 22 titulares, e
+         só o Continuar apita o jogo.
+         ================================================================ */
+      .scene-overlay .scene-foot {
+        position: sticky; bottom: 0; z-index: 6;
+        padding: 10px 14px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: linear-gradient(180deg, rgba(18, 24, 32, .88), #10161e 38%);
+        border-top: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 0 0 22px 22px;
+      }
+      .scene-overlay .scene-foot .anim-btn-main {
+        padding: 12px 32px; font-size: 1rem; min-height: 48px;
+      }
+      .scene-overlay.lineup-overlay .anim-stage { width: min(620px, 100%); }
+      .scene-overlay.lineup-overlay .scene-foot .anim-btn-main { flex: 1 1 auto; }
+      .scene-overlay.lineup-overlay .scene-foot .anim-stage-hint { display: none; }
+      /* janelas iguais: meu time entra, segura e sai; o adversário
+         entra, segura o mesmo tempo e fica pra conferência */
+      .anim-scene.is-playing .lineup-real .anim-lineup-pitch.own {
+        animation: lineupOwnEqual 7.6s ease both;
+      }
+      .anim-scene.is-playing .lineup-real .anim-lineup-pitch.opp {
+        animation: lineupOppEqual 7.6s ease both;
+      }
+      @keyframes lineupOwnEqual {
+        0% { opacity: 0; transform: translateX(26px); }
+        9.2%, 47.4% { opacity: 1; transform: none; }
+        52%, 100% { opacity: 0; transform: translateX(-26px); }
+      }
+      @keyframes lineupOppEqual {
+        0%, 52% { opacity: 0; transform: translateX(26px); }
+        56.6%, 100% { opacity: 1; transform: none; }
+      }
+      .lineup-real .anim-lineup-name .ovr { color: var(--gold-bright, #ffd94d); }
+      .lineup-agg {
+        margin-top: 9px; padding: 8px 12px; border-radius: 12px;
+        text-align: center; line-height: 1.4; font-size: .84rem;
+        color: rgba(255, 255, 255, .94); overflow-wrap: anywhere;
+        background: rgba(12, 15, 18, .45);
+        border: 1px solid rgba(255, 217, 77, .5);
+      }
+      .lineup-agg b { color: #ffe9a8; }
+      /* conferência: os dois campinhos empilhados, mesmo tamanho,
+         ninguém escondido atrás do outro */
+      .anim-scene.is-done .lineup-real .anim-lineup-pitches {
+        height: auto; display: grid; gap: 12px;
+      }
+      .anim-scene.is-done .lineup-real .anim-lineup-pitch {
+        position: relative; inset: auto; height: 292px;
+        opacity: 1; transform: none;
+      }
+      .lineup-real .lineup-lists { display: none; }
+      .anim-scene.is-done .lineup-real .lineup-lists {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 10px; margin-top: 12px; align-items: start;
+      }
+      .lineup-list {
+        min-width: 0; padding: 10px 11px; border-radius: 14px;
+        background: rgba(255, 255, 255, .06);
+        border: 1px solid rgba(255, 255, 255, .16);
+      }
+      .lineup-list-head {
+        display: flex; align-items: center; gap: 8px;
+        padding-bottom: 8px; margin-bottom: 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, .14);
+      }
+      .lineup-list-head .crest { width: 26px; height: 31px; flex: 0 0 auto; }
+      .lineup-list-head b {
+        display: block; font-size: .92rem; line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+      .lineup-list-head small {
+        display: block; font-size: .7rem; font-weight: 800;
+        letter-spacing: .06em; text-transform: uppercase;
+        color: rgba(255, 255, 255, .66);
+      }
+      .lineup-list-row {
+        display: flex; align-items: baseline; gap: 7px;
+        padding: 3.5px 0; font-size: .84rem; line-height: 1.3;
+      }
+      .lineup-list-row .role {
+        flex: 0 0 34px; font-size: .68rem; font-weight: 900;
+        letter-spacing: .05em; color: var(--gold-bright, #ffd94d);
+      }
+      .lineup-list-row .nm {
+        flex: 1 1 auto; min-width: 0; font-weight: 700;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .lineup-list-row .ov {
+        flex: 0 0 auto; font-weight: 900; font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 420px) {
+        .anim-scene.is-done .lineup-real .anim-lineup-pitch { height: 276px; }
+        .anim-scene.is-done .lineup-real .lineup-lists { gap: 8px; }
+        .lineup-list { padding: 9px 8px; }
+        .lineup-list-row { font-size: .78rem; gap: 5px; }
+        .lineup-list-row .role { flex-basis: 30px; font-size: .64rem; }
+        .lineup-list-head b { font-size: .84rem; }
+        .scene-overlay .scene-foot .anim-btn-main { padding-inline: 22px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
         .menu-btn, .btn, .tab, .tab-tile, .alert-chip, .tab.guide-chip {
           transition: none !important;
         }
@@ -8320,7 +9880,7 @@
           alt="" width="873" height="867">
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.32 · patch 36</div>
+      <div class="intro-version" aria-hidden="true">v1.32 · patch 37</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -8339,7 +9899,7 @@
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
            Espaço, e vale a versão em teste (patch dormente) */
-        var versionLabel = "v1.32 · patch 36";
+        var versionLabel = "v1.32 · patch 37";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -12369,13 +13929,17 @@
       ui.tab = tab; ui.clubArea = null;
       if (tab === "calendar") syncCalendarToToday();
       ui.navCat = navCatOf(tab); ui.navCatTab = tab;
+      ui._tabEnter = true;
       render(); window.scrollTo(0, 0);
+      animateNumbersIn(document.getElementById("app"));
     }
     function gotoArea(area) {
       closeAllSheets();
       ui.tab = "club"; ui.clubArea = area || null;
       ui.navCat = navCatOf("club"); ui.navCatTab = "club";
+      ui._tabEnter = true;
       render(); window.scrollTo(0, 0);
+      animateNumbersIn(document.getElementById("app"));
     }
     function medPhaseStepsHTML(p) {
       var phases = ["Diagnóstico / Cirurgia", "Fisioterapia", "Transição pro campo", "Liberação médica"];
@@ -13004,6 +14568,9 @@
               ? "Esse status fica registrado no clube mesmo se ele sair ou se aposentar."
               : "Diretoria e torcida passam a pesar mais a presença dele no vestiário."));
         }
+        if (notify && S && team.idx === S.my &&
+            ((oldPeak < 4 && st.level >= 4) || (oldPeak < 5 && st.level >= 5)))
+          queueIdolScene(p, team, st.level, rec);
       }
       if (rec.peak >= 3) registerClubIdol(team, p,
         p.legacy && p.legacy.retired ? "retired" : rec.loan ? "loan" : "active");
@@ -13261,7 +14828,7 @@
     function executeRetirements(oldSeason) {
       if (!S || !S.teams) return [];
       if (!Array.isArray(S.retired)) S.retired = [];
-      var retired = [], quiet = [], notableList = [];
+      var retired = [], quiet = [], notableList = [], retireScenes = [];
       function retire(p, team) {
         var lg = ensureLegacy(p);
         if (!lg || lg.retired || !lg.finalSeason || lg.finalSeason > oldSeason) return false;
@@ -13290,6 +14857,8 @@
         });
         if (S.retired.length > 200) S.retired.length = 200;
         retired.push({ p: p, team: team, status: st });
+        if (team && team.idx === S.my)
+          retireScenes.push({ p: p, team: team, st: st, lg: lg });
         var notable = team && (team.idx === S.my || p.ovr >= 82 ||
           (st && st.rec && st.rec.peak >= 4));
         if (notable) {
@@ -13309,6 +14878,15 @@
       });
       S.freeAgents = (S.freeAgents || []).filter(function (p) { return !retire(p, null); });
       S.market = (S.market || []).filter(function (p) { return !retire(p, null); });
+      /* despedida em cena só pros seus, no máximo duas por virada
+         (ídolo/lenda primeiro); o resto segue em notícia/resumo */
+      retireScenes.sort(function (a, b) {
+        var pa = a.st && a.st.rec ? a.st.rec.peak : 0;
+        var pb = b.st && b.st.rec ? b.st.rec.peak : 0;
+        return pb - pa || b.p.ovr - a.p.ovr;
+      }).slice(0, 2).forEach(function (e) {
+        queueRetirementScene(e.p, e.team, e.st, e.lg);
+      });
       /* mesmo teto do anúncio: individual só pro seu clube e pros
          5 nomes mais fortes, o resto entra no resumo */
       notableList.sort(function (a, b) {
@@ -14253,6 +15831,7 @@
             resetSheetDrag();
             tintClubModels();
             syncNav();
+            animateNumbersIn(sheet);
             return;
           }
         }
@@ -14276,6 +15855,7 @@
       tintClubModels();
       if (!wasOpen) sheetFeedback(true);
       syncNav();
+      animateNumbersIn(sheet);
     }
     function closeSheet() {
       var overlay = document.getElementById("overlay");
@@ -14754,6 +16334,8 @@
     try { history.scrollRestoration = "manual"; } catch (e) {}
     function navLayers() {
       var layers = [];
+      if (typeof sceneIsOpen === "function" && sceneIsOpen())
+        layers.push("scene");
       if (typeof introState !== "undefined" && introState) {
         /* abertura em camadas de verdade: painel sobre menu sobre
            tela de início — voltar desce um degrau por vez */
@@ -14784,7 +16366,8 @@
       var layers = navLayers();
       if (!layers.length) return false;
       var top = layers[0];
-      if (top === "intro" || top === "introMenu" || top === "introPanel")
+      if (top === "scene") { closeScene(true); }
+      else if (top === "intro" || top === "introMenu" || top === "introPanel")
         return introBack(); /* false na tela de início: é a base */
       else if (top === "sheet") { closeSheet(); }
       else if (top === "notif") {
@@ -15460,6 +17043,9 @@
       sysSound: true, haptics: true, music: true,
       volMaster: 90, volWhistle: 100, volCrowd: 100, volScream: 100, volSys: 80, volMusic: 60,
       narration: "detalhada", difficulty: "normal", injuries: "normal", budget: "normal",
+      /* animações das ações (contratação, título, escalação...):
+         normal toca a cena, reduzida cai direto no resultado final */
+      motion: "normal",
       /* substituição automática na partida: nasce desligada, com
          os critérios pré-marcados — quem liga escolhe o que vale */
       autoSub: false, autoSubTired: true, autoSubTiredAt: 62,
@@ -15495,6 +17081,8 @@
       if (settings.theme === "light" || settings.theme === "dark") root.setAttribute("data-theme", settings.theme);
       else root.removeAttribute("data-theme");
       document.body.setAttribute("data-mm-names", settings.mmNames ? "on" : "off");
+      document.body.setAttribute("data-motion",
+        settings.motion === "reduced" ? "reduced" : "normal");
       ui.sound = settings.sound;
       if (masterGain) masterGain.gain.value = 0.9 * settings.volMaster / 100;
       if (typeof syncMusic === "function") syncMusic();
@@ -20809,6 +22397,39 @@
           "Regen de estrela agora existe de verdade na base anunciada: quando a mensagem avisa que surgiu um regen, o garoto está na base daquele clube — aparece na janela do clube pela Tabela, no relatório do olheiro de base e dá pra sondar e fazer proposta. O botão da mensagem abre direto a base do clube do garoto, com ele destacado; se caiu na sua base, abre a sua. Carreira em andamento se repara sozinha ao abrir: regen que tinha caído no elenco profissional volta pra base do clube dele."
         ],
         fotoUnicaCompleta: []
+      },
+      /* v1.32.37 (2026-12-17, "Ligue as animações todas elas" +
+         ajustes finais aprovados: adversário na escalação com o
+         mesmo tempo do nosso time, tela de conferência com
+         Continuar e um só Continuar nas cartinhas; "Blz,
+         ajustando isso pode subir pro patch" e "Mantém v1.32 ·
+         patch 37" — numeração atual mantida, sem zerar pra
+         v1.0.x; a virada pra v2.0.0 fica pra atualização grande
+         do lançamento). Entra só o pacote de animações ligado
+         às ações reais, testado no Espaço: contratação/
+         assinatura/apresentação, menu vivo, proposta, renovação,
+         promoção, título, prêmio, Estrutura concluída, treino,
+         verso das cartinhas sem nome da raridade, escalação dos
+         dois times em jogo grande, 10 árbitros, postura
+         compacta, aposentadoria/ídolo e Normal/Reduzida.
+         Construção da Estrutura NÃO entra (removida a pedido do
+         Everton) e o Menu de teste continua somente no Espaço,
+         fora do app/patch, sem citação nestas notas. Preparado
+         no Espaço; a publicação segue o processo estabelecido. */
+      "v1.32.37": {
+        label: "v1.32 · patch 37",
+        novidades: [
+          "Animações ligadas às ações do jogo: contratar agora tem apresentação — o verso da cartinha vira, flashes de câmera, a assinatura sendo desenhada no contrato, salário e valor na tela. Craque chega com apresentação maior, e empréstimo, pré-contrato e promessa da base também são apresentados.",
+          "Menu vivo: entrada escalonada no menu principal, transição entre as abas, números contando e barras enchendo no Início, nas Finanças e na ficha do jogador. O jogo parou de parecer parado.",
+          "Cada momento importante ganhou cena própria: proposta recebida, renovação de contrato, promoção da base, título e acesso, prêmio e Escalação do Mês, Estrutura concluída e treino com evolução. Pular a cena nunca cancela nem perde o evento — a ação já aconteceu quando ela aparece.",
+          "Verso das cartinhas nas revelações: cada raridade tem seu material, padrão, estrelas e logo no centro, combinando com a frente — sem o nome da raridade escrito no verso.",
+          "Escalação de jogo grande refeita: em clássico, quartas, semifinal e final, seu time e o adversário são apresentados com o mesmo tempo e o mesmo destaque, jogador a jogador. Depois a tela para na conferência, com os dois times, os 22 titulares com posição, nome e overall, o árbitro e o agregado nas voltas de copa. A partida só começa quando você tocar em Continuar — e voltar não apita o jogo.",
+          "10 árbitros com personalidade: cada um tem estilo próprio — deixa jogar, rigoroso, marca tudo, caseiro, amigo do VAR, controlador... Eles aparecem antes da partida e influenciam cartões, faltas, VAR, pênaltis, ritmo e acréscimos. Jogo grande chama árbitro experiente.",
+          "Postura rápida durante a partida: Defensiva, Equilibrada ou Ofensiva num toque, num controle compacto na tela do jogo, sem pausar. No intervalo e nas Táticas a mesma escolha aparece explicada, e no apito final a postura volta à sua pré-definida.",
+          "Aposentadoria e ídolo com cerimônia: a despedida mostra anos de clube, jogos, gols e títulos, e quando o jogador vira ídolo ou lenda a cartinha especial é revelada com o motivo da homenagem. Se os dois acontecerem ao mesmo tempo, vira uma cerimônia única de lenda.",
+          "Você controla o movimento: em Configurações, Animações Normal ou Reduzida — a Reduzida mostra direto o resultado final, sem movimento. E nas animações de cartinha ficou um único botão Continuar."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -21395,7 +23016,7 @@
            teste/previa entra no menu principal dele. */
         (mbTestMenuVisible()
           ? menuBtn("testmenu", "flask", "Menu de teste",
-              "Prévias em teste no Espaço — novo layout, animações, Cartinhas, Fotos da base, aberturas e simulação do loader")
+              "Prévias em teste no Espaço — novo layout, galeria de animações, Cartinhas, Fotos da base, aberturas e simulação do loader")
           : "") +
         "</nav>" +
         '<p class="main-menu-credit">Criado por ' + INTRO_CREATOR + "</p>" +
@@ -21476,6 +23097,1056 @@
     function bindAnimPreview(root, guarded) {
       /* somente no Espaco */
     }
+    /* ============================================================
+       ANIMAÇÕES LIGADAS AO JOGO REAL
+       Cada cena é apresentação DEPOIS do evento confirmado: a
+       transação já aconteceu quando a cena entra na fila. Pular,
+       fechar, voltar ou recarregar não desfaz nem duplica nada —
+       a fila vive só na memória da sessão e cada evento tem uma
+       chave única (dedupe). Saves antigos não precisam de
+       migração: nada aqui grava estado novo na carreira, exceto a
+       escala do árbitro do próximo jogo (S.nextReferee), que é
+       descartável e se reconstrói sozinha.
+       ============================================================ */
+    function motionReduced() {
+      if (settings.motion === "reduced") return true;
+      try {
+        return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch (e) { return false; }
+    }
+    /* números contando (KPIs do Início/Finanças/Clube e da ficha):
+       só na troca de aba/abertura de folha, nunca a cada render */
+    function animateNumbersIn(root) {
+      if (!root || motionReduced() || !root.querySelectorAll) return;
+      var els = root.querySelectorAll(".kpi b");
+      var count = 0;
+      els.forEach(function (el) {
+        if (count >= 10) return;
+        var node = null;
+        for (var i = 0; i < el.childNodes.length; i++) {
+          if (el.childNodes[i].nodeType === 3 &&
+              /\d/.test(el.childNodes[i].textContent)) {
+            node = el.childNodes[i]; break;
+          }
+        }
+        if (!node) return;
+        var m = node.textContent.match(/^(\D*?)(-?\d[\d.]*)(,\d+)?(\D*)$/);
+        if (!m || /\//.test(node.textContent)) return;
+        var prefix = m[1], suffix = m[4] || "";
+        if (prefix.replace(/R\$|[+\-−\s]/g, "")) return;
+        var grouped = m[2].indexOf(".") >= 0;
+        var decimals = m[3] ? m[3].length - 1 : 0;
+        var to = parseFloat(m[2].replace(/\./g, "") +
+          (m[3] ? "." + m[3].slice(1) : ""));
+        if (!isFinite(to) || to === 0) return;
+        count++;
+        var from = to * 0.72, start = null;
+        function fmt(v) {
+          var num = decimals
+            ? v.toFixed(decimals).replace(".", ",")
+            : grouped ? Math.round(v).toLocaleString("pt-BR")
+            : String(Math.round(v));
+          return prefix + num + suffix;
+        }
+        function tick(now) {
+          if (!node.isConnected) return;
+          if (start == null) start = now;
+          var t = Math.min(1, (now - start) / 650);
+          var eased = 1 - Math.pow(1 - t, 3);
+          node.textContent = fmt(from + (to - from) * eased);
+          if (t < 1) requestAnimationFrame(tick);
+          else node.textContent = fmt(to);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    /* ---------- fila de cenas ---------- */
+    var sceneQueue = [], sceneSeen = {}, sceneEl = null,
+      sceneCurrent = null, scenePlaying = false,
+      sceneTimers = [], sceneFlushTimer = null;
+    function sceneIsOpen() { return !!sceneEl; }
+    function queueScene(key, scene) {
+      if (!scene || !scene.body) return false;
+      if (key) {
+        if (sceneSeen[key]) return false;
+        sceneSeen[key] = 1;
+        scene.key = key;
+      }
+      scene.priority = scene.priority || 5;
+      if (sceneQueue.length >= 6) {
+        var minI = 0;
+        sceneQueue.forEach(function (s, i) {
+          if (s.priority < sceneQueue[minI].priority) minI = i;
+        });
+        if (scene.priority <= sceneQueue[minI].priority) return false;
+        sceneQueue.splice(minI, 1);
+      }
+      /* prioridade manda na ordem: título/despedida de ídolo na
+         frente de proposta/treino enfileirados no mesmo avanço */
+      var at = sceneQueue.length;
+      while (at > 0 && sceneQueue[at - 1].priority < scene.priority) at--;
+      sceneQueue.splice(at, 0, scene);
+      flushScenesSoon();
+      return true;
+    }
+    function flushScenesSoon() {
+      if (sceneFlushTimer || sceneEl || !sceneQueue.length) return;
+      sceneFlushTimer = setTimeout(function () {
+        sceneFlushTimer = null;
+        if (sceneEl || !sceneQueue.length) return;
+        var introOpen = typeof introState !== "undefined" && introState;
+        var liveMatch = ui && ui.match && !ui.match.done;
+        if (introOpen || liveMatch || document.hidden || !S) {
+          /* espera a interface liberar: cena não atropela abertura
+             nem partida rolando, e não se perde por isso */
+          sceneFlushTimer = setTimeout(function () {
+            sceneFlushTimer = null; flushScenesSoon();
+          }, 900);
+          return;
+        }
+        showNextScene();
+      }, 80);
+    }
+    function sceneClearTimers() {
+      sceneTimers.forEach(clearTimeout);
+      sceneTimers = [];
+    }
+    function finishSceneAnim() {
+      if (!sceneEl || !sceneCurrent) return;
+      sceneClearTimers();
+      scenePlaying = false;
+      var scene = sceneEl.querySelector(".anim-scene");
+      if (scene) {
+        scene.classList.remove("is-playing");
+        scene.classList.add("is-done");
+        scene.querySelectorAll("[data-anim-count]").forEach(function (el) {
+          var dec = +el.getAttribute("data-decimals") || 0;
+          var to = +el.getAttribute("data-to");
+          el.textContent = el.getAttribute("data-prefix") +
+            (el.getAttribute("data-group")
+              ? Math.round(to).toLocaleString("pt-BR")
+              : to.toFixed(dec).replace(".", ",")) +
+            el.getAttribute("data-suffix");
+        });
+      }
+      var status = sceneEl.querySelector("[data-scene-status]");
+      if (status) status.textContent = sceneCurrent.doneStatus || "Pronta";
+      /* o único Continuar da cena: o botão do rodapé, que era o
+         Pular durante a animação — cena nenhuma desenha outro */
+      var skip = sceneEl.querySelector("[data-scene-skip]");
+      if (skip) {
+        skip.textContent = sceneCurrent.cta || "Continuar";
+        if (sceneCurrent.manual) skip.focus({ preventScroll: true });
+      }
+      var hint = sceneEl.querySelector("[data-scene-hint]");
+      if (hint) hint.textContent = sceneCurrent.doneHint ||
+        "Toque em Continuar pra fechar";
+      if (!sceneCurrent.manual) {
+        sceneTimers.push(setTimeout(function () { closeScene(false); },
+          motionReduced() ? 6500 : 3200));
+      }
+    }
+    function runSceneCounters(scene) {
+      var counters = Array.prototype.slice.call(
+        scene.querySelectorAll("[data-anim-count]"));
+      if (!counters.length) return;
+      var start = null;
+      function fmt(el, v) {
+        var dec = +el.getAttribute("data-decimals") || 0;
+        el.textContent = el.getAttribute("data-prefix") +
+          (el.getAttribute("data-group")
+            ? Math.round(v).toLocaleString("pt-BR")
+            : v.toFixed(dec).replace(".", ",")) +
+          el.getAttribute("data-suffix");
+      }
+      function tick(now) {
+        if (!scenePlaying || !scene.isConnected) return;
+        if (start == null) start = now;
+        var elapsed = (now - start) / 1000, done = true;
+        counters.forEach(function (el) {
+          var delay = +el.getAttribute("data-delay") || 0;
+          var from = +el.getAttribute("data-from");
+          var to = +el.getAttribute("data-to");
+          var t = Math.max(0, Math.min(1, (elapsed - delay) / 1.25));
+          if (t < 1) done = false;
+          fmt(el, from + (to - from) * (1 - Math.pow(1 - t, 3)));
+        });
+        if (!done) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    function showNextScene() {
+      var item = sceneQueue.shift();
+      if (!item) return;
+      sceneCurrent = item;
+      var overlay = document.createElement("div");
+      overlay.className = "scene-overlay" +
+        (item.overlayClass ? " " + item.overlayClass : "");
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", item.title || "Animação");
+      overlay.innerHTML =
+        '<div class="anim-stage"><div class="anim-stage-head">' +
+        '<div class="anim-stage-head-main">' +
+        '<div class="anim-stage-title">' + esc(item.title || "") + "</div>" +
+        '<div class="anim-stage-where">' + esc(item.where || "") + "</div></div>" +
+        '<span class="anim-stage-status" data-scene-status>Tocando</span></div>' +
+        '<div class="anim-stage-body">' +
+        '<section class="anim-scene is-active' +
+        (item.variant ? '" data-variant="' + item.variant : "") + '">' +
+        item.body + "</section></div>" +
+        '<div class="scene-foot">' +
+        (item.cancelLabel
+          ? '<button type="button" class="anim-btn anim-btn-ghost" data-scene-cancel>' +
+            esc(item.cancelLabel) + "</button>"
+          : "") +
+        '<button type="button" class="anim-btn anim-btn-main" data-scene-skip>Pular</button>' +
+        '<span class="anim-stage-hint" data-scene-hint>' +
+        esc(item.hint || "Toque na cena pra pular") + "</span>" +
+        "</div></div>";
+      document.body.appendChild(overlay);
+      sceneEl = overlay;
+      var scene = overlay.querySelector(".anim-scene");
+      overlay.addEventListener("click", function (e) {
+        var closest = e.target.closest ? function (sel) {
+          return e.target.closest(sel);
+        } : function () { return null; };
+        /* Voltar (quando a cena oferece) sai sem confirmar nada,
+           igual ao gesto de voltar do Android */
+        if (closest("[data-scene-cancel]")) { closeScene(true); return; }
+        if (scenePlaying) {
+          /* tocando: qualquer toque (na cena ou no Pular) cai no
+             estado final da cena — na escalação, a conferência
+             dos dois times, nunca direto no jogo */
+          var points = item.advancePoints || [];
+          var elapsed = Date.now() - (item._startedAt || Date.now());
+          var nextPoint = null;
+          points.forEach(function (pt) {
+            if (nextPoint == null && pt > elapsed + 150) nextPoint = pt;
+          });
+          if (nextPoint != null && scene.getAnimations) {
+            scene.getAnimations({ subtree: true }).forEach(function (anim) {
+              try { anim.currentTime = nextPoint; } catch (err) {}
+            });
+            item._startedAt = Date.now() - nextPoint;
+            sceneClearTimers();
+            sceneTimers.push(setTimeout(finishSceneAnim,
+              Math.max(60, (item.dur || 3000) - nextPoint)));
+            return;
+          }
+          finishSceneAnim();
+          return;
+        }
+        /* cena pronta: confirmOnly (escalação) só fecha pelo único
+           Continuar do rodapé — tocar nos campinhos/listas pra
+           conferir não apita a partida */
+        if (item.confirmOnly && !closest("[data-scene-skip]")) return;
+        closeScene(false);
+      });
+      syncNav();
+      if (motionReduced()) { finishSceneAnim(); return; }
+      scenePlaying = true;
+      item._startedAt = Date.now();
+      void scene.offsetWidth;
+      scene.classList.add("is-playing");
+      runSceneCounters(scene);
+      sceneTimers.push(setTimeout(finishSceneAnim, item.dur || 3200));
+      var skipBtn = overlay.querySelector("[data-scene-skip]");
+      if (skipBtn) skipBtn.focus({ preventScroll: true });
+    }
+    function closeScene(viaBack) {
+      if (!sceneEl || !sceneCurrent || sceneCurrent._closed) return;
+      sceneCurrent._closed = true; /* Continuar funciona uma vez só */
+      sceneClearTimers();
+      scenePlaying = false;
+      var item = sceneCurrent;
+      sceneEl.remove();
+      sceneEl = null;
+      sceneCurrent = null;
+      syncNav();
+      if (item) {
+        if (viaBack && item.onCancel) item.onCancel();
+        else if (item.onClose) item.onClose();
+      }
+      flushScenesSoon();
+    }
+
+    /* ---------- peças das cenas (mesmo vocabulário da galeria) ---------- */
+    function sceneFlashes(list) {
+      return list.map(function (f) {
+        return '<span class="anim-flash" style="left:' + f[0] +
+          "%;top:" + f[1] + "%;--d:" + f[2] + 's" aria-hidden="true"></span>';
+      }).join("");
+    }
+    function sceneConfetti(n, goldOnly) {
+      var colors = goldOnly
+        ? ["#ffd94d", "#d9a400", "#fff3c4", "#32c878"]
+        : ["#ffd94d", "#32c878", "#f6f6f2", "#159a54"];
+      var html = '<span class="anim-confetti" aria-hidden="true">';
+      for (var i = 0; i < n; i++) {
+        html += '<i style="--x:' + (4 + (i * 53) % 92) + "%;--drift:" +
+          (((i * 37) % 61) - 30) + "px;--r:" + (240 + (i * 47) % 300) +
+          "deg;--d:" + (0.25 + (i % 7) * 0.14).toFixed(2) + "s;--c:" +
+          colors[i % colors.length] + '"></i>';
+      }
+      return html + "</span>";
+    }
+    function sceneChips(list, delay) {
+      if (!list.length) return "";
+      return '<span class="anim-chips a-in" style="--d:' + delay + 's">' +
+        list.map(function (c) {
+          return '<span class="anim-chip">' + c + "</span>";
+        }).join("") + "</span>";
+    }
+    function sceneBar(from, to, delay, gold) {
+      return '<span class="anim-bar' + (gold ? " gold" : "") +
+        '" style="--from:' + from + ";--to:" + to + ";--d:" + delay +
+        's" aria-hidden="true"><i></i></span>';
+    }
+    function sceneCounter(from, to, decimals, prefix, suffix, delay, group) {
+      var num = group ? Math.round(to).toLocaleString("pt-BR")
+        : to.toFixed(decimals).replace(".", ",");
+      return '<span data-anim-count data-from="' + from + '" data-to="' + to +
+        '" data-decimals="' + decimals + '" data-prefix="' + escQ(prefix) +
+        '" data-suffix="' + escQ(suffix) + '" data-delay="' + delay + '"' +
+        (group ? ' data-group="1"' : "") + ">" + prefix + num + suffix + "</span>";
+    }
+    function sceneSignature(delay) {
+      return '<svg class="anim-signature" style="--d:' + delay +
+        's" viewBox="0 0 140 38" aria-hidden="true">' +
+        '<path d="M6 28 C18 6 26 6 24 20 C22 32 34 30 42 16 ' +
+        "C48 6 54 24 62 26 C72 28 76 10 86 12 C94 14 92 28 102 26 " +
+        'C112 24 118 14 134 18"/></svg>';
+    }
+    function sceneContract(title, club, name, stamp) {
+      return '<div class="a-in" style="--d:1.05s"><div class="anim-contract">' +
+        '<div class="anim-contract-head">' + crest(club) +
+        "<span><b>" + esc(title) + "</b><small>" + esc(club.n) +
+        "</small></span></div>" +
+        '<div class="anim-contract-lines" aria-hidden="true"><i></i><i></i><i></i></div>' +
+        '<div class="anim-contract-name">' + esc(name) + "</div>" +
+        sceneSignature(1.55) +
+        '<span class="anim-stamp a-stamp" style="--d:2.35s">' + esc(stamp) +
+        "</span></div></div>";
+    }
+    /* verso colecionável por raridade — sem nome de raridade na carta */
+    function cardBackKindFor(p, ovr, idol) {
+      if (idol) return "idolo-" + cardTier(ovr);
+      if (isFamousCard(p, ovr, false)) return "famoso";
+      return cardTier(ovr);
+    }
+    function cardBackRealHTML(kind) {
+      var cfg = {
+        "bronze": ["tier-bronze tier-especial pcv-especial back-bronze", 1, true, ""],
+        "prata": ["tier-prata tier-especial pcv-especial back-prata", 2, true, ""],
+        "ouro": ["tier-ouro tier-especial pcv-especial back-ouro", 3, true, ""],
+        "famoso": ["back-famoso pcv-especial", 4, false, "famoso"],
+        "idolo-bronze": ["tier-idolo tier-idolo-bronze pcv-idolo back-idolo", 5, false, "idolo"],
+        "idolo-prata": ["tier-idolo tier-idolo-prata pcv-idolo back-idolo", 5, false, "idolo"],
+        "idolo-ouro": ["tier-idolo tier-idolo-ouro pcv-idolo back-idolo", 5, false, "idolo"]
+      }[kind] || ["tier-ouro tier-especial pcv-especial back-ouro", 3, true, ""];
+      var stars = "";
+      for (var i = 0; i < 5; i++)
+        stars += i < cfg[1] ? "★" : '<span class="off">★</span>';
+      var wings = cfg[3] === "famoso" ? cardWingsHTML(null, 91, false, "famoso")
+        : cfg[3] === "idolo" ? cardWingsHTML(null, 86, true) : "";
+      return '<span class="anim-cardback ' + cfg[0] + '" role="img" ' +
+        'aria-label="Verso da cartinha, logo do Mister Brasil no centro">' +
+        '<span class="anim-back-frame"></span>' +
+        '<span class="anim-back-groove"></span>' +
+        '<span class="anim-back-fillet"></span>' +
+        (cfg[2] ? '<span class="anim-back-fillet2"></span>' +
+          '<span class="anim-back-fillet3"></span>' : "") +
+        '<span class="anim-back-inner"><span class="anim-back-ring"></span></span>' +
+        mbLogo("anim-back-logo") +
+        (cfg[3] === "idolo"
+          ? '<span class="anim-back-crown" aria-hidden="true">' +
+            icon("crown") + "</span>" : "") +
+        wings +
+        '<span class="pcv-rivet r-tl"></span><span class="pcv-rivet r-tr"></span>' +
+        '<span class="pcv-rivet r-ml"></span><span class="pcv-rivet r-mr"></span>' +
+        '<span class="anim-back-stars" aria-hidden="true">' + stars + "</span>" +
+        '<span class="anim-back-gem" aria-hidden="true"></span></span>';
+    }
+    function flipRealHTML(p, team, ovr, opts) {
+      opts = opts || {};
+      var idol = opts.idol != null ? !!opts.idol : isIdolCard(p);
+      var front = pcvCardHTML(p, team, ovr, idol, opts.size || "md",
+        opts.famoso != null ? opts.famoso : null,
+        { role: opts.role || null, showNum: true });
+      return '<span class="anim-flipcard' + (opts.lg ? " lg" : "") +
+        '" style="--d:' + (opts.delay == null ? 0.4 : opts.delay) +
+        's"><span class="anim-flip-inner">' +
+        '<span class="anim-face anim-face-back">' +
+        cardBackRealHTML(cardBackKindFor(p, ovr, idol)) +
+        '</span><span class="anim-face anim-face-front">' + front +
+        "</span></span></span>";
+    }
+
+    /* ---------- construtores de cena ---------- */
+    function signingScene(p, o) {
+      o = o || {};
+      var mine = myTeam();
+      var grand = !!o.grand;
+      var chips = [];
+      if (o.years) chips.push("<b>" + o.years + (o.years === 1 ? " ano" : " anos") +
+        "</b> de " + (o.loan ? "empréstimo" : "contrato"));
+      if (o.untilLabel) chips.push("Até <b>" + esc(o.untilLabel) + "</b>");
+      if (o.salary) chips.push("Salário <b>" + fmtMoney(o.salary) + "/mês</b>");
+      if (o.price) chips.push((o.loan ? "Taxa <b>" : "Valor <b>") +
+        fmtMoney(o.price) + "</b>");
+      if (o.free) chips.push("<b>Sem custo</b> de transferência");
+      if (o.source) chips.push("Veio do <b>" + esc(o.source) + "</b>");
+      if (o.potencial) chips.push("Potencial <b>" + o.potencial + "</b>");
+      var body;
+      if (grand) {
+        body = sceneConfetti(22, true) +
+          sceneFlashes([[2, 4, .35], [86, 0, .6], [76, 30, .95], [8, 36, 1.2], [48, 0, 1.45]]) +
+          '<div class="anim-star-stage">' +
+          '<span class="anim-band anim-band-gold a-band" style="--d:.15s">' +
+          esc(o.band || "Contratação histórica") + "</span>" +
+          '<span class="anim-rays" aria-hidden="true"></span>' +
+          '<span class="anim-star-card">' +
+          flipRealHTML(p, mine, p.ovr, { size: "lg", lg: true, delay: .5 }) +
+          "</span>" +
+          '<div class="anim-star-foot">' +
+          sceneChips(chips.concat(["Apresentação no estádio"]), 2.2) + "</div></div>";
+      } else {
+        body = sceneFlashes(o.youth
+            ? [[6, 8, .5], [84, 6, .85]]
+            : [[4, 6, .3], [84, 2, .55], [70, 34, .9], [10, 40, 1.15]]) +
+          '<span class="anim-band a-band" style="--d:.15s">' +
+          esc(o.band || "Reforço confirmado") + "</span>" +
+          '<div class="anim-sign-row">' +
+          '<span class="anim-sign-card">' +
+          flipRealHTML(p, mine, p.ovr, { delay: .4 }) + "</span>" +
+          sceneContract(o.contractTitle || "Contrato", mine, p.n,
+            o.stamp || "Assinado") +
+          "</div>" +
+          '<div class="anim-sign-foot">' + sceneChips(chips, 2.55) + "</div>";
+      }
+      return { title: o.title || (grand ? "Contratação de craque" : "Contratação e assinatura"),
+        where: o.where || "Mercado · assinatura concluída",
+        dur: grand ? 3800 : o.youth ? 3000 : 3400, priority: grand ? 9 : 7,
+        body: body };
+    }
+    function queueSigning(p, o) {
+      if (!p || !S) return;
+      o = o || {};
+      var grand = o.grand != null ? o.grand
+        : (p.ovr >= 88 || isFamousCard(p, p.ovr, isIdolCard(p)) ||
+           isIdolCard(p));
+      o.grand = grand && !o.youth;
+      queueScene(o.key || ("sign:" + p.id + ":" + S.season + ":" + S.day),
+        signingScene(p, o));
+    }
+    function queueRenewal(p, years) {
+      if (!p || !S) return;
+      var mine = myTeam();
+      queueScene("renew:" + p.id + ":" + S.season + ":" + S.day, {
+        title: "Renovação de contrato",
+        where: "Elenco · vínculo renovado com o " + mine.n,
+        dur: 3400, priority: 6,
+        body: sceneFlashes([[6, 8, .5], [84, 6, .85]]) +
+          '<span class="anim-band a-band" style="--d:.15s">Contrato renovado</span>' +
+          '<div class="anim-sign-row">' +
+          '<span class="anim-sign-card">' +
+          flipRealHTML(p, mine, p.ovr, { delay: .4 }) + "</span>" +
+          sceneContract("Renovação", mine, p.n, "Renovado") +
+          "</div>" +
+          '<div class="anim-sign-foot">' +
+          sceneChips(["<b>+" + years + (years === 1 ? " ano" : " anos") +
+            "</b> de vínculo",
+            "Até <b>" + (seasonYear() + p.contract) + "</b>",
+            "Salário <b>" + fmtMoney(p.sal) + "/mês</b>"], 2.55) + "</div>"
+      });
+    }
+    function queuePromotion(p) {
+      if (!p || !S) return;
+      var mine = myTeam();
+      queueScene("promote:" + p.id + ":" + S.season, {
+        title: "Promoção da base",
+        where: "Base · garoto subindo pro elenco profissional",
+        dur: 3100, priority: 7,
+        body: '<div class="anim-center">' +
+          '<span class="anim-band a-band" style="--d:.15s">Promovido ao profissional</span>' +
+          '<span class="anim-center-card">' +
+          flipRealHTML(p, mine, p.ovr, { delay: .45 }) + "</span>" +
+          '<div class="anim-center-foot">' +
+          '<span class="anim-steps a-in" style="--d:1.15s">' +
+          icon("check") + "Base " + icon("chev1") + icon("check") +
+          "Copinha " + icon("chev1") +
+          '<span class="on">Profissional</span></span>' +
+          sceneChips(["<b>" + esc(p.n) + "</b>",
+            "Potencial <b>" + p.pot + "</b>",
+            p.num ? "Camisa <b>nº " + p.num + "</b>" : ""].filter(Boolean), 1.5) + "</div></div>"
+      });
+    }
+    function queueOfferScene(offer, p, buyer, updated) {
+      if (!offer || !p || !buyer || !S) return;
+      var days = Math.max(0, offer.expiresDay - S.day);
+      queueScene("offer:" + offer.id + ":" + offer.price, {
+        title: updated ? "Proposta atualizada" : "Proposta recebida",
+        where: "Caixa de entrada e Mercado · proposta pelo " + p.n,
+        dur: 3100, priority: 6,
+        body: '<div class="anim-envelope-wrap">' +
+          '<span class="anim-env-badge a-pop" style="--d:.2s">' +
+          icon("bell") + (updated ? "Proposta melhorada" : "Nova proposta") + "</span>" +
+          '<div class="anim-envelope">' +
+          '<span class="anim-env-back"></span>' +
+          '<div class="anim-env-letter">' +
+          '<div class="anim-env-letter-head">' + crest(buyer) +
+          "<span><b>" + esc(buyer.n) + "</b><small>Proposta pelo " +
+          esc(p.n) + "</small></span></div>" +
+          '<div class="anim-env-value">' + fmtMoney(offer.price) + "</div>" +
+          "</div>" +
+          '<span class="anim-env-front"></span>' +
+          '<span class="anim-env-flap"></span>' +
+          "</div></div>" +
+          '<div class="anim-env-foot a-in" style="--d:1.9s">' +
+          sceneChips(["Resposta em <b>" + days + (days === 1 ? " dia" : " dias") +
+            "</b>", "Nível <b>" + p.ovr + "</b>"], 1.9) +
+          "</div>"
+      });
+    }
+    function queueTitleScene(label, kind) {
+      if (!S) return;
+      var mine = myTeam();
+      var acesso = kind === "acesso";
+      queueScene("title:" + label + ":" + seasonYear() + ":" + mine.n, {
+        title: acesso ? "Acesso garantido" : "Título conquistado",
+        where: "Fim de competição · " + label,
+        dur: 3600, priority: 10,
+        body: sceneConfetti(26, false) +
+          '<div class="anim-center">' +
+          '<span class="anim-band anim-band-gold a-band" style="--d:.2s">' +
+          esc(acesso ? label : "Campeão · " + label) + "</span>" +
+          '<span class="anim-trophy-wrap a-pop" style="--d:.55s">' +
+          '<span class="anim-trophy-ring">' + icon("trophy") + "</span>" +
+          '<span class="anim-trophy-crest">' + crest(mine) + "</span></span>" +
+          '<div class="anim-center-foot">' +
+          sceneChips(["<b>" + esc(mine.n) + "</b>",
+            acesso ? "Subiu de divisão" : "Taça levantada",
+            "Temporada <b>" + seasonYear() + "</b>"], 1.5) + "</div></div>"
+      });
+    }
+    function queueAwardScene(p, label, chips, key) {
+      if (!p || !S) return;
+      queueScene(key || ("award:" + label + ":" + p.id + ":" + seasonYear()), {
+        title: "Prêmio e revelação",
+        where: "Competições · " + label,
+        dur: 3100, priority: 8,
+        body: sceneFlashes([[8, 6, .45], [82, 10, .8]]) +
+          '<div class="anim-center">' +
+          '<span class="anim-band anim-band-gold a-band" style="--d:.15s">' +
+          esc(label) + "</span>" +
+          '<span class="anim-center-card">' +
+          flipRealHTML(p, myTeam(), p.ovr, { delay: .45 }) + "</span>" +
+          '<div class="anim-center-foot">' +
+          '<span class="anim-stars-row a-pop" style="--d:1.3s" aria-hidden="true">★★★★★</span>' +
+          sceneChips(chips || [], 1.55) + "</div></div>"
+      });
+    }
+    function queueStructureScene(title, effect, chips, key) {
+      if (!S) return;
+      queueScene(key || ("structure:" + title + ":" + S.season + ":" + S.day), {
+        title: "Estrutura concluída",
+        where: "Clube · Estrutura · melhoria entregue",
+        dur: 3100, priority: 6,
+        body: '<div class="anim-build">' +
+          '<div class="anim-build-blocks" aria-hidden="true">' +
+          '<i class="a-in" style="--d:.2s;height:34px"></i>' +
+          '<i class="a-in" style="--d:.4s;height:54px"></i>' +
+          '<i class="a-in" style="--d:.6s;height:74px"></i>' +
+          '<i class="a-in top" style="--d:.85s;height:104px"></i>' +
+          '<i class="a-in" style="--d:1.05s;height:64px"></i></div>' +
+          '<div class="anim-build-card a-in" style="--d:1.15s">' +
+          "<h4>" + esc(title) + "</h4>" +
+          '<span class="anim-build-stamp a-stamp" style="--d:2.15s">Concluída</span>' +
+          sceneBar(.72, 1, 1.35, true) +
+          '<div class="anim-build-meta"><span>' + esc(effect || "Melhoria entregue") +
+          "</span><span>" + sceneCounter(72, 100, 0, "", "%", 1.35) +
+          "</span></div></div>" +
+          '<div class="anim-center-foot">' +
+          sceneChips((chips || []).filter(Boolean), 2.3) +
+          "</div></div>"
+      });
+    }
+    function queueTrainingScene(res) {
+      if (!res || !S) return;
+      var gains = res.gains || [], evolved = res.evolved || [];
+      var focus = evolved[0] || gains[0] || null;
+      var p = focus ? focus.p : null;
+      var rows = "";
+      var shown = gains.filter(function (g) {
+        return !p || g.p.id === p.id;
+      }).slice(0, 3);
+      if (!shown.length) shown = gains.slice(0, 3);
+      shown.forEach(function (g, i) {
+        rows += '<div class="anim-attr a-in" style="--d:' +
+          (0.85 + i * 0.15).toFixed(2) + 's">' +
+          '<div class="anim-attr-head">' + esc(g.label) +
+          '<span class="anim-delta a-pop" style="--d:' +
+          (1.55 + i * 0.2).toFixed(2) + 's">+1</span>' +
+          "<span>" + g.from + " → " + g.to + "</span></div>" +
+          sceneBar(g.from / 100, g.to / 100, 1 + i * 0.15) + "</div>";
+      });
+      if (!rows) {
+        rows = '<div class="anim-attr a-in" style="--d:.85s">' +
+          '<div class="anim-attr-head">Condição média do elenco<span>' +
+          (res.avgCond > 0 ? "+" : "") +
+          String(res.avgCond).replace(".", ",") + "</span></div>" +
+          sceneBar(.55, clamp(.55 + res.avgCond / 40, .1, 1), 1) + "</div>" +
+          (res.lines && res.lines.length
+            ? '<p class="small" style="color:rgba(255,255,255,.82);margin:4px 0 0">' +
+              esc(res.lines[0]) + "</p>" : "");
+      }
+      var ovrHTML = evolved.length
+        ? '<div class="anim-train-ovr a-in" style="--d:.7s"><small>Overall</small><b>' +
+          sceneCounter(evolved[0].from, evolved[0].to, 0, "", "", .9) + "</b>" +
+          '<span class="anim-delta a-pop" style="--d:1.9s">+' +
+          (evolved[0].to - evolved[0].from) + "</span></div>"
+        : '<div class="anim-train-ovr a-in" style="--d:.7s"><small>' +
+          esc(res.session.label) + "</small></div>";
+      queueScene("training:" + S.season + ":" + S.day, {
+        title: "Treino e evolução",
+        where: "Treino · " + res.session.label,
+        dur: 3100, priority: 5,
+        body: '<span class="anim-band a-band" style="--d:.12s">Treino concluído</span>' +
+          '<div class="anim-train">' +
+          (p ? '<span class="anim-sign-card">' +
+            flipRealHTML(p, myTeam(), p.ovr, { delay: .35 }) + "</span>" : "") +
+          '<div class="anim-train-main">' + ovrHTML + rows + "</div></div>" +
+          (res.injured && res.injured.length
+            ? '<div class="anim-center-foot">' +
+              sceneChips(["<b>" + esc(res.injured.join(", ")) +
+                "</b> se machucou"], 2.1) + "</div>" : "")
+      });
+    }
+    function legacyReasonChips(rec) {
+      if (!rec) return [];
+      var chips = [];
+      if (rec.s) chips.push("<b>" + rec.s + (rec.s === 1 ? " temporada" : " temporadas") + "</b> de clube");
+      if (rec.a) chips.push("<b>" + rec.a + "</b> jogos");
+      if (rec.g) chips.push("<b>" + rec.g + "</b> " + (rec.g === 1 ? "gol" : "gols"));
+      if (rec.t) chips.push("<b>" + rec.t + "</b> " + (rec.t === 1 ? "título" : "títulos"));
+      return chips.slice(0, 4);
+    }
+    function queueIdolScene(p, team, level, rec) {
+      if (!p || !team || !S || team.idx !== S.my) return;
+      p._idolSceneLevel = level;
+      var lenda = level >= 5;
+      queueScene("idol:" + p.id + ":" + level, {
+        title: lenda ? "Virou lenda" : "Virou ídolo",
+        where: "Hierarquia do clube · " + team.n,
+        dur: 3600, priority: 9,
+        body: sceneConfetti(20, true) +
+          sceneFlashes([[4, 6, .35], [86, 4, .6], [74, 30, .95], [10, 36, 1.2]]) +
+          '<div class="anim-star-stage">' +
+          '<span class="anim-band anim-band-gold a-band" style="--d:.15s">' +
+          (lenda ? "Nova lenda do " : "Novo ídolo do ") + esc(team.n) + "</span>" +
+          '<span class="anim-rays" aria-hidden="true"></span>' +
+          '<span class="anim-star-card">' +
+          flipRealHTML(p, team, p.ovr, { size: "lg", lg: true, delay: .5, idol: true }) +
+          "</span>" +
+          '<div class="anim-star-foot">' +
+          sceneChips(legacyReasonChips(rec), 2.2) + "</div></div>"
+      });
+    }
+    function queueRetirementScene(p, team, st, lg) {
+      if (!p || !team || !S || team.idx !== S.my) return;
+      var peak = st && st.rec ? st.rec.peak : 0;
+      /* ídolo/lenda + aposentadoria no mesmo momento: cerimônia
+         única — reconhecimento primeiro, despedida depois */
+      var combined = p._idolSceneLevel && p._idolSceneLevel >= 4 &&
+        sceneQueue.some(function (sc) {
+          return sc.key === "idol:" + p.id + ":" + p._idolSceneLevel;
+        }) ? p._idolSceneLevel : 0;
+      if (combined) {
+        sceneQueue = sceneQueue.filter(function (s) {
+          return s.key !== "idol:" + p.id + ":" + combined;
+        });
+        delete sceneSeen["idol:" + p.id + ":" + combined];
+        p._idolSceneLevel = null;
+      }
+      var big = peak >= 4 || combined >= 4;
+      var rec = st ? st.rec : null;
+      var chips = ["<b>" + p.age + " anos</b>"];
+      if (rec && rec.s) chips.push("<b>" + rec.s +
+        (rec.s === 1 ? " temporada" : " temporadas") + "</b> de " + esc(team.n));
+      if (rec && rec.a) chips.push("<b>" + rec.a + "</b> jogos pelo clube");
+      else if (lg && lg.career.a) chips.push("<b>" + lg.career.a + "</b> jogos na carreira");
+      if (rec && rec.g) chips.push("<b>" + rec.g + "</b> " + (rec.g === 1 ? "gol" : "gols"));
+      if (rec && rec.t) chips.push("<b>" + rec.t + "</b> " + (rec.t === 1 ? "título" : "títulos"));
+      var band = combined >= 5 || peak >= 5
+        ? "Lenda pra sempre, " + p.n.split(" ").slice(-1)[0]
+        : combined >= 4 ? "Ídolo pra sempre, " + p.n.split(" ").slice(-1)[0]
+        : "Obrigado, " + p.n.split(" ").slice(-1)[0];
+      queueScene("retire:" + p.id, {
+        title: big ? "Despedida de ídolo" : "Aposentadoria",
+        where: team.n + " · última temporada encerrada",
+        dur: big ? 3800 : 3000, priority: big ? 10 : 7,
+        body: (big ? sceneConfetti(18, true) : "") +
+          sceneFlashes(big
+            ? [[4, 6, .35], [86, 4, .6], [74, 30, .95], [10, 36, 1.2]]
+            : [[8, 8, .5], [84, 8, .85]]) +
+          '<div class="anim-center">' +
+          '<span class="anim-band' + (big ? " anim-band-gold" : "") +
+          ' a-band" style="--d:.15s">' + esc(band) + "</span>" +
+          '<span class="anim-center-card">' +
+          flipRealHTML(p, team, p.ovr,
+            { size: big ? "lg" : "md", lg: big, delay: .45, idol: peak >= 4 }) +
+          "</span>" +
+          '<div class="anim-center-foot">' +
+          '<span class="anim-steps a-in" style="--d:1.2s">' +
+          icon("heart") + " A torcida agradece, " + esc(p.n) + "</span>" +
+          sceneChips(chips.slice(0, 4), 1.55) + "</div></div>"
+      });
+    }
+
+    /* ---------- árbitros fictícios ---------- */
+    var REFEREES = [
+      { name: "Rafael Tavares", style: "Deixa jogar", exp: 14,
+        expLabel: "14 anos de apito · apita clássicos com frequência",
+        tendency: "Segura o apito, deixa o jogo correr e só para no lance claro.",
+        skin: "#c98d64", hair: "#2a211c", hairStyle: "curto", shirt: "#159a54",
+        card: .65, pen: .8, varCall: .85, pace: 1.15, added: 4,
+        foulLine: "Rafael Tavares deixa o jogo correr: contato forte no meio-campo e ele manda seguir, vantagem aplicada." },
+      { name: "Diego Fontoura", style: "Rigoroso", exp: 11,
+        expLabel: "11 anos de apito · conhecido pelo cartão cedo",
+        tendency: "Amarelha cedo pra controlar o jogo — cuidado com entrada dura.",
+        skin: "#8a5a3b", hair: "#171310", hairStyle: "cacheado", shirt: "#d9232e",
+        card: 1.45, pen: 1.15, varCall: 1, pace: .95, added: 4,
+        foulLine: "Diego Fontoura apita a falta e já conversa com o infrator: o cartão está no bolso, pronto pra sair." },
+      { name: "Marcelo Quintela", style: "Marca tudo", exp: 9,
+        expLabel: "9 anos de apito · jogo picado é a marca dele",
+        tendency: "Marca muita falta e quebra o ritmo de quem quer acelerar.",
+        skin: "#e8b48c", hair: "#4a3220", hairStyle: "curto", shirt: "#2456a6",
+        card: 1.2, pen: 1.1, varCall: 1, pace: .8, added: 5,
+        foulLine: "Marcelo Quintela marca mais uma falta no meio-campo. Jogo picado, do jeito que ele gosta de controlar." },
+      { name: "André Salgado", style: "Caseiro", exp: 16,
+        expLabel: "16 anos de apito · veterano de estádio cheio",
+        tendency: "Na dúvida, tende a apitar a favor do time da casa.",
+        skin: "#d9a066", hair: "#6e6e6e", hairStyle: "grisalho", shirt: "#f5c400",
+        card: 1, pen: 1, varCall: 1, pace: 1, added: 4, homeBias: 1,
+        foulLine: "A torcida pressiona e André Salgado apita a falta a favor do time da casa. O visitante reclama muito." },
+      { name: "Bruno Castello", style: "Amigo do VAR", exp: 8,
+        expLabel: "8 anos de apito · revisa lance polêmico sem pressa",
+        tendency: "Chama o VAR em lance de área e gol duvidoso — decisão demora.",
+        skin: "#f0c8a0", hair: "#2a211c", hairStyle: "curto", shirt: "#7a3fa0",
+        card: 1, pen: 1.05, varCall: 1.6, pace: .95, added: 5,
+        foulLine: "Bruno Castello segura o lance e leva a mão ao ouvido: quer ouvir o VAR antes de decidir." },
+      { name: "Felipe Noronha", style: "Controlador", exp: 12,
+        expLabel: "12 anos de apito · conversa muito com capitães",
+        tendency: "Segura o jogo na conversa e pune reclamação com cartão.",
+        skin: "#a06a42", hair: "#171310", hairStyle: "careca", shirt: "#161616",
+        card: 1.15, pen: .95, varCall: 1, pace: .9, added: 4,
+        foulLine: "Felipe Noronha chama os capitães e conversa firme: quem reclamar de novo vai tomar cartão." },
+      { name: "Gustavo Peixoto", style: "Mão pesada", exp: 10,
+        expLabel: "10 anos de apito · pênalti não passa batido",
+        tendency: "Contato na área vira pênalti com facilidade — zaga precisa ser limpa.",
+        skin: "#c98d64", hair: "#3a2a1c", hairStyle: "cacheado", shirt: "#e07b2a",
+        card: 1.05, pen: 1.7, varCall: 1.1, pace: 1, added: 4,
+        foulLine: "Gustavo Peixoto aponta a falta sem hesitar. Na área, esse contato costuma virar pênalti com ele." },
+      { name: "Leonardo Braga", style: "Generoso no tempo", exp: 13,
+        expLabel: "13 anos de apito · acréscimo longo é tradição",
+        tendency: "Dá bastante acréscimo — jogo só acaba quando ele quer.",
+        skin: "#8a5a3b", hair: "#2a211c", hairStyle: "curto", shirt: "#1d7a41",
+        card: .95, pen: 1, varCall: 1, pace: 1, added: 7,
+        foulLine: "Leonardo Braga deixa a bola rolar e avisa: vai ter acréscimo generoso no fim." },
+      { name: "Thiago Ferraz", style: "Anti-cera", exp: 7,
+        expLabel: "7 anos de apito · ritmo alto do início ao fim",
+        tendency: "Pune cera e reposição lenta; quem está ganhando não enrola.",
+        skin: "#e8b48c", hair: "#171310", hairStyle: "curto", shirt: "#0d7a8a",
+        card: 1.1, pen: 1, varCall: .95, pace: 1.1, added: 6,
+        foulLine: "Thiago Ferraz apressa a reposição e avisa o goleiro: cera aqui vira cartão e acréscimo." },
+      { name: "Vinícius Prado", style: "Equilibrado", exp: 15,
+        expLabel: "15 anos de apito · finais no currículo",
+        tendency: "Critério parelho pros dois lados, sem favorecer ninguém.",
+        skin: "#6e4525", hair: "#0f0d0c", hairStyle: "careca", shirt: "#39434f",
+        card: 1, pen: 1, varCall: 1, pace: 1, added: 4,
+        foulLine: "Vinícius Prado mantém o critério: mesma falta, mesma decisão pros dois lados." }
+    ];
+    function refAvatarRealHTML(r) {
+      var hairShape = r.hairStyle === "careca"
+        ? '<ellipse cx="24" cy="15" rx="7" ry="3" fill="rgba(255,255,255,.28)"/>'
+        : r.hairStyle === "cacheado"
+        ? '<circle cx="17" cy="14" r="5" fill="' + r.hair + '"/>' +
+          '<circle cx="24" cy="11" r="5.5" fill="' + r.hair + '"/>' +
+          '<circle cx="31" cy="14" r="5" fill="' + r.hair + '"/>'
+        : r.hairStyle === "grisalho"
+        ? '<path d="M15 20c0-7 4-11 9-11s9 4 9 11c-3-4-6-5-9-5s-6 1-9 5z" fill="' + r.hair + '"/>'
+        : '<path d="M15 20c0-7 4-11 9-11s9 4 9 11c-2-5-5-6-9-6s-7 1-9 6z" fill="' + r.hair + '"/>';
+      return '<span class="anim-ref-avatar" aria-hidden="true">' +
+        '<svg viewBox="0 0 48 48">' +
+        '<path d="M8 48c1-9 7-13 16-13s15 4 16 13z" fill="' + r.shirt + '"/>' +
+        '<path d="M20 36h8l-4 5z" fill="rgba(0,0,0,.35)"/>' +
+        '<rect x="21" y="29" width="6" height="7" rx="2" fill="' + r.skin + '"/>' +
+        '<circle cx="24" cy="20" r="9.5" fill="' + r.skin + '"/>' +
+        hairShape +
+        '<circle cx="20.5" cy="20" r="1.1" fill="#26201c"/>' +
+        '<circle cx="27.5" cy="20" r="1.1" fill="#26201c"/>' +
+        '<path d="M20.5 25.5c2.2 1.6 4.8 1.6 7 0" fill="none" ' +
+        'stroke="#26201c" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<circle cx="24" cy="42" r="2.4" fill="#f6f6f2" stroke="rgba(0,0,0,.4)"/>' +
+        "</svg></span>";
+    }
+    function refHash(str) {
+      var h = 2166136261;
+      str = String(str || "");
+      for (var i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0);
+    }
+    /* jogo grande: clássico, quartas, semifinal ou final — a escala
+       chama os experientes e a escalação animada entra antes */
+    function bigMatchKind(fx, ctx, label) {
+      if (!fx || !S) return null;
+      var opp = S.teams[fx.h === S.my ? fx.a : fx.h];
+      var text = " " + String(label || (ctx && ctx.label) ||
+        (fx.dCtx && fx.dCtx.label) || (fx.estCtx && fx.estCtx.label) || "") + " ";
+      var isFinal = /·\s*Final(\s|·|$)/i.test(text) ||
+        /final única/i.test(text) ||
+        (ctx && ctx.type === "inter" && ctx.stage === "final");
+      var isSemi = /semifinais|semifinal/i.test(text) ||
+        (ctx && ctx.type === "inter" && ctx.stage === "semi");
+      var isQuartas = /quartas de final/i.test(text);
+      if (isFinal) return "final";
+      if (isSemi || isQuartas) return "mata";
+      if (opp && isDerby(opp)) return "classico";
+      return null;
+    }
+    function refereeForMatch(h, a, compKey, label, ctx) {
+      if (!S) return REFEREES[9];
+      var big = bigMatchKind({ h: h, a: a }, ctx, label);
+      var sig = [S.season, compKey || "", h, a, S.round,
+        S.copaPending ? "copa" + S.copaPending.phase + "-" + S.copaPending.leg : "",
+        S.contPending ? "cont" + S.contPending.round : "",
+        S.mundialPending ? "mundial" + S.mundialPending.stage : "",
+        S.interPending ? "inter" + S.interPending.stage : "",
+        S.estaduais && S.estaduais.active ? "est" + S.estaduais.week : ""
+      ].join("|");
+      if (S.nextReferee && S.nextReferee.sig === sig &&
+          REFEREES[S.nextReferee.idx]) return REFEREES[S.nextReferee.idx];
+      var pool = REFEREES.map(function (r, i) { return i; })
+        .filter(function (i) { return !big || REFEREES[i].exp >= 12; });
+      var idx = pool[refHash(sig) % pool.length];
+      S.nextReferee = { sig: sig, idx: idx };
+      return REFEREES[idx];
+    }
+    function nextRefRowHTML(h, a, compKey, label, ctx) {
+      if (!S || h == null || a == null) return "";
+      var r = refereeForMatch(h, a, compKey, label, ctx);
+      return '<div class="next-ref">' + refAvatarRealHTML(r) +
+        '<span class="next-ref-main"><small>Árbitro da partida</small>' +
+        "<b>" + esc(r.name) + "</b>" +
+        "<span>" + esc(r.tendency) + "</span></span>" +
+        '<span class="anim-ref-style">' + esc(r.style) + "</span></div>";
+    }
+    /* multiplicadores por lado: o caseiro pesa pro mandante, o
+       resto vale pros dois — influência no clima, não no resultado */
+    function refSideMult(ref, side) {
+      if (!ref) return { card: 1, pen: 1 };
+      if (ref.homeBias)
+        return side === "h" ? { card: .8, pen: 1.35 } : { card: 1.25, pen: .7 };
+      return { card: ref.card || 1, pen: ref.pen || 1 };
+    }
+
+    /* ---------- escalação de jogo importante ----------
+       Meu time e adversário têm exatamente a mesma janela de
+       apresentação e o mesmo ritmo por jogador (um entra a cada
+       0,17s, segura o mesmo tempo). Terminada a apresentação — ou
+       ao pular, ou direto em Animações Reduzida — a cena para na
+       conferência: os dois campinhos empilhados no mesmo tamanho
+       e as listas dos 22 titulares (posição, nome e overall).
+       A partida só apita no único Continuar do rodapé; voltar
+       (botão ou gesto) sai sem iniciar. */
+    function lineupPitchRealHTML(team, formName, xi, cls, delayBase, tag) {
+      var def = formationDef(formName);
+      var roles = rolesOf(team, formName);
+      var players = xi.map(function (pl, i) {
+        if (!pl) return "";
+        var dot = def.dots[i] || [50, 50];
+        var left = clamp(dot[1], 9, 91);
+        var top = clamp(96 - dot[0] * 1.02, 9, 88);
+        var badge = pl.id === S.captainId && team.idx === S.my ? "C"
+          : isMediaStar(pl) ? icon("star") : "";
+        return '<span class="anim-lineup-player" style="left:' + left +
+          "%;top:" + top + '%">' +
+          '<span class="a-pop" style="--d:' +
+          (delayBase + i * 0.17).toFixed(2) +
+          's;display:block;position:relative">' +
+          pcvCardHTML(pl, team, pl.ovr, isIdolCard(pl), "mini", null,
+            { role: roles[i], showNum: true }) +
+          (badge ? '<span class="anim-lineup-badge">' + badge + "</span>" : "") +
+          '<span class="anim-lineup-name"><b>' + esc(roles[i]) + "</b> " +
+          '<span class="ovr">' + pl.ovr + "</span> " +
+          esc(String(pl.n || "").split(" ").slice(-1)[0]) +
+          "</span></span></span>";
+      }).join("");
+      return '<div class="anim-lineup-pitch ' + cls + '">' +
+        '<span class="anim-lineup-box top"></span>' +
+        '<span class="anim-lineup-box bottom"></span>' +
+        '<span class="anim-lineup-label">' + esc(tag) + " · " +
+        esc(team.n) + " · " +
+        esc(String(formName).split(" ")[0]) + "</span>" + players + "</div>";
+    }
+    function lineupListHTML(team, formName, xi, tag) {
+      var roles = rolesOf(team, formName);
+      var rows = xi.map(function (pl, i) {
+        if (!pl) return "";
+        var mark = pl.id === S.captainId && team.idx === S.my ? " (C)"
+          : isMediaStar(pl) ? " ★" : "";
+        return '<div class="lineup-list-row"><span class="role">' +
+          esc(roles[i]) + '</span><span class="nm" title="' +
+          escQ(pl.n) + '">' + esc(pl.n) + esc(mark) +
+          '</span><span class="ov">' + pl.ovr + "</span></div>";
+      }).join("");
+      return '<div class="lineup-list"><div class="lineup-list-head">' +
+        crest(team) + "<span><small>" + esc(tag) + " · " +
+        esc(String(formName).split(" ")[0]) + "</small><b>" +
+        esc(team.n) + "</b></span></div>" + rows + "</div>";
+    }
+    function showLineupScene(fx, ctx, label, compKey, onStart) {
+      var ht = S.teams[fx.h], at = S.teams[fx.a];
+      var kind = bigMatchKind(fx, ctx, label) || "mata";
+      var ref = refereeForMatch(fx.h, fx.a, compKey, label, ctx);
+      var hForm = fx.h === S.my ? S.formation : ht.formAI;
+      var aForm = fx.a === S.my ? S.formation : at.formAI;
+      var ownFirst = fx.h === S.my;
+      var ownTeam = ownFirst ? ht : at, oppTeam = ownFirst ? at : ht;
+      var ownForm = ownFirst ? hForm : aForm;
+      var oppForm = ownFirst ? aForm : hForm;
+      var ownXI = xiOrdered(ownTeam, ownForm, true);
+      var oppXI = xiOrdered(oppTeam, oppForm, false);
+      /* mesma janela pros dois: meu time entra a partir de 0,75s e
+         o adversário a partir de 4,35s, jogador a jogador no mesmo
+         ritmo, com a mesma segurada no fim de cada apresentação */
+      var ownPitch = lineupPitchRealHTML(ownTeam, ownForm, ownXI,
+        "own", .75, "Meu time");
+      var oppPitch = lineupPitchRealHTML(oppTeam, oppForm, oppXI,
+        "opp", 4.35, "Adversário");
+      /* volta de mata-mata: ida + agregado + situação na conferência */
+      var aggHTML = "";
+      try {
+        var snap = matchTieSnapshot({ res: { h: fx.h, a: fx.a, ctx: ctx } });
+        var info = snap ? tieAggInfo(snap, 0, 0, { pre: true }) : null;
+        if (info) aggHTML = '<div class="lineup-agg a-in" style="--d:.38s">' +
+          "<b>" + esc(info.ida) + "</b><br>" + esc(info.agg) + " · " +
+          esc(info.sit) + "</div>";
+      } catch (e) { aggHTML = ""; }
+      var band = kind === "final" ? "Final — escalações confirmadas"
+        : kind === "classico" ? "Clássico — escalações confirmadas"
+        : "Escalações confirmadas";
+      var started = false;
+      sceneQueue.unshift({
+        title: "Escalação de jogo importante",
+        where: label || "Jogo decisivo",
+        dur: 7600, priority: 10, manual: true, variant: kind,
+        confirmOnly: true, cancelLabel: "Voltar",
+        overlayClass: "lineup-overlay", cta: "Continuar",
+        hint: "Toque pra pular pra conferência",
+        doneHint: "Confira os dois times",
+        doneStatus: "Confira os times",
+        onClose: function () {
+          if (started) return;
+          started = true;
+          onStart();
+        },
+        onCancel: function () { render(); },
+        body: sceneConfetti(20, true) +
+          sceneFlashes([[3, 3, .4], [88, 1, .7], [78, 22, 1.05], [8, 26, 1.35]]) +
+          '<div class="lineup-real">' +
+          '<div class="anim-lineup-head a-in" style="--d:.12s">' +
+          '<span class="anim-lineup-team">' + crest(ht) + "<b>" + esc(ht.n) + "</b></span>" +
+          '<span class="anim-lineup-vs"><b>×</b>' +
+          '<span class="anim-lineup-comp">' + esc(label || "") + "</span></span>" +
+          '<span class="anim-lineup-team">' + crest(at) + "<b>" + esc(at.n) + "</b></span>" +
+          "</div>" +
+          '<div class="a-in" style="--d:.3s;text-align:center;margin-top:9px">' +
+          '<span class="anim-chip">' + icon("whistle") + " Árbitro: <b>" +
+          esc(ref.name) + "</b> · " + esc(ref.style.toLowerCase()) +
+          "</span></div>" +
+          aggHTML +
+          '<div class="anim-lineup-pitches">' + ownPitch + oppPitch + "</div>" +
+          '<div class="anim-lineup-foot">' +
+          '<span class="anim-band' + (kind === "final" ? " anim-band-gold" : "") +
+          ' a-band" style="--d:7.15s">' + esc(band) + "</span>" +
+          "</div>" +
+          '<div class="lineup-lists">' +
+          lineupListHTML(ownTeam, ownForm, ownXI, "Meu time") +
+          lineupListHTML(oppTeam, oppForm, oppXI, "Adversário") +
+          "</div></div>"
+      });
+      flushScenesSoon();
+    }
+
+    /* ---------- postura rápida ao vivo ---------- */
+    var POSTURE_DEFS = [
+      ["def", "Defensiva", "shield",
+        "Recua as linhas, fecha o meio e protege o resultado."],
+      ["eq", "Equilibrada", "scale",
+        "Mantém o desenho e o ritmo atuais do time."],
+      ["ofe", "Ofensiva", "flame",
+        "Adianta as linhas, pressiona a saída e busca o gol."]
+    ];
+    function livePostureHTML(m) {
+      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession)
+        return "";
+      return '<div class="anim-posture-seg" role="group" ' +
+        'aria-label="Postura do time durante a partida">' +
+        POSTURE_DEFS.map(function (d) {
+          var on = S.style === d[0];
+          return '<button type="button" data-live-posture="' + d[0] + '"' +
+            (on ? ' class="is-on" aria-pressed="true"' : ' aria-pressed="false"') +
+            ">" + icon(d[2]) + d[1] + "</button>";
+        }).join("") + "</div>";
+    }
+    function postureOptsHTML(prefix) {
+      return '<div class="anim-posture-opts match-posture-opts">' +
+        POSTURE_DEFS.map(function (d) {
+          var on = S.style === d[0];
+          return '<button type="button" data-' + (prefix ? prefix + "-" : "") +
+            'style="' + d[0] + '"' +
+            (on ? ' class="is-on" aria-pressed="true"' : ' aria-pressed="false"') +
+            ">" + icon(d[2]) + "<span><b>" + d[1] + "</b>" +
+            "<span>" + d[3] + "</span></span>" +
+            '<span class="anim-posture-check">' + icon("check") + "</span></button>";
+        }).join("") + "</div>";
+    }
+    /* troca de postura com a bola rolando: vale pros minutos
+       seguintes (o resto do tempo nasce de novo), a narração
+       confirma e no apito final volta à pré-definida */
+    function applyLivePosture(val) {
+      var m = ui.match;
+      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession)
+        return;
+      if (S.style === val) return;
+      if (m.minute < 1) { toast("Espera a bola rolar pra mexer na postura."); return; }
+      if (m.overlayHold) { toast("Espera o lance terminar pra mexer na postura."); return; }
+      S.style = val;
+      var label = val === "def" ? "defensiva" : val === "ofe" ? "ofensiva" : "equilibrada";
+      discardFutureEvents(m);
+      m.res.events.splice(m.shown, 0, { min: m.minute, type: "sub",
+        side: m.res.h === S.my ? "h" : "a",
+        text: "Postura " + label + " no " + myTeam().n + ": " +
+          (val === "def"
+            ? "linhas recuadas e meio fechado pra proteger o resultado."
+            : val === "ofe"
+            ? "linhas adiantadas e pressão na saída em busca do gol."
+            : "o time volta ao desenho e ao ritmo equilibrados.") });
+      m.shown++;
+      try { resimRemainder(m, m.minute); } catch (e) {}
+      try { refreshBothXI(); } catch (e) {}
+      render();
+      toast("Postura " + label + " — vale pros minutos seguintes. " +
+        "No apito final volta à pré-definida.");
+      scheduleTick();
+    }
+
     /* simulação do carregador de atualização (Menu de teste,
        só Espaço): roda os cenários da correção do patch 34
        dormente numa máquina de estados em memória que espelha
@@ -25618,6 +28289,7 @@
         (w.open ? "Com a janela aberta, aceitando ele sai na hora e o valor cai no caixa."
           : "Com a janela fechada, aceitando o acordo fica fechado e ele só muda de clube " + dealDueLabel(w.due) + "."));
       summary.push("proposta do " + buyer.n + " por " + p.n + " (" + fmtMoney(price) + ")");
+      queueOfferScene(offer, p, buyer, false);
     }
     function resolveIncomingOffers(summary) {
       if (!S.incomingOffers || !S.incomingOffers.length) return;
@@ -25638,6 +28310,7 @@
               fmtMoney(offer.price) + ", vale até " + calOfOrdinal(offer.expiresDay).label +
               " — aceite ou recuse na aba Mercado.");
             summary.push(buyer.n + " aceitou sua contraproposta por " + p.n);
+            queueOfferScene(offer, p, buyer, true);
             kept.push(offer);
             return;
           }
@@ -25651,6 +28324,7 @@
               p.n + " para " + fmtMoney(improved) + ", válida até " + calOfOrdinal(offer.expiresDay).label +
               ". Aceite, recuse ou contraproponha de novo na aba Mercado.");
             summary.push(buyer.n + " melhorou a proposta por " + p.n);
+            queueOfferScene(offer, p, buyer, true);
             kept.push(offer);
             return;
           }
@@ -26363,6 +29037,30 @@
         }
         if (wasStarter) repairSlots();
       }
+      /* apresentação só depois da assinatura concluída: compra,
+         empréstimo que chegou, pré-contrato na chegada e opção
+         exercida. Acordo pendente/recusado não dispara cena. */
+      if (deal.kind === "buy" || deal.kind === "pre-in" ||
+          deal.kind === "loan-in" || deal.kind === "option-in") {
+        queueSigning(p, {
+          key: "sign:deal" + deal.id + ":" + p.id,
+          band: deal.kind === "loan-in" ? "Empréstimo confirmado"
+            : deal.kind === "pre-in" ? "Chegou de graça"
+            : deal.kind === "option-in" ? "Agora é nosso"
+            : "Reforço confirmado",
+          title: deal.kind === "option-in" ? "Compra definitiva" : null,
+          contractTitle: deal.kind === "loan-in" ? "Empréstimo" : "Contrato",
+          loan: deal.kind === "loan-in",
+          years: deal.kind === "loan-in" ? null : p.contract,
+          untilLabel: deal.kind === "loan-in" && p.loan
+            ? loanYearLabel(p.loan.untilSeason).replace("fim de ", "") : null,
+          salary: deal.kind === "loan-in"
+            ? Math.round(p.sal * deal.salShare) : p.sal,
+          price: deal.price || 0,
+          free: deal.kind === "pre-in" || !deal.price,
+          source: deal.source || null
+        });
+      }
     }
     function executePendingTransfers(due) {
       var dueDeals = S.pendingDeals.filter(function (d) { return d.due === due; });
@@ -26799,6 +29497,7 @@
               p.n + " renovou com o " + myTeam().n + " até o fim de " + (seasonYear() + p.contract) +
               ", com salário de " + fmtMoney(p.sal) + "/mês.");
             toast(p.n + " renovou até o fim de " + (seasonYear() + p.contract) + "!");
+            queueRenewal(p, years);
           } else {
             p.renewDemand = (p.renewDemand || 0) + 1;
             p.mor = clamp(p.mor - 3, 5, 99);
@@ -29435,7 +32134,7 @@
         choices = ui.trainChoice;
       else choices = trainingChoiceDefaults(session);
       var modeF = mode === "auto" ? 0.75 : 1;
-      var t = myTeam(), lines = [], injured = [];
+      var t = myTeam(), lines = [], injured = [], gains = [], evolved = [];
       var condSum = 0, condCount = 0;
       t.players.forEach(function (p) {
         if (p.inj > 0 || p.injInfo) {
@@ -29484,12 +32183,17 @@
           if (Math.random() < gain / 220) {
             var k = pick(targets);
             if (p.attrs[k] < 97) {
+              var attrFrom = p.attrs[k];
               p.attrs[k]++;
+              gains.push({ p: p, label: attrLabel(p, k),
+                from: attrFrom, to: p.attrs[k] });
               if (p.starter || p.age <= 23)
                 lines.push(p.n + ": +1 em " + attrLabel(p, k) + " (agora " + p.attrs[k] + ")");
             }
           }
+          var ovrBeforeTrain = p.ovr;
           if (grantEvolutionXp(p, gain, 0.35)) {
+            evolved.push({ p: p, from: ovrBeforeTrain, to: p.ovr });
             p.sal = Math.max(p.sal, salaryFor(p.ovr, myDiv()));
             p.mor = clamp(p.mor + 5, 5, 99);
             lines.unshift(p.n + " evoluiu no treino! Nível agora é " + p.ovr +
@@ -29523,7 +32227,8 @@
       if (summary && mode === "auto")
         summary.push("treino padrão aplicado pela comissão (" + session.label + ")" +
           (injured.length ? " — " + injured.join(", ") + " se machucou" : ""));
-      return { session: session, lines: lines, injured: injured, avgCond: avgCond };
+      return { session: session, lines: lines, injured: injured,
+        avgCond: avgCond, gains: gains, evolved: evolved };
     }
     /* avançou o dia sem aplicar: a comissão aplica o padrão de
        ontem sozinha, sem travar o calendário */
@@ -29844,6 +32549,7 @@
       render(); window.scrollTo(0, 0);
       if (tl.result && tl.result.injured.length)
         toast("Treino concluído — " + tl.result.injured.join(", ") + " se machucou.");
+      if (tl.result) queueTrainingScene(tl.result);
     }
     function bindTrainingLive() {
       var tl = ui.trainLive;
@@ -30281,6 +32987,13 @@
         (sellOnPct ? "O " + owner.n + ", clube formador, ficou com " + sellOnPct +
           "% de uma venda futura dele." : ""));
       autosaveDirty = true;
+      queueSigning(p, {
+        key: "sign:youth:" + p.id + ":" + S.season + ":" + S.day,
+        band: "Promessa contratada", title: "Contratação pra base",
+        where: "Base · garoto da base do " + owner.n,
+        youth: true, grand: false, years: 3, salary: p.sal,
+        price: price || 0, potencial: p.pot, source: owner.n
+      });
     }
     function scoutYouthSheet(p, team) {
       if (!p || !team) return;
@@ -30682,6 +33395,13 @@
       p.mor = clamp(p.mor + 8, 5, 99); p.rel = clamp(p.rel + 7, 5, 99);
       S.youth.push(p);
       autosaveDirty = true;
+      queueSigning(p, {
+        key: "sign:youth:" + p.id + ":" + S.season + ":" + S.day,
+        band: "Disputa vencida", title: "Contratação pra base",
+        where: "Base · assinatura aos 20 anos",
+        youth: true, grand: false, years: 3, salary: p.sal,
+        potencial: p.pot, source: owner ? owner.n : null
+      });
       return p;
     }
     function signYouthAtLimit(p, owner, winnerIdx, salary, compensation) {
@@ -32045,6 +34765,12 @@
       var prevComp = CUR_COMP;
       CUR_COMP = opts.compKey || null;
       var segScale = opts.remainder ? clamp((minTo - minFrom) / 45, 0, 1) : 1;
+      /* árbitro escalado (só na sua partida ao vivo): influencia o
+         clima — cartões, pênaltis, VAR, ritmo e acréscimos — sem
+         decidir o resultado sozinho */
+      var ref = opts.referee || null;
+      var refH = refSideMult(ref, "h"), refA = refSideMult(ref, "a");
+      var refVar = ref ? ref.varCall : 1, refPace = ref ? ref.pace : 1;
       /* minuto de lance sempre dentro do trecho simulado, mesmo num
          resto de tempo de 2 minutos no fim do jogo */
       function emin(a, b) { return clamp(ri(Math.min(a, b), Math.max(a, b)), minFrom + 1, minTo); }
@@ -32058,9 +34784,9 @@
          arma lance e o time com um a menos sente no resto do tempo.
          Quem já tinha amarelo no 1º tempo entra na conta (prevYellows)
          e quem já foi expulso não volta (expelledIds). */
-      var cardsH = rollTeamCards(rh.xi, segScale, minFrom, minTo,
+      var cardsH = rollTeamCards(rh.xi, segScale * refH.card, minFrom, minTo,
         opts.prevYellows, opts.expelledIds);
-      var cardsA = rollTeamCards(ra.xi, segScale, minFrom, minTo,
+      var cardsA = rollTeamCards(ra.xi, segScale * refA.card, minFrom, minTo,
         opts.prevYellows, opts.expelledIds);
       function cardExpelled(cards) {
         return cards.filter(function (c) { return c.kind !== "yc"; })
@@ -32180,7 +34906,7 @@
             text = pick(GOAL_LINES).replace("{p}", scorer.n).replace("{t}", c.team.n);
           if (assist) text += " Assistência de " + assist.n + ".";
         }
-        if (Math.random() < 0.32) {
+        if (Math.random() < clamp(0.32 * refVar, 0, 0.6)) {
           var reason = pick(["impedimento", "impedimento", "falta na origem do lance", "mão na bola"]);
           events.push({ min: gmin, type: "var", side: side, varPending: true,
             varKind: "goal", varReason: reason, scorer: scorer.n, scorerId: scorer.id,
@@ -32224,7 +34950,7 @@
           gkId: c.oppXi[0] ? c.oppXi[0].id : null,
           text: pick(PEN_FOUL_LINES).replace("{t}", c.team.n).replace("{f}", fouler.n).replace("{v}", victim.n) });
         var kickMin = Math.min(minTo, min + 1);
-        if (Math.random() < 0.38) {
+        if (Math.random() < clamp(0.38 * refVar, 0, 0.65)) {
           events.push({ min: Math.min(minTo, min + 1), type: "var", side: side, varPending: true,
             varKind: "penalty", victimId: victim.id, foulerId: fouler.id,
             takerId: earlyTaker ? earlyTaker.id : null,
@@ -32263,9 +34989,10 @@
          lado (fH/fA) */
       ["h", "a"].forEach(function (side) {
         var fSide = side === "h" ? fH : fA;
-        if (Math.random() < 0.10 * segScale * fSide) {
+        var penMult = refSideMult(ref, side).pen;
+        if (Math.random() < clamp(0.10 * segScale * fSide * penMult, 0, 0.3)) {
           addPenalty(side);
-          if (Math.random() < 0.12 * segScale * fSide) addPenalty(side);
+          if (Math.random() < 0.12 * segScale * fSide * penMult) addPenalty(side);
         }
       });
       /* Impedimentos: bandeira levantado em lance perigoso */
@@ -32287,7 +35014,7 @@
       /* chances perigosas acompanham o ritmo: jogo amarrado pelo
          placar elástico gera menos lance dos dois lados, e o lado
          que mais cria é o que menos foi freado */
-      for (i = 0; i < Math.round(ri(2, 4) * segScale * pace); i++) {
+      for (i = 0; i < Math.round(ri(2, 4) * segScale * pace * refPace); i++) {
         var home = Math.random() < fH / (fH + fA);
         var xi = home ? rh.xi : ra.xi, tt = home ? ht : at, ot = home ? at : ht;
         var cmin = emin(minFrom + 2, minTo - 1),
@@ -32335,7 +35062,33 @@
                   ") por entrada violenta! Expulso — o " + x.team.n + " fica com um a menos." });
           });
         });
-      for (i = 0; i < Math.round(ri(1, 2) * segScale); i++) events.push({ min: emin(minFrom + 4, minTo - 5), type: "misc", side: "", text: pick(MISC_LINES) });
+      for (i = 0; i < Math.round(ri(1, 2) * segScale * refPace); i++) events.push({ min: emin(minFrom + 4, minTo - 5), type: "misc", side: "", text: pick(MISC_LINES) });
+      /* a mão do árbitro aparece na narração, coerente com o estilo */
+      if (ref && !opts.remainder && Math.random() < 0.55)
+        events.push({ min: emin(minFrom + 8, minTo - 8), type: "misc", side: "",
+          text: ref.foulLine });
+      /* acréscimos com a placa do quarto árbitro; no 2º tempo, uma
+         chance pequena de gol neles, proporcional aos minutos */
+      if (ref && !opts.noAddedTime && (minTo === 45 || minTo === 90) &&
+          minFrom < minTo - 10) {
+        var added = minTo === 45
+          ? clamp(Math.round(ref.added / 2), 1, 4)
+          : clamp(ref.added + ri(-1, 1), 2, 9);
+        events.push({ min: minTo, type: "misc", side: "",
+          text: "Placa levantada: +" + added + " de acréscimo. " +
+            (added >= 6 ? ref.name + " é generoso no tempo — ainda tem jogo!"
+              : added <= 2 ? ref.name + " não quer saber de enrolação."
+              : "É o tempo que " + ref.name + " acrescenta.") });
+        if (minTo === 90 && Math.random() < 0.014 * added) {
+          var addSide = Math.random() < xgH / (xgH + xgA) ? "h" : "a";
+          var ac = sideCtx(addSide);
+          var addScorer = pickScorer(ac.xi, ac.team, ac.form,
+            outIdsOf(ac.inj, ac.exp, 90));
+          confirmGoal(addSide, 90, addScorer,
+            "NOS ACRÉSCIMOS! " + addScorer.n + " aparece na área e guarda pro " +
+            ac.team.n + " no último lance do jogo!");
+        }
+      }
       events.sort(function (a, b) { return a.min - b.min; });
       if (!opts.skipAdaptation) {
         if (hIdx !== S.my) applyAdaptation(ht, rh.xi, hForm, frac, false);
@@ -33067,6 +35820,7 @@
       co.rep = clamp(co.rep + prestige * 0.55, 5, 99);
       S.fans = clamp((S.fans == null ? 70 : S.fans) + Math.min(18, 6 + prestige), 0, 100);
       co.ultimatum = null;
+      queueTitleScene(label, kind);
     }
     function fireCoach() {
       var co = ensureCoach();
@@ -33550,6 +36304,31 @@
           ? "Do seu elenco, levaram prêmio: " + myWinners.join("; ") +
             ". Moral e valor de mercado lá em cima — e o registro entrou na sua sala de troféus."
           : "Ninguém do seu elenco levou prêmio desta vez. A cerimônia completa está no resumo da temporada e na aba Técnico."));
+      /* revelação da cartinha do seu premiado de maior destaque */
+      var awardOrder = ["craque", "artilheiro", "revelacao", "goleiro", "selecao"];
+      var bestAward = null;
+      Object.keys(entry.divs).forEach(function (divKey) {
+        var divAwards = entry.divs[divKey];
+        awardOrder.forEach(function (key, rank) {
+          var snaps = key === "selecao" ? (divAwards.selecao || [])
+            : divAwards[key] ? [divAwards[key]] : [];
+          snaps.forEach(function (snap) {
+            if (snap.clubIdx !== S.my) return;
+            if (!bestAward || rank < bestAward.rank)
+              bestAward = { rank: rank, key: key, div: +divKey, snap: snap };
+          });
+        });
+      });
+      if (bestAward) {
+        var awardPlayer = playerObjAt(S.my, bestAward.snap.pid);
+        if (awardPlayer) queueAwardScene(awardPlayer,
+          awardLabel(bestAward.key, bestAward.div),
+          ["<b>" + bestAward.snap.goals + "</b> " +
+            (bestAward.snap.goals === 1 ? "gol" : "gols"),
+           "<b>" + bestAward.snap.assists + "</b> assistências",
+           "Nota média <b>" + fmtRating(bestAward.snap.rating) + "</b>"],
+          "award:" + entry.season + ":" + bestAward.key + ":" + awardPlayer.id);
+      }
       return entry;
     }
     function latestAwards() {
@@ -33753,6 +36532,20 @@
           : "Ninguém do seu elenco entrou desta vez.") +
         " O campinho completo, com o recorte da sua competição e os meses anteriores, " +
         "está em Competições › Escalação do Mês.");
+      var mySnaps = geral.filter(function (snap) { return snap.clubIdx === S.my; });
+      if (mySnaps.length) {
+        var topMine = mySnaps.slice().sort(function (a, b2) {
+          return b2.rating - a.rating;
+        })[0];
+        var monthPlayer = playerObjAt(S.my, topMine.pid);
+        if (monthPlayer) queueAwardScene(monthPlayer, "Escalação do Mês",
+          ["Nota média <b>" + fmtRating(topMine.rating) + "</b>",
+           "<b>" + topMine.goals + "</b> " + (topMine.goals === 1 ? "gol" : "gols"),
+           "<b>" + topMine.assists + "</b> assistências",
+           mySnaps.length > 1
+             ? "<b>" + mySnaps.length + "</b> seus na seleção" : ""],
+          "monthxi:" + b.key + ":" + monthPlayer.id);
+      }
       return entry;
     }
     function checkMonthRollover(summary) {
@@ -44618,11 +47411,16 @@
       applyClubAccent();
       var app = document.getElementById("app");
       if (!S) { app.setAttribute("data-screen", "picker"); app.innerHTML = renderPicker(); bindPicker(); syncNav(); return; }
-      if (ui.match) { app.setAttribute("data-screen", "match"); app.innerHTML = renderMatch(); bindMatch(); syncNav(); return; }
-      if (ui.trainLive) { app.setAttribute("data-screen", "training-live"); app.innerHTML = renderTrainingLive(); bindTrainingLive(); syncNav(); return; }
+      if (ui.match) { app.setAttribute("data-screen", "match"); app.innerHTML = renderMatch(); bindMatch(); syncNav(); flushScenesSoon(); return; }
+      if (ui.trainLive) { app.setAttribute("data-screen", "training-live"); app.innerHTML = renderTrainingLive(); bindTrainingLive(); syncNav(); flushScenesSoon(); return; }
       app.setAttribute("data-screen", ui.tab);
       var headHTML = renderHeader();
       app.innerHTML = headHTML + renderTab();
+      if (ui._tabEnter) {
+        ui._tabEnter = false;
+        app.classList.add("tab-enter");
+        setTimeout(function () { app.classList.remove("tab-enter"); }, 520);
+      } else app.classList.remove("tab-enter");
       foldCards();
       bindTab();
       tintClubModels();
@@ -44640,6 +47438,7 @@
       else if (S.seasonOver) showSeasonEnd();
       else maybeShowTutorial(); /* aba nova no primeiro save: apresenta */
       syncNav(); /* aba/partida/tela mudaram: acerta o voltar */
+      flushScenesSoon(); /* cenas enfileiradas por eventos já confirmados */
     }
     function renderPicker() {
       function clubCard(c, i) {
@@ -46288,6 +49087,8 @@
             esc(eopp.formAI || DEFAULT_FORMATION) + "</b> · estilo <b>" + teamStyleDef(eopp).label +
             "</b> · Forma recente: " +
             (eopp.form.length ? formDots(eopp) : "—") + ". " + esc(estStH.text) + "</p>" +
+            nextRefRowHTML(fxEst.h, fxEst.a, "est-" + myTeam().uf,
+              fxEst.estCtx.label, { type: "estadual" }) +
             playBtnHTML("btn-play-est", "pin", "Jogar pelo " + estH.short) +
             '<p class="small muted" style="margin:10px 0 0">' + playHintText("Brasileirão estreia em 22 de março.") + '</p>' + renderDateBar(true) + '</div></div>';
         } else {
@@ -46328,6 +49129,11 @@
           contCountry(pendOpp) + " · joga no <b>" + esc(pendOpp.formAI || DEFAULT_FORMATION) +
           "</b> · estilo <b>" + teamStyleDef(pendOpp).label + "</b> · Forma recente: " + (pendOpp.form.length ? formDots(pendOpp) : "—") + ". " +
           esc(pendStatus ? pendStatus.text : "") + "</p>" +
+          nextRefRowHTML(pendFx.h, pendFx.a,
+            S.contPending ? S.contPending.compKey
+              : S.mundialPending ? "mundial" : "inter",
+            pendFx.label,
+            { type: S.contPending ? "cont" : S.mundialPending ? "mundial" : "inter" }) +
           playBtnHTML(pendBtn, pendIcon, "Jogar " +
             (S.contPending ? "pela " + S.cont[S.contPending.compKey].short
               : S.mundialPending ? "pelo Mundial" : "pela Intercontinental")) +
@@ -46349,6 +49155,10 @@
           tieInfoHTML(tieLegSnapshot(ctie, S.copaPending.leg, cph.legs, cph.key === "final")) +
           '<p class="muted small" style="margin:0 0 12px">Adversário: força ' + copp.str + " · " + compOfDiv(copp.div).short + " · joga no <b>" + esc(copp.formAI || DEFAULT_FORMATION) + "</b> · estilo <b>" + teamStyleDef(copp).label + "</b>. " +
           (cph.legs === 1 ? "Jogo único: empatou, é pênalti. " : "") + "Avançar paga " + fmtMoney(COPA_PRIZES[cph.key] || COPA_PRIZES.campeao) + " de premiação.</p>" +
+          nextRefRowHTML(cfx.h, cfx.a, "copa",
+            "Copa do Brasil · " + cph.name +
+              (cph.legs === 2 ? (S.copaPending.leg === 1 ? " · jogo de ida" : " · jogo de volta") : " · jogo único"),
+            { type: "copa" }) +
           playBtnHTML("btn-play-copa", "trophy", "Jogar pela Copa do Brasil") +
           '<p class="small muted" style="margin:10px 0 0">' + playHintText("Rodada da liga depois deste jogo.") + '</p>' + renderDateBar(true) + '</div></div>';
       } else if (fx) {
@@ -46361,6 +49171,11 @@
           '<div class="vs-team">' + crest(S.teams[fx.a], "lg") + "<b>" + S.teams[fx.a].n + "</b></div></div>" +
           tieInfoHTML(fx.dCtx ? fx.dCtx.tieLeg : null) +
           '<p class="muted small" style="margin:0 0 12px">Adversário: força ' + opp.str + " · joga no <b>" + esc(opp.formAI || DEFAULT_FORMATION) + "</b> · estilo <b>" + teamStyleDef(opp).label + "</b> · Forma recente: " + (opp.form.length ? formDots(opp) : "—") + "</p>" +
+          nextRefRowHTML(fx.h, fx.a,
+            fx.dCtx ? "serie-d" : compOfDiv(myDiv()).id,
+            fx.dCtx ? fx.dCtx.label
+              : compOfDiv(myDiv()).short + " · Rodada " + (S.round + 1),
+            fx.dCtx ? { type: fx.dCtx.type } : null) +
           playBtnHTML("btn-play", "play", "Jogar partida") +
           (matchInFuture() ? '<p class="small muted" style="margin:10px 0 0">' + playHintText("") + "</p>" : "") +
           renderDateBar(true) + '</div></div>';
@@ -47090,7 +49905,7 @@
             '<span class="ts-fit">' + fit + "/11 combinam" + (S.teamStyle === k ? " · em uso" : "") + "</span></span>" +
             '<span class="ts-desc">' + tsd.desc + "</span>" + modChips(tsd) + "</button>";
         }).join("") + "</div>" +
-        '<div class="field-label">' + icon("sliders") + 'Postura</div><div class="seg">' + styleBtns + "</div>" +
+        '<div class="field-label">' + icon("sliders") + 'Postura</div>' + postureOptsHTML(null) +
         '<div class="field-label">' + icon("gauge") + 'Força do time neste desenho</div>' +
         bar(icon("target") + "Ataque", r.atk) + bar(icon("squad") + "Meio-campo", r.mid) + bar(icon("shield") + "Defesa", r.def) +
         bar(icon("smile") + "Clima do elenco", chemistry()) +
@@ -47799,6 +50614,8 @@
         '<div class="card themed-soft theme-kit"><h2>' + icon("palette") + "Aparência</h2>" +
         configRow("sun", "Tema", "Automático segue o aparelho.",
           configSeg("theme", [["auto", "Automático", "refresh"], ["light", "Dia de jogo", "sun"], ["dark", "Noite de estádio", "moon"]])) +
+        configRow("wand", "Animações", "Contratação, título, escalação e outras cenas das ações. Reduzida mostra direto o resultado final, sem movimento.",
+          configSeg("motion", [["normal", "Normal", "play"], ["reduced", "Reduzida", "feather"]])) +
         configRow("palette", "Cor de acento", "Nas cores do seu clube ou numa cor sua.",
           swatches) +
         "</div>" +
@@ -48577,6 +51394,10 @@
             : ""));
         if (summary) summary.push("obra concluída: " + def.name +
           " nível " + S.fac[key]);
+        queueStructureScene(def.name + " · Nível " + S.fac[key],
+          facEffect(key),
+          ["<b>" + esc(def.name) + "</b>", "Nível <b>" + S.fac[key] + "</b>"],
+          "structure:" + key + ":" + S.fac[key] + ":" + S.season);
         return;
       }
       /* ampliação entregue: capacidade, construtora e relógio de
@@ -48602,6 +51423,10 @@
         "), com custo estimado de " + fmtMoney(Math.round(w.cost * 0.10)) + ".");
       if (summary) summary.push("ampliação do estádio entregue (" +
         fmtNum(S.cap) + " lugares)");
+      queueStructureScene("Estádio ampliado", fmtNum(S.cap) + " lugares",
+        ["<b>+" + fmtNum(w.seats) + "</b> lugares",
+         wasInterdicted ? "Setor interditado liberado" : ""],
+        "structure:estadio:" + S.cap + ":" + S.season);
     }
     function processWorks(summary) {
       if (!S) return;
@@ -50223,6 +53048,7 @@
       noteLegacyJoin(p, t, { origin: true });
       addNews("Promovido da base", p.n + " (" + ROLES[p.natRole].label + ", " + p.age + " anos, nível " + p.ovr + ") subiu para o elenco principal do " + t.n + ". Ele começa na base da hierarquia do clube: temporadas, jogos e títulos vão fazer ele subir.");
       toast(p.n + " promovido ao elenco principal!");
+      queuePromotion(p);
       render();
     }
 
@@ -51603,7 +54429,7 @@
         /* placar com que o trecho começa (intervalo ou placar já
            revelado depois da mexida): é ele que amarra o jogo se
            estiver elástico — ver elasticDampen */
-        scoreH: m.res.gh, scoreA: m.res.ga
+        scoreH: m.res.gh, scoreA: m.res.ga, referee: m.referee || null
       };
       if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
       return o;
@@ -51658,6 +54484,7 @@
       }
       var rest = simulateHalf(m.res.h, m.res.a, fromMin, cap, 0.5 * (cap - fromMin) / 45,
         simOptsFor(m, { remainder: true, skipAdaptation: true,
+          noAddedTime: fromMin >= 80,
           noInjuryH: injAlready(m.res.h), noInjuryA: injAlready(m.res.a) }));
       m.res.gh += rest.gh; m.res.ga += rest.ga;
       m.res.events = m.res.events.concat(rest.events);
@@ -51703,7 +54530,7 @@
             TEAM_STYLES[k].label + " · " + styleFitCount(r.xi, k) + "/11 combinam</option>";
         }).join("") + "</select>" +
         '<p class="small muted" style="margin:6px 0 0">' + teamStyleDef(t).desc + "</p>" +
-        '<div class="field-label">' + icon("sliders") + 'Postura</div><div class="seg">' + styleBtns + "</div>" +
+        '<div class="field-label">' + icon("sliders") + 'Postura</div>' + postureOptsHTML(prefix) +
         '<div class="field-label">' + icon("gauge") + 'Força do time</div>' +
         bar(icon("target") + "Ataque", r.atk) + bar(icon("squad") + "Meio-campo", r.mid) + bar(icon("shield") + "Defesa", r.def) +
         '<div class="ht-note">' + note + (preNote ? " " + preNote : "") + "</div>" +
@@ -51996,7 +54823,7 @@
          mesma moldura — a narração entra logo abaixo. */
       return tvMatchHTML(m, false, speedBtnsHTML() +
         (m.done ? '<button class="btn big" id="btn-continue">' + icon("arrowR") + 'Continuar</button>'
-          : '<div class="tv-actions">' +
+          : livePostureHTML(m) + '<div class="tv-actions">' +
             '<button class="btn ghost" data-open-subs title="Substituições e táticas (restam ' + subsLeft(m) + ' trocas)">' + icon("swap") + 'Subs e táticas · ' + subsLeft(m) + "</button>" +
             '<button class="btn big" id="btn-skip">' + icon("ff") + 'Pular para o fim</button></div>')) +
         (m.done ? safeMatchHTML(function () { return matchRatingsHTML(m); }) : "") +
@@ -53558,7 +56385,22 @@
       try { if (ctx.leg === ph.legs) resolveCopaPhase(ctx.phase); } catch (e) {}
       try { checkCalendar(); } catch (e) {}
     }
+    /* Jogo grande (clássico, quartas, semi, final) abre com a
+       escalação animada dos dois times e o árbitro; partida comum
+       entra direto, sem atraso. Voltar na escalação não apita. */
     function startMatch(fxOverride, ctx) {
+      var fx = fxOverride || myFixture();
+      if (!fx || !S || matchInFuture()) { startMatchNow(fxOverride, ctx); return; }
+      var label = ctx && ctx.label ? ctx.label
+        : fx.dCtx ? fx.dCtx.label
+        : fx.estCtx ? fx.estCtx.label
+        : compOfDiv(myDiv()).short + " · Rodada " + (S.round + 1);
+      if (!bigMatchKind(fx, ctx, label)) { startMatchNow(fxOverride, ctx); return; }
+      showLineupScene(fx, ctx, label, compKeyOfCtx(ctx), function () {
+        startMatchNow(fxOverride, ctx);
+      });
+    }
+    function startMatchNow(fxOverride, ctx) {
       var fx = fxOverride || myFixture(); if (!fx) return;
       /* trava da data: partida marcada pro futuro não apita antes
          da hora por caminho nenhum (home, calendário, atalho) — a
@@ -53592,12 +56434,14 @@
       var ntIds = ntOut.map(function (pl) { return pl.id; });
       if (S.pendingPress && S.pendingPress.kind === "pre") S.pendingPress = null;
       try { normalizeTeamForSim(S.teams[fx.h]); normalizeTeamForSim(S.teams[fx.a]); } catch (e) {}
+      var compLabel = ctx ? ctx.label : compOfDiv(myDiv()).short + " · Rodada " + (S.round + 1);
+      var referee = refereeForMatch(fx.h, fx.a, compKey, compLabel, ctx);
       /* Só o 1º tempo é simulado agora; o 2º nasce no intervalo, já com as mudanças do técnico. */
-      var half = simulateHalf(fx.h, fx.a, 1, 45, 0.5, { compKey: compKey });
+      var half = simulateHalf(fx.h, fx.a, 1, 45, 0.5,
+        { compKey: compKey, referee: referee });
       var res = { h: fx.h, a: fx.a, gh: half.gh, ga: half.ga, events: half.events,
         ctx: ctx || null, compKey: compKey, suspendedIds: suspendedIds,
         ntIds: ntIds };
-      var compLabel = ctx ? ctx.label : compOfDiv(myDiv()).short + " · Rodada " + (S.round + 1);
       res.events.unshift({ min: 0, type: "misc", side: "", text: "Bola rolando! " + S.teams[fx.h].n + " × " + S.teams[fx.a].n +
         (ctx ? (ctx.intro ? " " + ctx.intro + "." : " pela " + ctx.label + ".") + (ctx.agg || "")
              : " pela rodada " + (S.round + 1) + " do " + compOfDiv(myDiv()).name + ".") +
@@ -53613,14 +56457,16 @@
             }).join(", ") +
             " está na Data FIFA e só volta em " +
             calOfOrdinal(ntOut[0].ntUntil + 1).label + "."
-          : "") });
+          : "") +
+        " Apita " + referee.name + " (" + referee.style.toLowerCase() +
+        ", " + referee.exp + " anos de apito)." });
       res.events.sort(function (a, b) { return a.min - b.min; });
       var ht = S.teams[fx.h], at = S.teams[fx.a];
       var hForm = fx.h === S.my ? S.formation : ht.formAI;
       var aForm = fx.a === S.my ? S.formation : at.formAI;
       ui.match = {
         res: res, shown: 0, minute: 0, done: false, timer: null, phase: "first", fx: fx,
-        compLabel: compLabel, compKey: compKey,
+        compLabel: compLabel, compKey: compKey, referee: referee,
         expelledIds: [], expelledMine: 0, expelledOpp: 0, oppPlayedMins: {},
         pendingSub: null, /* lesão sua aguardando a escolha do substituto */
         subs: { mine: subsInit(), opp: subsInit() }, /* 5 trocas, 3 janelas, dos dois lados */
@@ -53881,6 +56727,11 @@
       });
       document.querySelectorAll("[data-open-subs]").forEach(function (el) {
         el.addEventListener("click", openSubSession);
+      });
+      document.querySelectorAll("[data-live-posture]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          applyLivePosture(el.getAttribute("data-live-posture"));
+        });
       });
       document.querySelectorAll("[data-scroll-to]").forEach(function (el) {
         el.addEventListener("click", function () {
@@ -55031,6 +57882,7 @@
         render();
         if (res) toast("Treino padrão aplicado (" + res.session.label + ")" +
           (res.injured.length ? " — " + res.injured.join(", ") + " se machucou." : "."));
+        if (res) queueTrainingScene(res);
       });
 
       /* --- estrutura do clube: cards abrem a tela da área --- */
