@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" alt="Logo do Mister Brasil" width="220">
+  <img src="assets/readme-hero.svg" alt="Mister Brasil — Do estadual ao Mundial" width="100%">
 </p>
 
 <h1 align="center">MISTER BRASIL</h1>
@@ -7,84 +7,145 @@
 <p align="center"><strong>Do estadual ao Mundial</strong></p>
 
 <p align="center">
-  O manager de futebol brasileiro completo, feito pra celular.<br>
-  Assuma um clube da Série D, suba a pirâmide inteira e conquiste o mundo — ou pegue um gigante e defenda o topo.
+  O manager de futebol brasileiro completo, feito para celular.<br>
+  Assuma um clube, monte o elenco, ajuste a tática e conduza sua equipe da Série D até o topo do mundo — ou pegue um gigante e defenda o seu lugar entre os maiores.
 </p>
+
+<p align="center">
+  <a href="https://github.com/eaer3us/Mister-Brasil/releases/latest"><strong>⬇️ Baixar o Mister Brasil para Android</strong></a>
+  &nbsp;•&nbsp;
+  <a href="https://www.instagram.com/managermisterbrasil/"><strong>📸 @managermisterbrasil</strong></a>
+</p>
+
+---
+
+## 🆕 Patch Notes — nova identidade e nova ficha
+
+- **Nova logo MB**: identidade minimalista Botão Tático, com o **MB inclinado de velocidade**, a rota tática tracejada e o botão verde e amarelo marcando o caminho até o gol.
+- **Lousa de giz oficial**: a tela inicial ganhou a lousa de manager como fundo oficial, com os rabiscos táticos em giz e uma sombra suave ao redor da logo para destacar a marca.
+- **Novo ícone Android — Capa Mister**: o Mister da abertura em destaque, com a nova logo MB, em clima de capa de jogo famoso.
+- **Nova ficha do jogador**: cartinha maior, stats em texto ao lado e informações organizadas para leitura rápida durante a carreira.
+- **Carta grande em tela inteira**: ao tocar na cartinha da ficha, ela abre ampliada com os atributos dentro da própria carta.
+- **Identidade em todo o jogo**: a nova marca aparece na abertura, no menu principal, nos créditos e no verso das cartinhas de revelação.
 
 ---
 
 ## ⚽ O que tem no jogo
 
 ### 🇧🇷 A pirâmide completa do futebol brasileiro
-- **Séries A, B, C e D** — 124 clubes jogáveis, com acesso e rebaixamento entre todas as divisões
-- **27 campeonatos estaduais**, abrindo a temporada em janeiro e fevereiro
-- **Copa do Brasil** com 124 clubes, mata-mata em jogos de ida e volta e decisão nos pênaltis
-- Calendário real: estadual no começo do ano, Brasileirão de abril a dezembro, copas no meio de semana
+
+- **Séries A, B, C e D**, com acesso e rebaixamento entre todas as divisões
+- **27 campeonatos estaduais**, abrindo a temporada
+- **Copa do Brasil** em mata-mata, com jogos de ida e volta e decisão nos pênaltis
+- Calendário de temporada com estaduais, Brasileirão, copas nacionais e competições continentais
+- Comece pequeno, suba divisão por divisão e construa uma dinastia
 
 ### 🌎 Do continente ao mundo
-- **Libertadores** e **Sul-Americana**, com fase de grupos, mata-mata e vagas pelo desempenho da temporada anterior
-- **Intercontinental** todo ano, com o campeão da Libertadores enfrentando o resto do mundo
-- **Mundial de Clubes** com 32 times dos cinco continentes, a cada quatro anos
 
-### 🏟️ Estrutura de clube de verdade
-- Estádio, centro de treinamento, base, departamento médico, loja e marketing — tudo evolui com investimento
-- Patrocínios de camisa, material esportivo e placas, com bônus por desempenho
-- Finanças completas: bilheteria, folha salarial, premiações e orçamento de contratações
+- **Libertadores** e **Sul-Americana**, com fase de grupos e mata-mata
+- **Intercontinental** para o campeão continental enfrentar o resto do mundo
+- **Mundial de Clubes** com clubes dos cinco continentes
+- Premiações e cotas de participação em cada competição
 
-### 📈 Treino, evolução e base
-- Foco e intensidade de treino semanais, com evolução e queda de rendimento dos jogadores
-- Categorias de base que revelam promessas e olheiros em missões pelo Brasil, América do Sul e Europa
-- Estilos de jogo individuais no espírito do eFootball: Artilheiro Oportunista, Falso 9, Box-to-Box, Cão de Guarda e mais
+### 🃏 Cartinhas em todo o jogo
 
-### 🧠 Moral, vestiário e carreira de técnico
-- **Diretoria e torcida** com moral própria, reagindo a resultados, clássicos, títulos e finanças
-- Conversas com jogadores, promessas de titularidade, capitão, clima do vestiário e caixa de entrada
-- **Carreira de técnico**: reputação, salário, sala de troféus, ofertas de outros clubes, ultimato e demissão — sua história continua em outro clube
+- Jogadores apresentados em **cartinhas colecionáveis** por raridade: Bronze, Prata, Ouro, Especial e Ídolo
+- Cartinhas no elenco, nas táticas, na ficha, na contratação, nos prêmios e no melhor da partida
+- Verso especial nas revelações, com a nova logo MB
+- Ficha completa com atributos, estado atual, potencial, valor, salário, contrato e números da temporada
 
-### 🎯 Táticas estilo FIFA
-- Campo vertical com **cartinhas dos jogadores** nas cores do clube e linhas de entrosamento entre os setores
-- **24 variações táticas**, do 4-4-2 clássico ao 3-5-2 com líbero, cada uma com suas funções
-- Estilos coletivos (posse de bola, contra-ataque, pelas pontas...), postura, funções do time e até 3 esquemas salvos
-- Arrastar e soltar pra montar o time do seu jeito, com adaptação de jogadores fora de posição
+### 🧠 Táticas de manager
+
+- Campo tático com as cartinhas dos jogadores nas cores do clube
+- Formações, funções, estilos coletivos e postura da equipe
+- Até **3 esquemas salvos** para adaptar o time a cada adversário
+- Entrosamento entre setores, adaptação a novas posições e leitura de aptidão
+- Ajuste rápido de postura durante a partida: **Defensiva, Equilibrada ou Ofensiva**
+- **Substituição automática** configurável para o segundo tempo
 
 ### 💼 Mercado completo
-- Janelas de transferência reais, negociação, **empréstimos** com opção de compra e **pré-contratos** sem multa
-- Jogadores do mundo todo contratáveis, com **nacionalidade e bandeira** de cada um
-- Filtros por posição, idade, overall, preço, contrato e nacionalidade
 
-### 👑 Ídolos, aposentadoria e retorno pra casa
-- **Hierarquia de status**: do recém-chegado e do garoto da base até referência, ídolo e lenda do clube
-- Ídolo continua ídolo mesmo depois de sair — o registro fica guardado na história do clube
-- **Aposentadoria variável**: estrela e goleiro jogam até meados dos 40; brasileiro veterano volta pra casa pra encerrar a carreira no clube do coração
+- Janelas de transferência, negociação e propostas recebidas
+- **Empréstimos**, opção de compra e **pré-contratos**
+- Jogadores brasileiros e estrangeiros, com nacionalidade e bandeira
+- Filtros por posição, idade, overall, preço, contrato e nacionalidade
+- Apresentação de contratação com cartinha, flashes e assinatura do contrato
+
+### 🌱 Base, olheiros e futuro
+
+- Categorias de base para revelar promessas
+- Olheiros em missões pelo Brasil e pelo exterior
+- Relatórios de jovens talentos e mercado de garotos da base
+- Promoção de jovens ao elenco principal
+- Evolução de atributos, potencial e adaptação ao longo das temporadas
+- Lendas aposentadas podem voltar como jovens promessas em uma nova geração
+
+### 🏟️ Estrutura e finanças do clube
+
+- **Estádio, CT, base, departamento médico, loja/marketing e jurídico**
+- Construções, equipamentos e níveis de equipe para evoluir o clube
+- Patrocínios, bilheteria, premiações e orçamento
+- Folha salarial mensal, finanças do clube e empréstimos bancários por análise
+- Cresça dentro e fora de campo para sustentar um elenco campeão
+
+### 👔 Carreira de técnico
+
+- Moral da diretoria e da torcida reagindo aos resultados
+- Clima do vestiário, hierarquia, capitão e referências do elenco
+- Caixa de entrada com mensagens, propostas e acontecimentos da carreira
+- Reputação, sala de troféus, ofertas de outros clubes e novos desafios
+- Coletivas, premiações, seleção do mês e cerimônias de aposentadoria e ídolo
 
 ### 📺 Partida ao vivo
-- Mini-mapa animado, narração lance a lance, som de apito e torcida
-- **VAR**, pênaltis, impedimentos, expulsões e suspensões por competição
-- Substituições pelas regras reais: no máximo 5, em até 3 paradas
-- Notas estilo Cartola pra cada jogador, com o melhor em campo ao apito final
+
+- Narração lance a lance e mini-mapa animado
+- **VAR**, pênaltis, impedimentos, expulsões e suspensões
+- Substituições dentro das regras do futebol
+- Árbitros com personalidades e tendências próprias
+- Escalação dos dois times em jogos grandes, com cartinhas e conferência antes da bola rolar
+- Notas dos jogadores e cartinha do melhor da partida ao apito final
+- Som de torcida, vibração e animações de gol, título, acesso e premiação
+
+### 🎵 Som e identidade
+
+- Músicas próprias no menu, com playlist e controles de volume
+- Abertura cinematográfica com o Mister
+- Lousa de giz, rabiscos táticos e visual premium em grafite, verde e dourado
+- Temas de exibição para jogar do seu jeito
 
 ### 💾 Saves que vão com você
-- Salvamento automático contínuo e até 10 carreiras nomeadas
-- **Exportar e importar saves** em arquivo, pra levar sua carreira pra onde quiser
+
+- Salvamento automático da carreira
+- Até **10 carreiras nomeadas**
+- **Exportar e importar saves** em arquivo
+- Continue sua história temporada após temporada
 
 ---
 
-## 📱 Como jogar
+## 📱 Como jogar no Android
 
-O Mister Brasil é um app **Android**, gratuito e de download direto:
+1. Abra a **[página de download](https://github.com/eaer3us/Mister-Brasil/releases/latest)** — ela sempre aponta para a versão mais recente.
+2. Baixe o arquivo **APK** da release.
+3. Abra o arquivo no celular e instale.
+4. Se o Android pedir, permita a instalação de apps de fontes desconhecidas — é o aviso padrão para APK baixado fora da Play Store.
+5. Escolha seu clube e comece a carreira.
 
-1. Abra a [página de download](https://github.com/eaer3us/Mister-Brasil/releases/latest) — ela sempre aponta pra versão mais recente
-2. Baixe o arquivo **`MisterBrasil.apk`**
-3. Abra o arquivo no celular e instale. Se o Android pedir, permita a instalação de apps de fontes desconhecidas (é o aviso padrão pra APK baixado fora da Play Store)
+Para atualizar, baixe a versão mais recente pela mesma página e instale por cima da anterior.
 
-Antes de atualizar pra uma versão nova, exporte seus saves dentro do jogo (Configurações → Saves → Exportar) pra sua carreira estar sempre a salvo.
+---
+
+## 📸 Acompanhe o jogo
+
+Novidades, bastidores, cartinhas, atualizações e momentos da carreira no Instagram:
+
+### [@managermisterbrasil](https://www.instagram.com/managermisterbrasil/)
 
 ---
 
 ## ✍️ Créditos
 
-**Criado por Everton Alves de Araujo**
+**Criado por Everton Alves**
 
 ## ⚠️ Aviso
 
-Projeto de fã, feito por amor ao futebol brasileiro. Sem afiliação com clubes, federações, ligas ou entidades do esporte. Os escudos são desenhados e os avatares dos jogadores são gerados — nenhuma arte oficial é utilizada.
+Projeto de fã, feito por amor ao futebol brasileiro. Sem afiliação com clubes, federações, ligas ou entidades do esporte. Os escudos são desenhados e as imagens dos jogadores são geradas — nenhuma arte oficial é utilizada.
