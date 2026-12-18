@@ -1,6 +1,6 @@
 {
-  "patchVersion": 38,
-  "label": "v1.32 · patch 38",
+  "patchVersion": 39,
+  "label": "v1.32 · patch 39",
   "minBaseVersion": "v1.32",
   "maxBaseVersion": "v1.32",
   "latestBaseVersion": "v1.32",
@@ -8,14 +8,14 @@
     {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "bc8474ccf4796d7476757bdb4901ac523691672b13fbce697541afdf54eea614",
-      "size": 4696949
+      "sha256": "b4580467997fb3aa65988cb622bfedbf3a72bf7436dfd0c08cf44ce9623869ac",
+      "size": 4716744
     },
     {
-      "path": "assets/pack-261.js",
-      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-261.js",
-      "sha256": "ac4452ae86b9af04f0fb8251b40d3a685a96e7866ab65e088524f40af0b3077f",
-      "size": 174234
+      "path": "assets/pack-262.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-262.js",
+      "sha256": "1a569b99aee78a0dbad9956029549f1e717f4eb2c414a2f99531a3b5be2f2d56",
+      "size": 184641
     }
   ]
 }
