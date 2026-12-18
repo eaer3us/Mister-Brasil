@@ -737,6 +737,7 @@
     restart: restartToApplyPatch,
     state: loadState,
     idbGet: idbGet,
+    idbPut: idbPut,
     /* só pra teste simulado */
     _internals: { manifestOk: manifestOk, versionCmp: versionCmp,
                   sha256Hex: sha256Hex, applyStoredPatch: applyStoredPatch,

@@ -97,19 +97,30 @@ fi
 
 echo "Ícone oficial do Mister Brasil (ic_launcher_mb) instalado em $RES_DIR"
 
-# Base v1.39: www tem 221 packs (~353 MB de texto base64). Com o
-# heap padrao do template (-Xmx1536m) o empacotamento do APK
-# estoura memoria na rodada 40. Sobe o heap do Gradle e nao
-# recomprime os packs .js (ja sao base64 de webp comprimido).
+# Base v1.39 leve: www tem 221 packs (~353 MB de texto base64) e
+# embutir tudo gerou APK de ~339 MiB (rodada 42). Agora só os
+# packs essenciais vão dentro do APK — 1-4 (maquetes de análise +
+# 100 fotos da base) e 203-221 (maquetes, lousa, abertura HQ em
+# 14 partes, música). Os packs 5-202 (fotos únicas de jogadores)
+# baixam sob demanda do repositório oficial e ficam no
+# IndexedDB (ver shim em scripts/build-www.py). Os arquivos
+# continuam no repositório em www/assets: aqui só saem da cópia
+# local que o cap sync empacota. Sem noCompress: index e packs
+# essenciais comprimem normalmente no APK.
 GP="$ROOT_DIR/android/gradle.properties"
 if [[ -f "$GP" ]]; then
   sed -i 's/org.gradle.jvmargs=-Xmx1536m/org.gradle.jvmargs=-Xmx4096m/' "$GP"
   grep -q 'org.gradle.jvmargs=-Xmx4096m' "$GP" || echo 'org.gradle.jvmargs=-Xmx4096m' >> "$GP"
 fi
-BG="$ROOT_DIR/android/app/build.gradle"
-if [[ -f "$BG" ]] && ! grep -q "noCompress" "$BG"; then
-  sed -i "s/ignoreAssetsPattern/noCompress 'js', 'html'\n            ignoreAssetsPattern/" "$BG"
-fi
-echo "Gradle heap e noCompress ajustados pra base grande"
+for n in $(seq 5 202); do
+  rm -f "$ROOT_DIR/www/assets/pack-$n.js"
+done
+for n in 1 2 3 4 $(seq 203 221); do
+  if [[ ! -s "$ROOT_DIR/www/assets/pack-$n.js" ]]; then
+    echo "Pack essencial ausente: www/assets/pack-$n.js" >&2
+    exit 1
+  fi
+done
+echo "APK leve: packs essenciais embutidos, fotos sob demanda"
 df -h . | tail -1
 du -sh "$ROOT_DIR/www" || true
