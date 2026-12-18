@@ -3,28 +3,31 @@ set -euo pipefail
 
 # Mister Brasil — casca Android limpa.
 #
-# Este script faz UMA coisa só: instala o ícone oficial do jogo
-# (logo MB, recurso ic_launcher_mb) no projeto Android que o
-# `npx cap add android` acabou de gerar. Deve rodar depois do
-# cap add e antes do build (o workflow já chama nessa ordem).
+# Este script instala o ícone oficial do jogo (A Capa Mister,
+# recurso ic_launcher_capa) e o splash grafite no projeto Android
+# que o `npx cap add android` acabou de gerar. Deve rodar depois
+# do cap add e antes do build (o workflow já chama nessa ordem).
 #
 # Todo o resto do template padrão do Capacitor fica INTOCADO de
-# propósito: MainActivity, tema, splash, styles.xml e manifesto
-# (além do apontamento do ícone) são exatamente os que o Capacitor
-# gera. Os remendos nativos anteriores (anti-cache reescrevendo a
-# MainActivity, esconder action bar, splash/tema customizados)
-# foram removidos na reconstrução limpa — a tarja branca no topo
+# propósito: MainActivity, tema, styles.xml e manifesto (além do
+# apontamento do ícone) são exatamente os que o Capacitor gera.
+# Os remendos nativos anteriores (anti-cache reescrevendo a
+# MainActivity, esconder action bar, tema customizado) foram
+# removidos na reconstrução limpa — a tarja branca no topo
 # nasceu deles.
 #
-# Os PNGs do logo oficial, já nos tamanhos de cada densidade, ficam
-# em assets/icons/*.png.b64 (base64, pra viajarem como texto no
-# repositório). Aqui é só decodificar pra pasta de recursos do
-# Android — sem depender de rasterizador nem de imagem em SVG.
+# Os PNGs do ícone oficial, já nos tamanhos de cada densidade,
+# ficam em assets/icons/*.png.b64 (base64, pra viajarem como
+# texto no repositório), gerados do master A Capa Mister. Aqui é
+# só decodificar pra pasta de recursos do Android — sem depender
+# de rasterizador nem de imagem em SVG.
 #
-# Nome de recurso ic_launcher_mb (não ic_launcher): com o mesmo
-# nome de recurso de antes, o Android/launcher servia o ícone
-# antigo do cache na instalação por cima. Nome novo força o
-# sistema a ler o ícone novo.
+# Nome de recurso ic_launcher_capa (não ic_launcher nem
+# ic_launcher_mb): gerenciador de arquivos/launcher serviam o
+# ícone antigo (escudo) do cache preso ao nome de recurso
+# anterior, mesmo com todos os PNGs já sendo A Capa Mister.
+# Nome novo força todo mundo a ler o ícone novo: legado, round
+# e adaptativo apontam pra mesma arte.
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RES_DIR="$ROOT_DIR/android/app/src/main/res"
@@ -42,39 +45,46 @@ for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
   mkdir -p "$dir"
 
   base64 --decode "$ICONS_DIR/ic_launcher-$density.png.b64" \
-    > "$dir/ic_launcher_mb.png"
+    > "$dir/ic_launcher_capa.png"
   base64 --decode "$ICONS_DIR/ic_launcher-$density.png.b64" \
-    > "$dir/ic_launcher_mb_round.png"
+    > "$dir/ic_launcher_capa_round.png"
   base64 --decode "$ICONS_DIR/ic_launcher_foreground-$density.png.b64" \
-    > "$dir/ic_launcher_mb_foreground.png"
+    > "$dir/ic_launcher_capa_foreground.png"
 
-  # Remove os ícones padrão do template pra nada antigo sobrar no APK.
+  # Remove os ícones padrão do template e os nomes de recurso
+  # anteriores pra nada antigo sobrar no APK.
   rm -f "$dir/ic_launcher.png" \
         "$dir/ic_launcher_round.png" \
-        "$dir/ic_launcher_foreground.png"
+        "$dir/ic_launcher_foreground.png" \
+        "$dir/ic_launcher_mb.png" \
+        "$dir/ic_launcher_mb_round.png" \
+        "$dir/ic_launcher_mb_foreground.png"
 done
 
 # Ícone adaptativo explícito apontando pro foreground novo e fundo grafite.
 mkdir -p "$RES_DIR/mipmap-anydpi-v26" "$RES_DIR/values"
-for name in ic_launcher_mb ic_launcher_mb_round; do
+for name in ic_launcher_capa ic_launcher_capa_round; do
   cat > "$RES_DIR/mipmap-anydpi-v26/$name.xml" <<'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_mb_background"/>
-    <foreground android:drawable="@mipmap/ic_launcher_mb_foreground"/>
+    <background android:drawable="@color/ic_launcher_capa_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_capa_foreground"/>
 </adaptive-icon>
 EOF
 done
 rm -f "$RES_DIR/mipmap-anydpi-v26/ic_launcher.xml" \
-      "$RES_DIR/mipmap-anydpi-v26/ic_launcher_round.xml"
+      "$RES_DIR/mipmap-anydpi-v26/ic_launcher_round.xml" \
+      "$RES_DIR/mipmap-anydpi-v26/ic_launcher_mb.xml" \
+      "$RES_DIR/mipmap-anydpi-v26/ic_launcher_mb_round.xml"
 
-cat > "$RES_DIR/values/ic_launcher_mb_background.xml" <<'EOF'
+cat > "$RES_DIR/values/ic_launcher_capa_background.xml" <<'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_mb_background">#0F0F0F</color>
+    <color name="ic_launcher_capa_background">#0F0F0F</color>
 </resources>
 EOF
-rm -f "$RES_DIR/values/ic_launcher_background.xml"
+rm -f "$RES_DIR/values/ic_launcher_background.xml" \
+      "$RES_DIR/values/ic_launcher_mb_background.xml"
 
 # Vetores padrão do template do Capacitor (robô/grade) fora do APK, pra
 # nenhum caminho de ícone cair neles.
@@ -82,20 +92,41 @@ rm -f "$RES_DIR/drawable-v24/ic_launcher_foreground.xml" \
       "$RES_DIR/drawable-anydpi-v24/ic_launcher_foreground.xml" \
       "$RES_DIR/drawable/ic_launcher_background.xml"
 
+# Splash do template (logo do Capacitor em fundo branco) trocado
+# por véu grafite sólido, mesma cor do fundo do ícone: nenhum
+# resquício de marca antiga antes da abertura do jogo.
+for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+  for orient in port land; do
+    dir="$RES_DIR/drawable-$orient-$density"
+    mkdir -p "$dir"
+    base64 --decode "$ROOT_DIR/assets/splash/splash-$orient-$density.png.b64" \
+      > "$dir/splash.png"
+  done
+done
+mkdir -p "$RES_DIR/drawable"
+base64 --decode "$ROOT_DIR/assets/splash/splash-land-mdpi.png.b64" \
+  > "$RES_DIR/drawable/splash.png"
+
 # Manifesto gerado pelo cap add apontando pro ícone novo (só o ícone;
 # o resto do manifesto fica como o template gerou).
 if [[ -f "$MANIFEST" ]]; then
   sed -i \
-    -e 's#@mipmap/ic_launcher_round"#@mipmap/ic_launcher_mb_round"#g' \
-    -e 's#@mipmap/ic_launcher"#@mipmap/ic_launcher_mb"#g' \
+    -e 's#@mipmap/ic_launcher_mb_round"#@mipmap/ic_launcher_capa_round"#g' \
+    -e 's#@mipmap/ic_launcher_mb"#@mipmap/ic_launcher_capa"#g' \
+    -e 's#@mipmap/ic_launcher_round"#@mipmap/ic_launcher_capa_round"#g' \
+    -e 's#@mipmap/ic_launcher"#@mipmap/ic_launcher_capa"#g' \
     "$MANIFEST"
-  grep -q '@mipmap/ic_launcher_mb"' "$MANIFEST" || {
+  grep -q '@mipmap/ic_launcher_capa"' "$MANIFEST" || {
     echo "Manifesto não aponta pro ícone novo: $MANIFEST" >&2
+    exit 1
+  }
+  grep -q '@mipmap/ic_launcher_capa_round"' "$MANIFEST" || {
+    echo "Manifesto não aponta pro ícone round novo: $MANIFEST" >&2
     exit 1
   }
 fi
 
-echo "Ícone oficial do Mister Brasil (ic_launcher_mb) instalado em $RES_DIR"
+echo "Ícone oficial do Mister Brasil (ic_launcher_capa) instalado em $RES_DIR"
 
 # Base v1.39 leve: www tem 221 packs (~353 MB de texto base64) e
 # embutir tudo gerou APK de ~339 MiB (rodada 42). Agora só os
