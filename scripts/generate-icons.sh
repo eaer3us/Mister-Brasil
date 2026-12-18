@@ -96,3 +96,20 @@ if [[ -f "$MANIFEST" ]]; then
 fi
 
 echo "Ícone oficial do Mister Brasil (ic_launcher_mb) instalado em $RES_DIR"
+
+# Base v1.39: www tem 221 packs (~353 MB de texto base64). Com o
+# heap padrao do template (-Xmx1536m) o empacotamento do APK
+# estoura memoria na rodada 40. Sobe o heap do Gradle e nao
+# recomprime os packs .js (ja sao base64 de webp comprimido).
+GP="$ROOT_DIR/android/gradle.properties"
+if [[ -f "$GP" ]]; then
+  sed -i 's/org.gradle.jvmargs=-Xmx1536m/org.gradle.jvmargs=-Xmx4096m/' "$GP"
+  grep -q 'org.gradle.jvmargs=-Xmx4096m' "$GP" || echo 'org.gradle.jvmargs=-Xmx4096m' >> "$GP"
+fi
+BG="$ROOT_DIR/android/app/build.gradle"
+if [[ -f "$BG" ]] && ! grep -q "noCompress" "$BG"; then
+  sed -i "s/ignoreAssetsPattern/noCompress 'js', 'html'\n            ignoreAssetsPattern/" "$BG"
+fi
+echo "Gradle heap e noCompress ajustados pra base grande"
+df -h . | tail -1
+du -sh "$ROOT_DIR/www" || true
