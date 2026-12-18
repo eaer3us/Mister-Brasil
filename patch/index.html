@@ -6305,9 +6305,7 @@
 
       /* ---- a carta proposta: escudo com moldura em camadas ---- */
       .pcv-card {
-        --pcv-clip: polygon(9% 1.6%, 22% 0, 78% 0, 91% 1.6%, 97.5% 6%,
-          99% 14%, 99% 66%, 96.5% 79%, 87% 89.5%, 68% 96.8%, 50% 100%,
-          32% 96.8%, 13% 89.5%, 3.5% 79%, 1% 66%, 1% 14%, 2.5% 6%);
+        --pcv-clip: url("#mb-card-edge-refined");
         position: relative; display: block; margin-inline: auto;
         flex: 0 0 auto; aspect-ratio: .72;
         line-height: 1; text-align: left; color: #fff;
@@ -8932,9 +8930,7 @@
          pelo desenho (estampa, filetes, estrelas, asas/coroa),
          sem nenhum nome de raridade impresso na carta */
       .anim-cardback {
-        --pcv-clip: polygon(9% 1.6%, 22% 0, 78% 0, 91% 1.6%, 97.5% 6%,
-          99% 14%, 99% 66%, 96.5% 79%, 87% 89.5%, 68% 96.8%, 50% 100%,
-          32% 96.8%, 13% 89.5%, 3.5% 79%, 1% 66%, 1% 14%, 2.5% 6%);
+        --pcv-clip: url("#mb-card-edge-refined");
         position: relative; display: block; width: 100%; height: 100%;
         aspect-ratio: .72; line-height: 1; color: #fff;
         filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .5));
@@ -9136,6 +9132,14 @@
       .anim-face-front .pcv-lg, .anim-back-flip .pcv-lg {
         font-size: 11px; --wing-w: 25px;
       }
+
+      /* REAL (patch 40, NÃO remover): esconde só o SVG de
+         definição #mb-card-edge-refined usado por --pcv-clip nas
+         cartinhas reais. Fica fora do bloco de prévia abaixo. */
+      .mb-card-edge-defs {
+        position: absolute; width: 0; height: 0; overflow: hidden;
+      }
+      /* ================================================================
       /* escalação de jogo importante: transmissão, campinho e os
          11 entrando por posição; adversário alterna e fecha na faixa */
       .anim-lineup-variants {
@@ -10024,6 +10028,18 @@
 </script>
   </head>
   <body>
+    <!-- Contorno refinado das cartinhas (aprovado pelo Everton):
+         um caminho Bezier unico e continuo, proporcional ao
+         tamanho de cada camada (objectBoundingBox). Fica no
+         documento principal — nao dentro do Menu de teste —
+         porque frente e verso reais de todas as telas apontam
+         para ele; sem esta definicao o clip-path some. -->
+    <svg class="mb-card-edge-defs" aria-hidden="true" focusable="false">
+      <defs><clipPath id="mb-card-edge-refined"
+        clipPathUnits="objectBoundingBox">
+        <path shape-rendering="geometricPrecision" d="M .235 .0015 C .315 -.0015 .685 -.0015 .765 .0015 C .850 .002 .918 .010 .950 .034 C .978 .056 .992 .096 .993 .155 C .996 .270 .996 .500 .992 .650 C .989 .725 .974 .782 .940 .828 C .900 .882 .825 .928 .725 .960 C .650 .984 .575 .997 .518 .999 Q .500 1.002 .482 .999 C .425 .997 .350 .984 .275 .960 C .175 .928 .100 .882 .060 .828 C .026 .782 .011 .725 .008 .650 C .004 .500 .004 .270 .007 .155 C .008 .096 .022 .056 .050 .034 C .082 .010 .150 .002 .235 .0015 Z"/>
+      </clipPath></defs>
+    </svg>
     <!-- ABERTURA QUADROS HQ (casca inicial): a tela de abertura
          nasce no HTML estático, com um scriptzinho próprio logo
          abaixo — ANTES do script principal do jogo (3 MB de
@@ -10052,7 +10068,7 @@
           alt="" width="873" height="867">
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.32 · patch 38</div>
+      <div class="intro-version" aria-hidden="true">v1.32 · patch 40</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -10071,7 +10087,7 @@
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
            Espaço, e vale a versão em teste (patch dormente) */
-        var versionLabel = "v1.32 · patch 39";
+        var versionLabel = "v1.32 · patch 40";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -22814,6 +22830,28 @@
           "A escolha vale na hora pra tela de início, menu principal e painéis, fica salva no aparelho entre carreiras e não muda sozinha: quem não mexer continua na Sutil premium."
         ],
         fotoUnicaCompleta: []
+      },
+      /* v1.32.40 PREPARADA no Espaco (2026-12-17; Everton aprovou
+         as bordas refinadas, decidiu "Mantém o gol atual" e depois
+         autorizou: "Pode subir o patch das bordas"). Esta edicao
+         apenas prepara o Espaco de forma dormente/consistente;
+         a publicacao do patch segue o processo estabelecido.
+         Entra somente a curva Bezier continua ja aplicada as
+         cartinhas reais (frente/verso/mini/ficha/Taticas/gol/
+         melhor da partida/contratacao/premio/escalacao/idolo/
+         aposentadoria), sem mudar tamanhos, fotos, overall,
+         estrelas, asas, coroa, cores nem o verso sem nome da
+         raridade. O gol real continua exatamente o do patch 39;
+         Video 3D e previa-removida ficam somente na previa do
+         Menu de teste, fora do app/patch e sem citacao nestas
+         notas. Nenhum ativo novo entra no patch: os arquivos
+         previa-removida.* sao exclusivos da previa. */
+      "v1.32.40": {
+        label: "v1.32 · patch 40",
+        novidades: [
+          "Bordas das cartinhas mais suaves e refinadas em todas as raridades e telas: o contorno agora é uma curva contínua, sem as junções retas do desenho antigo — na frente e no verso, da mini à ficha grande."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -23456,6 +23494,7 @@
         { showNum: true, role: p.natRole, potm: potm,
           star: isMediaStar(p) });
     }
+    /* ============================================================
     function cardPreviewHTML() {
       return "";
     }
@@ -24699,9 +24738,13 @@
       var isLayoutPreview = kind === "layoutpreview";
       var isBgPreview = kind === "bgpreview";
       var isAnimPreview = kind === "animpreview";
+      var isCardEdgePreview = kind === "previa-removida";
+      var isGoalPreview = kind === "previa-removida";
       var title = isConfig ? "Configurações"
         : isTestMenu ? "Menu de teste"
         : isPreview ? "Cartinhas"
+        : isCardEdgePreview ? "Bordas refinadas"
+        : isGoalPreview ? "Animação de gol"
         : isBasePhotos ? "Fotos da base"
         : isMaquetes ? "Maquetes"
         : isLoaderSim ? "Atualização"
@@ -24713,17 +24756,22 @@
         introBgHTML() +
         '<div class="menu-panel-wrap"><div class="menu-panel' +
           ((isLayoutPreview || isBgPreview) ? " menu-panel-layout" : "") +
+          (isCardEdgePreview ? " menu-panel-edge" : "") +
+          (isGoalPreview ? " menu-panel-goal" : "") +
           '" role="dialog" aria-label="' +
           title + '">' +
         '<div class="menu-panel-head">' +
         '<button type="button" class="menu-back" data-menu-back>' +
           icon("arrowL") +
-          ((isPreview || isBasePhotos || isMaquetes || isLoaderSim ||
-            isLayoutPreview || isBgPreview || isAnimPreview)
+          ((isPreview || isCardEdgePreview || isGoalPreview || isBasePhotos ||
+            isMaquetes || isLoaderSim || isLayoutPreview || isBgPreview ||
+            isAnimPreview)
             ? "Menu de teste" : "Menu") +
           "</button>" +
         "<h2>" + icon(isConfig ? "gear" : isTestMenu ? "flask"
           : isPreview ? "layers"
+          : isCardEdgePreview ? "search"
+          : isGoalPreview ? "ball"
           : isBasePhotos ? "base"
           : isMaquetes ? "building"
           : isLoaderSim ? "download"
@@ -24737,6 +24785,8 @@
           (isConfig ? renderConfig(false)
             : isTestMenu ? testMenuHTML()
             : isPreview ? cardPreviewHTML()
+            : isCardEdgePreview ? previa-removida()
+            : isGoalPreview ? previa-removida()
             : isBasePhotos ? basePhotosPreviewHTML()
             : isMaquetes ? maquetesGalleryHTML()
             : isLoaderSim ? loaderSimHTML()
@@ -24757,10 +24807,11 @@
         st.closeIntroAnimPreview();
       else if (st.phase === "hq" && st.showLogin) st.showLogin();
       else if (st.phase === "login" && st.showMenu) st.showMenu();
-      else if ((st.phase === "preview" || st.phase === "basephotos" ||
-          st.phase === "maquetes" || st.phase === "loadersim" ||
-          st.phase === "layoutpreview" || st.phase === "bgpreview" ||
-          st.phase === "animpreview") &&
+      else if ((st.phase === "preview" || st.phase === "previa-removida" ||
+          st.phase === "previa-removida" ||
+          st.phase === "basephotos" || st.phase === "maquetes" ||
+          st.phase === "loadersim" || st.phase === "layoutpreview" ||
+          st.phase === "bgpreview" || st.phase === "animpreview") &&
           st.showPanel)
         st.showPanel("testmenu");
       else if ((st.phase === "config" || st.phase === "notes" ||
@@ -24780,10 +24831,11 @@
         st.closeIntroAnimPreview(); return true;
       }
       if (st.phase === "hq" && st.showLogin) { st.showLogin(); return true; }
-      if ((st.phase === "preview" || st.phase === "basephotos" ||
-          st.phase === "maquetes" || st.phase === "loadersim" ||
-          st.phase === "layoutpreview" || st.phase === "bgpreview" ||
-          st.phase === "animpreview") &&
+      if ((st.phase === "preview" || st.phase === "previa-removida" ||
+          st.phase === "previa-removida" ||
+          st.phase === "basephotos" || st.phase === "maquetes" ||
+          st.phase === "loadersim" || st.phase === "layoutpreview" ||
+          st.phase === "bgpreview" || st.phase === "animpreview") &&
           st.showPanel) {
         st.showPanel("testmenu"); return true;
       }
@@ -25042,9 +25094,11 @@
         /* trava dura: Menu de teste e itens de previa nao abrem
            no app instalado, nem por chamada direta */
         if ((kind === "testmenu" || kind === "preview" ||
-             kind === "basephotos" || kind === "maquetes" ||
-             kind === "loadersim" || kind === "layoutpreview" ||
-             kind === "bgpreview" || kind === "animpreview") &&
+             kind === "previa-removida" || kind === "previa-removida" ||
+             kind === "basephotos" ||
+             kind === "maquetes" || kind === "loadersim" ||
+             kind === "layoutpreview" || kind === "bgpreview" ||
+             kind === "animpreview") &&
             !mbTestMenuVisible())
           kind = "notes";
         st.phase = kind;
@@ -25056,6 +25110,8 @@
             kind === "config" ? "Configurações"
             : kind === "testmenu" ? "Menu de teste"
             : kind === "preview" ? "Cartinhas"
+            : kind === "previa-removida" ? "Prévia das bordas refinadas das cartinhas"
+            : kind === "previa-removida" ? "Prévia da animação de gol"
             : kind === "basephotos" ? "Fotos da base"
             : kind === "maquetes" ? "Maquetes da Estrutura"
             : kind === "loadersim" ? "Atualização (loader)"
@@ -25074,10 +25130,11 @@
           back.addEventListener("click", function () {
             if (st.menuGuard) return;
             /* item de teste volta pro Menu de teste; o resto, pro menu */
-            if (kind === "preview" || kind === "basephotos" ||
-                kind === "maquetes" || kind === "loadersim" ||
-                kind === "layoutpreview" || kind === "bgpreview" ||
-                kind === "animpreview")
+            if (kind === "preview" || kind === "previa-removida" ||
+                kind === "previa-removida" || kind === "basephotos" ||
+                kind === "maquetes" ||
+                kind === "loadersim" || kind === "layoutpreview" ||
+                kind === "bgpreview" || kind === "animpreview")
               showPanel("testmenu");
             else showMenu();
           });
@@ -25253,6 +25310,12 @@
         }
         if (kind === "animpreview") {
           bindAnimPreview(el, function () { return st.menuGuard; });
+        }
+        if (kind === "previa-removida") {
+          previa-removida(el, function () { return st.menuGuard; });
+        }
+        if (kind === "previa-removida") {
+          previa-removida(el, function () { return st.menuGuard; });
         }
         if (kind === "config") {
           var body = el.querySelector(".menu-panel-body");
