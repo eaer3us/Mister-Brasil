@@ -12921,7 +12921,7 @@
         <svg class="mb-official intro-veil-logo" viewBox="0 0 295 180" role="img" aria-label="Mister Brasil"><defs><mask id="mb-speed-cut-early" maskUnits="userSpaceOnUse" x="-30" y="0" width="380" height="160"><rect x="-30" y="0" width="380" height="160" fill="#ffffff"/><polygon points="-30,95 330,84 330,91 -30,102" fill="#000000"/></mask></defs><g transform="translate(24 0) skewX(-9)"><g mask="url(#mb-speed-cut-early)"><path d="M32 122 V24 L84 84 L136 24 V122" fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M180 122 V24 H234 a25 25 0 0 1 0 50 H180 M180 74 H240 a24 24 0 0 1 0 48 H180" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M32 104 C70 42 116 130 164 64 C182 40 198 72 205 94" fill="none" stroke="#2ecc71" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="32" cy="104" r="9" fill="none" stroke="#2ecc71" stroke-width="5"/><circle cx="32" cy="104" r="3" fill="#2ecc71"/><circle cx="224" cy="98" r="18" fill="#159947" stroke="#ffd94d" stroke-width="5"/><circle cx="224" cy="98" r="9" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"/><circle cx="224" cy="98" r="3" fill="#ffffff"/></g><text x="150" y="164" text-anchor="middle" font-family="'Saira Condensed','Barlow Condensed',sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="currentColor" fill-opacity=".94">MISTER BRASIL</text></svg>
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.40 · patch 48</div>
+      <div class="intro-version" aria-hidden="true">v1.40 · patch 49</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -12938,8 +12938,8 @@
         /* rótulo do patch REALMENTE aplicado, já no véu e antes
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
-           Espaço, e vale a versão sincronizada (patch 48) */
-        var versionLabel = "v1.40 · patch 48";
+           Espaço, e vale a versão sincronizada (patch 49) */
+        var versionLabel = "v1.40 · patch 49";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -25131,6 +25131,12 @@
         return plugin.requestPermissions().then(function (res) {
           if (res && res.display === "granted")
             return mbNotifScheduleSeries();
+          /* recusou (ou o Android bloqueou) já no pedido
+             inicial: mostra na hora o caminho completo de
+             desbloqueio, igual religar/testar nas
+             Configurações — nunca silêncio com a chave
+             apagada no aparelho */
+          toast(MB_NOTIF_BLOCKED_MSG);
           return false;
         });
       }).catch(function () {
@@ -26517,6 +26523,34 @@
           "A linha Notificações do Mister, com o botão Testar agora, aparece nas Configurações do jogo no aparelho, em Som e vibração.",
           "Sem APK novo e sem baixar nada de novo: a correção chega por atualização dentro do jogo, com sua carreira intacta.",
           "Tudo o resto continua como aprovado: frases e frequência dos chamados, retrato, Y, transfer ban nas Contas do clube, Tabelas oficiais, fotos e a cartinha do jogador intocada."
+        ],
+        fotoUnicaCompleta: []
+      },
+      /* v1.40.49 (2026-12-19): correção do patch 48. No
+         pedido inicial de permissão (primeira chegada ao
+         menu principal), se a resposta não fosse "granted"
+         o jogo só retornava em silêncio — quem recusasse ou
+         estivesse bloqueado pelo Android não via o caminho
+         de desbloqueio, justo no momento em que ele importa.
+         Agora essa recusa/bloqueio inicial mostra na hora a
+         mensagem completa (Apps > Mister Brasil >
+         Notificações > Permitir notificações; chave apagada
+         > Informações do app > três pontinhos > Permitir
+         configurações restritas), igual religar/testar nas
+         Configurações já faziam. Ponte nativa
+         (PluginHeaders + nativePromise, sem
+         Capacitor.Plugins), canal "Volta pro jogo" antes do
+         pedido, marca "já pediu" não consumida em falha de
+         ponte, agendamento/teste/desligar/religar, frases,
+         rotação, frequência, packs 1-297 e todo o resto do
+         patch 48 intactos. Sem APK novo. */
+      "v1.40.49": {
+        label: "v1.40 · patch 49",
+        novidades: [
+          "Correção das notificações: se você recusar o pedido de permissão na chegada ao menu principal — ou o Android mostrar tudo bloqueado — o jogo agora mostra na hora o caminho completo pra liberar, sem ficar em silêncio.",
+          "O caminho é: Configurações do Android, Apps, Mister Brasil, Notificações, Permitir notificações. Se a chave estiver apagada, volta em Informações do app, toca nos três pontinhos e em Permitir configurações restritas, depois libera as notificações.",
+          "Sem APK novo e sem baixar nada de novo: a correção chega por atualização dentro do jogo, com sua carreira intacta.",
+          "Tudo o resto continua como aprovado: canal Volta pro jogo, frases e frequência dos chamados, teste em 10 segundos nas Configurações, retrato, Y, transfer ban nas Contas do clube, Tabelas oficiais, fotos e a cartinha do jogador intocada."
         ],
         fotoUnicaCompleta: []
       }
