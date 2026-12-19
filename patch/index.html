@@ -59,8 +59,8 @@
 (function () {
   "use strict";
 
-  var BASE_VERSION = "v1.39"; /* build-www.py substitui */
-  var EMBEDDED_PATCH = 42; /* patch embutido nesta base */
+  var BASE_VERSION = "v1.40"; /* build-www.py substitui */
+  var EMBEDDED_PATCH = 47; /* patch embutido nesta base */
   var MANIFEST_URL =
     "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/manifest.json";
   var ALLOWED_PREFIX =
@@ -251,6 +251,26 @@
     var state = loadState();
     if ((state.appliedVersion || 0) >= EMBEDDED_PATCH &&
         state.baseVersion === BASE_VERSION) return;
+    /* patch baixado MAIS NOVO que o embutido nesta base (ex.:
+       patch 47 baixado no APK base v1.39 e depois o APK base
+       v1.40 instalado por cima, ou o contrário): o conteúdo
+       dele é o mais recente e continua valendo — descartar
+       aqui apagava o index e o jogo voltava pra base velha
+       sem baixar de novo. Só descarta patch de base antiga
+       que não passa do embutido. */
+    if ((state.appliedVersion || 0) > EMBEDDED_PATCH &&
+        state.indexVersion === state.appliedVersion) return;
+    if ((state.appliedVersion || 0) === EMBEDDED_PATCH &&
+        state.indexVersion === state.appliedVersion &&
+        state.baseVersion && versionCmp(state.baseVersion, BASE_VERSION) < 0 &&
+        EMBEDDED_PATCH > 42) {
+      /* mesmo patch, baixado na base anterior: o embutido desta
+         base é o mesmo conteúdo — marca a base nova e segue
+         com o index guardado, sem apagar nada */
+      state.baseVersion = BASE_VERSION;
+      saveState(state);
+      return;
+    }
     var storedBase = state.baseVersion || "";
     if (!storedBase && state.label) {
       var m = String(state.label).match(/^(v\d+(?:\.\d+)*)/);
@@ -12901,7 +12921,7 @@
         <svg class="mb-official intro-veil-logo" viewBox="0 0 295 180" role="img" aria-label="Mister Brasil"><defs><mask id="mb-speed-cut-early" maskUnits="userSpaceOnUse" x="-30" y="0" width="380" height="160"><rect x="-30" y="0" width="380" height="160" fill="#ffffff"/><polygon points="-30,95 330,84 330,91 -30,102" fill="#000000"/></mask></defs><g transform="translate(24 0) skewX(-9)"><g mask="url(#mb-speed-cut-early)"><path d="M32 122 V24 L84 84 L136 24 V122" fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M180 122 V24 H234 a25 25 0 0 1 0 50 H180 M180 74 H240 a24 24 0 0 1 0 48 H180" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M32 104 C70 42 116 130 164 64 C182 40 198 72 205 94" fill="none" stroke="#2ecc71" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="32" cy="104" r="9" fill="none" stroke="#2ecc71" stroke-width="5"/><circle cx="32" cy="104" r="3" fill="#2ecc71"/><circle cx="224" cy="98" r="18" fill="#159947" stroke="#ffd94d" stroke-width="5"/><circle cx="224" cy="98" r="9" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"/><circle cx="224" cy="98" r="3" fill="#ffffff"/></g><text x="150" y="164" text-anchor="middle" font-family="'Saira Condensed','Barlow Condensed',sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="currentColor" fill-opacity=".94">MISTER BRASIL</text></svg>
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.39 · patch 46</div>
+      <div class="intro-version" aria-hidden="true">v1.40 · patch 47</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -12919,13 +12939,13 @@
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
            Espaço, e vale a versão sincronizada (patch 46) */
-        var versionLabel = "v1.39 · patch 46";
+        var versionLabel = "v1.40 · patch 47";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
             versionLabel = (pst && pst.appliedVersion && pst.label)
               ? pst.label
-              : (window.MBPatch.baseVersion || "v1.39");
+              : (window.MBPatch.baseVersion || "v1.40");
             /* boot-ok robusto: a casca marca ela mesma assim que
                pinta — mas só no documento do patch aplicado (a
                flag de sessão guarda a versão aplicada; na base,
@@ -20320,6 +20340,10 @@
          backup antigo. */
       introBg: "lousa",
       sysSound: true, haptics: true, music: true,
+      /* notificações locais chamando pra voltar a jogar
+         (só no APK com o plugin nativo): ligadas por
+         padrão, desligáveis nas Configurações */
+      notifications: true,
       volMaster: 90, volWhistle: 100, volCrowd: 100, volScream: 100, volSys: 80, volMusic: 60,
       narration: "detalhada", difficulty: "normal", injuries: "normal", budget: "normal",
       /* animações das ações (contratação, título, escalação...):
@@ -24788,7 +24812,7 @@
        que a abertura, o menu e as Patch Notes leem a versão, e
        é contra ela que o aviso de atualização compara o
        manifesto — base igual, nenhum banner falso. */
-    var GAME_VERSION = "v1.39";
+    var GAME_VERSION = "v1.40";
     /* ============ ESPACO x APP INSTALADO (regra permanente) ====
        O menu principal do ESPACO tem UM botao "Menu de teste"
        agrupando todos os itens de teste/previa (Cartinhas,
@@ -24818,6 +24842,318 @@
     }
     function mbTestMenuVisible() { return !mbIsInstalledApp(); }
     window.__MB_IS_INSTALLED_APP__ = mbIsInstalledApp;
+    /* ============ NOTIFICAÇÕES — VOLTA PRO JOGO ============
+       Notificação local normal de jogo, chamando o professor de
+       volta quando ele fica um tempo sem abrir. Só no app
+       instalado com o plugin nativo (@capacitor/local-
+       notifications, APK base v1.40+): no Espaço e no APK antigo
+       sem o plugin, tudo aqui é silêncio — nenhum erro, nenhuma
+       permissão pedida, nada agendado.
+       Frequência sensata, sem spam e sem madrugada: ao abrir o
+       jogo, os chamados pendentes são cancelados e uma nova
+       série curta é agendada pra frente (amanhã à noite, depois
+       3, 7, 14, 21 e 30 dias, sempre entre 18h30 e 20h30).
+       Quem joga todo dia nunca recebe; quem some recebe no
+       máximo um chamado por dia, espaçando cada vez mais, e
+       depois de 30 dias para de chamar até abrir de novo.
+       Permissão: pedida uma única vez, na primeira chegada ao
+       menu principal do APK novo — nunca na abertura. Recusou,
+       respeitado: não pede de novo sozinho; só volta a pedir se
+       ele religar nas Configurações. Desligar nas Configurações
+       cancela tudo na hora.
+       Frases: repertório grande na voz do Mister Brasil, por
+       contexto (vestiário, próximo jogo, torcida, tática,
+       mercado, base, sumiu, semana). A escolha é aleatória
+       dentro do contexto do chamado, sem repetir nenhuma das
+       últimas usadas (memória guardada no aparelho), então a
+       mesma frase nunca vem em sequência. */
+    var MB_NOTIF_KEY = "mister-brasil-notificacoes-v1";
+    var MB_NOTIF_CHANNEL = "mister-brasil-volta";
+    var MB_NOTIF_IDS = [470101, 470102, 470103, 470104, 470105, 470106];
+    var MB_NOTIF_TEST_ID = 470999;
+    /* [dias a partir de hoje, hora, minuto, contextos] */
+    var MB_NOTIF_SLOTS = [
+      [1, 19, 12, ["vestuario", "jogo", "torcida", "tatica"]],
+      [3, 18, 47, ["sumiu", "torcida", "vestuario", "mercado", "base"]],
+      [7, 19, 38, ["semana", "sumiu", "torcida", "jogo"]],
+      [14, 20, 5, ["semana", "sumiu", "mercado", "tatica"]],
+      [21, 18, 55, ["semana", "torcida", "sumiu", "base"]],
+      [30, 19, 24, ["semana", "sumiu", "vestuario"]]
+    ];
+    var MB_NOTIF_PHRASES = [
+      /* vestiário esperando */
+      ["vestuario", "O vestiário tá te esperando, professor", "O time já tá de chuteira amarrada. Volta pra comandar a próxima partida."],
+      ["vestuario", "Concentração encerrada", "Todo mundo esperando sua preleção. Bora pro jogo, professor?"],
+      ["vestuario", "O grupo perguntou de você", "Vestiário reunido, só falta o comandante. Passa lá pra dar o papo."],
+      ["vestuario", "Quadro tático montado", "Os imãs já estão no lugar, professor. Só falta você mexer nas peças."],
+      ["vestuario", "Capitão tá te procurando", "Ele quer saber o plano pro próximo jogo. Volta pro comando."],
+      ["vestuario", "Banco vazio não combina com você", "Seu lugar é na beira do campo, professor. O time tá esperando."],
+      ["vestuario", "Preleção pendente", "Falta aquela conversa antes da bola rolar. O vestiário tá quieto demais sem você."],
+      ["vestuario", "O {clube} tá sem técnico hoje", "Ninguém pra gritar da área técnica. Volta e assume o comando."],
+      ["vestuario", "Chuteira amarrada, professor", "Elenco pronto e aquecido. Só falta sua ordem pra entrar em campo."],
+      /* próximo jogo */
+      ["jogo", "Seu próximo jogo tá chegando", "O compromisso já tá no calendário. Escalação pronta pra entrar em campo?"],
+      ["jogo", "O apito tá quase saindo", "Falta pouco pro próximo jogo. Ajusta a tática e volta pro comando."],
+      ["jogo", "Tem jogo te esperando", "A rodada não anda sem você, professor. Bora buscar esses três pontos."],
+      ["jogo", "Dia de jogo no {clube}", "Camisa separada, torcida a caminho. Só falta você escalar o time."],
+      ["jogo", "A tabela não se mexe sozinha", "Seus rivais já jogaram. Volta pra responder dentro de campo."],
+      ["jogo", "Próximo compromisso na área", "O calendário chamou, professor. Prepara o time e entra em campo."],
+      ["jogo", "Três pontos em disputa", "Tem ponto na mesa esperando seu time. Vem buscar."],
+      ["jogo", "O estádio já abriu os portões", "Só falta o técnico chegar. Seu jogo tá te esperando."],
+      ["jogo", "Rodada parada, professor", "O campeonato inteiro esperando sua partida. Bora destravar isso aí."],
+      /* torcida quer escalação */
+      ["torcida", "A torcida quer a escalação", "A arquibancada tá cobrando os 11 titulares. Quem entra em campo hoje?"],
+      ["torcida", "A torcida tá te chamando", "Sinal verde da arquibancada: querem ver seu time em campo de novo."],
+      ["torcida", "Arquibancada impaciente", "O torcedor já tá de bandeira na mão, professor. Cadê o time?"],
+      ["torcida", "O povo quer ver o {clube}", "Ingresso na mão e expectativa alta. Volta pra comandar a festa."],
+      ["torcida", "Canto da torcida começou", "Eles tão chamando seu nome, professor. Vai deixar a arquibancada esperando?"],
+      ["torcida", "A galera tá cobrando", "Faz tempo que não veem seu time jogar. Mata a saudade da torcida."],
+      ["torcida", "Bandeirão pronto", "A festa tá armada na arquibancada. Só falta o jogo começar — e isso é com você."],
+      ["torcida", "Torcedor não esquece, professor", "Eles lembram de cada jogo seu. Volta pra escrever o próximo capítulo."],
+      ["torcida", "A arquibancada sentiu falta", "Sem seu time em campo, o estádio fica quieto demais. Bora fazer barulho."],
+      /* tática e treino */
+      ["tatica", "Sua tática tá pedindo ajuste", "O esquema tá desenhado, mas quem mexe nas peças é você, professor."],
+      ["tatica", "Treino da semana em aberto", "O elenco tá esperando a carga de trabalho. Passa no CT."],
+      ["tatica", "Entrosamento não sobe sozinho", "Seu time precisa de campo e de comando. Volta pra lapidar o entrosamento."],
+      ["tatica", "Tem jogador pedindo chance", "Reserva treinando forte e olhando pro banco. Vai dar oportunidade pra quem?"],
+      ["tatica", "O esquema pede um toque seu", "Um ajuste fino pode mudar o próximo jogo. A prancheta tá te esperando."],
+      ["tatica", "Bola parada pra ensaiar", "Escanteio ensaiado já decidiu muito jogo, professor. Bora treinar."],
+      ["tatica", "Seu 11 titular tá em dúvida", "Quem merece a camisa no próximo jogo? A decisão é sua."],
+      ["tatica", "O CT tá quieto demais", "Sem o professor, o treino não anda. Volta pra puxar a semana."],
+      ["tatica", "Postura do time em aberto", "Defensiva, equilibrada ou ofensiva? O próximo jogo espera sua escolha."],
+      /* mercado e finanças */
+      ["mercado", "O mercado tá mexendo, professor", "Enquanto você some, os rivais se reforçam. Dá uma olhada nas oportunidades."],
+      ["mercado", "Tem nome interessante na praça", "Jogador bom não espera pra sempre. Volta pra avaliar o mercado."],
+      ["mercado", "A diretoria quer conversar", "Caixa, orçamento e planos do clube te esperando na sala de reunião."],
+      ["mercado", "Janela não espera ninguém", "Quem dorme no mercado, acorda com o rival reforçado. Bora se mexer."],
+      ["mercado", "Seu elenco pede reforço", "Uma contratação certa muda a temporada, professor. Vem garimpar."],
+      ["mercado", "Olheiro com relatório novo", "Tem nome circulando no seu departamento de análise. Passa pra conferir."],
+      ["mercado", "O caixa do {clube} te chama", "Contas, patrocínios e compromissos esperando sua assinatura."],
+      ["mercado", "Rival se reforçando…", "E o seu time, professor? Volta pra responder no mercado."],
+      ["mercado", "Contrato vencendo na área", "Tem jogador importante pra renovar. Não deixa pra última hora."],
+      /* base e futuro */
+      ["base", "A base tá produzindo, professor", "Tem garoto pedindo passagem no profissional. Vem conhecer a molecada."],
+      ["base", "Promessa da base em alta", "O menino tá voando no sub-20. Vai subir ele pro time principal?"],
+      ["base", "O futuro do {clube} te espera", "A categoria de base tá cheia de talento esperando sua visita."],
+      ["base", "Olheiro da base com novidade", "Apareceu um garoto diferente nas peneiras. Passa pra ver de perto."],
+      ["base", "Molecada querendo impressionar", "Os garotos treinam sonhando com sua aprovação, professor."],
+      ["base", "Tem joia pra lapidar", "Um talento da base pode virar ídolo do clube. Só falta sua chance."],
+      ["base", "A base sentiu sua falta", "Faz tempo que o professor não aparece no CT da molecada."],
+      ["base", "Sub-20 em campo te esperando", "A Copinha e a base andam, mas o olhar do técnico faz diferença."],
+      ["base", "Quem é o próximo ídolo?", "Ele pode já estar na sua base, professor. Volta pra descobrir."],
+      /* alguns dias sem abrir */
+      ["sumiu", "Sumiu, professor?", "Faz uns dias que o banco tá vazio. Seu clube continua te esperando."],
+      ["sumiu", "O banco tá pegando poeira", "Faz dias que ninguém senta na área técnica. Volta pro comando."],
+      ["sumiu", "Seu time tá no piloto automático", "Sem o técnico por perto, a campanha anda sozinha. Retoma o controle."],
+      ["sumiu", "Saudade do comando, professor?", "O {clube} segue aqui, do jeitinho que você deixou. Bora continuar."],
+      ["sumiu", "A campanha tá pausada", "Temporada esperando você apertar o play de novo."],
+      ["sumiu", "Faz tempo, professor", "O vestiário já tá perguntando se você aposentou. Mostra que não."],
+      ["sumiu", "Seu cargo tá guardado", "Ninguém sentou na sua cadeira, professor. Ela continua te esperando."],
+      ["sumiu", "O jogo sentiu sua falta", "Uns dias sem abrir e o time já tá com saudade do comandante."],
+      ["sumiu", "Volta pra beira do campo", "A área técnica é seu lugar, professor. O time tá te esperando."],
+      /* uma semana ou mais */
+      ["semana", "Uma semana sem o Mister…", "O vestiário sentiu sua falta. Volta pra retomar a campanha de onde parou."],
+      ["semana", "Já faz uma semana, professor", "Seu clube continua na mesma página do calendário, esperando você."],
+      ["semana", "A temporada tá te esperando", "Semana vai, semana vem, e a campanha segue pausada. Bora retomar?"],
+      ["semana", "O {clube} não esqueceu de você", "Passou um tempão, mas seu lugar no banco continua reservado."],
+      ["semana", "História pela metade, professor", "Sua campanha merece um final. Volta pra terminar o que começou."],
+      ["semana", "O troféu continua lá", "Ele não vai se levantar sozinho, professor. Volta pra buscar."],
+      ["semana", "Saudade bateu no vestiário", "Faz tempo que o grupo não ouve sua voz. Passa lá pra comandar de novo."],
+      ["semana", "Seu legado tá em pausa", "Ídolo não se faz longe do campo. Retoma sua história no clube."],
+      ["semana", "A torcida ainda acredita", "Mesmo depois desse tempo todo, eles esperam seu retorno, professor."]
+    ];
+    function mbNotifPlugin() {
+      try {
+        var cap = window.Capacitor;
+        if (cap && cap.Plugins && cap.Plugins.LocalNotifications &&
+            (!cap.isNativePlatform || cap.isNativePlatform()))
+          return cap.Plugins.LocalNotifications;
+      } catch (e) {}
+      return null;
+    }
+    function mbNotifState() {
+      try {
+        var st = JSON.parse(localStorage.getItem(MB_NOTIF_KEY) || "{}");
+        if (st && typeof st === "object") return st;
+      } catch (e) {}
+      return {};
+    }
+    function mbNotifSaveState(st) {
+      try { localStorage.setItem(MB_NOTIF_KEY, JSON.stringify(st)); }
+      catch (e) {}
+    }
+    function mbNotifClub() {
+      try {
+        if (saveIndex && saveIndex.auto && saveIndex.auto.club)
+          return saveIndex.auto.club;
+      } catch (e) {}
+      return "";
+    }
+    /* sorteia uma frase dos contextos do chamado, fora das
+       últimas usadas (memória no aparelho): a mesma frase nunca
+       vem em sequência e o repertório inteiro gira antes de
+       repetir. Frase com {clube} só entra se há carreira. */
+    function mbNotifPick(contexts, st) {
+      var club = mbNotifClub();
+      var recent = (st.recent || []).slice(-10);
+      var pool = [];
+      MB_NOTIF_PHRASES.forEach(function (p, i) {
+        if (contexts.indexOf(p[0]) < 0) return;
+        if (!club && (p[1].indexOf("{clube}") >= 0 ||
+                      p[2].indexOf("{clube}") >= 0)) return;
+        pool.push(i);
+      });
+      var fresh = pool.filter(function (i) {
+        return recent.indexOf(i) < 0;
+      });
+      if (fresh.length) pool = fresh;
+      if (!pool.length) return null;
+      var idx = pool[Math.floor(Math.random() * pool.length)];
+      var p = MB_NOTIF_PHRASES[idx];
+      recent.push(idx);
+      st.recent = recent.slice(-10);
+      st.lastPhrase = idx;
+      return {
+        title: p[1].split("{clube}").join(club),
+        body: p[2].split("{clube}").join(club)
+      };
+    }
+    function mbNotifCancelAll() {
+      var plugin = mbNotifPlugin();
+      if (!plugin) return Promise.resolve(false);
+      var ids = MB_NOTIF_IDS.concat([MB_NOTIF_TEST_ID]).map(
+        function (id) { return { id: id }; });
+      return plugin.cancel({ notifications: ids })
+        .then(function () { return true; })
+        .catch(function () { return false; });
+    }
+    function mbNotifScheduleSeries() {
+      var plugin = mbNotifPlugin();
+      if (!plugin || settings.notifications === false)
+        return Promise.resolve(false);
+      var st = mbNotifState();
+      st.lastOpenAt = Date.now();
+      var now = new Date();
+      var list = MB_NOTIF_SLOTS.map(function (slot, i) {
+        var when = new Date(now.getFullYear(), now.getMonth(),
+          now.getDate() + slot[0], slot[1], slot[2], 0, 0);
+        /* nunca de madrugada e nunca colado na abertura: o
+           primeiro chamado é sempre amanhã à noite */
+        if (when.getTime() < Date.now() + 12 * 3600 * 1000)
+          when = new Date(when.getTime() + 24 * 3600 * 1000);
+        var phrase = mbNotifPick(slot[3], st);
+        if (!phrase) return null;
+        return {
+          id: MB_NOTIF_IDS[i],
+          title: phrase.title,
+          body: phrase.body,
+          channelId: MB_NOTIF_CHANNEL,
+          autoCancel: true,
+          schedule: { at: when, allowWhileIdle: true },
+          extra: { origem: "volta-pro-jogo", dias: slot[0] }
+        };
+      }).filter(Boolean);
+      mbNotifSaveState(st);
+      if (!list.length) return Promise.resolve(false);
+      return plugin.createChannel({
+        id: MB_NOTIF_CHANNEL,
+        name: "Volta pro jogo",
+        description: "Chamado do Mister Brasil pra voltar a jogar",
+        importance: 3,
+        visibility: 1,
+        vibration: true
+      }).catch(function () {}).then(function () {
+        return mbNotifCancelAll();
+      }).then(function () {
+        return plugin.schedule({ notifications: list });
+      }).then(function () { return true; })
+        .catch(function () { return false; });
+    }
+    var mbNotifInitDone = false;
+    /* primeira chegada ao menu principal: pede a permissão uma
+       única vez (momento certo, fora da abertura) e agenda a
+       série. Nas aberturas seguintes só reagenda — abrindo o
+       jogo, o chamado pausa. Recusa é respeitada pra sempre
+       até ele religar nas Configurações. */
+    function mbNotifInit() {
+      var plugin = mbNotifPlugin();
+      if (!plugin || settings.notifications === false) return;
+      if (mbNotifInitDone) return;
+      mbNotifInitDone = true;
+      var st = mbNotifState();
+      plugin.checkPermissions().then(function (perm) {
+        var display = perm && perm.display;
+        if (display === "granted") return mbNotifScheduleSeries();
+        if (st.asked) return false; /* já pediu: não enche */
+        st.asked = true;
+        mbNotifSaveState(st);
+        return plugin.requestPermissions().then(function (res) {
+          if (res && res.display === "granted")
+            return mbNotifScheduleSeries();
+          return false;
+        });
+      }).catch(function () {});
+    }
+    /* interruptor das Configurações: desligar cancela tudo na
+       hora; religar pede a permissão de novo (aí é ele pedindo)
+       e reagenda a série. */
+    function mbNotifSetEnabled(on) {
+      var plugin = mbNotifPlugin();
+      if (!plugin) return;
+      if (!on) { mbNotifCancelAll(); return; }
+      var st = mbNotifState();
+      st.asked = true;
+      mbNotifSaveState(st);
+      plugin.requestPermissions().then(function (res) {
+        if (res && res.display === "granted") {
+          mbNotifScheduleSeries();
+          toast("Notificações ligadas. O Mister te chama pra voltar a jogar.");
+        } else {
+          toast("Permissão negada no aparelho. Dá pra liberar nas configurações do Android.");
+        }
+      }).catch(function () {});
+    }
+    /* teste seguro nas Configurações: agenda um chamado pra
+       daqui a 10 segundos, pra conferir sem esperar dias —
+       é só fechar o jogo e ver a notificação chegar. */
+    function mbNotifTest() {
+      var plugin = mbNotifPlugin();
+      if (!plugin) return;
+      plugin.requestPermissions().then(function (res) {
+        if (!res || res.display !== "granted") {
+          toast("Permissão negada no aparelho. Dá pra liberar nas configurações do Android.");
+          return;
+        }
+        var st = mbNotifState();
+        var phrase = mbNotifPick(
+          ["vestuario", "jogo", "torcida", "tatica"], st);
+        mbNotifSaveState(st);
+        if (!phrase) return;
+        return plugin.createChannel({
+          id: MB_NOTIF_CHANNEL,
+          name: "Volta pro jogo",
+          description: "Chamado do Mister Brasil pra voltar a jogar",
+          importance: 3,
+          visibility: 1,
+          vibration: true
+        }).catch(function () {}).then(function () {
+          return plugin.schedule({ notifications: [{
+            id: MB_NOTIF_TEST_ID,
+            title: phrase.title,
+            body: phrase.body,
+            channelId: MB_NOTIF_CHANNEL,
+            autoCancel: true,
+            schedule: { at: new Date(Date.now() + 10000),
+                        allowWhileIdle: true },
+            extra: { origem: "teste" }
+          }] });
+        }).then(function () {
+          toast("Teste agendado: feche o jogo e a notificação chega em 10 segundos.");
+        });
+      }).catch(function () {
+        toast("Não consegui agendar o teste agora.");
+      });
+    }
     /* aviso de atualização de APK: ao abrir, consulta o manifesto
        do patch no GitHub (assíncrono, sem travar a abertura nem
        a intro) e só avisa se o campo latestBaseVersion dele for
@@ -24831,7 +25167,7 @@
        sessão. Ao lançar APK novo, atualizar latestBaseVersion
        no manifesto (o make-patch.py gera o campo = base atual). */
     var UPDATE_MANIFEST = "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/manifest.json";
-    var UPDATE_RELEASES = "https://github.com/eaer3us/Mister-Brasil/releases/tag/";
+    var UPDATE_RELEASES = "https://github.com/eaer3us/Mister-Brasil/releases/latest";
     var updateNotice = null;      /* { version, url } quando há versão nova */
     var updateDismissed = false;  /* aviso dispensado nesta sessão */
     var updateCheckStarted = false;
@@ -26094,6 +26430,30 @@
           "Tudo o resto continua como aprovado: retrato na largura útil inteira, layout paisagem revertido, Y, transfer ban nas Contas do clube, fotos dos árbitros e a cartinha do jogador intocada."
         ],
         fotoUnicaCompleta: []
+      },
+      /* v1.40.47 (2026-12-19): notificações reais aprovadas
+         pelo Everton ("não precisa ir para teste, já pode
+         subir direto para APK"), com repertório ampliado a
+         pedido dele pra não repetir. Parte nativa nova
+         (plugin de notificações locais) = base nova v1.40 e
+         APK novo assinado com a mesma assinatura, instalando
+         por cima e preservando a carreira; o patch 47 também
+         chega no APK antigo (base v1.39), onde o código de
+         notificação fica em silêncio sem o plugin e o aviso
+         de APK novo aparece. Prévia saiu do Menu de teste do
+         Espaço. Paisagem revertido, retrato aprovado, Y,
+         transfer ban, Tabelas, árbitros e packs intactos. */
+      "v1.40.47": {
+        label: "v1.40 · patch 47",
+        novidades: [
+          "Notificações do Mister Brasil: se você ficar um tempo sem abrir o jogo, ele te chama de volta com a voz do vestiário — torcida cobrando escalação, próximo jogo, grupo esperando o professor.",
+          "Sem spam e sem madrugada: no máximo um chamado por dia, sempre no começo da noite, espaçando cada vez mais (amanhã, 3, 7, 14, 21 e 30 dias) e parando depois disso. Abriu o jogo, o chamado pausa.",
+          "Repertório grande de frases por contexto, sorteadas sem repetir a mesma em sequência — nada de notificação repetida.",
+          "A permissão é pedida uma única vez na primeira abertura do APK novo; recusou, o jogo respeita. Dá pra desligar (e testar) em Configurações, em Som e vibração.",
+          "APK novo com a mesma assinatura: instala por cima do atual e sua carreira continua intacta. Ícone A Capa Mister e packs de fotos sob demanda, como antes.",
+          "Tudo o resto continua como aprovado: retrato na largura útil inteira, paisagem revertido, Y, transfer ban nas Contas do clube, Tabelas oficiais, fotos dos árbitros e a cartinha do jogador intocada."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -26264,11 +26624,17 @@
           if (timer) clearTimeout(timer);
           /* sem latestBaseVersion ou base igual/menor: silêncio,
              nunca aviso falso por release espúria de patch */
-          if (!data || !versionNewer(data.latestBaseVersion, GAME_VERSION)) return;
+          /* compara com a base do APK instalado (MBPatch),
+             não com o GAME_VERSION do patch aplicado: quem
+             recebeu o patch num APK antigo precisa do aviso
+             pra baixar o APK novo e ganhar a parte nativa */
+          var installedBase = (window.MBPatch &&
+            window.MBPatch.baseVersion) || GAME_VERSION;
+          if (!data || !versionNewer(data.latestBaseVersion, installedBase)) return;
           var version = "v" + versionParts(data.latestBaseVersion).join(".");
           updateNotice = {
             version: version,
-            url: UPDATE_RELEASES + version
+            url: UPDATE_RELEASES
           };
           mountUpdateNotice();
         }).catch(function () {
@@ -29805,6 +30171,10 @@
             else showPanel(action); /* config | notes */
           });
         });
+        /* notificações: primeira chegada ao menu pede a
+           permissão (uma vez) e agenda o chamado pra voltar;
+           nas seguintes só reagenda. Fora do APK novo, silêncio */
+        try { mbNotifInit(); } catch (e) {}
         var first = el.querySelector(
           '[data-menu-action="continue"]:not(:disabled)') ||
           el.querySelector('[data-menu-action="new"]');
@@ -58335,6 +58705,15 @@
         volRow("volSys", "bell", "Volume dos sons de sistema", "sys") +
         configRow("activity", "Vibração tátil", "Resposta ao tocar e interagir.",
           configSeg("haptics", [["on", "Ligada", "activity"], ["off", "Desligada", "ban"]])) +
+        /* notificações só existem no APK com o plugin nativo:
+           no Espaço e no APK antigo a linha nem aparece */
+        (mbNotifPlugin()
+          ? configRow("bell", "Notificações do Mister",
+              "Chamada pra voltar a jogar quando você fica um tempo sem abrir. No máximo uma por dia, no começo da noite, sem madrugada. Abriu o jogo, ela pausa.",
+              configSeg("notifications", [["on", "Ligadas", "bell"], ["off", "Desligadas", "ban"]]) +
+              '<button class="btn ghost sm" data-notif-test>' + icon("play") +
+              "Testar agora (chega em 10s)</button>")
+          : "") +
         "</div>" +
         '<div class="card themed-soft theme-kit"><h2>' + icon("palette") + "Aparência</h2>" +
         configRow("sun", "Tema", "Automático segue o aparelho.",
@@ -58398,7 +58777,7 @@
             if (key === "speed") { settings.speed = parseInt(val, 10); ui.speed = settings.speed; }
             else if (key === "autoSubTiredAt" || key === "autoSubRatingAt")
               settings[key] = parseInt(val, 10);
-            else if (key === "mmNames" || key === "sound" || key === "sysSound" || key === "haptics" || key === "music" ||
+            else if (key === "mmNames" || key === "sound" || key === "sysSound" || key === "haptics" || key === "music" || key === "notifications" ||
                 key.indexOf("autoSub") === 0)
               settings[key] = val === "on";
             else settings[key] = val;
@@ -58413,11 +58792,15 @@
             if (key === "sysSound" && settings.sysSound) sndSys("confirm");
             if (key === "haptics" && settings.haptics) haptic("confirm");
             if (key === "music" && settings.music) { musicUnlocked = true; syncMusic(); }
+            if (key === "notifications") mbNotifSetEnabled(settings.notifications);
             if (key === "autoSub") syncAutoSubOptions();
           });
         });
       }
       bindSegButtons(document);
+      document.querySelectorAll("[data-notif-test]").forEach(function (el) {
+        el.addEventListener("click", function () { mbNotifTest(); });
+      });
       document.querySelectorAll("[data-accent]").forEach(function (el) {
         el.addEventListener("click", function () {
           settings.accent = el.getAttribute("data-accent");
