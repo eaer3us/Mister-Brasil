@@ -2,7 +2,8 @@
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
-    "@capacitor/haptics": "^7.0.5"
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/local-notifications": "^7.0.7"
   },
   "description": "Mister Brasil — manager de futebol brasileiro, do estadual ao Mundial. Gera APK via GitHub Actions.",
   "devDependencies": {

@@ -26,6 +26,11 @@ RAW = "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/"
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 packs = [a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--pack=")]
+# --min=vX.Y: base mínima que também recebe o patch (ex.: patch
+# 47 da base v1.40 também chega no APK base v1.39, onde a parte
+# nativa nova fica em silêncio e o aviso de APK novo aparece)
+min_base = next((a.split("=", 1)[1] for a in sys.argv[1:]
+                 if a.startswith("--min=")), None)
 if not args or not args[0].isdigit():
     sys.exit(__doc__)
 patch_version = int(args[0])
@@ -58,8 +63,15 @@ for n in packs:
 manifest = {
     "patchVersion": patch_version,
     "label": label,
-    "minBaseVersion": base,
+    "minBaseVersion": min_base or base,
     "maxBaseVersion": base,
+    # base APK mais nova que existe de verdade: o jogo só mostra
+    # "nova versão disponível" se isto for maior que a base
+    # instalada. Ao lançar APK novo, este campo sobe junto (vem
+    # do RELEASE_VERSION do build-www.py). Nunca derivar da tag
+    # da release latest: commit só de patch/ gera release
+    # espúria com o mesmo APK e o aviso virava falso.
+    "latestBaseVersion": base,
     "files": files,
 }
 with open(os.path.join(PATCH_DIR, "manifest.json"), "w", encoding="utf-8") as f:

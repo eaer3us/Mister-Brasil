@@ -143,15 +143,30 @@ if [[ -f "$GP" ]]; then
   sed -i 's/org.gradle.jvmargs=-Xmx1536m/org.gradle.jvmargs=-Xmx4096m/' "$GP"
   grep -q 'org.gradle.jvmargs=-Xmx4096m' "$GP" || echo 'org.gradle.jvmargs=-Xmx4096m' >> "$GP"
 fi
-for n in $(seq 5 202); do
-  rm -f "$ROOT_DIR/www/assets/pack-$n.js"
+# Árbitros (pack-297) moram em patch/assets: embutir no APK
+# pra foto do árbitro nunca depender de rede na conferência.
+if [[ -s "$ROOT_DIR/patch/assets/pack-297.js" ]]; then
+  cp "$ROOT_DIR/patch/assets/pack-297.js" "$ROOT_DIR/www/assets/pack-297.js"
+fi
+# Remove TODO pack não essencial que estiver em www/assets
+# (fotos de jogadores 5-202 e packs de patch 222+ que por
+# acaso estejam na cópia): eles baixam sob demanda do
+# repositório e ficam no IndexedDB. Essenciais embutidos:
+# 1-4 (análise + base 1-100), 203-221 (maquetes, lousa,
+# abertura HQ, música) e 297 (árbitros).
+for f in "$ROOT_DIR"/www/assets/pack-*.js; do
+  n="$(basename "$f" .js)"; n="${n#pack-}"
+  case "$n" in
+    1|2|3|4|203|204|205|206|207|208|209|210|211|212|213|214|215|216|217|218|219|220|221|297) ;;
+    *) rm -f "$f" ;;
+  esac
 done
-for n in 1 2 3 4 $(seq 203 221); do
+for n in 1 2 3 4 $(seq 203 221) 297; do
   if [[ ! -s "$ROOT_DIR/www/assets/pack-$n.js" ]]; then
     echo "Pack essencial ausente: www/assets/pack-$n.js" >&2
     exit 1
   fi
 done
-echo "APK leve: packs essenciais embutidos, fotos sob demanda"
+echo "APK leve: packs essenciais embutidos (1-4, 203-221, 297 arbitros), fotos sob demanda"
 df -h . | tail -1
 du -sh "$ROOT_DIR/www" || true

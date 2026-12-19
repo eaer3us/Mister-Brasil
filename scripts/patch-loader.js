@@ -247,6 +247,25 @@
     var state = loadState();
     if ((state.appliedVersion || 0) >= EMBEDDED_PATCH &&
         state.baseVersion === BASE_VERSION) return;
+    /* patch baixado MAIS NOVO que o embutido nesta base (ex.:
+       patch 47 baixado no APK base v1.39 e depois o APK base
+       v1.40 instalado por cima, ou o contrário): o conteúdo
+       dele é o mais recente e continua valendo — descartar
+       aqui apagava o index e o jogo voltava pra base velha
+       sem baixar de novo. Só descarta patch de base antiga
+       que não passa do embutido. */
+    if ((state.appliedVersion || 0) > EMBEDDED_PATCH &&
+        state.indexVersion === state.appliedVersion) return;
+    if ((state.appliedVersion || 0) === EMBEDDED_PATCH &&
+        state.indexVersion === state.appliedVersion &&
+        state.baseVersion && versionCmp(state.baseVersion, BASE_VERSION) < 0) {
+      /* mesmo patch, baixado na base anterior: o embutido desta
+         base é o mesmo conteúdo — marca a base nova e segue
+         com o index guardado, sem apagar nada */
+      state.baseVersion = BASE_VERSION;
+      saveState(state);
+      return;
+    }
     var storedBase = state.baseVersion || "";
     if (!storedBase && state.label) {
       var m = String(state.label).match(/^(v\d+(?:\.\d+)*)/);
