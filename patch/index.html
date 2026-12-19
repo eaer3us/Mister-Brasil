@@ -12901,7 +12901,7 @@
         <svg class="mb-official intro-veil-logo" viewBox="0 0 295 180" role="img" aria-label="Mister Brasil"><defs><mask id="mb-speed-cut-early" maskUnits="userSpaceOnUse" x="-30" y="0" width="380" height="160"><rect x="-30" y="0" width="380" height="160" fill="#ffffff"/><polygon points="-30,95 330,84 330,91 -30,102" fill="#000000"/></mask></defs><g transform="translate(24 0) skewX(-9)"><g mask="url(#mb-speed-cut-early)"><path d="M32 122 V24 L84 84 L136 24 V122" fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M180 122 V24 H234 a25 25 0 0 1 0 50 H180 M180 74 H240 a24 24 0 0 1 0 48 H180" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M32 104 C70 42 116 130 164 64 C182 40 198 72 205 94" fill="none" stroke="#2ecc71" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="32" cy="104" r="9" fill="none" stroke="#2ecc71" stroke-width="5"/><circle cx="32" cy="104" r="3" fill="#2ecc71"/><circle cx="224" cy="98" r="18" fill="#159947" stroke="#ffd94d" stroke-width="5"/><circle cx="224" cy="98" r="9" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"/><circle cx="224" cy="98" r="3" fill="#ffffff"/></g><text x="150" y="164" text-anchor="middle" font-family="'Saira Condensed','Barlow Condensed',sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="currentColor" fill-opacity=".94">MISTER BRASIL</text></svg>
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.39 · patch 45</div>
+      <div class="intro-version" aria-hidden="true">v1.39 · patch 46</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -12918,8 +12918,8 @@
         /* rótulo do patch REALMENTE aplicado, já no véu e antes
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
-           Espaço, e vale a versão sincronizada (patch 45) */
-        var versionLabel = "v1.39 · patch 45";
+           Espaço, e vale a versão sincronizada (patch 46) */
+        var versionLabel = "v1.39 · patch 46";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -19613,8 +19613,7 @@
         /* abertura em camadas de verdade: painel sobre menu sobre
            tela de início — voltar desce um degrau por vez */
         if (introState.phase === "config" || introState.phase === "notes" ||
-            introState.phase === "testmenu" ||
-            introState.phase === "tablepreview")
+            introState.phase === "testmenu")
           layers.push("introPanel");
         if (introState.phase !== "hq" && introState.phase !== "login")
           layers.push("introMenu");
@@ -24784,7 +24783,7 @@
     /* versão do jogo: atualizar SÓ aqui a cada subida em lote pro
        APK — aparece discreta na abertura e nos Créditos das
        Configurações. É a base atual publicada (v1.39),
-       sincronizada no Espaço com o patch 45 (v1.39 · patch 45):
+       sincronizada no Espaço com o patch 46 (v1.39 · patch 46):
        sem o carregador de patch pra corrigir o rótulo, é daqui
        que a abertura, o menu e as Patch Notes leem a versão, e
        é contra ela que o aviso de atualização compara o
@@ -26070,6 +26069,29 @@
           "Táticas na mesma largura: campo, abas Campo/Esquemas/Estilo/Variações, reservas, esquemas, estilos e formações ocupando a largura útil inteira no retrato — no tablet o campo perdeu o teto que o deixava estreito no meio da tela. Linhas de entrosamento no modelo de sempre, ancoradas no centro de cada cartinha.",
           "Varredura em todas as páginas: Início, Y, Elenco, Táticas, Treino, Base, Clube e suas áreas, Mercado, Finanças (incl. Compromissos do clube), Tabela, Calendário, Técnico e Configurações conferidos no celular e no tablet em retrato, sem card estreitado nem nada cortado fora da tela.",
           "Tudo o resto continua como aprovado: layout paisagem revertido, Y, transfer ban nas Contas do clube, fotos dos árbitros e a cartinha do jogador intocada."
+        ],
+        fotoUnicaCompleta: []
+      },
+      /* v1.39.46 (2026-12-19): Everton aprovou a prévia da aba
+         Tabelas ("Tabela aprovada pode subir") e ordenou subir
+         primeiro pro Espaço e em seguida o patch. A Tabelas
+         repaginada já era a tela real desde o patch 42 (taças
+         3D próprias de Série A/B/C/D, Liga × Copa, Tabela/
+         Artilharia/Assistências/Notas rodada a rodada); este
+         patch registra a aprovação no instalado e tira a
+         prévia do Menu de teste do Espaço, que fica sem
+         nenhuma prévia aguardando veredito e continua fora do
+         app. Retrato aprovado, Y, transfer ban, árbitros,
+         elenco/táticas na largura certa e cartinha intocados;
+         paisagem segue revertido. Sem APK novo e sem pack
+         novo: PACK_INDEX publicado preservado. */
+      "v1.39.46": {
+        label: "v1.39 · patch 46",
+        novidades: [
+          "Aba Tabelas aprovada e oficial: ligas juntas numa seção e copas juntas em outra, com a taça 3D da competição em destaque e o nome embaixo do card.",
+          "Cada divisão tem taça própria — Série A, B, C e D não compartilham a mesma arte — e dentro de cada competição ficam Tabela, Artilharia, Assistências e Notas, atualizando rodada a rodada.",
+          "Confirmação definitiva da tela que já vinha desde o patch 42, registrada nesta atualização sem APK novo: sua carreira segue intacta.",
+          "Tudo o resto continua como aprovado: retrato na largura útil inteira, layout paisagem revertido, Y, transfer ban nas Contas do clube, fotos dos árbitros e a cartinha do jogador intocada."
         ],
         fotoUnicaCompleta: []
       }
@@ -28132,84 +28154,13 @@
         }
       });
     }
-    /* PRÉVIA da aba Tabelas repaginada — SOMENTE Menu de teste
-       (Espaço), aguardando veredito do Everton. Mesmas peças da aba
-       real (seções Liga × Copa, troféu 3D grande com nome embaixo,
-       Tabela/Artilharia/Assistências/Notas); com carreira carregada
-       usa os cards reais, sem carreira mostra amostra fiel. */
-    function tablePreviewHTML() {
-      var head = '<div class="pcv-wrap"><section class="pcv-sec">' +
-        "<h3>Aba Tabelas repaginada" +
-        '<span class="pcv-tag">aguardando seu veredito</span></h3>' +
-        "<p>Ligas juntas numa seção, copas juntas em outra. No card, " +
-        "<b>troféu 3D grande com o nome da competição embaixo</b> — " +
-        "Série A, B, C e D com <b>taça própria de cada divisão</b>, nunca a mesma arte. " +
-        "Dentro de cada competição: <b>Tabela, Artilharia, " +
-        "Assistências e Notas</b>, atualizando rodada a rodada. " +
-        "A aba real já está assim no Espaço — julgue aqui e lá.</p></section></div>";
-      if (S && S.teams) return head + renderCompCards();
-      function card(key, name, status, mine) {
-        return '<div class="comp-card themed theme-stadium' + (mine ? " mine" : "") + '">' +
-          '<span class="comp-card-trophy">' + trophySVG(compTrophyKey(key), "lg") + "</span>" +
-          '<span class="comp-card-body"><span class="comp-card-name">' + esc(name) +
-          (mine ? ' <span class="tag tit">seu clube</span>' : "") + "</span>" +
-          '<span class="comp-card-status">' + esc(status) + "</span></span>" +
-          '<span class="comp-card-go">Abrir ' + icon("arrowR") + "</span></div>";
-      }
-      function section(title, ic, sub, cards) {
-        return '<section class="comp-section"><div class="comp-section-head"><h3>' +
-          icon(ic) + title + "</h3><span>" + sub + "</span></div>" +
-          '<div class="comp-grid">' + cards + "</div></section>";
-      }
-      var liga = card("est-SP", "Campeonato Paulista", "Grupos · rodada 5 de 12", true) +
-        card("serie-a", "Brasileirão Série A", "Seu clube em 3º · 24 pontos", true) +
-        card("serie-b", "Brasileirão Série B", "Rodada 10 de 38", false) +
-        card("serie-c", "Brasileirão Série C", "Rodada 8 de 19", false) +
-        card("serie-d", "Brasileirão Série D", "Fase de grupos", false);
-      var copa = card("copa", "Copa do Brasil", "Oitavas de final · ida", true) +
-        card("lib", "CONMEBOL Libertadores", "Fase de grupos · rodada 4", true) +
-        card("sula", "CONMEBOL Sul-Americana", "Fase de grupos · rodada 4", false) +
-        card("inter", "Copa Intercontinental da FIFA", "Dezembro · final intercontinental", false) +
-        card("mundial", "Mundial de Clubes da FIFA", "Dezembro · 32 clubes", false);
-      var subnav = '<nav class="table-subnav" aria-label="Seções da competição (prévia)">' +
-        [["tabela", "table", "Tabela"], ["gols", "ball", "Artilharia"],
-         ["assist", "wand", "Assistências"], ["notas", "star", "Notas"]]
-          .map(function (s, i) {
-            return '<button type="button" data-tp-sub="' + s[0] + '"' +
-              (i === 0 ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"') +
-              ">" + icon(s[1]) + s[2] + "</button>";
-          }).join("") + "</nav>";
-      function rankRow(pos, name, club, val) {
-        return '<div class="stat-row"><span class="stat-rank num">' + pos + "</span>" +
-          '<span class="stat-name"><b>' + esc(name) + '</b> <span class="muted small">· ' +
-          esc(club) + '</span></span><span class="stat-val num">' + val + "</span></div>";
-      }
-      var panels =
-        '<div data-tp-panel="tabela"><p class="small muted" style="margin:10px 0 0">' +
-        "Tabela completa da competição, com zonas coloridas, resultados da rodada e toque no clube pra abrir a janela dele.</p></div>" +
-        '<div data-tp-panel="gols" hidden>' +
-        rankRow(1, "Artilheiro da competição", "clube dele", "9 gols") +
-        rankRow(2, "Vice-artilheiro", "clube dele", "8 gols") +
-        '<p class="small muted" style="margin:8px 0 0">Com mini-cartinha, clube e desempate por menos minutos. Atualiza a cada rodada.</p></div>' +
-        '<div data-tp-panel="assist" hidden>' +
-        rankRow(1, "Garçom da competição", "clube dele", "7 assists.") +
-        rankRow(2, "Segundo garçom", "clube dele", "6 assists.") +
-        '<p class="small muted" style="margin:8px 0 0">Mesmo padrão da artilharia, com os jogos de todos os clubes.</p></div>' +
-        '<div data-tp-panel="notas" hidden>' +
-        rankRow(1, "Melhor nota média", "clube dele", "7,8") +
-        '<p class="small muted" style="margin:8px 0 0">Melhores notas e a disciplina do seu elenco na competição.</p></div>';
-      return head +
-        '<div class="card themed-soft theme-stadium"><h2>' + icon("trophy") +
-        'Competições <span class="right">prévia</span></h2>' +
-        section("Liga", "table", "Estadual e Séries A a D — tabela e rankings rodada a rodada", liga) +
-        section("Copa", "trophy", "Mata-mata nacional, continental e mundial — fases, artilharia e assistências", copa) +
-        "</div>" +
-        '<div class="card themed-soft theme-stadium"><h2>' + trophySVG("serieA", "sm") +
-        "Dentro da competição</h2>" + subnav + panels + "</div>";
-    }
+    /* A prévia da aba Tabelas repaginada saiu do Menu de teste
+       no patch 46, aprovada pelo Everton: a tela oficial é a
+       aba Tabelas real (renderCompCards), sem galeria de teste
+       duplicando o que já está no jogo. */
     /* Layout paisagem do patch 43 revertido no patch 44 por
        ordem do Everton: sem prévia recriada no Menu de teste —
-       só fica aqui o que ainda aguarda julgamento (Tabelas). */
+       só fica aqui o que ainda aguarda julgamento. */
     function mainMenuHTML() {
       var auto = saveIndex.auto;
       var slots = saveIndex.slots.length;
@@ -28266,7 +28217,7 @@
            teste/previa entra no menu principal dele. */
         (mbTestMenuVisible()
           ? menuBtn("testmenu", "flask", "Menu de teste",
-              "Prévia aguardando seu veredito — Tabelas repaginada")
+              "Nenhuma prévia aguardando seu veredito agora")
           : "") +
         "</nav>" +
         '<p class="main-menu-credit">Criado por ' + INTRO_CREATOR + "</p>" +
@@ -28313,21 +28264,14 @@
        segue no jogo, so a galeria de teste some. Nunca no
        patch/app. */
     function testMenuHTML() {
-      function item(action, ic, title, meta) {
-        return '<button type="button" class="menu-btn" data-test-action="' +
-          action + '"><span class="mb-ic">' + icon(ic) + "</span>" +
-          '<span class="mb-main"><span class="mb-title">' + title + "</span>" +
-          '<span class="mb-meta">' + meta + "</span></span>" +
-          '<span class="mb-go">' + icon("chev1") + "</span></button>";
-      }
-      return '<nav class="main-menu-nav" aria-label="Menu de teste">' +
-        /* MB-PREVIEW-ONLY hook: item tablepreview, só Espaço */
-        item("tablepreview", "trophy", "Aba Tabelas repaginada",
-          "Taças próprias de Série A, B, C e D em destaque, Liga × Copa e Tabela/Artilharia/Assistências — aguardando seu veredito") +
-        "</nav>" +
-        '<p class="muted" style="margin:14px 2px 0">Só o que ainda ' +
-        "aguarda seu julgamento fica aqui. O que já foi aprovado " +
-        "saiu do Menu de teste e segue no jogo normalmente.</p>";
+      /* nenhuma prévia aguardando veredito: a Tabelas foi
+         aprovada (patch 46) e saiu daqui, seguindo como tela
+         oficial do jogo. A próxima prévia entra neste menu. */
+      return '<p class="muted" style="margin:14px 2px 0">Nenhuma ' +
+        "prévia aguardando seu veredito agora. O que já foi " +
+        "aprovado saiu do Menu de teste e segue no jogo " +
+        "normalmente — a Tabelas repaginada é a tela oficial " +
+        "das competições.</p>";
     }
     function motionReduced() {
       if (settings.motion === "reduced") return true;
@@ -29583,10 +29527,8 @@
     function menuPanelHTML(kind) {
       var isConfig = kind === "config";
       var isTestMenu = kind === "testmenu";
-      var isTablePreview = kind === "tablepreview"; /* MB-PREVIEW-ONLY hook */
       var title = isConfig ? "Configurações"
-        : isTestMenu ? "Menu de teste"
-        : isTablePreview ? "Aba Tabelas" : "Patch Notes";
+        : isTestMenu ? "Menu de teste" : "Patch Notes";
       return '<div class="intro-login" data-intro-bg="' +
         introBgMode() + '">' +
         introBgHTML() +
@@ -29596,17 +29538,15 @@
         '<div class="menu-panel-head">' +
         '<button type="button" class="menu-back" data-menu-back>' +
           icon("arrowL") +
-          (isTablePreview ? "Menu de teste" : "Menu") +
+          "Menu" +
           "</button>" +
-        "<h2>" + icon(isConfig ? "gear" : isTestMenu ? "flask"
-          : isTablePreview ? "trophy" : "file") +
+        "<h2>" + icon(isConfig ? "gear" : isTestMenu ? "flask" : "file") +
           title + "</h2>" +
         '<span class="menu-panel-version">' + introVersionLabel() + "</span>" +
         "</div>" +
         '<div class="menu-panel-body">' +
           (isConfig ? renderConfig(false)
             : isTestMenu ? testMenuHTML()
-            : isTablePreview ? tablePreviewHTML()
             : patchNotesListHTML()) +
         "</div></div></div></div>";
     }
@@ -29619,8 +29559,6 @@
       if (!st || st.done) return;
       if (st.phase === "hq" && st.showLogin) st.showLogin();
       else if (st.phase === "login" && st.showMenu) st.showMenu();
-      else if (st.phase === "tablepreview" && st.showPanel)
-        st.showPanel("testmenu");
       else if ((st.phase === "config" || st.phase === "notes" ||
         st.phase === "testmenu") && st.showMenu)
         st.showMenu();
@@ -29635,9 +29573,6 @@
       var st = introState;
       if (!st || st.done) return false;
       if (st.phase === "hq" && st.showLogin) { st.showLogin(); return true; }
-      if (st.phase === "tablepreview" && st.showPanel) {
-        st.showPanel("testmenu"); return true;
-      }
       if ((st.phase === "config" || st.phase === "notes" ||
         st.phase === "testmenu") && st.showMenu) {
         st.showMenu(); return true;
@@ -29886,8 +29821,7 @@
         cleanupIntroHq();
         /* trava dura: Menu de teste e itens de previa nao abrem
            no app instalado, nem por chamada direta */
-        if ((kind === "testmenu" || kind === "tablepreview") &&
-            !mbTestMenuVisible())
+        if (kind === "testmenu" && !mbTestMenuVisible())
           kind = "notes";
         st.phase = kind;
         st.menuGuard = true; /* mesma trava do menu */
@@ -29897,7 +29831,6 @@
         el.setAttribute("aria-label",
             kind === "config" ? "Configurações"
             : kind === "testmenu" ? "Menu de teste"
-            : kind === "tablepreview" ? "Prévia da aba Tabelas repaginada"
             : "Patch Notes");
         var panel = el.querySelector(".menu-panel");
         if (panel) panel.addEventListener("click", function (e) {
@@ -29910,10 +29843,7 @@
         if (back) {
           back.addEventListener("click", function () {
             if (st.menuGuard) return;
-            /* item de teste volta pro Menu de teste; o resto, pro menu */
-            if (kind === "tablepreview")
-              showPanel("testmenu");
-            else showMenu();
+            showMenu();
           });
           try { back.focus({ preventScroll: true }); } catch (e) {}
         }
@@ -29922,22 +29852,6 @@
             btn.addEventListener("click", function () {
               if (st.menuGuard) return;
               showPanel(btn.getAttribute("data-test-action"));
-            });
-          });
-        }
-        if (kind === "tablepreview") {
-          el.querySelectorAll("[data-tp-sub]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              if (st.menuGuard) return;
-              var sub = btn.getAttribute("data-tp-sub");
-              el.querySelectorAll("[data-tp-sub]").forEach(function (b) {
-                var on = b === btn;
-                b.classList.toggle("active", on);
-                b.setAttribute("aria-pressed", on ? "true" : "false");
-              });
-              el.querySelectorAll("[data-tp-panel]").forEach(function (p) {
-                p.hidden = p.getAttribute("data-tp-panel") !== sub;
-              });
             });
           });
         }
