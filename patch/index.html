@@ -12337,6 +12337,298 @@
         .menu-btn:hover, .alert-chip:hover, .tab.guide-chip:hover { transform: none; }
       }
 
+    
+      /* ================================================================
+         PATCH 45 — LISTA DO ELENCO NA LARGURA ÚTIL INTEIRA (retrato)
+         Print do Everton no patch 44 instalado: a lista continuava
+         estreita, nome quebrando em várias linhas e linha muito
+         alta. Causa medida: o card recolhível do elenco somava DOIS
+         respiros laterais — a regra .card:not(...) da camada famosa
+         (especificidade maior) anulava o padding:0 do .card.fold e
+         devolvia 15px, que somavam aos 15px do .fold-body: 30px de
+         cada lado dentro do card, fora os 14px da página. A tabela
+         nascia com ~292px num celular de 360px e sobravam ~50px pro
+         nome. Correção só nas listas de jogadores (elenco/reservas,
+         base, mercado, treino e janelas de substituição/intervalo):
+         sem padding duplicado, corpo do card com respiro curto,
+         janela interna quase de ponta a ponta, colunas fixas
+         proporcionais e nome numa linha legível (reticências só no
+         nome composto muito longo; toque abre a ficha inteira).
+         Cartinha intocada (mesmo tamanho de sempre), posição, nível,
+         status, trocar e menu ⋯ alinhados na mesma linha. Tablet em
+         retrato auditado junto: até 720px as colunas secundárias
+         (idade/forma/condição/moral) saem como no celular; de 721 a
+         900px elas voltam com largura fechada e o nome respirando.
+         Paisagem segue revertido, Y/transfer ban/árbitros intactos.
+         ================================================================ */
+      @media (max-width: 900px) {
+        /* card de lista: nada de respiro duplicado estreitando */
+        .card.fold:has(.squad-table, .market-table, .base-table, .train-table) {
+          padding: 0;
+        }
+        .card.fold:has(.squad-table, .market-table, .base-table, .train-table) .fold-body {
+          padding-left: 10px; padding-right: 10px;
+        }
+        .card.fold:has(.squad-table, .market-table, .base-table, .train-table) .fold-head {
+          padding-left: 12px; padding-right: 12px;
+        }
+        .squad-window-body { padding: 2px 4px 8px; }
+        /* nome numa linha só, sem quebra feia, em toda lista */
+        .squad-table .pl-name, .market-table .pl-name,
+        .base-table .pl-name, .train-table .pl-name,
+        .squad-window .pl-name { flex-wrap: nowrap; }
+        .squad-table .pl-name .player-link, .squad-table .pl-name b,
+        .market-table .pl-name .player-link, .market-table .pl-name b,
+        .base-table .pl-name .player-link, .base-table .pl-name b,
+        .train-table .pl-name .player-link, .train-table .pl-name b,
+        .squad-window .pl-name .player-link, .squad-window .pl-name b {
+          min-width: 0; white-space: nowrap; overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .squad-table .pl-sub, .market-table .pl-sub,
+        .base-table .pl-sub, .train-table .pl-sub,
+        .squad-window .pl-sub { flex-wrap: nowrap; }
+        .squad-table .pl-meta, .market-table .pl-meta,
+        .base-table .pl-meta, .train-table .pl-meta,
+        .squad-window .pl-meta {
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .squad-table .pl-alerts, .market-table .pl-alerts,
+        .base-table .pl-alerts, .train-table .pl-alerts,
+        .squad-window .pl-alerts { flex: 0 0 auto; flex-wrap: nowrap; }
+      }
+      @media (max-width: 720px) {
+        /* celular e tablet retrato estreito: colunas secundárias fora,
+           lista inteira na largura útil, sem rolar de lado */
+        .squad-table, .market-table, .base-table, .train-table {
+          table-layout: fixed; width: 100%;
+        }
+        .squad-table .hide-sm, .market-table .hide-sm,
+        .base-table .hide-sm, .train-table .hide-sm { display: none; }
+        .card.fold:has(.squad-table, .market-table, .base-table, .train-table) .fold-body {
+          padding-left: 8px; padding-right: 8px;
+        }
+        .squad-window .scroll-x { overflow-x: hidden; }
+        .squad-table th, .squad-table td,
+        .market-table th, .market-table td,
+        .base-table th, .base-table td,
+        .train-table th, .train-table td {
+          padding-left: 2px; padding-right: 2px;
+        }
+        /* cabeçalho numa linha só, alinhado com a coluna dele */
+        .squad-table th, .market-table th,
+        .base-table th, .train-table th {
+          font-size: .58rem; letter-spacing: 0; white-space: nowrap;
+        }
+        .base-table th.col-pot, .train-table th.col-pot,
+        .train-table th.col-xp { font-size: .52rem; }
+        .squad-table th.col-pos, .market-table th.col-pos,
+        .base-table th.col-pos, .train-table th.col-pos { width: 30px; }
+        .squad-table th.col-ovr, .market-table th.col-ovr,
+        .base-table th.col-ovr, .train-table th.col-ovr { width: 30px; }
+        .squad-table th.col-status { width: 52px; }
+        .squad-table th.col-swap { width: 26px; }
+        .squad-table th.col-actions { width: 34px; }
+        .squad-table.ht-table th.col-status { width: 64px; }
+        .market-table th.col-actions { width: 90px; }
+        .market-price-sm {
+          display: block; text-align: right; font-weight: 800;
+          font-size: .84rem; margin-bottom: 5px; white-space: nowrap;
+        }
+        .base-table th.col-age { width: 30px; }
+        .base-table th.col-pot { width: 42px; }
+        .base-table th.col-actions { width: 34px; }
+        .train-table th.col-pot { width: 44px; }
+        .train-table th.col-xp { width: 78px; }
+        .squad-table .player-link, .market-table .player-link,
+        .base-table .player-link, .train-table .player-link,
+        .squad-window .pl-name b { font-size: .92rem; line-height: 1.15; }
+        .pl-cell { gap: 6px; }
+        .squad-window .pos, .market-table .pos,
+        .base-table .pos, .train-table .pos {
+          min-width: 28px; padding: 2px; font-size: .68rem;
+        }
+        .squad-window .ovr, .market-table .ovr,
+        .base-table .ovr, .train-table .ovr {
+          min-width: 28px; height: 24px; padding: 0 3px; font-size: .84rem;
+        }
+        .squad-status .btn, .squad-table .btn.sm {
+          display: flex; width: 100%; justify-content: center;
+          padding: 5px 2px; font-size: .76rem; white-space: nowrap;
+        }
+        .squad-table .btn.swap-btn { padding: 5px 2px; }
+        .squad-actions-btn { width: 32px; height: 32px; }
+        .market-table .btn.sm {
+          display: flex; width: 100%; justify-content: center;
+          padding: 5px 4px; font-size: .76rem; line-height: 1.15;
+        }
+      }
+      @media (min-width: 561px) and (max-width: 720px) {
+        /* tablet retrato estreito: mesma lista, respiro maior */
+        .squad-table th.col-pos, .market-table th.col-pos,
+        .base-table th.col-pos, .train-table th.col-pos { width: 38px; }
+        .squad-table th.col-ovr, .market-table th.col-ovr,
+        .base-table th.col-ovr, .train-table th.col-ovr { width: 38px; }
+        .squad-table th.col-status { width: 74px; }
+        .squad-table.ht-table th.col-status { width: 86px; }
+        .squad-table th.col-swap { width: 36px; }
+        .squad-table th.col-actions { width: 42px; }
+        .market-table th.col-actions { width: 118px; }
+        .base-table th.col-age { width: 40px; }
+        .base-table th.col-pot { width: 56px; }
+        .base-table th.col-actions { width: 42px; }
+        .train-table th.col-pot { width: 56px; }
+        .train-table th.col-xp { width: 96px; }
+        .squad-table .player-link, .market-table .player-link,
+        .base-table .player-link, .train-table .player-link,
+        .squad-window .pl-name b { font-size: 1rem; }
+        .squad-table .btn.sm, .market-table .btn.sm { font-size: .84rem; }
+      }
+      @media (min-width: 721px) and (max-width: 900px) {
+        /* tablet retrato: colunas secundárias de volta, largura
+           fechada pra nenhuma roubar o nome do jogador */
+        .squad-table { table-layout: fixed; width: 100%; }
+        .squad-table th, .squad-table td { padding-left: 3px; padding-right: 3px; }
+        .squad-table th.col-pos { width: 38px; }
+        .squad-table th.col-ovr { width: 38px; }
+        .squad-table th.col-age { width: 42px; }
+        .squad-table th.col-form { width: 46px; }
+        .squad-table th.col-cond, .squad-table th.col-moral { width: 86px; }
+        .squad-table th.col-status { width: 82px; }
+        .squad-table th.col-swap { width: 36px; }
+        .squad-table th.col-actions { width: 42px; }
+        .squad-table .moralbar { width: 38px; }
+        .squad-status .btn {
+          display: flex; width: 100%; justify-content: center;
+          padding: 6px 4px; white-space: nowrap;
+        }
+      }
+
+      /* ================================================================
+         PATCH 45 (cont.) — TÁTICAS + TODAS AS PÁGINAS NA LARGURA ÚTIL
+         Everton, depois do elenco: "A aba táticas esta estreita
+         também" e "visita todas as páginas e vê se tem mais alguma
+         estreita". Varredura medida em celular estreito (360px) e
+         tablet retrato (768px), todas as categorias/abas/subpastas:
+         a causa era a MESMA do elenco, em todo card recolhível do
+         jogo — a regra .card:not(.match-hero):not(.event-card) da
+         padronização (especificidade maior) anulava o padding:0 do
+         .card.fold, somando 15+15px no celular e 18+18px no tablet
+         dentro de cada card. Medido antes: conteúdo útil de 270px
+         num celular de 360px (wrap útil 332px) e 666px num tablet
+         de 768px (wrap útil 740px) em Início, Táticas (campo,
+         cabeçalho, reservas, esquemas, estilo e variações), Treino,
+         Base, Clube e suas 5 áreas, Mercado, Finanças (incl.
+         Compromissos/transfer ban), Calendário, Técnico e
+         Configurações. Correção na raiz, uma vez só: card
+         recolhível sem padding próprio em nenhuma largura — quem
+         respira é o fold-head/fold-body, como desenhado. Card sem
+         dobra (Tabela, partida, calendário) já tinha um respiro só
+         e não muda; cartinha do jogador intocada.
+         Táticas ganha o mesmo respiro curto das listas: campo,
+         abas Campo/Esquemas/Estilo/Variações, reservas, esquemas,
+         estilos e formações na largura útil inteira; no tablet
+         retrato o campo perde o teto de 540px (era 540 de 666
+         úteis, agora é a largura inteira do card) — linhas de
+         entrosamento seguem o modelo antigo aprovado, ancoradas
+         no centro da cartinha em % do campo, em qualquer largura.
+         Achados da varredura corrigidos junto, só no retrato
+         (<=900px): categorias/subabas sem teto centrado (subabas
+         de 2 ficavam com 392px num tablet de 768px), Y sem o teto
+         de 640px, Mercado/Base/Treino do tablet com largura
+         fechada (a tabela do Mercado tinha 926px rolando de lado
+         dentro de 718px) e os 6 indicadores do Início em 3×2 no
+         tablet (em 6 numa linha o rótulo quebrava no meio da
+         palavra). Paisagem segue revertido; Y, transfer ban,
+         árbitros e patch 42 intactos; Menu de teste só Tabelas.
+         ================================================================ */
+      .card.fold:not(.match-hero):not(.event-card) { padding: 0; }
+      @media (max-width: 900px) {
+        /* Táticas: respiro curto igual ao das listas de jogadores */
+        .card.fold:has(#tactics-pitch, .scheme-grid, .ts-grid, .form-grid) .fold-body {
+          padding-left: 10px; padding-right: 10px;
+        }
+        .card.fold:has(#tactics-pitch, .scheme-grid, .ts-grid, .form-grid) .fold-head {
+          padding-left: 12px; padding-right: 12px;
+        }
+        /* campo na largura útil inteira do retrato (sem teto de
+           540px no tablet); cartinha e linhas em % acompanham */
+        .pitch.fifa-pitch { width: 100%; max-width: none; }
+        .fifa-head { padding-left: 10px; padding-right: 10px; }
+        .fifa-nav button {
+          font-size: clamp(.74rem, 3.4vw, .92rem);
+          padding-left: 1px; padding-right: 1px;
+        }
+        /* navegação e Y ocupando a largura útil, sem coluna
+           centrada estreita no tablet retrato */
+        .tabs, .subtabs { max-width: none; }
+        .rsn-wrap.rsn-page { max-width: none; }
+      }
+      @media (max-width: 720px) {
+        .card.fold:has(#tactics-pitch, .scheme-grid, .ts-grid, .form-grid) .fold-body {
+          padding-left: 8px; padding-right: 8px;
+        }
+      }
+      @media (min-width: 721px) and (max-width: 900px) {
+        /* tablet retrato: Mercado/Base/Treino com largura fechada,
+           igual ao elenco — nenhuma tabela rolando de lado */
+        .market-table, .base-table, .train-table {
+          table-layout: fixed; width: 100%;
+        }
+        .market-table th, .market-table td,
+        .base-table th, .base-table td,
+        .train-table th, .train-table td {
+          padding-left: 3px; padding-right: 3px;
+        }
+        .market-table th.col-pos, .base-table th.col-pos,
+        .train-table th.col-pos { width: 38px; }
+        .market-table th.col-ovr, .base-table th.col-ovr,
+        .train-table th.col-ovr { width: 38px; }
+        .market-table th:nth-child(4) { width: 104px; }
+        .market-table th:nth-child(5) { width: 104px; }
+        .market-table th.col-price { width: 104px; }
+        .market-table th.col-actions { width: 124px; }
+        .market-table .btn.sm {
+          display: flex; width: 100%; justify-content: center;
+          white-space: nowrap;
+        }
+        .base-table th.col-age { width: 42px; }
+        .base-table th.col-pot { width: 64px; }
+        .base-table th:nth-child(6) { width: 92px; }
+        .base-table th.col-actions { width: 42px; }
+        .train-table th:nth-child(3) { width: 42px; }
+        .train-table th.col-pot { width: 64px; }
+        .train-table th.col-xp { width: 104px; }
+        .train-table th:nth-child(7) { width: 60px; }
+        .train-table th:nth-child(8) { width: 86px; }
+        /* 6 indicadores do Início: 3×2 no tablet, sem quebrar
+           rótulo nem valor no meio da palavra */
+        .kpi-row.kpi-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        /* grupos de competição no tablet retrato (medido na
+           varredura: Grupo B terminava em 847px num tablet de
+           768px, cortado fora da tela): duas colunas de verdade
+           dentro do card, tabela de cada grupo sem empurrar a
+           segunda coluna pra fora */
+        .groups-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .group-box { min-width: 0; }
+        .group-box .scroll-x { max-width: 100%; overflow-x: hidden; }
+        .group-box table {
+          width: 100%; table-layout: fixed; font-size: .82rem;
+        }
+        .group-box th, .group-box td {
+          padding-left: 2px; padding-right: 2px;
+        }
+        .group-box th:first-child { width: 16px; }
+        .group-box th.c:not(:first-child) { width: 19px; }
+        .group-box .crest.sm { width: 22px; height: 26px; }
+        .group-box .teamcell { min-width: 0; }
+        .group-box .team-open-name {
+          min-width: 0; white-space: nowrap; overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
     </style>
   <script>window.__MB_INTRO_HQ_PARTS=["intro-hq-part-01.bin", "intro-hq-part-02.bin", "intro-hq-part-03.bin", "intro-hq-part-04.bin", "intro-hq-part-05.bin", "intro-hq-part-06.bin", "intro-hq-part-07.bin", "intro-hq-part-08.bin", "intro-hq-part-09.bin", "intro-hq-part-10.bin", "intro-hq-part-11.bin", "intro-hq-part-12.bin", "intro-hq-part-13.bin", "intro-hq-part-14.bin"];</script>
 <script>
@@ -12609,7 +12901,7 @@
         <svg class="mb-official intro-veil-logo" viewBox="0 0 295 180" role="img" aria-label="Mister Brasil"><defs><mask id="mb-speed-cut-early" maskUnits="userSpaceOnUse" x="-30" y="0" width="380" height="160"><rect x="-30" y="0" width="380" height="160" fill="#ffffff"/><polygon points="-30,95 330,84 330,91 -30,102" fill="#000000"/></mask></defs><g transform="translate(24 0) skewX(-9)"><g mask="url(#mb-speed-cut-early)"><path d="M32 122 V24 L84 84 L136 24 V122" fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M180 122 V24 H234 a25 25 0 0 1 0 50 H180 M180 74 H240 a24 24 0 0 1 0 48 H180" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M32 104 C70 42 116 130 164 64 C182 40 198 72 205 94" fill="none" stroke="#2ecc71" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="32" cy="104" r="9" fill="none" stroke="#2ecc71" stroke-width="5"/><circle cx="32" cy="104" r="3" fill="#2ecc71"/><circle cx="224" cy="98" r="18" fill="#159947" stroke="#ffd94d" stroke-width="5"/><circle cx="224" cy="98" r="9" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"/><circle cx="224" cy="98" r="3" fill="#ffffff"/></g><text x="150" y="164" text-anchor="middle" font-family="'Saira Condensed','Barlow Condensed',sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="currentColor" fill-opacity=".94">MISTER BRASIL</text></svg>
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.39 · patch 44</div>
+      <div class="intro-version" aria-hidden="true">v1.39 · patch 45</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -12626,8 +12918,8 @@
         /* rótulo do patch REALMENTE aplicado, já no véu e antes
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
-           Espaço, e vale a versão sincronizada (patch 44) */
-        var versionLabel = "v1.39 · patch 44";
+           Espaço, e vale a versão sincronizada (patch 45) */
+        var versionLabel = "v1.39 · patch 45";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -24492,7 +24784,7 @@
     /* versão do jogo: atualizar SÓ aqui a cada subida em lote pro
        APK — aparece discreta na abertura e nos Créditos das
        Configurações. É a base atual publicada (v1.39),
-       sincronizada no Espaço com o patch 44 (v1.39 · patch 44):
+       sincronizada no Espaço com o patch 45 (v1.39 · patch 45):
        sem o carregador de patch pra corrigir o rótulo, é daqui
        que a abertura, o menu e as Patch Notes leem a versão, e
        é contra ela que o aviso de atualização compara o
@@ -25753,6 +26045,31 @@
           "Partida, Início, Clube, Y e todas as telas de volta ao comportamento anterior ao patch 43, exatamente como estavam.",
           "Tudo do patch 42 continua: Y com feed, mensagens e sininho, transfer ban nas Contas do clube, Série D completa em foto, Tabelas com troféus e rankings, capitão sempre titular e a cartinha do jogador intocada.",
           "Fotos dos árbitros corrigidas no jogo instalado: os 10 árbitros de uniforme amarelo agora aparecem na linha do árbitro e na conferência de escalações — as fotos tinham ficado fora dos pacotes baixados pelo aparelho."
+        ],
+        fotoUnicaCompleta: []
+      },
+      /* v1.39.45 (2026-12-18): print do Everton no patch 44
+         instalado — a lista do elenco continuava estreita no
+         retrato (nome quebrando em várias linhas, linha muito
+         alta). Causa: o card recolhível somava dois respiros
+         laterais (a camada famosa anulava o padding:0 do fold),
+         estreitando a tabela por dentro. Correção nas listas de
+         jogadores (elenco/reservas, base, mercado, treino,
+         intervalo e substituições): largura útil inteira da tela
+         no retrato, nome numa linha legível, posição/cartinha/
+         nível/status/trocar/menu alinhados e proporcionais, em
+         celular estreito e tablet retrato. Cartinha intocada;
+         paisagem segue revertido; Y, transfer ban, árbitros e
+         patch 42 intactos; Menu de teste só Tabelas no Espaço,
+         fora do app. Sem APK novo e sem pack novo. */
+      "v1.39.45": {
+        label: "v1.39 · patch 45",
+        novidades: [
+          "Lista do elenco corrigida de verdade: agora ela ocupa a largura útil inteira da tela no retrato, sem margem nem card interno estreitando — nome do jogador numa linha legível, sem quebrar em várias linhas, e a linha voltou à altura normal.",
+          "Titulares e reservas com posição, cartinha, nível, status, trocar e menu ⋯ alinhados e proporcionais, no celular e no tablet em retrato. A mesma correção vale pra Base, Mercado, Treino, intervalo e janela de substituições.",
+          "Táticas na mesma largura: campo, abas Campo/Esquemas/Estilo/Variações, reservas, esquemas, estilos e formações ocupando a largura útil inteira no retrato — no tablet o campo perdeu o teto que o deixava estreito no meio da tela. Linhas de entrosamento no modelo de sempre, ancoradas no centro de cada cartinha.",
+          "Varredura em todas as páginas: Início, Y, Elenco, Táticas, Treino, Base, Clube e suas áreas, Mercado, Finanças (incl. Compromissos do clube), Tabela, Calendário, Técnico e Configurações conferidos no celular e no tablet em retrato, sem card estreitado nem nada cortado fora da tela.",
+          "Tudo o resto continua como aprovado: layout paisagem revertido, Y, transfer ban nas Contas do clube, fotos dos árbitros e a cartinha do jogador intocada."
         ],
         fotoUnicaCompleta: []
       }
