@@ -12921,7 +12921,7 @@
         <svg class="mb-official intro-veil-logo" viewBox="0 0 295 180" role="img" aria-label="Mister Brasil"><defs><mask id="mb-speed-cut-early" maskUnits="userSpaceOnUse" x="-30" y="0" width="380" height="160"><rect x="-30" y="0" width="380" height="160" fill="#ffffff"/><polygon points="-30,95 330,84 330,91 -30,102" fill="#000000"/></mask></defs><g transform="translate(24 0) skewX(-9)"><g mask="url(#mb-speed-cut-early)"><path d="M32 122 V24 L84 84 L136 24 V122" fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M180 122 V24 H234 a25 25 0 0 1 0 50 H180 M180 74 H240 a24 24 0 0 1 0 48 H180" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M32 104 C70 42 116 130 164 64 C182 40 198 72 205 94" fill="none" stroke="#2ecc71" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="32" cy="104" r="9" fill="none" stroke="#2ecc71" stroke-width="5"/><circle cx="32" cy="104" r="3" fill="#2ecc71"/><circle cx="224" cy="98" r="18" fill="#159947" stroke="#ffd94d" stroke-width="5"/><circle cx="224" cy="98" r="9" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"/><circle cx="224" cy="98" r="3" fill="#ffffff"/></g><text x="150" y="164" text-anchor="middle" font-family="'Saira Condensed','Barlow Condensed',sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="currentColor" fill-opacity=".94">MISTER BRASIL</text></svg>
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.40 · patch 47</div>
+      <div class="intro-version" aria-hidden="true">v1.40 · patch 48</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -12938,8 +12938,8 @@
         /* rótulo do patch REALMENTE aplicado, já no véu e antes
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
-           Espaço, e vale a versão sincronizada (patch 46) */
-        var versionLabel = "v1.40 · patch 47";
+           Espaço, e vale a versão sincronizada (patch 48) */
+        var versionLabel = "v1.40 · patch 48";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -24965,12 +24965,56 @@
     function mbNotifPlugin() {
       try {
         var cap = window.Capacitor;
-        if (cap && cap.Plugins && cap.Plugins.LocalNotifications &&
-            (!cap.isNativePlatform || cap.isNativePlatform()))
+        if (!cap) return null;
+        if (cap.isNativePlatform && !cap.isNativePlatform())
+          return null;
+        if (cap.Plugins && cap.Plugins.LocalNotifications)
           return cap.Plugins.LocalNotifications;
+        /* O jogo é um HTML único, sem o JS do @capacitor/core:
+           ninguém chama registerPlugin(), então
+           Capacitor.Plugins nunca é populado no aparelho e o
+           plugin "não existia" (v1.46: permissão nunca pedida,
+           canal nunca criado, Android mostrando bloqueado).
+           A ponte nativa injeta PluginHeaders + nativePromise;
+           é por ela que chamamos o plugin de verdade. */
+        var headers = cap.PluginHeaders || [];
+        var has = headers.some(function (h) {
+          return h && h.name === "LocalNotifications";
+        });
+        if (!has || typeof cap.nativePromise !== "function")
+          return null;
+        var call = function (method) {
+          return function (options) {
+            return cap.nativePromise(
+              "LocalNotifications", method, options || {});
+          };
+        };
+        return {
+          checkPermissions: call("checkPermissions"),
+          requestPermissions: call("requestPermissions"),
+          createChannel: call("createChannel"),
+          schedule: call("schedule"),
+          cancel: call("cancel")
+        };
       } catch (e) {}
       return null;
     }
+    function mbNotifCreateChannel(plugin) {
+      return plugin.createChannel({
+        id: MB_NOTIF_CHANNEL,
+        name: "Volta pro jogo",
+        description: "Chamado do Mister Brasil pra voltar a jogar",
+        importance: 3,
+        visibility: 1,
+        vibration: true
+      }).catch(function () {});
+    }
+    var MB_NOTIF_BLOCKED_MSG =
+      "Notificações bloqueadas no aparelho. Libera em " +
+      "Configurações do Android › Apps › Mister Brasil › " +
+      "Notificações › Permitir notificações. Se a chave estiver " +
+      "apagada, volta em Informações do app, toca nos três " +
+      "pontinhos e em Permitir configurações restritas.";
     function mbNotifState() {
       try {
         var st = JSON.parse(localStorage.getItem(MB_NOTIF_KEY) || "{}");
@@ -25055,14 +25099,7 @@
       }).filter(Boolean);
       mbNotifSaveState(st);
       if (!list.length) return Promise.resolve(false);
-      return plugin.createChannel({
-        id: MB_NOTIF_CHANNEL,
-        name: "Volta pro jogo",
-        description: "Chamado do Mister Brasil pra voltar a jogar",
-        importance: 3,
-        visibility: 1,
-        vibration: true
-      }).catch(function () {}).then(function () {
+      return mbNotifCreateChannel(plugin).then(function () {
         return mbNotifCancelAll();
       }).then(function () {
         return plugin.schedule({ notifications: list });
@@ -25081,6 +25118,10 @@
       if (mbNotifInitDone) return;
       mbNotifInitDone = true;
       var st = mbNotifState();
+      /* canal criado já na chegada ao menu: a categoria
+         "Volta pro jogo" passa a existir nas configurações
+         do Android mesmo antes da permissão */
+      mbNotifCreateChannel(plugin);
       plugin.checkPermissions().then(function (perm) {
         var display = perm && perm.display;
         if (display === "granted") return mbNotifScheduleSeries();
@@ -25092,7 +25133,14 @@
             return mbNotifScheduleSeries();
           return false;
         });
-      }).catch(function () {});
+      }).catch(function () {
+        /* pedido nem chegou ao Android: não consome a única
+           chance — tenta de novo na próxima abertura */
+        var st2 = mbNotifState();
+        delete st2.asked;
+        mbNotifSaveState(st2);
+        mbNotifInitDone = false;
+      });
     }
     /* interruptor das Configurações: desligar cancela tudo na
        hora; religar pede a permissão de novo (aí é ele pedindo)
@@ -25109,7 +25157,7 @@
           mbNotifScheduleSeries();
           toast("Notificações ligadas. O Mister te chama pra voltar a jogar.");
         } else {
-          toast("Permissão negada no aparelho. Dá pra liberar nas configurações do Android.");
+          toast(MB_NOTIF_BLOCKED_MSG);
         }
       }).catch(function () {});
     }
@@ -25121,7 +25169,7 @@
       if (!plugin) return;
       plugin.requestPermissions().then(function (res) {
         if (!res || res.display !== "granted") {
-          toast("Permissão negada no aparelho. Dá pra liberar nas configurações do Android.");
+          toast(MB_NOTIF_BLOCKED_MSG);
           return;
         }
         var st = mbNotifState();
@@ -25129,14 +25177,7 @@
           ["vestuario", "jogo", "torcida", "tatica"], st);
         mbNotifSaveState(st);
         if (!phrase) return;
-        return plugin.createChannel({
-          id: MB_NOTIF_CHANNEL,
-          name: "Volta pro jogo",
-          description: "Chamado do Mister Brasil pra voltar a jogar",
-          importance: 3,
-          visibility: 1,
-          vibration: true
-        }).catch(function () {}).then(function () {
+        return mbNotifCreateChannel(plugin).then(function () {
           return plugin.schedule({ notifications: [{
             id: MB_NOTIF_TEST_ID,
             title: phrase.title,
@@ -26452,6 +26493,30 @@
           "A permissão é pedida uma única vez na primeira abertura do APK novo; recusou, o jogo respeita. Dá pra desligar (e testar) em Configurações, em Som e vibração.",
           "APK novo com a mesma assinatura: instala por cima do atual e sua carreira continua intacta. Ícone A Capa Mister e packs de fotos sob demanda, como antes.",
           "Tudo o resto continua como aprovado: retrato na largura útil inteira, paisagem revertido, Y, transfer ban nas Contas do clube, Tabelas oficiais, fotos dos árbitros e a cartinha do jogador intocada."
+        ],
+        fotoUnicaCompleta: []
+      },
+      /* v1.40.48 (2026-12-19): correção das notificações. O
+         APK v1.46 já tinha permissão e plugin, mas o jogo não
+         alcançava o plugin no aparelho (sem @capacitor/core,
+         Capacitor.Plugins nunca era populado): permissão nunca
+         pedida, canal nunca criado, Android mostrando tudo
+         bloqueado. Agora chama pela ponte nativa real
+         (PluginHeaders + nativePromise), cria o canal "Volta
+         pro jogo" na chegada ao menu antes do pedido e, se o
+         pedido nem chegar ao Android, não consome a marca
+         "já pediu". Recusa mostra o caminho exato de
+         desbloqueio. Sem APK novo: entra por patch nas bases
+         v1.39 (silêncio sem plugin) e v1.40. Frases, rotação,
+         frequência, packs 1-297 e todo o patch 47 intactos. */
+      "v1.40.48": {
+        label: "v1.40 · patch 48",
+        novidades: [
+          "Correção das notificações: o jogo agora pede a permissão de verdade na primeira chegada ao menu principal e cria o canal Volta pro jogo no Android.",
+          "Se o Android mostrar as notificações bloqueadas, o jogo mostra o caminho exato pra liberar: Configurações do Android, Apps, Mister Brasil, Notificações, Permitir notificações — e, se a chave estiver apagada, Informações do app, três pontinhos, Permitir configurações restritas.",
+          "A linha Notificações do Mister, com o botão Testar agora, aparece nas Configurações do jogo no aparelho, em Som e vibração.",
+          "Sem APK novo e sem baixar nada de novo: a correção chega por atualização dentro do jogo, com sua carreira intacta.",
+          "Tudo o resto continua como aprovado: frases e frequência dos chamados, retrato, Y, transfer ban nas Contas do clube, Tabelas oficiais, fotos e a cartinha do jogador intocada."
         ],
         fotoUnicaCompleta: []
       }
@@ -58709,7 +58774,7 @@
            no Espaço e no APK antigo a linha nem aparece */
         (mbNotifPlugin()
           ? configRow("bell", "Notificações do Mister",
-              "Chamada pra voltar a jogar quando você fica um tempo sem abrir. No máximo uma por dia, no começo da noite, sem madrugada. Abriu o jogo, ela pausa.",
+              "Chamada pra voltar a jogar quando você fica um tempo sem abrir. No máximo uma por dia, no começo da noite, sem madrugada. Abriu o jogo, ela pausa. Se o Android mostrar bloqueado, libera em Configurações do Android › Apps › Mister Brasil › Notificações.",
               configSeg("notifications", [["on", "Ligadas", "bell"], ["off", "Desligadas", "ban"]]) +
               '<button class="btn ghost sm" data-notif-test>' + icon("play") +
               "Testar agora (chega em 10s)</button>")
