@@ -56,7 +56,8 @@
   "use strict";
 
   var BASE_VERSION = "__MB_BASE_VERSION__"; /* build-www.py substitui */
-  var EMBEDDED_PATCH = __MB_EMBEDDED_PATCH__; /* patch embutido nesta base */
+  var EMBEDDED_PATCH = __MB_EMBEDDED_PATCH__; /* ordem interna monotona (52 = v2.0.0) */
+  var EMBEDDED_LABEL = "__MB_EMBEDDED_LABEL__"; /* rotulo visivel: v2.0.0, depois v2.0.1... */
   var MANIFEST_URL =
     "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/manifest.json";
   var ALLOWED_PREFIX =
@@ -277,7 +278,7 @@
        marca como aplicado pra nao baixar o mesmo index de novo */
     state.appliedVersion = EMBEDDED_PATCH; state.pendingVersion = 0;
     state.okVersion = EMBEDDED_PATCH; state.bootFailures = 0;
-    state.label = BASE_VERSION + " \u00b7 patch " + EMBEDDED_PATCH;
+    state.label = EMBEDDED_LABEL;
     state.packsVerifiedFor = EMBEDDED_PATCH;
     state.indexVersion = 0; state.indexSha256 = "";
     state.downloadingVersion = 0; state.downloadingIndexSha256 = "";
@@ -353,7 +354,8 @@
       if (!state.appliedVersion) return;
       var label = state.label || ("patch " + state.appliedVersion);
       /* label já traz a base ("v1.32 · patch 5"): não duplicar */
-      var text = label.indexOf(BASE_VERSION) === 0
+      var text = /^v\d+\.\d+\.\d+$/.test(label) ||
+          label.indexOf(BASE_VERSION) === 0
         ? label : BASE_VERSION + " · " + label;
       document.querySelectorAll(".intro-version").forEach(function (el) {
         el.textContent = text;

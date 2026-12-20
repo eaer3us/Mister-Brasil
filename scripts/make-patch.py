@@ -3,8 +3,10 @@
 
 Uso:
   python3 scripts/build-www.py            # monta www/ da versão nova
-  python3 scripts/make-patch.py <patchVersion> [label]
-  ex.: python3 scripts/make-patch.py 1 "v1.31 · patch 1"
+  python3 scripts/make-patch.py <ordemInterna> [label]
+  ex.: python3 scripts/make-patch.py 53 "v2.0.1"
+  (ordem interna monotona do loader: 52 = v2.0.0; o rotulo
+  visivel e a versao v2.0.1, v2.0.2..., sem patch separado)
 
 O que faz:
 - copia www/index.html (e packs alterados, se passados com --pack N)
@@ -37,7 +39,8 @@ patch_version = int(args[0])
 label = args[1] if len(args) > 1 else f"patch {patch_version}"
 
 build = open(os.path.join(ROOT, "scripts", "build-www.py"), encoding="utf-8").read()
-base = re.search(r'RELEASE_VERSION = "([^"]+)"', build).group(1)
+base = re.search(r'BASE_VERSION = "([^"]+)"', build).group(1)
+release = re.search(r'RELEASE_VERSION = "([^"]+)"', build).group(1)
 
 os.makedirs(PATCH_DIR, exist_ok=True)
 files = []
@@ -71,7 +74,7 @@ manifest = {
     # do RELEASE_VERSION do build-www.py). Nunca derivar da tag
     # da release latest: commit só de patch/ gera release
     # espúria com o mesmo APK e o aviso virava falso.
-    "latestBaseVersion": base,
+    "latestBaseVersion": base,  # base do APK mais novo
     "files": files,
 }
 with open(os.path.join(PATCH_DIR, "manifest.json"), "w", encoding="utf-8") as f:

@@ -33,7 +33,10 @@ www/index.html + www/assets/pack-*.js, em pushes de até ~5 MB.
 """
 import base64, hashlib, json, os, re, shutil, sys
 
-RELEASE_VERSION = "v1.40"
+RELEASE_VERSION = "v2.0.0"   # conteudo visivel (v2.0.1, v2.0.2...)
+BASE_VERSION = "v2.0.0"      # base do APK; so sobe em APK novo
+EMBEDDED_PATCH = 52          # ordem interna monotona do loader
+EMBEDDED_LABEL = RELEASE_VERSION
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESPACO = os.path.expanduser("~/workspace/ts-spaces/manager-de-futebol")
@@ -50,8 +53,8 @@ html, n = re.subn(r'var GAME_VERSION = "[^"]+";',
                   f'var GAME_VERSION = "{RELEASE_VERSION}";', html, count=1)
 if n != 1:
     sys.exit("ERRO: GAME_VERSION não encontrada no index do espaço")
-if f'"{RELEASE_VERSION}.47": {{' not in html:
-    sys.exit(f"ERRO: patch notes de {RELEASE_VERSION}.47 não estão no jogo")
+if f'"{RELEASE_VERSION}": {{' not in html:
+    sys.exit(f"ERRO: patch notes de {RELEASE_VERSION} não estão no jogo")
 
 # abertura quadros HQ sem video: nenhum mp4 entra no pacote
 intro_bytes = {}
@@ -168,6 +171,18 @@ for _fn in ARBITROS:
         sys.exit(f"ERRO: foto de arbitro sem arquivo: assets/{_fn}")
     shutil.copy(_src, os.path.join(assets_dir, _fn))
 print("fotos dos arbitros: 10/10 presentes")
+# sons da partida Caldeirao Organizado: 10 gravacoes reais com
+# nome original (o jogo busca som-caldeirao-<evento>.mp3 via
+# __MB_ASSET; no APK publicado v2.0.0 eles viajam no pack-298,
+# sem renumerar os packs de fotos 1-297)
+for _ev in ("ambiente", "apito", "chute", "chance", "defesa",
+            "gol", "comemoracao", "vaia", "cartao", "fim"):
+    _fn = f"som-caldeirao-{_ev}.mp3"
+    _src = os.path.join(ASSETS_SRC, _fn)
+    if not os.path.exists(_src):
+        sys.exit(f"ERRO: som da partida sem arquivo: assets/{_fn}")
+    shutil.copy(_src, os.path.join(assets_dir, _fn))
+print("sons Caldeirao Organizado: 10/10 presentes")
 # abertura HQ em 14 partes .bin nos packs (sequencia, sem video)
 _hq = open(os.path.join(ASSETS_SRC, "intro-mister-quadros-hq.webp"), "rb").read()
 HQ_PARTS = []
@@ -252,14 +267,15 @@ html = html.replace("</head>",
 # oficial no GitHub. Ver scripts/patch-loader.js e patch/README.md.
 loader = open(os.path.join(ROOT, "scripts", "patch-loader.js"),
               encoding="utf-8").read()
-loader = loader.replace("__MB_BASE_VERSION__", RELEASE_VERSION)
-loader = loader.replace("__MB_EMBEDDED_PATCH__", "47")
+loader = loader.replace("__MB_BASE_VERSION__", BASE_VERSION)
+loader = loader.replace("__MB_EMBEDDED_PATCH__", str(EMBEDDED_PATCH))
+loader = loader.replace("__MB_EMBEDDED_LABEL__", EMBEDDED_LABEL)
 # APK leve: essenciais embutidos; fotos baixam sob demanda (shim)
 loader = loader.replace("__MB_PACK_FILES__", "[]")
 if "<head>" not in html:
     sys.exit("ERRO: <head> não encontrado")
 html = html.replace("<head>", "<head>\n<script>\n" + loader + "\n</script>", 1)
-print(f"patch loader injetado (base {RELEASE_VERSION})")
+print(f"patch loader injetado (base {BASE_VERSION}, rotulo {EMBEDDED_LABEL})")
 
 with open(os.path.join(WWW, "index.html"), "w", encoding="utf-8") as f:
     f.write(html)
