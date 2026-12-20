@@ -1,15 +1,21 @@
 {
-  "patchVersion": 51,
-  "label": "v1.40 · patch 51",
-  "minBaseVersion": "v1.39",
-  "maxBaseVersion": "v1.40",
-  "latestBaseVersion": "v1.40",
+  "patchVersion": 52,
+  "label": "v2.0.0",
+  "minBaseVersion": "v2.0.0",
+  "maxBaseVersion": "v2.0.0",
+  "latestBaseVersion": "v2.0.0",
   "files": [
+    {
+      "path": "assets/pack-298.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-298.js",
+      "sha256": "3909bcff90582793d6b87f8a60ea657ee54261e7bf09eb7444c6c1ac5fc57beb",
+      "size": 1401063
+    },
     {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "dd56aa5b070aa6ae23b3da33be7c3572960d64d5dfe99cc24c2c0c0788ce027a",
-      "size": 4713080
+      "sha256": "67a10b5dfb89e60a4d71273978b9e23d83b8efe854be73d73e0a0f08d0eed628",
+      "size": 4705786
     }
   ]
 }
