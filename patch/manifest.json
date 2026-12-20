@@ -1,6 +1,6 @@
 {
-  "patchVersion": 54,
-  "label": "v2.0.2",
+  "patchVersion": 55,
+  "label": "v2.0.3",
   "minBaseVersion": "v2.0.0",
   "maxBaseVersion": "v2.0.0",
   "latestBaseVersion": "v2.0.0",
@@ -50,8 +50,8 @@
     {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "a5ce2e3c09fd70939b1cbb01b45c6833c029620a37d04e054e9d31e02798c5aa",
-      "size": 4809669
+      "sha256": "c6da80197e85f6f00eca57d88aa16d7338ddf971027f538c34be0ccd5d7938c4",
+      "size": 4812111
     }
   ]
 }
