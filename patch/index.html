@@ -1100,6 +1100,11 @@
       .squad-window.starters .squad-window-head .count { background: rgba(255,255,255,.22); color: #fff; }
       .squad-window.reserves .squad-window-head { background: var(--bg-soft); color: var(--ink-2); border-bottom: 1px solid var(--line); }
       .squad-window.reserves .squad-window-head .count { background: var(--card); color: var(--ink-2); border: 1px solid var(--line); }
+      /* Elenco por posições (v2.0.5): grupos Goleiros/Zagueiros/
+         Laterais/Meio-campo/Ataque, sem janela titular/reserva */
+      .squad-window.pos-group + .squad-window.pos-group { margin-top: 14px; }
+      .squad-window.pos-group .squad-window-head { background: var(--bg-soft); color: var(--ink-2); border-bottom: 1px solid var(--line); }
+      .squad-window.pos-group .squad-window-head .count { background: var(--card); color: var(--ink-2); border: 1px solid var(--line); }
       .squad-window-body { padding: 2px 12px 10px; }
       .squad-window .empty { padding: 16px 10px; }
 
@@ -1585,10 +1590,17 @@
       @media (prefers-reduced-motion: reduce) { .dot .ball { transition: none; } }
 
       /* ---------- Troca de posição (clique longo / ⇄) ---------- */
+      /* v2.0.5: banner de seleção flutuante no rodapé — no fluxo
+         ele empurrava o campo pra baixo ao selecionar e tudo
+         subia ao concluir a troca (a tela "descia" do vídeo) */
       .swap-banner {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 80; width: min(680px, calc(100vw - 24px));
         display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
         background: var(--amber-soft); border: 1.5px solid var(--gold); border-radius: 12px;
-        padding: 10px 12px; margin: 10px 0; font-size: .92rem;
+        padding: 10px 12px; margin: 0; font-size: .92rem;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, .45);
       }
       .swap-banner b { font-weight: 800; }
       .swap-banner .btn { margin-left: auto; }
@@ -6050,6 +6062,54 @@
         text-align: left; }
       .mm-dot.mm-cap { box-shadow: 0 0 0 2px #f3c93f, 0 2px 6px rgba(0,0,0,.5); }
 
+
+      /* Pulso do Jogador (v2.0.5): selo fino e pequeno na
+         cartinha da Táticas e chip na linha do Elenco/ficha —
+         informação pequena, sem poluir a cartinha (Everton).
+         Verde sobe, âmbar/vermelho desce, cinza é o normal —
+         sem roxo e sem estrela midiática. */
+      .pulse-badge { position: absolute; top: -5px; left: -3px; z-index: 6;
+        display: inline-flex; align-items: center; gap: 1px;
+        padding: 0 4px; border-radius: 999px; font-size: .54rem;
+        font-weight: 900; line-height: 1.3; letter-spacing: .01em;
+        color: #0c1a10; background: linear-gradient(180deg, #8df0b2, #35c46a);
+        border: 1px solid rgba(8,60,30,.55);
+        box-shadow: 0 1px 4px rgba(0,0,0,.4); pointer-events: none; }
+      .pulse-badge.pulse-p2 { background: linear-gradient(180deg, #c8ffd9, #22b45e); }
+      .pulse-badge.pulse-m1 { color: #2a1c00;
+        background: linear-gradient(180deg, #ffe1a1, #f0b93f);
+        border-color: rgba(90,58,0,.55); }
+      .pulse-badge.pulse-m2 { color: #2b0d06;
+        background: linear-gradient(180deg, #ffb59d, #e85d3d);
+        border-color: rgba(96,30,12,.55); }
+      .bench-card .pulse-badge { top: 3px; left: 3px; }
+      /* no campo o selo flutua acima da cartinha, sem cobrir
+         o overall impresso no canto dela */
+      .dot .pulse-badge, .pulse-prev-card .pulse-badge {
+        top: -10px; left: 50%; transform: translateX(-50%); }
+      .pulse-beat { width: 16px; height: 7px; display: block; }
+      .pulse-badge.pulse-p0 { color: var(--ink-2);
+        background: linear-gradient(180deg, #3a434e, #232b36);
+        border-color: rgba(255,255,255,.25); }
+      .pulse-chip { display: inline-flex; align-items: center; gap: 2px;
+        padding: 0 6px; border-radius: 999px; font-size: .62rem;
+        font-weight: 800; line-height: 1.45; white-space: nowrap;
+        color: var(--ink-2); background: rgba(255,255,255,.07);
+        border: 1px solid var(--line); }
+      .pulse-chip.pulse-p1 { color: #4ade80; border-color: rgba(74,222,128,.45);
+        background: rgba(74,222,128,.10); }
+      .pulse-chip.pulse-p2 { color: #22c55e; border-color: rgba(34,197,94,.6);
+        background: rgba(34,197,94,.16); }
+      .pulse-chip.pulse-m1 { color: #f5b942; border-color: rgba(245,185,66,.5);
+        background: rgba(245,185,66,.10); }
+      .pulse-chip.pulse-m2 { color: #fb7c5c; border-color: rgba(251,124,92,.55);
+        background: rgba(251,124,92,.12); }
+      .pf-pulse-why { display: block; margin-top: 2px; font-size: .8rem;
+        color: var(--ink-2); line-height: 1.4; font-weight: 600;
+        text-align: left; }
+      .pf-attr-pulse { font-size: .72em; font-weight: 900; margin-left: 3px; }
+      .pf-attr-pulse.up { color: #4ade80 !important; }
+      .pf-attr-pulse.down { color: #fb7c5c !important; }
       .chem-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;
         font-size: .74rem; color: var(--ink-2); }
       .chem-legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -10101,6 +10161,64 @@
         font-size: .85rem; letter-spacing: .01em; text-transform: uppercase;
       }
       .fifa-nav button:hover { color: #fff; }
+
+      /* ---------- Táticas laterais (v2.0.5, pedido do Everton) ----------
+         Campo/Esquemas/Estilo/Variações viram seções laterais de
+         verdade: a barra de abas fica fixa no fluxo acima das
+         seções (sempre visível, em qualquer seção), só a seção
+         ativa aparece e a troca — clique na aba ou deslize
+         horizontal dominante no conteúdo, igual ao deslize da
+         ficha — acontece no lugar, sem rolar a página pra
+         baixo/cima e sem perder a posição. Nas pontas o gesto
+         para (elástico curto), sem fechar nem voltar de tela. */
+      .tac-nav-bar {
+        margin-top: 14px; padding: 8px; border-radius: 16px;
+        background: linear-gradient(155deg, #2a313a, #161a1f 70%);
+        border: 1px solid rgba(255,255,255,.14); color: #eef1f4;
+        box-shadow: var(--shadow);
+      }
+      .tac-nav-bar .fifa-nav { margin-top: 0; }
+      @media (max-width: 560px) { .tac-nav-bar { margin-top: 10px; } }
+      .tac-sections {
+        position: relative; overflow: hidden; overflow-x: clip;
+        /* altura mínima de uma tela: trocar pra seção mais curta
+           clicando na aba não encolhe a página a ponto de a
+           rolagem ser cortada e a posição saltar */
+        min-height: calc(100dvh - 140px);
+      }
+      .card[data-tac-section-card].tac-off { display: none !important; }
+      /* gesto horizontal chega no JS (pan-y: a rolagem vertical
+         continua do navegador); a fileira .seg fica fora pra
+         rolagem lateral dela seguir intacta, e a cartinha do
+         campo mantém o touch-action: none do arrasto dela */
+      .card[data-tac-section-card] .fold-head,
+      .card[data-tac-section-card] .fold-body > :not(.seg):not(.scroll-x) {
+        touch-action: pan-y;
+      }
+      /* seção de aba não dobra: sem chevron de abrir/fechar */
+      .card[data-tac-section-card] .fold-chev { display: none; }
+      .card[data-tac-section-card].tac-snap {
+        transition: transform .18s ease-out, opacity .18s ease-out;
+      }
+      .card[data-tac-section-card].tac-enter-next {
+        animation: tac-in-next .24s ease-out;
+      }
+      .card[data-tac-section-card].tac-enter-prev {
+        animation: tac-in-prev .24s ease-out;
+      }
+      @keyframes tac-in-next {
+        from { transform: translateX(42px); opacity: .25; }
+        to { transform: none; opacity: 1; }
+      }
+      @keyframes tac-in-prev {
+        from { transform: translateX(-42px); opacity: .25; }
+        to { transform: none; opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card[data-tac-section-card].tac-enter-next,
+        .card[data-tac-section-card].tac-enter-prev { animation: none; }
+        .card[data-tac-section-card].tac-snap { transition: none; }
+      }
       .role-picks button { min-height: 36px; border-radius: 11px; font-weight: 800; }
       /* Abas em linha única com rolagem lateral (v2.0.2, Everton):
          navegação principal com todas as abas numa fileira só e
@@ -15800,6 +15918,8 @@
       p.assists = (p.assists || 0) + line.assists;
       p.ratingSum = (p.ratingSum || 0) + line.rating;
       p.ratingCount = (p.ratingCount || 0) + 1;
+      /* última atuação alimenta o Pulso da semana */
+      p._pulseRating = line.rating; p._pulseMins = line.mins || 0;
       recordLegacyMatch(p, team, line);
       recordMonthMatch(p, key, line, team); /* Escalação do Mês */
     }
@@ -16687,6 +16807,7 @@
       if (!S || !cost) return;
       S.budget = Math.round((S.budget - cost) * 10) / 10;
       finLog(cat, label, -cost);
+      finReconcile(); /* folha/manutenção: obrigação passa na frente da verba */
     }
     function monthLedger() {
       if (!S || !Array.isArray(S.finLedger)) return [];
@@ -17095,8 +17216,8 @@
           render(); return;
         }
         var cost = medIntensiveCost(p);
-        if (S.budget < cost) {
-          toast("Caixa insuficiente para o tratamento intensivo (" + fmtMoney(cost) + "/semana).");
+        if (finFreeCash() < cost) {
+          toast("Caixa livre insuficiente para o tratamento intensivo (o carimbado da verba não paga isso) (" + fmtMoney(cost) + "/semana).");
           return;
         }
         debitClub("Departamento médico", "Tratamento intensivo — " + p.n, cost);
@@ -17111,8 +17232,8 @@
       if (action === "physio") {
         if (info.physio) return;
         var pcost = medPhysioCost(p);
-        if (S.budget < pcost) {
-          toast("Caixa insuficiente para a fisioterapia reforçada (" + fmtMoney(pcost) + ").");
+        if (finFreeCash() < pcost) {
+          toast("Caixa livre insuficiente para a fisioterapia reforçada (o carimbado da verba não paga isso) (" + fmtMoney(pcost) + ").");
           return;
         }
         debitClub("Departamento médico", "Fisioterapia reforçada — " + p.n, pcost);
@@ -17123,8 +17244,8 @@
       if (action === "surgery" || action === "conservative") {
         if (!info.surgery || !info.surgery.pending) return;
         if (action === "surgery") {
-          if (S.budget < info.surgery.cost) {
-            toast("Caixa insuficiente para a cirurgia (" + fmtMoney(info.surgery.cost) + ").");
+          if (finFreeCash() < info.surgery.cost) {
+            toast("Caixa livre insuficiente para a cirurgia (o carimbado da verba não paga isso) (" + fmtMoney(info.surgery.cost) + ").");
             return;
           }
           debitClub("Departamento médico", info.surgery.label + " — " + p.n, info.surgery.cost);
@@ -17193,7 +17314,7 @@
           ((typeof S.day === "number" ? S.day : 0) - info.intensiveNextCharge);
         if (due < 0) return;
         var cost = medIntensiveCost(p);
-        if (S.budget < cost) {
+        if (finFreeCash() < cost) {
           info.intensive = false; info.intensiveNextCharge = null;
           addNews("Departamento médico: " + p.n,
             "O tratamento intensivo de " + p.n + " foi interrompido por falta de caixa (" +
@@ -17223,7 +17344,7 @@
           return;
         }
         var cost = Math.round(staffSalary(key, next) * 3 * 10) / 10;
-        if (S.budget < cost) {
+        if (finFreeCash() < cost) {
           toast("Caixa insuficiente para contratar " + role.name + " nível " + next +
             " (" + fmtMoney(cost) + " de luvas/rescisão).");
           return;
@@ -17246,7 +17367,7 @@
           'Cancelar</button><button class="btn" id="cf-staff">' + icon("userPlus") +
           "Contratar por " + fmtMoney(cost) + "</button></div>");
         document.getElementById("cf-staff").addEventListener("click", function () {
-          if (S.budget < cost) { toast("Caixa insuficiente."); return; }
+          if (finFreeCash() < cost) { toast("Caixa insuficiente."); return; }
           debitClub("Comissão técnica", "Contratação: " + role.name + " nível " + next, cost);
           S.staff[key] = next;
           if (key === "analista") facModelFlash = { key: "analise", lvl: next };
@@ -17263,7 +17384,7 @@
       } else {
         if (cur <= 1) { toast(role.name + " já está no nível mínimo."); return; }
         var fine = Math.round(staffSalary(key, cur) * 2 * 10) / 10;
-        if (S.budget < fine) {
+        if (finFreeCash() < fine) {
           toast("Caixa insuficiente para a multa de rescisão (" + fmtMoney(fine) + ").");
           return;
         }
@@ -17276,7 +17397,7 @@
           'Cancelar</button><button class="btn danger" id="cf-staff-down">' + icon("userX") +
           "Rebaixar (multa de " + fmtMoney(fine) + ")</button></div>");
         document.getElementById("cf-staff-down").addEventListener("click", function () {
-          if (S.budget < fine) { toast("Caixa insuficiente."); return; }
+          if (finFreeCash() < fine) { toast("Caixa insuficiente."); return; }
           debitClub("Comissão técnica", "Rescisão: " + role.name + " nível " + cur, fine);
           S.staff[key] = next;
           if (S.staffNames) S.staffNames[key] = fakeName();
@@ -17466,12 +17587,12 @@
             icon("shield") + "Tratamento conservador (mais longo, mais recaída)</button>";
         }
         html += '<button class="btn ' + (info.intensive ? "ghost " : "") + 'sm" data-med-action="intensive:' +
-          p.id + '"' + (!info.intensive && S.budget < medIntensiveCost(p) ? " disabled" : "") + ">" +
+          p.id + '"' + (!info.intensive && finFreeCash() < medIntensiveCost(p) ? " disabled" : "") + ">" +
           icon("flame") + (info.intensive
             ? "Encerrar tratamento intensivo"
             : "Tratamento intensivo · " + fmtMoney(medIntensiveCost(p)) + "/semana") + "</button>";
         html += '<button class="btn ghost sm" data-med-action="physio:' + p.id + '"' +
-          (info.physio || S.budget < medPhysioCost(p) ? " disabled" : "") + ">" +
+          (info.physio || finFreeCash() < medPhysioCost(p) ? " disabled" : "") + ">" +
           icon("activity") + (info.physio
             ? "Fisioterapia reforçada ativa"
             : "Fisioterapia reforçada · " + fmtMoney(medPhysioCost(p))) + "</button>";
@@ -17529,13 +17650,13 @@
             (lvl >= 5
               ? '<span class="tag good">' + icon("check") + "Nível máximo</span>"
               : '<button class="btn sm" data-staff-up="' + r.key + '"' +
-                (lvl + 1 > cap || S.budget < upCost ? " disabled" : "") + ">" + icon("arrowUp") +
+                (lvl + 1 > cap || finFreeCash() < upCost ? " disabled" : "") + ">" + icon("arrowUp") +
                 (lvl + 1 > cap
                   ? "Exige " + facName + " nível " + lvl
                   : "Contratar nível " + (lvl + 1) + " · " + fmtMoney(upCost)) + "</button>") +
             (lvl > 1
               ? '<button class="btn ghost sm" data-staff-down="' + r.key + '"' +
-                (S.budget < downFine ? " disabled" : "") + ">" + icon("arrowD") +
+                (finFreeCash() < downFine ? " disabled" : "") + ">" + icon("arrowD") +
                 "Rebaixar · multa " + fmtMoney(downFine) + "</button>"
               : "") +
             "</div></div>";
@@ -18399,8 +18520,21 @@
         }
         S.pendingDeals = (S.pendingDeals || []).filter(function (d) {
           if (!d.player || d.player.id !== p.id) return true;
-          if (d.kind === "buy" || d.kind === "loan-in" || d.kind === "option-in")
-            S.budget += d.price || 0;
+          if (d.kind === "buy" || d.kind === "loan-in" || d.kind === "option-in") {
+            var refundRet = d.finCash != null ? d.finCash
+              : d.kind === "loan-in" ? (d.price || 0)
+              : d.tbPlan ? tbBuyPlan(d.price, d.player.sal).entry : (d.price || 0);
+            S.budget += refundRet;
+            finRefundVerba(d.finTotal != null ? d.finTotal
+              : finBuyCommitment(d.price, d.player.sal, false).total, refundRet);
+            ensureTB().debts.forEach(function (db) {
+              if (db.clubIdx === S.my && db.playerName === d.player.n &&
+                  db.remaining > 0 && db.status === "aberta" &&
+                  db.kind !== "salario" && db.kind !== "acordo") {
+                db.remaining = 0; db.status = "cancelada";
+              }
+            });
+          }
           return false;
         });
         p.pendingDealId = null; p.preContract = null; p.aiInterest = null; p.loan = null;
@@ -19578,7 +19712,7 @@
         ["home", "Início", "Próximo jogo e a Y"],
         ["social", "Y", "Feed, mensagens e sininho"] ] },
       { id: "time", label: "Meu Time", icon: "squad", tabs: [
-        ["squad", "Elenco", "Titulares, reservas e funções"],
+        ["squad", "Elenco", "Jogadores por posição e funções"],
         ["tactics", "Táticas", "Formação e estilo"],
         ["training", "Treino", "Treino do dia e da semana"],
         ["base", "Base", "Juniores, olheiros e Copinha"] ] },
@@ -20688,6 +20822,7 @@
       clubArea: null, /* área aberta da Estrutura do clube (estadio/ct/base/medico/loja) */
       social: null, /* Y: feed/dms/sininho/conversa aberta */
       navCat: null, navCatTab: null, /* categoria aberta no topo e a aba em que foi aberta */
+      tacSection: "campo", /* seção lateral das Táticas: campo/esquemas/estilo/variacoes (v2.0.5) */
       baseActionsId: null, /* garoto da base com Promover/Dispensar abertos pelo botão ⋯ */
       mf: { q: "", pos: "all", style: "all", nation: "all", ageMin: 15, ageMax: 45, contract: "all", freeOnly: false, loanOnly: false,
             club: "all", div: "all", ovrMin: 50, ovrMax: 99, priceMax: 0, sort: "ovr-desc" } };
@@ -23889,6 +24024,7 @@
       /* transfer ban: save antigo entra com o livro vazio, sem
          dívida retroativa; compromissos nascem só do que vier */
       ensureTB();
+      ensureFinReal(); /* caixa x verba: save antigo migra sem mexer no caixa */
       if (!S.tbV1) {
         S.tbV1 = true;
         if (!S.seasonOver) addNews("Novo: compromissos e transfer ban",
@@ -25038,7 +25174,7 @@
        que a abertura, o menu e as Patch Notes leem a versão, e
        é contra ela que o aviso de atualização compara o
        manifesto — base igual, nenhum banner falso. */
-    var GAME_VERSION = "v2.0.4";
+    var GAME_VERSION = "v2.0.5";
     /* ============ ESPACO x APP INSTALADO (regra permanente) ====
        O menu principal do ESPACO tem UM botao "Menu de teste"
        agrupando todos os itens de teste/previa (Cartinhas,
@@ -26888,6 +27024,20 @@
           "Copa Intercontinental da FIFA com card próprio na tela de Competições o ano inteiro, ao lado de Copa do Brasil, Libertadores, Sul-Americana e Mundial: troféu dela, formato, Dérbi das Américas dia 10 de dezembro, final dia 17 contra o campeão europeu e os rankings de artilharia, assistências e notas da competição."
         ],
         fotoUnicaCompleta: []
+      },
+      "v2.0.5": {
+        label: "v2.0.5",
+        date: "20 de dezembro de 2026",
+        novidades: [
+          "Táticas laterais: deslize pra esquerda ou pra direita na tela pra trocar entre Campo, Esquemas, Estilo e Variações, igual ao deslize da ficha do jogador — sem a página rolar pra baixo e sem perder onde você estava. Clicar nas abas de cima troca do mesmo jeito, deslizando pro lado. Nas pontas o gesto para, sem fechar a tela.",
+          "Nada mais mudou nas Táticas: arrastar cartinha pra trocar de posição, segurar o titular pra mudar a função, tocar no reserva pra abrir a ficha e a rolagem vertical seguem exatamente como estavam.",
+          "Substituição sem piscar e sem perder o lugar: selecionar o jogador pra trocar não redesenha mais a tela, o aviso de troca flutua no rodapé sem empurrar o campo e concluir a substituição mantém a rolagem exatamente onde estava, em qualquer ponto da página.",
+          "Elenco só pra consultar, agora agrupado por posições: Goleiros, Zagueiros, Laterais, Meio-campo e Ataque, sem separar titular e reserva em seções. Saíram da aba os botões de titular/reserva, o ⇄ de trocar de posição e a escalação automática — substituição e escalação são só nas Táticas. Cartinha, informações e a ficha (com deslize na ordem da lista) seguem iguais.",
+          "Finanças realistas: caixa total separado da verba de transferências. A diretoria só libera verba depois de reservar a próxima folha (elenco, olheiros e comissão), os compromissos vencendo em até 90 dias e a amortização do banco — nas Finanças você vê caixa total, reservado, caixa livre e verba. Contratar consome a verba pelo compromisso total (preço + comissão + luvas + solidariedade), não só pela entrada: parcelar não fura a verba. Gasto comum (estrutura, médico, campanha) não usa o dinheiro carimbado pra transferência; folha e dívida vencida passam na frente e reduzem a verba se comerem o carimbado, com aviso.",
+          "Venda de jogador reabastece a verba em parte: com dívida bancária ou compromisso vencido, 40% do que entra (entrada, parcela, opção de compra, % de venda futura, taxa de empréstimo e promessa da base) vira verba e 60% fica livre pra dívida/caixa; com compromissos abertos, 60/40; livro limpo, 80% pra verba e 20% pro caixa. Sem verba pra um reforço, dá pra pedir liberação extra à diretoria nas Finanças (ela decide em 1 a 3 dias por confiança, dívida e cobertura da folha, com pausa de 30 dias entre pedidos) — e na virada da temporada ela libera metade do caixa livre como verba nova.",
+          "Empréstimo bancário agora tem finalidade: pra verba de transferências (juros de 8%, análise mais dura, garantia em receitas futuras com retenção de 15% da TV e da parte livre das vendas, valor carimbado que não paga salário nem estrutura) ou pro caixa do clube (juros de 5%, livre pro dia a dia, sem aumentar a verba). O limite de crédito total continua valendo pras duas somadas. Clubes de IA também têm verba própria: compram dentro dela, vendem repondo em parte e a diretoria deles revisa todo mês. Save antigo migra sem mexer no caixa: a verba inicial nasce de 60% do caixa livre depois da reserva (caixa no vermelho nasce com verba zero, sem travar a carreira).",
+          "Pulso do Jogador: cada jogador tem um estado da semana — semana voando +2, em alta +1, normal 0, em baixa -1 ou semana ruim -2 — somado nos atributos efetivos da partida, sem mexer no nível permanente. Quem joga bem, treina bem e está com a moral alta sobe; moral baixa, atuação ruim ou lesão fazem descer, no máximo um passo por semana. Reserva sem minutos não fica condenado em baixa: falta de minutos pesa pouco e uma semana boa de treino pode colocar o reserva em alta, pedindo passagem — cada semana tem seu evento imprevisível no CT. O motivo aparece na ficha, a barra de batimento com o valor nas cartinhas das Táticas e o chip na linha do Elenco; a força do time já conta o pulso dos titulares."
+        ]
       },
       "v2.0.4": {
         label: "v2.0.4",
@@ -30514,6 +30664,9 @@
           ui.navCat = navCatOf(ui.tab); ui.navCatTab = ui.tab;
           if (dMsg.deptFold)
             ui.foldOpenPrefix = { tab: ui.tab, prefix: dMsg.deptFold };
+          if (ui.tab === "tactics" && dMsg.deptFold &&
+              tacSectionForFold(dMsg.deptFold))
+            ui.tacSection = tacSectionForFold(dMsg.deptFold);
           render(); window.scrollTo(0, 0);
         }
       });
@@ -32904,8 +33057,180 @@
       var forma = isFinite(p.forma) ? p.forma : 74;
       var cond = isFinite(p.cond) ? p.cond : 92;
       return ovr + (forma - 70) * 0.05 + (cond - 85) * 0.04 -
-        (p.earlyReturnDays > 0 ? 1.2 : 0);
+        (p.earlyReturnDays > 0 ? 1.2 : 0) + pulseVal(p);
     }
+    /* ============ PULSO DO JOGADOR (v2.0.5) ============
+       Estado semanal temporário: semana voando +2, em alta +1,
+       normal 0, em baixa -1, semana ruim -2. Soma nos atributos
+       efetivos e no overall efetivo da partida (effOvr/slotEff,
+       força do time e simulação coerentes) sem tocar no overall
+       base permanente. Muda uma vez por semana no fechamento
+       (updatePulseWeek) conforme última atuação (nota/minutos),
+       treino/forma, moral, condição, lesão/retorno e um evento
+       semanal imprevisível de treino (semana excelente/boa/ruim
+       ou turbulenta). Reserva sem minutos NÃO está condenado a
+       em baixa: falta de minutos pesa pouco (-0,25) e uma semana
+       boa de treino pode colocá-lo em alta (+1) e, repetindo,
+       até voando (+2). O pulso anda no máximo 1 passo por
+       semana (lesão pode derrubar 2), então não oscila louco
+       e normal é o estado comum. Save antigo sem pulso nasce
+       derivado dos dados que já tem (lesionado -1, forma/moral
+       altas +1, baixas -1, resto normal), sem resetar carreira. */
+    var PULSE_LABELS = { "-2": "Semana ruim", "-1": "Em baixa",
+      "0": "Normal", "1": "Em alta", "2": "Semana voando" };
+    function ensurePulse(p) {
+      if (!p || typeof p !== "object") return { v: 0, why: "semana dentro do normal" };
+      if (!p.pulse || typeof p.pulse !== "object" ||
+          !isFinite(p.pulse.v)) {
+        var v = 0, why = "semana dentro do normal";
+        if (p.inj > 0 || p.injInfo) { v = -1; why = "lesionado, fora de ritmo"; }
+        else if (p.earlyReturnDays > 0) { v = -1; why = "voltando de lesão, ainda sem ritmo"; }
+        else if ((p.forma || 0) >= 85 && (p.mor || 0) >= 75) { v = 1; why = "forma e moral altas"; }
+        else if ((p.forma || 99) <= 45 || (p.mor || 99) <= 40) { v = -1; why = "forma ou moral baixas"; }
+        p.pulse = { v: v, why: why };
+      }
+      p.pulse.v = clamp(Math.round(p.pulse.v), -2, 2);
+      if (!p.pulse.why) p.pulse.why = "semana dentro do normal";
+      return p.pulse;
+    }
+    function pulseVal(p) { return p ? ensurePulse(p).v : 0; }
+    function pulseLabel(v) { return PULSE_LABELS[String(clamp(Math.round(v || 0), -2, 2))]; }
+    function pulseSigned(v) { return v > 0 ? "+" + v : String(v); }
+    function pulseText(p) {
+      var pu = ensurePulse(p);
+      return pulseLabel(pu.v) + " " + pulseSigned(pu.v) + " — " + pu.why;
+    }
+    /* indicador compacto (Elenco/ficha): seta + valor + estado */
+    function pulseChipHTML(p, short) {
+      var v = pulseVal(p);
+      var arrow = v > 0 ? "▲" : v < 0 ? "▼" : "●";
+      var label = short
+        ? ({ "-2": "ruim", "-1": "em baixa", "0": "normal",
+             "1": "em alta", "2": "voando" })[String(v)]
+        : pulseLabel(v).toLowerCase();
+      return '<span class="pulse-chip pulse-' + (v < 0 ? "m" + (-v) : "p" + v) +
+        '" title="Pulso do jogador: ' + escQ(pulseText(p)) + '">' +
+        arrow + " " + pulseSigned(v) + " " + label + "</span>";
+    }
+    /* selo compacto nas cartinhas da Táticas (campo e banco):
+       normal não mostra nada, pra não poluir a cartinha */
+    function pulseBadgeHTML(p, force) {
+      var v = pulseVal(p);
+      if (!v && !force) return "";
+      /* barra de batimento: amplitude do traço = força do pulso */
+      var amp = [1.2, 2.6, 0.8, 2.6, 4.2][v + 2];
+      var pts = "0,5 4,5 6," + (5 - amp).toFixed(1) + " 8," +
+        (5 + amp).toFixed(1) + " 10,5 14,5 16," + (5 - amp * 0.7).toFixed(1) +
+        " 18,5 22,5";
+      return '<span class="pulse-badge pulse-' + (v < 0 ? "m" + (-v) : "p" + v) +
+        '" title="Pulso: ' + escQ(pulseText(p)) + '" aria-hidden="true">' +
+        '<svg class="pulse-beat" viewBox="0 0 22 10" aria-hidden="true">' +
+        '<polyline points="' + pts + '" fill="none" stroke="currentColor" ' +
+        'stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>' +
+        pulseSigned(v) + "</span>";
+    }
+    /* conta da semana: fatores com peso e motivo legível.
+       ctx: { playedWeek, isMine, eventRoll } — sem jogo na
+       semana (folga), ninguém é punido por falta de minutos.
+       eventRoll (0..1) é o sorteio do evento de treino da
+       semana; testes/simulação podem fixá-lo. */
+    function pulseWeekScore(p, ctx) {
+      var factors = [];
+      function add(pts, text) { if (pts) factors.push({ pts: pts, text: text }); }
+      var injured = p.inj > 0 || !!p.injInfo;
+      if (injured) add(-2.2, "lesionado, fora de ritmo");
+      else if (p.earlyReturnDays > 0) add(-1.4, "voltando de lesão, ainda sem ritmo");
+      var rating = isFinite(p._pulseRating) ? p._pulseRating : null;
+      var mins = isFinite(p._pulseMins) ? p._pulseMins : null;
+      if (rating !== null && mins > 0) {
+        if (rating >= 7.5) add(1.6, "foi destaque no último jogo (nota " + fmtRating(rating) + ")");
+        else if (rating >= 7.0) add(1.0, "boa atuação no último jogo (nota " + fmtRating(rating) + ")");
+        else if (rating >= 6.5) add(0.4, "atuou bem no último jogo");
+        else if (rating <= 5.4) add(-1.5, "atuação ruim no último jogo (nota " + fmtRating(rating) + ")");
+        else if (rating <= 5.9) add(-0.8, "abaixo do esperado no último jogo");
+      }
+      if (ctx.playedWeek && !injured) {
+        if (mins >= 60) add(0.4, "com ritmo de jogo");
+        else if (mins >= 30) add(0.15, "ganhou minutos");
+        else if (mins > 0) add(0.05, "entrou e ganhou minutos");
+        else if (!(p.earlyReturnDays > 0))
+          add(-0.25, "sem minutos, mas treinando com o grupo");
+      }
+      var forma = isFinite(p.forma) ? p.forma : 74;
+      if (!injured) {
+        if (forma >= 82) add(0.7, "treinou bem a semana toda");
+        else if (forma >= 75) add(0.35, "treinou bem");
+        else if (forma <= 50) add(-0.7, "treino fraco na semana");
+        else if (forma <= 58) add(-0.35, "treino abaixo do ideal");
+      }
+      var mor = isFinite(p.mor) ? p.mor : 70;
+      if (mor >= 78) add(0.5, "moral alta");
+      else if (mor >= 70) add(0.2, "moral boa");
+      else if (mor <= 45) add(-0.8, "moral baixa");
+      else if (mor <= 55) add(-0.4, "moral abalada");
+      var cond = isFinite(p.cond) ? p.cond : 92;
+      if (!injured && cond <= 45) add(-0.5, "desgastado fisicamente");
+      else if (!injured && cond >= 90) add(0.15, "inteiro fisicamente");
+      /* evento imprevisível da semana de treino: é ele que dá
+         rotatividade — reserva pode ter a semana da vida no CT
+         e pedir passagem, titular pode ter semana turbulenta.
+         Quem jogou pouco tem MAIS chance de estourar no treino
+         (treina a semana toda com o grupo), não menos. */
+      if (!injured && isFinite(ctx.eventRoll)) {
+        var reserve = !(mins >= 30);
+        var roll = ctx.eventRoll;
+        var greatP = reserve ? 0.09 : 0.04;
+        var goodP = reserve ? 0.17 : 0.10;
+        if (roll < greatP)
+          add(1.85, reserve
+            ? "semana excelente nos treinos, pedindo passagem"
+            : "semana excelente nos treinos");
+        else if (roll < greatP + goodP)
+          add(0.9, "treinou muito bem e chamou atenção da comissão");
+        else if (roll < greatP + goodP + 0.12)
+          add(-0.8, "semana ruim nos treinos");
+        else if (roll < greatP + goodP + 0.17)
+          add(-0.9, "semana turbulenta, cabeça longe do jogo");
+      }
+      var score = factors.reduce(function (s, f) { return s + f.pts; }, 0);
+      return { score: score, factors: factors, injured: injured };
+    }
+    function pulseTarget(score) {
+      return score >= 2.65 ? 2 : score >= 1.3 ? 1
+        : score <= -2.4 ? -2 : score <= -0.9 ? -1 : 0;
+    }
+    /* transição semanal de todos os elencos (a força do
+       adversário também reflete o pulso dele). No máximo
+       1 passo por semana; lesão derruba até 2. */
+    function updatePulseWeek(myRes, estWeek) {
+      if (!S || !S.teams) return;
+      S.teams.forEach(function (tm) {
+        var isMine = tm.idx === S.my;
+        var playedWeek = isMine ? !!myRes : !(tm.estOnly && !estWeek);
+        (tm.players || []).forEach(function (p) {
+          var cur = pulseVal(p);
+          var r = pulseWeekScore(p, { playedWeek: playedWeek, isMine: isMine,
+            eventRoll: isFinite(p._pulseEventRoll) ? p._pulseEventRoll
+              : Math.random() });
+          var target = pulseTarget(r.score);
+          var maxStep = r.injured ? 2 : 1;
+          var next = clamp(cur + clamp(target - cur, -maxStep, maxStep), -2, 2);
+          var sameSign = r.factors.filter(function (f) {
+            return next > 0 ? f.pts > 0 : next < 0 ? f.pts < 0
+              : Math.abs(f.pts) >= 0.35;
+          }).sort(function (a, b) { return Math.abs(b.pts) - Math.abs(a.pts); });
+          var why = sameSign.length
+            ? sameSign.slice(0, 2).map(function (f) { return f.text; }).join(" e ")
+            : "semana dentro do normal";
+          if (next === 0 && sameSign.length && r.score > 0.4)
+            why += ", mas ainda dentro do normal";
+          p.pulse = { v: next, why: why };
+          delete p._pulseRating; delete p._pulseMins;
+          delete p._pulseEventRoll;
+        });
+      });
+    }
+
 
     /* ============ APTIDÃO DE POSIÇÃO E ADAPTAÇÃO ============
        Cada função tem uma "altura" no campo (depth) e um lado (lane).
@@ -35571,6 +35896,7 @@
       checkStadiumMaintenance(summary);
       chargeSocioMonthly(summary);
       processBankLoan(summary); /* resposta da análise de empréstimo */
+      processFinBoard(summary); /* resposta da diretoria à liberação de verba */
       chargeIntensiveTreatments(summary);
       checkMonthRollover(summary); /* virou o mês: fecha a Escalação do Mês */
       checkOvrHistMonth(); /* virou o mês: registra evolução de nível */
@@ -35802,7 +36128,10 @@
             : tm.div <= Math.min(4, myDiv() + 1) && tm.str >= p.ovr - 16);
       });
       if (!buyers.length) return;
-      var buyer = pick(buyers);
+      var buyersComVerba = buyers.filter(function (tm) {
+        return aiEnsureVerba(tm) >= valueOf(p) * 0.8;
+      });
+      var buyer = pick(buyersComVerba.length ? buyersComVerba : buyers);
       var price = Math.max(50, Math.round(valueOf(p) * rnd(0.85, 1.25) *
         (p.contract <= 0 ? 0.55 : 1) * (unhappyIds[p.id] ? 0.92 : 1)));
       var offer = { id: S.offerSeq++, pid: p.id, fromIdx: buyer.idx, price: price,
@@ -36477,11 +36806,13 @@
         destL.players.push(p); ensureNumbers(destL);
         noteLegacyJoin(p, destL, { loan: true });
         tbAddCash(destL, -deal.price);
-        S.budget += deal.price;
+        aiDebitVerba(destL, deal.price, deal.price);
+        var loanFeeSplit = finReceiveSale(deal.price, "taxa de empréstimo de " + p.n);
         addNews("Emprestado ao " + destL.n + ": " + p.n,
           p.n + " (" + ROLES[p.natRole].label + ", nível " + p.ovr + ") foi emprestado ao " + destL.n +
           " até o " + loanYearLabel(p.loan.untilSeason) +
-          (deal.price ? ", com taxa de " + fmtMoney(deal.price) + " já no caixa" : ", sem taxa") +
+          (deal.price ? ", com taxa de " + fmtMoney(deal.price) + " já no caixa" +
+            finSaleSplitLabel(loanFeeSplit) : ", sem taxa") +
           ". O " + destL.n + " paga " + Math.round(deal.salShare * 100) + "% do salário" +
           (deal.salShare < 1 ? " e você segue pagando " + fmtMoney(Math.round(p.sal * (1 - deal.salShare))) + "/mês" : "") +
           (deal.buyOption ? ". Opção de compra do " + destL.n + " fixada em " + fmtMoney(deal.buyOption) : "") +
@@ -36523,10 +36854,18 @@
         if (deal.kind === "sell") {
           var sellOnCut2 = sellOnDeduction(p, deal.price, S.my);
           /* venda parcelada: entrada no caixa agora; o comprador
-             assume as parcelas no livro dele, devendo pra você */
+             assume as parcelas no livro dele, devendo pra você.
+             Sell-on do formador sai proporcional: parte da entrada
+             agora, o resto de cada parcela (ver tbPayDebt). */
           var sellPlan = tbBuyPlan(deal.price, p.sal);
-          S.budget += deal.tbPlan ? Math.max(0, sellPlan.entry - sellOnCut2)
-            : deal.price - sellOnCut2;
+          var sellEntryGross = deal.tbPlan ? sellPlan.entry : deal.price;
+          var sellOnEntryCut = deal.tbPlan
+            ? Math.round(sellPlan.entry * (p.sellOn ? p.sellOn.pct : 0) / 100)
+            : sellOnCut2;
+          var sellSplit = finReceiveSale(
+            Math.max(0, sellEntryGross - sellOnEntryCut), "venda de " + p.n);
+          if (sellOnEntryCut > 0 && p.sellOn && S.teams[p.sellOn.clubIdx])
+            aiReceiveSale(S.teams[p.sellOn.clubIdx], sellOnEntryCut);
           /* o comprador existe no mundo: ele segue a carreira lá e
              pode até voltar um dia, com o status preservado aqui */
           var buyerCands = S.teams.filter(function (tm) {
@@ -36546,6 +36885,11 @@
             noteLegacyJoin(p, buyer, {});
             if (deal.tbPlan) {
               tbAddCash(buyer, -sellPlan.entry);
+              aiDebitVerba(buyer,
+                finBuyCommitment(deal.price, p.sal,
+                  p.youthClubIdx != null && p.youthClubIdx !== buyer.idx &&
+                  p.youthClubIdx !== S.my && !!S.teams[p.youthClubIdx]).total,
+                sellPlan.entry);
               tbRegisterBuyDebts(buyer, S.my, mine.n, p, deal.price, p.sal);
             }
           } else if (S.freeAgents.length < 12) S.freeAgents.push(p);
@@ -36553,7 +36897,8 @@
             p.n + " deixou o " + mine.n + " por " + fmtMoney(deal.price) +
             " (entrada de " + fmtMoney(sellPlan.entry) + " no caixa; o resto em " +
             "parcelas do comprador, registradas no livro)" +
-            (sellOnCut2 ? " (" + fmtMoney(sellOnCut2) + " foram pro clube formador pelo % de venda futura; líquido de " + fmtMoney(deal.price - sellOnCut2) + " no caixa)" : "") +
+            (sellOnCut2 ? " (" + fmtMoney(sellOnCut2) + " vão pro clube formador pelo % de venda futura, proporcional na entrada e nas parcelas)" : "") +
+            finSaleSplitLabel(sellSplit) +
             (buyer ? " e se apresentou ao " + buyer.n + (buyer.foreign ? " (" + buyer.country + ")" : "") : "") +
             ", com a transferência concluída na janela." +
             (statusHere.level >= 4
@@ -36646,11 +36991,10 @@
       var buyPlan = tbBuyPlan(price, buySalary);
       var hasFormador = p.youthClubIdx != null && p.youthClubIdx !== S.my &&
         p.youthClubIdx !== fromIdx && !!S.teams[p.youthClubIdx];
-      if (S.budget < buyPlan.entry) {
-        toast("Caixa insuficiente para a entrada de " + fmtMoney(buyPlan.entry) +
-          " (40% de " + fmtMoney(price) + "). O resto seria parcelado.");
-        return false;
-      }
+      var finCommit = finBuyCommitment(price, buySalary, hasFormador);
+      var finBlock = finCanSpendVerba(finCommit.total, buyPlan.entry,
+        "a compra de " + p.n);
+      if (finBlock) { toast(finBlock); return false; }
       if (!tbCanCommit(myTeam(), tbPlanFutureTotal(buyPlan, hasFormador))) {
         toast("Compromissos demais em aberto: o clube não tem fôlego pra assumir " +
           "as parcelas dessa compra agora. Quite ou acorde o que está aberto nas Finanças.");
@@ -36664,12 +37008,22 @@
         tbBlocked: !!(w.open && bannedNow),
         contractYears: terms && terms.contractYears ? terms.contractYears : 2,
         salary: terms && terms.salary ? terms.salary : null,
+        finTotal: finCommit.total, finCash: buyPlan.entry,
         freeAgent: !!freeAgent };
+      finDebitVerba(finCommit.total, buyPlan.entry);
       S.budget -= buyPlan.entry; /* entrada paga; parcelas no livro */
       if (buyPlan.entry > 0) finLog("Contratação",
         "Entrada da compra de " + p.n + " (" + sourceLabel + ")", -buyPlan.entry);
-      if (fromIdx != null && S.teams[fromIdx] && buyPlan.entry > 0)
-        tbAddCash(S.teams[fromIdx], buyPlan.entry);
+      if (fromIdx != null && S.teams[fromIdx] && buyPlan.entry > 0) {
+        /* entrada pro vendedor já dividida na verba dele; sell-on do
+           formador sai proporcional da entrada (resto nas parcelas) */
+        var sellOnEntry = p.sellOn && p.sellOn.clubIdx !== S.my &&
+          p.sellOn.clubIdx !== fromIdx && S.teams[p.sellOn.clubIdx]
+          ? Math.round(buyPlan.entry * p.sellOn.pct / 100) : 0;
+        aiReceiveSale(S.teams[fromIdx], buyPlan.entry - sellOnEntry);
+        if (sellOnEntry > 0)
+          aiReceiveSale(S.teams[p.sellOn.clubIdx], sellOnEntry);
+      }
       tbRegisterBuyDebts(myTeam(), fromIdx, sourceLabel, p, price, buySalary);
       p.pendingDealId = deal.id;
       if (w.open && !bannedNow) {
@@ -36699,6 +37053,20 @@
       if (p.preContract) { toast(p.n + " já assinou pré-contrato com outro clube e sai de graça no fim do contrato."); return false; }
       if (p.pendingDealId) { toast("Já existe um acordo pendente envolvendo " + p.n + "."); return false; }
       if (myTeam().players.length <= 16) { toast("Elenco mínimo é de 16 jogadores."); return false; }
+      var buyerTeam = buyerIdx != null ? S.teams[buyerIdx] : null;
+      if (buyerTeam && price > 0) {
+        var buyerCommit = finBuyCommitment(price,
+          Math.max(p.sal, salaryFor(p.ovr, buyerTeam.foreign ? 1 : buyerTeam.div)),
+          p.youthClubIdx != null && p.youthClubIdx !== buyerIdx &&
+          p.youthClubIdx !== S.my && !!S.teams[p.youthClubIdx]);
+        if (aiEnsureVerba(buyerTeam) < buyerCommit.total) {
+          toast("O " + buyerTeam.n + " não tem verba de transferências pra " +
+            "assumir " + fmtMoney(buyerCommit.total) + " por " + p.n +
+            " (verba dele: " + fmtMoney(aiEnsureVerba(buyerTeam)) +
+            "). Outro comprador ou um valor menor destrava a venda.");
+          return false;
+        }
+      }
       var w = windowStatus();
       var deal = { id: S.dealSeq++, kind: "sell", player: p, price: price, tbPlan: 1,
         source: buyerIdx != null && S.teams[buyerIdx] ? S.teams[buyerIdx].n : "clube comprador",
@@ -36757,8 +37125,23 @@
       } else if (deal.kind === "loan-in" || deal.kind === "option-in") {
         refund = deal.kind === "option-in" && deal.tbPlan
           ? tbBuyPlan(deal.price, deal.player.sal).entry : deal.price;
+        if (deal.kind === "option-in")
+          ensureTB().debts.forEach(function (d) {
+            if (d.clubIdx === S.my && d.playerName === deal.player.n &&
+                d.remaining > 0 && d.status === "aberta" &&
+                d.kind !== "salario" && d.kind !== "acordo") {
+              d.remaining = 0; d.status = "cancelada";
+            }
+          });
       }
       if (refund) S.budget += refund;
+      if (deal.kind === "buy" || deal.kind === "loan-in" ||
+          deal.kind === "option-in") {
+        var finTotalBack = deal.finTotal != null ? deal.finTotal
+          : deal.kind === "loan-in" ? deal.price
+          : finBuyCommitment(deal.price, deal.player.sal, false).total;
+        finRefundVerba(finTotalBack, refund);
+      }
       toast("Acordo com " + deal.player.n + " cancelado" +
         (refund ? " e " + fmtMoney(refund) + " devolvidos ao caixa" : "") + ".");
       render();
@@ -36803,14 +37186,18 @@
         return false;
       }
       if (effectiveSquadSize() >= 40) { toast("Elenco cheio (40 jogadores, contando acordos pendentes)."); return false; }
-      if (S.budget < terms.fee) { toast("Caixa insuficiente para a taxa de empréstimo."); return false; }
+      var finBlockLoan = finCanSpendVerba(terms.fee, terms.fee,
+        "a taxa de empréstimo de " + p.n);
+      if (finBlockLoan) { toast(finBlockLoan); return false; }
       var w = windowStatus();
       var loanBanned = tbBanned(S.my);
       var deal = { id: S.dealSeq++, kind: "loan-in", player: p, price: terms.fee,
         fromIdx: club.idx, source: club.n,
         due: w.open && !loanBanned ? null : (w.open ? "mid" : w.due),
         tbBlocked: !!(w.open && loanBanned),
-        salShare: terms.salShare, buyOption: terms.buyOption || null, loanYears: terms.loanYears };
+        salShare: terms.salShare, buyOption: terms.buyOption || null, loanYears: terms.loanYears,
+        finTotal: terms.fee, finCash: terms.fee };
+      finDebitVerba(terms.fee, terms.fee);
       S.budget -= terms.fee; /* taxa reservada até o empréstimo se concluir */
       p.pendingDealId = deal.id;
       if (w.open && !loanBanned) {
@@ -36839,6 +37226,12 @@
         return d.kind === "sell" || d.kind === "loan-out";
       }).length;
       if (myTeam().players.length - pendingOut <= 16) { toast("Elenco mínimo é de 16 jogadores."); return false; }
+      if (terms.fee > 0 && aiEnsureVerba(dest) < terms.fee) {
+        toast("O " + dest.n + " não tem verba pra taxa de empréstimo de " +
+          fmtMoney(terms.fee) + " (verba dele: " +
+          fmtMoney(aiEnsureVerba(dest)) + "). Tente outro destino ou taxa menor.");
+        return false;
+      }
       var w = windowStatus();
       var deal = { id: S.dealSeq++, kind: "loan-out", player: p, price: terms.fee,
         toIdx: dest.idx, source: dest.n, due: w.open ? null : w.due,
@@ -36866,14 +37259,21 @@
       if (p.pendingDealId) { toast("Já existe um acordo pendente envolvendo " + p.n + "."); return false; }
       var price = p.loan.buyOption, w = windowStatus();
       var optPlan = tbBuyPlan(price, p.sal);
-      if (S.budget < optPlan.entry) { toast("Caixa insuficiente para a entrada da opção de compra (" + fmtMoney(optPlan.entry) + " de " + fmtMoney(price) + "; o resto é parcelado)."); return false; }
+      var optFormador = p.youthClubIdx != null && p.youthClubIdx !== S.my &&
+        p.youthClubIdx !== p.loan.fromIdx && !!S.teams[p.youthClubIdx];
+      var optCommit = finBuyCommitment(price, p.sal, optFormador);
+      var finBlockOpt = finCanSpendVerba(optCommit.total, optPlan.entry,
+        "a opção de compra de " + p.n);
+      if (finBlockOpt) { toast(finBlockOpt); return false; }
       var deal = { id: S.dealSeq++, kind: "option-in", player: p, price: price, tbPlan: 1,
         fromIdx: p.loan.fromIdx, source: S.teams[p.loan.fromIdx].n,
+        finTotal: optCommit.total, finCash: optPlan.entry,
         due: w.open ? null : (w.due === "mid" ? "mid" : "season-end") };
+      finDebitVerba(optCommit.total, optPlan.entry);
       S.budget -= optPlan.entry; /* entrada; parcelas no livro */
       if (optPlan.entry > 0) finLog("Contratação",
         "Entrada da opção de compra de " + p.n, -optPlan.entry);
-      tbAddCash(S.teams[deal.fromIdx], optPlan.entry);
+      aiReceiveSale(S.teams[deal.fromIdx], optPlan.entry);
       tbRegisterBuyDebts(myTeam(), deal.fromIdx, deal.source, p, price, p.sal);
       p.pendingDealId = deal.id;
       if (w.open) {
@@ -36900,9 +37300,13 @@
         fmtMoney(valueOf(p)) + "). " +
         (w.open ? "A janela está aberta: a compra se conclui na hora e ele passa a ser seu, com salário integral na folha."
           : "A janela está fechada: o valor fica reservado e a compra se conclui " + dealDueLabel(w.due === "mid" ? "mid" : "season-end") + ".") +
-        "</p>" +
+        " Compromisso total na verba: <b>" +
+        fmtMoney(finBuyCommitment(price, p.sal, false).total) +
+        "</b> (preço + comissão + luvas) · sua verba: <b>" +
+        fmtMoney(finVerba()) + "</b>.</p>" +
         '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' + icon("x") + "Agora não</button>" +
-        '<button class="btn" id="cf-option"' + (S.budget >= price ? "" : " disabled") + ">" + icon("check") +
+        '<button class="btn" id="cf-option"' +
+        (finVerba() >= finBuyCommitment(price, p.sal, false).total ? "" : " disabled") + ">" + icon("check") +
         "Exercer opção por " + fmtMoney(price) + "</button></div>", "option:" + p.id);
       document.getElementById("cf-option").addEventListener("click", function () {
         closeAllSheets();
@@ -36953,21 +37357,28 @@
           /* clube que pegou emprestado decide se exerce a opção */
           var chance = clamp(0.28 + apps * 0.018 + (p.ovr - borrower.str) * 0.03 +
             (p.age <= 24 ? 0.12 : p.age >= 32 ? -0.15 : 0), 0.05, 0.9);
+          if (aiEnsureVerba(borrower) < loan.buyOption ||
+              tbCashOf(borrower) < loan.buyOption) chance = 0;
           if (Math.random() < chance) {
             noteLegacyLeave(p, owner, "away");
             p.loan = null;
             p.contract = Math.max(p.contract, 2);
             p.sal = Math.max(p.sal, salaryFor(p.ovr, borrower.div));
             noteLegacyJoin(p, borrower, {});
+            tbAddCash(borrower, -loan.buyOption);
+            aiDebitVerba(borrower, loan.buyOption, loan.buyOption);
             if (loan.fromIdx === S.my) {
-              S.budget += loan.buyOption;
+              var optSplit = finReceiveSale(loan.buyOption,
+                "opção de compra de " + p.n);
               addNews("Opção exercida pelo " + borrower.n + ": " + p.n + " fica lá",
                 "O " + borrower.n + " exerceu a opção de compra de " + p.n + " por " +
-                fmtMoney(loan.buyOption) + " (já no caixa). Ele fez " + apps + " jogos" +
+                fmtMoney(loan.buyOption) + " (já no caixa)." +
+                finSaleSplitLabel(optSplit) + " Ele fez " + apps + " jogos" +
                 (goals ? " e " + goals + (goals === 1 ? " gol" : " gols") : "") +
                 " no empréstimo e não volta ao " + myTeam().n + ".");
-            } else if (p.ovr >= 79) {
-              addNews("Opção de compra exercida no mercado",
+            } else {
+              aiReceiveSale(owner, loan.buyOption);
+              if (p.ovr >= 79) addNews("Opção de compra exercida no mercado",
                 "O " + borrower.n + " comprou " + p.n + " em definitivo do " + owner.n +
                 " por " + fmtMoney(loan.buyOption) + ", exercendo a opção do empréstimo.");
             }
@@ -37104,7 +37515,7 @@
           if (Math.random() < renewChance(p, years)) {
             /* renovar é permitido mesmo em transfer ban; bônus sem
                caixa vira compromisso com o jogador em 30 dias */
-            if (S.budget >= o.bonus) S.budget -= o.bonus;
+            if (finFreeCash() >= o.bonus) S.budget -= o.bonus;
             else tbAddDebt(S.my, "bonus", "Bônus de renovação de " + p.n,
               p.n, null, p.n, o.bonus, absDay() + 30);
             p.sal = o.sal;
@@ -37156,7 +37567,10 @@
             " · " + fmtMoney(offerPrice) + " (" + chanceLabel(chance(o[0])) + ")" +
             '<br><span class="small muted">Entrada de ' +
             fmtMoney(tbBuyPlan(offerPrice, p.sal).entry) +
-            " agora, resto em 3 parcelas + comissão e luvas no livro</span></button>";
+            " agora, resto em 3 parcelas + comissão e luvas no livro · " +
+            "compromisso total na verba: " +
+            fmtMoney(finBuyCommitment(offerPrice, p.sal, false).total) +
+            " (sua verba: " + fmtMoney(finVerba()) + ")</span></button>";
         }).join("");
       /* empréstimo: pacotes de taxa + parte do salário + opção de compra */
       var feeBase = loanFeeBase(p, club.div, loanYears);
@@ -37183,7 +37597,7 @@
       var loanOpts = pkgs.map(function (pkg, i) {
         var fee = Math.round(feeBase * pkg.feeMult);
         return '<button class="btn ghost" data-loan-pkg="' + i + '"' +
-          (canLoan && S.budget >= fee ? "" : " disabled") + ">" + icon("repeat") + pkg.label +
+          (canLoan && finVerba() >= fee && S.budget >= fee ? "" : " disabled") + ">" + icon("repeat") + pkg.label +
           " · taxa " + fmtMoney(fee) + " (" + chanceLabel(loanChance(pkg)) + ")</button>";
       }).join("");
       openSheet(sheetPlayerHeadHTML("market", "Negociar " + esc(p.n) + " com o " + esc(club.n), p, club) +
@@ -37556,9 +37970,14 @@
         p.youthClubIdx !== sellerIdx && S.teams[p.youthClubIdx]
         ? p.youthClubIdx : null;
       plan.parts.forEach(function (amount, i) {
-        tbAddDebt(buyer.idx, "parcela",
+        var d = tbAddDebt(buyer.idx, "parcela",
           "Parcela " + (i + 1) + "/3 da compra de " + p.n,
           sellerName, sellerIdx, p.n, amount, now + [90, 180, 270][i]);
+        if (d && p.sellOn && p.sellOn.pct && p.sellOn.clubIdx !== sellerIdx &&
+            p.sellOn.clubIdx !== buyer.idx && S.teams[p.sellOn.clubIdx]) {
+          d.sellOnIdx = p.sellOn.clubIdx;
+          d.sellOnPct = p.sellOn.pct;
+        }
       });
       if (plan.commission > 0)
         tbAddDebt(buyer.idx, "comissao", "Comissão do empresário de " + p.n,
@@ -37615,10 +38034,20 @@
       var pay = Math.min(amount, d.remaining, Math.max(0, tbCashOf(team)));
       if (pay <= 0) return 0;
       tbAddCash(team, -pay);
+      if (d.clubIdx === S.my) finReconcile();
+      else aiReconcile(team);
       d.remaining = Math.round((d.remaining - pay) * 10) / 10;
       if (d.remaining <= 0) { d.remaining = 0; d.status = "paga"; }
-      if (d.creditorIdx != null && S.teams[d.creditorIdx])
-        tbAddCash(S.teams[d.creditorIdx], pay);
+      if (d.creditorIdx != null && S.teams[d.creditorIdx]) {
+        /* parcela de venda recebida entra dividida na verba do
+           credor; a fatia sell-on vai pro clube formador */
+        var sellOnShare = d.sellOnIdx != null && d.sellOnPct &&
+          S.teams[d.sellOnIdx] ? Math.round(pay * d.sellOnPct / 100) : 0;
+        if (d.kind === "parcela" || d.kind === "solidariedade")
+          aiReceiveSale(S.teams[d.creditorIdx], pay - sellOnShare);
+        else tbAddCash(S.teams[d.creditorIdx], pay - sellOnShare);
+        if (sellOnShare > 0) aiReceiveSale(S.teams[d.sellOnIdx], sellOnShare);
+      }
       if (d.clubIdx === S.my) finLog("Compromissos",
         "Pagamento: " + d.label + " (" + d.creditor + ")", -pay);
       if (!quiet && d.clubIdx === S.my && d.status === "paga")
@@ -37875,6 +38304,18 @@
         tbAddCash(team, receita);
         var pay = Math.min(folha, Math.max(0, tbCashOf(team)));
         tbAddCash(team, -pay);
+        aiEnsureVerba(team);
+        aiReconcile(team);
+        /* diretoria da IA revisa a verba todo mês: repõe até 60% do
+           caixa livre depois da reserva, no ritmo da receita */
+        var aiTarget = Math.round(Math.max(0,
+          tbCashOf(team) - aiReserveOf(team)) * 0.6);
+        if (team.verba < aiTarget)
+          team.verba += Math.min(aiTarget - team.verba,
+            Math.round(receita * 0.3) + 100);
+        team.earmarked = Math.min(Math.max(0, tbCashOf(team)),
+          Math.max(team.earmarked, Math.min(team.verba,
+            Math.max(0, tbCashOf(team) - aiReserveOf(team)))));
         var falta = folha - pay;
         if (falta > 0)
           tbAddDebt(team.idx, "salario",
@@ -37920,7 +38361,9 @@
         var buyer = pick(buyers);
         var price = Math.max(50, Math.round(valueOf(player) * rnd(0.72, 0.95)));
         var plan = tbBuyPlan(price, player.sal);
-        if (tbCashOf(buyer) < plan.entry || !tbCanCommit(buyer, tbPlanFutureTotal(plan, false))) {
+        var crisisCommit = finBuyCommitment(price, player.sal, false);
+        if (tbCashOf(buyer) < plan.entry || !tbCanCommit(buyer, tbPlanFutureTotal(plan, false)) ||
+            aiEnsureVerba(buyer) < crisisCommit.total) {
           if (tbBanned(team.idx)) tbMakeAgreement(team.idx);
           return;
         }
@@ -37932,7 +38375,8 @@
         buyer.players.push(player); ensureNumbers(buyer);
         noteLegacyJoin(player, buyer, {});
         tbAddCash(buyer, -plan.entry);
-        tbAddCash(team, plan.entry);
+        aiDebitVerba(buyer, crisisCommit.total, plan.entry);
+        aiReceiveSale(team, plan.entry);
         tbRegisterBuyDebts(buyer, team.idx, team.n, player, price, player.sal);
         /* o que entrou quita o vencido na hora */
         tbOverdueOf(team.idx).forEach(function (d) {
@@ -37981,13 +38425,455 @@
       var plan = tbBuyPlan(price, player.sal);
       if (tbBanned(buyer.idx)) return false;
       if (tbCashOf(buyer) < plan.entry) return false;
-      if (!tbCanCommit(buyer, tbPlanFutureTotal(plan, false))) return false;
+      var hasFormador = player.youthClubIdx != null &&
+        player.youthClubIdx !== buyer.idx && player.youthClubIdx !== seller.idx &&
+        !!S.teams[player.youthClubIdx];
+      if (!tbCanCommit(buyer, tbPlanFutureTotal(plan, hasFormador))) return false;
+      var commit = finBuyCommitment(price, player.sal, hasFormador);
+      if (aiEnsureVerba(buyer) < commit.total) return false;
       tbAddCash(buyer, -plan.entry);
-      tbAddCash(seller, plan.entry);
+      aiDebitVerba(buyer, commit.total, plan.entry);
+      var sellOnEntry = player.sellOn && player.sellOn.clubIdx !== seller.idx &&
+        player.sellOn.clubIdx !== buyer.idx && S.teams[player.sellOn.clubIdx]
+        ? Math.round(plan.entry * player.sellOn.pct / 100) : 0;
+      aiReceiveSale(seller, plan.entry - sellOnEntry);
+      if (sellOnEntry > 0)
+        aiReceiveSale(S.teams[player.sellOn.clubIdx], sellOnEntry);
       tbRegisterBuyDebts(buyer, seller.idx, seller.n, player, price, player.sal);
       return true;
     }
     /* ---------- interface: Finanças e Mercado ---------- */
+    /* ============ FINANÇAS REALISTAS (v2.0.5, pedido do Everton) ============
+       Caixa total NÃO é verba de transferências. A diretoria libera
+       verba só depois de reservar a próxima folha (elenco + olheiros
+       + comissão), os compromissos vencendo em até 90 dias e a
+       amortização bancária do mês. Não há imposto no jogo — a
+       reserva usa só compromissos que existem de verdade.
+       - verba: autorização pra gastar em transferência. Compra
+         consome o COMPROMISSO TOTAL (preço + comissão + luvas +
+         solidariedade), não só a entrada — parcelamento infinito
+         não fura a verba.
+       - earmarked (carimbado): parte do caixa separada pra
+         transferência. Gasto comum (estrutura, médico, campanha)
+         só usa o caixa livre; obrigação mandatória (folha, dívida
+         vencida, cobrança do banco) pode comer o carimbado, e aí
+         a verba cai junto, com aviso.
+       - venda: o que entra (entrada, parcela, opção, sell-on,
+         taxa de empréstimo, promessa) é dividido — com dívida
+         bancária ou vencido aberto, 40% vira verba e 60% fica
+         livre pra dívida/caixa; com compromissos abertos, 60/40;
+         livro limpo, 80% pra verba e 20% pro caixa.
+       - empréstimo bancário tem finalidade: pra verba (juros de
+         8%, análise mais dura, garantia em receitas futuras —
+         retenção de 15% da TV e da parte livre das vendas
+         amortiza essa dívida) ou pro caixa (juros de 5%, não
+         aumenta a verba). O limite de crédito total continua. */
+    function finReserve() {
+      var folha = 0, compromissos = 0;
+      try {
+        folha = payroll(myTeam()) + staffMonthlyTotal() + scoutSalaries();
+        var limite = absDay() + 90;
+        compromissos = tbDebtsOf(S.my).filter(function (d) {
+          return d.dueAbs <= limite;
+        }).reduce(function (s, d) { return s + d.remaining; }, 0);
+      } catch (e) {}
+      var banco = Math.min(Math.max(0, S.debt || 0),
+        Math.round(Math.max(0, S.debt || 0) * 0.34));
+      return { folha: Math.round(folha), compromissos: Math.round(compromissos),
+        banco: banco, total: Math.round(folha + compromissos + banco) };
+    }
+    function ensureFinReal() {
+      if (!S) return null;
+      if (!S.finReal || typeof S.finReal !== "object" || Array.isArray(S.finReal)) {
+        /* migração / carreira nova / troca de clube: verba inicial =
+           60% do caixa livre depois da reserva. Caixa não muda;
+           save degradado (caixa negativo, dívida alta) nasce com
+           verba zero, sem travar o jogo. */
+        var livre = Math.max(0, (S.budget || 0) - finReserve().total);
+        var inicial = Math.round(livre * 0.6);
+        S.finReal = { v: 1, verba: inicial, earmarked: inicial,
+          boardReq: null, boardCooldownUntil: 0,
+          bankVerba: 0, bankCaixa: Math.max(0, Math.round(S.debt || 0)),
+          lastEatNewsAbs: -9999, seasonRelease: 0 };
+        if (!S.seasonOver && Array.isArray(S.teams) && Array.isArray(S.inbox)) {
+          try {
+            addNews("Novo: caixa separado da verba de transferências",
+              "A diretoria separou as contas: o caixa total do " + myTeam().n +
+              " é " + fmtMoney(S.budget) + ", mas pra contratar vale a " +
+              "verba de transferências de " + fmtMoney(inicial) + " — liberada " +
+              "só depois de reservar a próxima folha, os compromissos dos " +
+              "próximos 90 dias e a amortização do banco (" +
+              fmtMoney(finReserve().total) + " reservados). Compra consome a " +
+              "verba pelo compromisso total (preço, comissão, luvas e " +
+              "solidariedade), não só pela entrada. Venda de jogador " +
+              "reabastece a verba em parte e o resto fica pro caixa/dívida. " +
+              "Precisa de mais? Peça liberação extra à diretoria nas " +
+              "Finanças ou tome empréstimo bancário com finalidade pra " +
+              "verba. Sua carreira segue como estava: nenhum valor do " +
+              "caixa foi alterado.", "fin");
+          } catch (e) {}
+        }
+      }
+      var fr = S.finReal;
+      ["verba", "earmarked", "bankVerba", "bankCaixa"].forEach(function (k) {
+        if (typeof fr[k] !== "number" || !isFinite(fr[k]) || fr[k] < 0) fr[k] = 0;
+        fr[k] = Math.round(fr[k]);
+      });
+      if (typeof fr.boardCooldownUntil !== "number") fr.boardCooldownUntil = 0;
+      if (typeof fr.lastEatNewsAbs !== "number") fr.lastEatNewsAbs = -9999;
+      return fr;
+    }
+    function finVerba() { var fr = ensureFinReal(); return fr ? fr.verba : 0; }
+    function finEarmarked() { var fr = ensureFinReal(); return fr ? fr.earmarked : 0; }
+    /* caixa que gasto comum pode usar: total menos o carimbado */
+    function finFreeCash() { return Math.round((S.budget || 0) - finEarmarked()); }
+    /* sobra depois de reserva e carimbado: base da liberação extra */
+    function finCaixaLivre() {
+      return Math.round((S.budget || 0) - finReserve().total - finEarmarked());
+    }
+    function finGrantVerba(amount) {
+      var fr = ensureFinReal();
+      if (!fr || !(amount > 0)) return 0;
+      amount = Math.round(amount);
+      fr.verba += amount;
+      fr.earmarked = Math.min(Math.max(0, Math.round(S.budget || 0)),
+        fr.earmarked + amount);
+      return amount;
+    }
+    /* compromisso total de uma compra parcelada */
+    function finBuyCommitment(price, salary, hasFormador) {
+      var plan = tbBuyPlan(price, salary);
+      return { plan: plan, entry: plan.entry,
+        total: price + plan.commission + plan.gloves +
+          (hasFormador ? plan.solidarity : 0) };
+    }
+    function finCanSpendVerba(total, cashNow, label) {
+      var fr = ensureFinReal();
+      if (total > 0 && fr.verba < total)
+        return "Verba de transferências insuficiente: " + (label || "essa negociação") +
+          " compromete " + fmtMoney(total) + " no total (preço, comissão, luvas" +
+          " e solidariedade) e a verba disponível é " + fmtMoney(fr.verba) +
+          ". Peça liberação extra à diretoria nas Finanças, venda um jogador" +
+          " ou tome empréstimo com finalidade pra verba.";
+      if (cashNow > 0 && S.budget < cashNow)
+        return "Caixa insuficiente para os " + fmtMoney(cashNow) +
+          " que saem agora.";
+      return null;
+    }
+    function finDebitVerba(total, cashNow) {
+      var fr = ensureFinReal();
+      if (!fr) return;
+      fr.verba = Math.max(0, fr.verba - Math.round(total || 0));
+      fr.earmarked = Math.max(0, fr.earmarked - Math.round(cashNow || 0));
+    }
+    function finRefundVerba(total, cashBack) {
+      var fr = ensureFinReal();
+      if (!fr) return;
+      fr.verba += Math.round(total || 0);
+      fr.earmarked = Math.min(Math.max(0, Math.round(S.budget || 0)),
+        fr.earmarked + Math.round(cashBack || 0));
+    }
+    /* obrigação mandatória comeu caixa além do livre: o carimbado
+       (e a verba) caem junto, com aviso no máximo 1x por mês */
+    function finReconcile() {
+      if (!S || !S.finReal) return;
+      var fr = S.finReal;
+      var teto = Math.max(0, Math.round(S.budget || 0));
+      if (fr.earmarked <= teto) return;
+      var cut = fr.earmarked - teto;
+      fr.earmarked = teto;
+      fr.verba = Math.max(0, fr.verba - cut);
+      if (cut >= 50 && absDay() - fr.lastEatNewsAbs >= 30 &&
+          !S.seasonOver && Array.isArray(S.inbox)) {
+        fr.lastEatNewsAbs = absDay();
+        try {
+          addNews("Diretoria: verba reduzida por obrigação do clube",
+            "Folha, dívida vencida e cobrança do banco são obrigação e " +
+            "passam na frente da verba: " + fmtMoney(cut) + " do valor " +
+            "carimbado pra transferências foram consumidos e a verba caiu " +
+            "pra " + fmtMoney(fr.verba) + ". Vender jogador ou pedir " +
+            "liberação extra nas Finanças recompõe a verba.", "fin");
+        } catch (e) {}
+      }
+    }
+    function finSalePct() {
+      var overdue = tbTotal(tbOverdueOf(S.my));
+      if ((S.debt || 0) > 0 || overdue > 0) return 0.4;
+      if (tbDebtsOf(S.my).length) return 0.6;
+      return 0.8;
+    }
+    /* receita de mercado que cai no seu caixa: entra inteira no
+       caixa, a fatia da verba fica carimbada e o resto fica livre
+       (com empréstimo de verba aberto, a garantia retém a parte
+       livre pra amortizar essa dívida). Retorna a divisão. */
+    function finReceiveSale(amount, label) {
+      amount = Math.round(amount || 0);
+      if (amount <= 0) return { pct: 0, verbaPart: 0, freePart: 0, retained: 0 };
+      var fr = ensureFinReal();
+      var pct = finSalePct();
+      var verbaPart = Math.round(amount * pct);
+      var freePart = amount - verbaPart;
+      S.budget = Math.round((S.budget + amount) * 10) / 10;
+      finGrantVerba(verbaPart);
+      var retained = 0;
+      if (fr && fr.bankVerba > 0 && freePart > 0) {
+        retained = Math.min(freePart, fr.bankVerba, Math.max(0, S.debt || 0));
+        if (retained > 0) {
+          S.budget = Math.round((S.budget - retained) * 10) / 10;
+          S.debt = Math.max(0, Math.round(S.debt - retained));
+          fr.bankVerba = Math.max(0, fr.bankVerba - retained);
+          finLog("Banco", "Garantia do empréstimo de verba: retenção de " +
+            (label || "venda"), -retained);
+        }
+      }
+      return { pct: pct, verbaPart: verbaPart, freePart: freePart,
+        retained: retained };
+    }
+    function finSaleSplitLabel(split) {
+      if (!split || !split.verbaPart && !split.freePart) return "";
+      return " Da divisão da diretoria (" + Math.round(split.pct * 100) +
+        "% pra verba): " + fmtMoney(split.verbaPart) +
+        " carimbados pra transferências e " + fmtMoney(split.freePart) +
+        " livres pro caixa/dívida" +
+        (split.retained ? " (" + fmtMoney(split.retained) +
+          " retidos pela garantia do empréstimo de verba)" : "") + ".";
+    }
+    /* dívida bancária por finalidade acompanha o total: amortização
+       e renegociação reduzem as duas fatias proporcionalmente */
+    function finSyncBankDebt() {
+      var fr = ensureFinReal();
+      if (!fr) return;
+      var total = Math.max(0, Math.round(S.debt || 0));
+      var soma = fr.bankVerba + fr.bankCaixa;
+      if (total === 0) { fr.bankVerba = 0; fr.bankCaixa = 0; return; }
+      if (soma <= 0) { fr.bankCaixa = total; fr.bankVerba = 0; return; }
+      fr.bankVerba = Math.round(total * fr.bankVerba / soma);
+      fr.bankCaixa = total - fr.bankVerba;
+    }
+    /* ---- liberação extra da diretoria ---- */
+    function finBoardRequest(amount) {
+      var fr = ensureFinReal();
+      if (fr.boardReq) {
+        toast("Já há um pedido de liberação em análise na diretoria — a resposta chega na caixa de entrada.");
+        return false;
+      }
+      if (absDay() < fr.boardCooldownUntil) {
+        toast("A diretoria pediu um respiro: novo pedido de liberação só daqui a " +
+          (fr.boardCooldownUntil - absDay()) + " dia(s).");
+        return false;
+      }
+      var livre = finCaixaLivre();
+      if (livre <= 0) {
+        toast("Sem caixa livre pra liberar: depois da reserva de folha e compromissos não sobra nada. Venda um jogador ou reduza a dívida primeiro.");
+        return false;
+      }
+      amount = Math.min(Math.round(amount), livre);
+      if (amount <= 0) return false;
+      openSheet("<h2>" + icon("scale") + "Pedir liberação extra de verba?</h2>" +
+        "<p>Pedido de <b>" + fmtMoney(amount) + "</b> de verba de transferências " +
+        "acima da atual (" + fmtMoney(fr.verba) + "). O caixa livre depois da " +
+        "reserva é " + fmtMoney(livre) + ".</p>" +
+        "<p>A diretoria decide em <b>1 a 3 dias</b> olhando confiança no seu " +
+        "trabalho, dívida, cobertura da folha e divisão. Pode aprovar tudo, " +
+        "metade ou negar — e depois da resposta há uma pausa de 30 dias " +
+        "antes de pedir de novo.</p>" +
+        '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' +
+        icon("x") + 'Cancelar</button>' +
+        '<button class="btn" id="cf-board">' + icon("check") +
+        "Enviar pedido</button></div>");
+      document.getElementById("cf-board").addEventListener("click", function () {
+        if (fr.boardReq) return;
+        fr.boardReq = { amount: amount, dueAbs: absDay() + ri(1, 3) };
+        closeSheet(); render();
+        toast("Pedido enviado à diretoria. Resposta na caixa de entrada em 1 a 3 dias.");
+      });
+      return true;
+    }
+    function processFinBoard(summary) {
+      if (!S || !S.finReal || !S.finReal.boardReq) return;
+      var fr = S.finReal;
+      if (absDay() < fr.boardReq.dueAbs) return;
+      var req = fr.boardReq;
+      fr.boardReq = null;
+      fr.boardCooldownUntil = absDay() + 30;
+      var livre = Math.max(0, finCaixaLivre());
+      var reserva = finReserve().total;
+      var limite = creditLimit();
+      var score = 0.58
+        + ((S.confidence == null ? 70 : S.confidence) - 70) * 0.006
+        - (limite ? Math.min(0.35, (S.debt || 0) / limite * 0.35) : 0)
+        - (tbOverdueOf(S.my).length ? 0.3 : 0)
+        - (livre > 0 ? Math.min(0.25, req.amount / livre * 0.25) : 0.4)
+        + (reserva > 0 && S.budget >= reserva * 2 ? 0.1
+          : reserva > 0 && S.budget < reserva ? -0.2 : 0)
+        + ({ 1: 0.05, 2: 0, 3: -0.04, 4: -0.08 }[myDiv()] || 0);
+      var roll = Math.random();
+      var grant = 0;
+      if (livre > 0 && roll < score) grant = Math.min(req.amount, livre);
+      else if (livre > 0 && roll < score + 0.2)
+        grant = Math.min(Math.round(req.amount / 2), livre);
+      if (grant > 0) {
+        finGrantVerba(grant);
+        finLog("Diretoria", "Liberação extra de verba de transferências", 0);
+        addNews("Diretoria: liberação de verba aprovada",
+          "A diretoria liberou " + fmtMoney(grant) + " de verba de " +
+          "transferências" + (grant < req.amount
+            ? " (o pedido era de " + fmtMoney(req.amount) + "; aprovou parte)" : "") +
+          ", carimbados no caixa. Verba atual: " + fmtMoney(fr.verba) +
+          ". Novo pedido só daqui a 30 dias.", "fin");
+        if (summary) summary.push("a diretoria liberou " + fmtMoney(grant) + " de verba");
+      } else {
+        var motivo = livre <= 0
+          ? "depois da reserva de folha e compromissos não sobra caixa livre"
+          : tbOverdueOf(S.my).length
+            ? "há compromisso vencido aberto — quite ou acorde antes de pedir verba"
+            : (S.debt || 0) / Math.max(1, limite) > 0.5
+              ? "a dívida bancária já consome boa parte do limite de crédito"
+              : (S.confidence == null ? 70 : S.confidence) < 55
+                ? "a confiança da diretoria no trabalho está baixa"
+                : "o valor pedido é alto perto do caixa livre e da cobertura da folha";
+        addNews("Diretoria: liberação de verba negada",
+          "A diretoria negou o pedido de " + fmtMoney(req.amount) + ": " +
+          motivo + ". A verba segue em " + fmtMoney(fr.verba) +
+          ". Novo pedido só daqui a 30 dias — vender jogador também " +
+          "reabastece a verba.", "fin");
+        if (summary) summary.push("a diretoria negou a liberação extra de verba");
+      }
+    }
+    /* virada de temporada: a diretoria revisa e libera metade do
+       caixa livre como verba nova (carimbada) */
+    function finSeasonRelease() {
+      var fr = ensureFinReal();
+      if (!fr || fr.seasonRelease === S.season) return 0;
+      fr.seasonRelease = S.season;
+      var grant = Math.round(Math.max(0, finCaixaLivre()) * 0.5);
+      if (grant <= 0) return 0;
+      finGrantVerba(grant);
+      addNews("Diretoria: verba da nova temporada",
+        "Na revisão de temporada, a diretoria liberou " + fmtMoney(grant) +
+        " de verba de transferências (metade do caixa livre depois da " +
+        "reserva de folha e compromissos), carimbados no caixa. Verba " +
+        "atual: " + fmtMoney(fr.verba) + ".", "fin");
+      return grant;
+    }
+    /* ---- verba dos clubes de IA ---- */
+    function aiReserveOf(team) {
+      var limite = absDay() + 90;
+      var compromissos = tbDebtsOf(team.idx).filter(function (d) {
+        return d.dueAbs <= limite;
+      }).reduce(function (s, d) { return s + d.remaining; }, 0);
+      return Math.round(payroll(team) + compromissos);
+    }
+    function aiEnsureVerba(team) {
+      if (!team || (S && team.idx === S.my)) return finVerba();
+      if (typeof team.verba !== "number" || !isFinite(team.verba)) {
+        var livre = Math.max(0, tbCashOf(team) - aiReserveOf(team));
+        team.verba = Math.round(livre * 0.6);
+        team.earmarked = Math.min(Math.max(0, tbCashOf(team)), team.verba);
+      }
+      if (typeof team.earmarked !== "number" || !isFinite(team.earmarked))
+        team.earmarked = Math.min(Math.max(0, tbCashOf(team)), team.verba);
+      return team.verba;
+    }
+    function aiDebitVerba(team, total, cashNow) {
+      if (!team || team.idx === S.my) return;
+      aiEnsureVerba(team);
+      team.verba = Math.max(0, team.verba - Math.round(total || 0));
+      team.earmarked = Math.max(0, team.earmarked - Math.round(cashNow || 0));
+    }
+    function aiReceiveSale(team, amount) {
+      amount = Math.round(amount || 0);
+      if (!team || amount <= 0) return;
+      if (team.idx === S.my) { finReceiveSale(amount, "venda"); return; }
+      aiEnsureVerba(team);
+      var pct = tbOverdueOf(team.idx).length ? 0.4
+        : tbDebtsOf(team.idx).length ? 0.6 : 0.8;
+      tbAddCash(team, amount);
+      var part = Math.round(amount * pct);
+      team.verba += part;
+      team.earmarked = Math.min(Math.max(0, tbCashOf(team)),
+        team.earmarked + part);
+    }
+    function aiReconcile(team) {
+      if (!team || team.idx === S.my || typeof team.earmarked !== "number") return;
+      var teto = Math.max(0, tbCashOf(team));
+      if (team.earmarked <= teto) return;
+      var cut = team.earmarked - teto;
+      team.earmarked = teto;
+      team.verba = Math.max(0, Math.round(team.verba || 0) - cut);
+    }
+    /* card das Finanças: caixa x reserva x verba + pedir liberação */
+    function finRealHTML() {
+      var fr = ensureFinReal(), res = finReserve();
+      var livre = finCaixaLivre();
+      var cooldown = Math.max(0, fr.boardCooldownUntil - absDay());
+      var botoes = [0.25, 0.5, 1].map(function (f) {
+        var v = Math.max(0, Math.round(livre * f / 500) * 500);
+        return '<button class="btn ghost" data-board-req="' + v + '"' +
+          (v > 0 && !fr.boardReq && !cooldown ? "" : " disabled") + ">" +
+          icon("scale") + "Pedir " + fmtMoney(v) + "</button>";
+      }).join("");
+      return '<div class="card themed-soft theme-commercial"><h2>' +
+        icon("wallet") + 'Caixa x verba de transferências' +
+        ' <span class="right">verba: ' + fmtMoney(fr.verba) + "</span></h2>" +
+        '<div class="fin-row"><span>' + icon("wallet") + "Caixa total</span>" +
+        '<b class="num">' + fmtMoney(S.budget) + "</b></div>" +
+        '<div class="fin-row"><span>' + icon("receipt") +
+        "Reservado p/ compromissos</span>" +
+        '<b class="num">' + fmtMoney(res.total) + "</b></div>" +
+        '<p class="small muted" style="margin:2px 0 6px">Reserva da diretoria: ' +
+        "próxima folha (elenco, olheiros e comissão) " + fmtMoney(res.folha) +
+        " + compromissos vencendo em até 90 dias " + fmtMoney(res.compromissos) +
+        (res.banco ? " + amortização bancária do mês " + fmtMoney(res.banco) : "") +
+        ". Só o que sobra depois disso pode virar verba.</p>" +
+        '<div class="fin-row"><span>' + icon("fin") + "Caixa livre</span>" +
+        '<b class="num ' + (livre >= 0 ? "pos-num" : "neg-num") + '">' +
+        fmtMoney(livre) + "</b></div>" +
+        '<div class="fin-row"><span>' + icon("market") +
+        "Verba de transferências</span>" +
+        '<b class="num">' + fmtMoney(fr.verba) + "</b></div>" +
+        '<div class="fin-row"><span>' + icon("check") +
+        "Carimbado no caixa pra transferências</span>" +
+        '<b class="num">' + fmtMoney(fr.earmarked) + "</b></div>" +
+        '<p class="small muted" style="margin:6px 0 0">Contratar consome a ' +
+        "verba pelo compromisso total (preço + comissão + luvas + " +
+        "solidariedade), não só pela entrada. Gasto comum (estrutura, " +
+        "médico, campanha) não usa o carimbado; folha e dívida vencida " +
+        "passam na frente e reduzem a verba se comerem o carimbado. " +
+        "Venda de jogador divide: " +
+        ((S.debt || 0) > 0 || tbOverdueOf(S.my).length
+          ? "com dívida aberta, 40% vira verba e 60% fica livre pra dívida/caixa"
+          : tbDebtsOf(S.my).length
+            ? "com compromissos abertos, 60% vira verba e 40% fica livre"
+            : "livro limpo, 80% vira verba e 20% fica livre pro caixa") +
+        ".</p>" +
+        '<div class="field-label" style="margin-top:10px">' + icon("scale") +
+        "Pedir liberação extra à diretoria</div>" +
+        (fr.boardReq
+          ? '<p class="small" style="margin:4px 0 0">Pedido de ' +
+            fmtMoney(fr.boardReq.amount) + " em análise — resposta na caixa " +
+            "de entrada em até " + Math.max(0, fr.boardReq.dueAbs - absDay()) +
+            " dia(s).</p>"
+          : cooldown
+            ? '<p class="small muted" style="margin:4px 0 0">Pausa da diretoria: ' +
+              "novo pedido daqui a " + cooldown + " dia(s).</p>"
+            : livre <= 0
+              ? '<p class="small muted" style="margin:4px 0 0">Sem caixa livre ' +
+                "depois da reserva — venda um jogador ou reduza a dívida pra " +
+                "abrir espaço.</p>"
+              : '<div style="display:flex;gap:8px;flex-wrap:wrap">' + botoes +
+                "</div>") +
+        "</div>";
+    }
+    function finMarketLineHTML() {
+      var fr = ensureFinReal();
+      return '<p style="margin:8px 0 0"><span class="tag">' + icon("market") +
+        "<b>Verba de transferências: " + fmtMoney(fr.verba) + "</b> · caixa " +
+        "total " + fmtMoney(S.budget) + " (reservado p/ folha e compromissos: " +
+        fmtMoney(finReserve().total) + "). Contratação consome a verba pelo " +
+        "compromisso total; sem verba, peça liberação nas Finanças ou venda " +
+        "um jogador.</span></p>";
+    }
     function tbStatusOf(idx) {
       var debts = tbDebtsOf(idx), overdue = tbOverdueOf(idx);
       var next = debts.filter(function (d) { return d.dueAbs >= absDay(); })[0] || null;
@@ -38167,7 +39053,7 @@
             /* bônus de renovação da IA: paga do caixa ou vira
                compromisso com o jogador (renovar vale no ban) */
             var aiBonus = Math.round(p.sal * 0.5);
-            if (tbCashOf(tm) >= aiBonus) tbAddCash(tm, -aiBonus);
+            if (tbCashOf(tm) >= aiBonus) { tbAddCash(tm, -aiBonus); aiReconcile(tm); }
             else tbAddDebt(tm.idx, "bonus", "Bônus de renovação de " + p.n,
               p.n, null, p.n, aiBonus, absDay() + 30);
           }
@@ -38744,6 +39630,7 @@
         "pra seleção, coletiva de imprensa antes e depois de jogo grande e a Noite de Premiação " +
         "no fim da temporada, com craque, artilheiro, revelação, melhor goleiro e a seleção do campeonato.");
       payCotaEstadual(); /* cota da federação na largada do estadual */
+      ensureFinReal(); /* verba inicial da diretoria, depois da reserva e da cota */
       addNews("Patrocínios aguardando assinatura", "Há propostas na mesa para camisa, material esportivo e placas. Assine na aba Clube para começar a receber toda rodada.");
       addNews("Base de juniores", S.youth.length + " promessas treinam na base. Acompanhe a evolução na aba Base e promova quem estiver pronto.");
       try { ensureSocial(); } catch (e) {} /* feed da Y nasce da carreira */
@@ -38930,10 +39817,10 @@
       if (!role || !p.attrs) return 0;
       var sum = 0, wsum = 0;
       Object.keys(role.w).forEach(function (k) {
-        var av = isFinite(p.attrs[k]) ? p.attrs[k] : (isFinite(p.ovr) ? p.ovr : 65);
+        var av = (isFinite(p.attrs[k]) ? p.attrs[k] : (isFinite(p.ovr) ? p.ovr : 65)) + pulseVal(p);
         sum += av * role.w[k]; wsum += role.w[k];
       });
-      var fb = clamp((sum / wsum - (isFinite(p.ovr) ? p.ovr : 65)) * 0.16, -1.8, 1.8);
+      var fb = clamp((sum / wsum - ((isFinite(p.ovr) ? p.ovr : 65) + pulseVal(p))) * 0.16, -1.8, 1.8);
       return isFinite(fb) ? fb : 0;
     }
     /* overall efetivo do jogador naquela função: nível, forma, condição,
@@ -39834,7 +40721,8 @@
     /* empréstimo não é instantâneo: solicita, o banco analisa por
        alguns dias (caixa, dívida, divisão, receita) e responde na
        caixa de entrada ao avançar a data. Só então o dinheiro cai. */
-    function takeBankLoan(v) {
+    function takeBankLoan(v, purpose) {
+      purpose = purpose === "verba" ? "verba" : "caixa";
       var ops = ensureClubOps();
       if (ops.bankLoanReq) { toast("Já há uma solicitação em análise no banco — a resposta chega na caixa de entrada."); return; }
       if (ops.bankLoanCooldownUntil && absDay() < ops.bankLoanCooldownUntil) {
@@ -39845,18 +40733,32 @@
       if (avail <= 0) { toast("Limite de crédito atingido: dívida de " + fmtMoney(S.debt) +
         " num limite de " + fmtMoney(creditLimit()) + ". Amortize a dívida pra liberar crédito."); return; }
       v = Math.min(v, avail);
-      openSheet("<h2>" + icon("bank") + "Solicitar empréstimo?</h2>" +
-        "<p>Solicitação de <b>" + fmtMoney(v) + "</b> ao banco. Nada cai na hora: a análise leva " +
+      openSheet("<h2>" + icon("bank") + "Solicitar empréstimo " +
+        (purpose === "verba" ? "pra verba de transferências" : "pro caixa") + "?</h2>" +
+        "<p>Solicitação de <b>" + fmtMoney(v) + "</b> ao banco, com finalidade " +
+        "<b>" + (purpose === "verba" ? "verba de transferências" : "caixa do clube") +
+        "</b>. Nada cai na hora: a análise leva " +
         "<b>2 a 4 dias</b> e considera caixa, dívida atual, divisão e receita do clube. " +
         "A resposta — aprovado ou recusado — chega na <b>caixa de entrada</b> ao avançar a data.</p>" +
-        "<p>Se aprovado: juros de 5% embutidos na dívida, cobrança de 10% por rodada " +
-        "(8% amortizada). Crédito disponível hoje: " + fmtMoney(avail) +
-        " de um limite de " + fmtMoney(creditLimit()) + ".</p>" +
+        (purpose === "verba"
+          ? "<p>Finalidade trava o uso: o valor cai <b>carimbado pra " +
+            "transferências</b> e aumenta a verba — não paga salário nem " +
+            "estrutura. Em troca, juros de <b>8%</b> embutidos, análise mais " +
+            "dura e <b>garantia em receitas futuras</b>: o banco retém 15% da " +
+            "cota de TV por rodada e a parte livre das vendas pra amortizar " +
+            "essa dívida.</p>"
+          : "<p>Finalidade caixa: o valor cai livre pro dia a dia do clube " +
+            "(folha, estrutura, compromissos) e <b>não aumenta a verba de " +
+            "transferências</b>. Juros de <b>5%</b> embutidos.</p>") +
+        "<p>Cobrança de 10% por rodada (8% amortizada). Crédito disponível " +
+        "hoje: " + fmtMoney(avail) + " de um limite de " +
+        fmtMoney(creditLimit()) + " — o limite total vale pras duas " +
+        "finalidades somadas.</p>" +
         '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' + icon("x") + "Cancelar</button>" +
         '<button class="btn" id="cf-loan">' + icon("check") + "Enviar solicitação</button></div>");
       document.getElementById("cf-loan").addEventListener("click", function () {
         if (ops.bankLoanReq) return;
-        ops.bankLoanReq = { amount: v, dueAbs: absDay() + ri(2, 4) };
+        ops.bankLoanReq = { amount: v, purpose: purpose, dueAbs: absDay() + ri(2, 4) };
         closeSheet(); render();
         toast("Solicitação enviada. O banco responde na caixa de entrada em 2 a 4 dias.");
       });
@@ -39869,22 +40771,45 @@
       var limit = creditLimit(), avail = creditAvailable();
       var recurring = sponsorIncome() + tvIncome() + lojaIncome() +
         Math.round(socioMonthlyRevenue() / 4);
+      var purpose = req.purpose === "verba" ? "verba" : "caixa";
       var score = 0.88
         - (limit ? (req.amount / limit) * 0.38 : 0.4)
         - (limit && S.debt / limit > 0.6 ? 0.28 : limit && S.debt / limit > 0.35 ? 0.14 : 0)
         - (S.budget < 0 ? 0.22 : S.budget < recurring ? 0.08 : 0)
         - ({ 1: 0, 2: 0.04, 3: 0.09, 4: 0.14 }[myDiv()] || 0.05)
-        + ((S.confidence == null ? 70 : S.confidence) - 70) * 0.002;
+        + ((S.confidence == null ? 70 : S.confidence) - 70) * 0.002
+        /* verba: analise mais dura — risco maior, garantia em receita */
+        - (purpose === "verba" ? 0.15 : 0)
+        - (purpose === "verba" && req.amount > recurring * 12 ? 0.15 : 0)
+        - (purpose === "verba" && tbOverdueOf(S.my).length ? 0.12 : 0);
       if (avail <= 0) score = 0;
       if (Math.random() < score) {
         var v = Math.min(req.amount, avail);
+        var juros = purpose === "verba" ? 0.08 : 0.05;
         S.budget = Math.round((S.budget + v) * 10) / 10;
-        S.debt += Math.round(v * 1.05);
-        finLog("Banco", "Empréstimo bancário aprovado (juros de 5% embutidos)", v);
+        S.debt += Math.round(v * (1 + juros));
+        var frLoan = ensureFinReal();
+        if (purpose === "verba") {
+          frLoan.bankVerba += Math.round(v * (1 + juros));
+          finGrantVerba(v);
+        } else {
+          frLoan.bankCaixa += Math.round(v * (1 + juros));
+        }
+        finLog("Banco", "Empréstimo bancário aprovado pra " +
+          (purpose === "verba" ? "verba de transferências" : "caixa") +
+          " (juros de " + Math.round(juros * 100) + "% embutidos)", v);
         addNews("Banco: empréstimo aprovado",
           "Após análise de caixa, dívida e receita, o banco aprovou " + fmtMoney(v) +
           (v < req.amount ? " (valor ajustado ao crédito disponível; o pedido era de " + fmtMoney(req.amount) + ")" : "") +
-          ". O valor já caiu no caixa. Dívida atual: " + fmtMoney(S.debt) +
+          (purpose === "verba"
+            ? " com finalidade pra verba de transferências: o valor caiu " +
+              "carimbado e a verba subiu pra " + fmtMoney(finVerba()) +
+              " — não paga salário nem estrutura, e a garantia retém 15% " +
+              "da TV e a parte livre das vendas pra amortizar. Juros de 8%."
+            : " com finalidade pro caixa: o valor caiu livre pro dia a dia " +
+              "e não aumentou a verba de transferências (" +
+              fmtMoney(finVerba()) + "). Juros de 5%.") +
+          " Dívida atual: " + fmtMoney(S.debt) +
           ", com cobrança de 10% por rodada.");
         if (summary) summary.push("o banco aprovou o empréstimo de " + fmtMoney(v));
       } else {
@@ -39892,8 +40817,12 @@
         var motivo = avail <= 0 ? "o limite de crédito já está comprometido pela dívida atual"
           : S.debt / Math.max(1, limit) > 0.6 ? "a dívida atual já consome boa parte do limite de crédito"
           : S.budget < 0 ? "o caixa negativo pesou na análise de risco"
-          : req.amount / Math.max(1, limit) > 0.6 ? "o valor pedido é alto perto da receita do clube"
-          : "a receita recorrente não deu segurança suficiente pro valor pedido";
+          : purpose === "verba" && tbOverdueOf(S.my).length
+            ? "empréstimo pra verba com compromisso vencido aberto é risco que o banco não aceita"
+            : purpose === "verba" && req.amount > recurring * 12
+              ? "pra verba, o banco exige garantia de receita maior que a do clube pro valor pedido"
+              : req.amount / Math.max(1, limit) > 0.6 ? "o valor pedido é alto perto da receita do clube"
+              : "a receita recorrente não deu segurança suficiente pro valor pedido";
         addNews("Banco: empréstimo recusado",
           "O banco recusou a solicitação de " + fmtMoney(req.amount) + ": " + motivo +
           ". Nova solicitação só daqui a 14 dias — amortizar dívida e melhorar o caixa aumentam a chance.");
@@ -41060,7 +41989,11 @@
         }
         var price = Math.max(50, Math.round(valueOf(p) * 0.45));
         var sellOnCut = sellOnDeduction(p, price, S.my);
-        S.budget += price - sellOnCut;
+        tbAddCash(buyer, -price);
+        aiDebitVerba(buyer, price, price);
+        finReceiveSale(price - sellOnCut, "venda da promessa " + p.n);
+        if (sellOnCut > 0 && p.sellOn && S.teams[p.sellOn.clubIdx])
+          aiReceiveSale(S.teams[p.sellOn.clubIdx], sellOnCut);
         p.sellOn = { clubIdx: S.my, pct: 10 }; /* formador fica com fatia futura */
         p.youthClubIdx = null;
         p.contract = 2; p.starter = false;
@@ -41260,7 +42193,10 @@
           ? owner.youth.filter(function (x) { return x.id === r.pid; })[0]
           : null;
         if (baseAgeOk(p)) return true;
-        if (typeof r.price === "number" && r.price > 0) S.budget += r.price;
+        if (typeof r.price === "number" && r.price > 0) {
+          S.budget += r.price;
+          finRefundVerba(r.price, r.price);
+        }
         return false;
       });
       ym.received = ym.received.filter(function (r) {
@@ -41562,8 +42498,11 @@
         return false;
       }
       var ym = ensureYouthMarket();
-      if (S.budget < price) { toast("Caixa insuficiente para reservar essa proposta."); return false; }
+      var finBlockYouth = finCanSpendVerba(price, price,
+        "a proposta pela promessa " + p.n);
+      if (finBlockYouth) { toast(finBlockYouth); return false; }
       if (sentYouthOffer(p.id)) { toast("Já existe proposta formal sua por " + p.n + "."); return false; }
+      finDebitVerba(price, price);
       S.budget -= price;
       ym.sent.push({ id: ym.seq++, pid: p.id, clubIdx: team.idx, price: price,
         sellOn: sellOnPct, salary: salary, day: S.day, answerDay: S.day + 1,
@@ -41598,11 +42537,14 @@
       p.contract = 3;
       p.sal = Math.max(p.sal, offer.salary || 0);
       buyer.youth.push(p);
-      S.budget += offer.price;
+      tbAddCash(buyer, -offer.price);
+      aiDebitVerba(buyer, offer.price, offer.price);
+      var youthSplit = finReceiveSale(offer.price, "venda da promessa " + p.n);
       addNews("Promessa vendida ao " + buyer.n + ": " + p.n,
         p.n + " (" + ROLES[p.natRole].label + ", " + p.age + " anos, nível " + p.ovr +
         ", potencial " + p.pot + ") saiu da sua base pro " + buyer.n + " por " +
-        fmtMoney(offer.price) + ", já no caixa" +
+        fmtMoney(offer.price) + ", já no caixa." +
+        finSaleSplitLabel(youthSplit) +
         (offer.sellOn ? ", e você ficou com " + offer.sellOn + "% de uma venda futura dele" : "") + ".");
       toast(p.n + " vendido ao " + buyer.n + " por " + fmtMoney(offer.price) + ".");
       autosaveDirty = true;
@@ -41720,13 +42662,18 @@
         if (S.day < offer.answerDay) { keptSent.push(offer); return; }
         var owner = S.teams[offer.clubIdx];
         var p = owner && owner.youth ? owner.youth.filter(function (x) { return x.id === offer.pid; })[0] : null;
-        if (!p || !owner || !baseAgeOk(p)) { S.budget += offer.price; return; }
+        if (!p || !owner || !baseAgeOk(p)) {
+          S.budget += offer.price; finRefundVerba(offer.price, offer.price);
+          return;
+        }
         if (Math.random() < offer.chance && S.youth.length < 14) {
+          aiReceiveSale(owner, offer.price);
           transferYouthToMine(p, owner, offer.price, offer.sellOn, offer.salary,
             "teve a proposta formal aceita pelo " + owner.n);
           summary.push(p.n + " chegou pra sua base");
         } else {
           S.budget += offer.price;
+          finRefundVerba(offer.price, offer.price);
           addYouthHeat(owner.idx, 4);
           p.youthOfferCooldownDay = S.day + 10;
           addNews("Proposta recusada: " + owner.n + " segura " + p.n,
@@ -41884,8 +42831,10 @@
             if (e.idx === S.my ? S.youth.length >= 14 : dest.players.length >= 36) continue;
             if (e.idx === S.my) {
               var comp = Math.max(30, Math.round(valueOf(p) * 0.22));
-              if (S.budget < comp) continue;
+              if (finVerba() < comp || S.budget < comp) continue;
+              finDebitVerba(comp, comp);
               S.budget -= comp;
+              aiReceiveSale(tm, comp);
               signYouthToMyBase(p, tm, e.salary);
               addNews("Disputa vencida: " + p.n + " assina com o " + myTeam().n + " e entra na sua base",
                 p.n + " completou 20 anos sem subir no " + tm.n + " e escolheu o " + myTeam().n +
@@ -41940,7 +42889,9 @@
           if (!dest || dest.players.length >= 36) continue;
           var price = Math.max(50, Math.round(valueOf(p) *
             clamp(0.5 + entries[i].score / 320, 0.52, 0.82)));
-          S.budget += price;
+          tbAddCash(dest, -price);
+          aiDebitVerba(dest, price, price);
+          finReceiveSale(price, "compensação pela promessa " + p.n);
           signYouthAtLimit(p, myTeam(), entries[i].idx, entries[i].salary, price);
           addNews("Base: " + p.n + " assina com o " + dest.n + " aos 20",
             p.n + " completou 20 anos sem subir e, entre os clubes que sondavam sua base, escolheu o " +
@@ -43781,8 +44732,24 @@
         var debtPlan = opsFin.debtPlanUntil >= absDay();
         fin.divida = Math.round(S.debt * (debtPlan ? 0.04 : 0.1));
         S.debt -= Math.round(S.debt * (debtPlan ? 0.03 : 0.08));
+        finSyncBankDebt();
+      }
+      /* garantia do empréstimo de verba: retenção de 15% da cota de
+         TV amortiza essa dívida antes do dinheiro ficar livre */
+      var frWeek = ensureFinReal();
+      if (frWeek && frWeek.bankVerba > 0 && fin.tv > 0) {
+        var retencao = Math.min(frWeek.bankVerba, Math.max(0, S.debt),
+          Math.round(fin.tv * 0.15));
+        if (retencao > 0) {
+          fin.tv -= retencao;
+          S.debt = Math.max(0, S.debt - retencao);
+          frWeek.bankVerba = Math.max(0, frWeek.bankVerba - retencao);
+          finLog("Banco", "Garantia do empréstimo de verba: retenção da TV",
+            -retencao);
+        }
       }
       S.budget += fin.receita + fin.patrocinio + fin.tv + fin.loja - fin.divida - fin.manutencao;
+      finReconcile();
       S.lastFin = fin;
       /* contratos de patrocínio vencendo */
       SPONSOR_SLOTS.forEach(function (sl) {
@@ -43811,6 +44778,7 @@
       });
       applyTrainingWeek();
       rollInjuries();
+      updatePulseWeek(myRes, estWeek); /* pulso da nova semana */
       youthDevelopment();
       advanceScouts();
       if (S.round === 18 && S.fac.base >= 3 && S.youth.length < 12) {
@@ -44057,6 +45025,7 @@
         });
       });
       S.day = 4; /* 5 de janeiro: janela reaberta, 13 dias até a estreia no estadual */
+      finSeasonRelease(); /* diretoria revisa e libera verba da temporada */
       processWorks(); /* obra com prazo vencido no recesso entrega na virada */
       S.incomingOffers = []; S.lastIncomingOfferDay = null;
       S.preWindowClosedNews = false; S.midWindowOpened = false; S.midWindowClosedNews = false;
@@ -44536,6 +45505,7 @@
       S.staffPaidMonth = seasonYear() + "-" + currentCalDate().m; /* sem cobrança retroativa */
       S.payrollPaidMonth = seasonYear() + "-" + currentCalDate().m; /* folha do elenco idem */
       S.finLedger = [];
+      S.finReal = null; ensureFinReal(); /* verba do novo clube, do caixa dele */
       S.famPairs = {}; S.famV1 = true; S.famCurveV = 2; /* elenco novo: familiaridade neutra */
       markCotasStartedAsPaid(); /* cota de competição já em andamento não cai duas vezes */
       S.stadium = { builder: null, lastWorkCost: Math.round(S.cap * 0.35),
@@ -57406,6 +58376,7 @@
         case "market": return t.indexOf("mercado da bola") === 0 || t.indexOf("propostas recebidas") === 0;
         case "calendar": return t.indexOf("próximos compromissos") !== 0;
         case "fin":
+          if (t.indexOf("caixa x verba") === 0) return true; /* verba abre de cara */
           return titles.some(function (x) { return /resumo/i.test(x); })
             ? /resumo/i.test(t) : t.indexOf("bilheteria") === 0;
         case "config": return t === "saves da carreira"; /* saves abrem de cara; o resto é entrada */
@@ -57439,13 +58410,18 @@
           open = true; ui.folds[key] = true; ui.foldOpenPrefix = null;
         } else if (ui.folds[key] !== undefined) open = ui.folds[key];
         else open = foldDefaultOpen(title, titles);
+        /* Táticas laterais (v2.0.5): seção de aba nunca dobra —
+           quem esconde/mostra é a troca lateral, não o fold */
+        if (card.hasAttribute("data-tac-section-card")) open = true;
         var summary = foldSummary(card, h2, title);
         var right = h2.querySelector(".right");
         var head = document.createElement("button");
         head.type = "button";
         head.className = "fold-head";
         head.setAttribute("aria-expanded", open ? "true" : "false");
-        head.setAttribute("aria-label", (open ? "Fechar " : "Abrir ") + title);
+        head.setAttribute("aria-label",
+          card.hasAttribute("data-tac-section-card") ? title
+            : (open ? "Fechar " : "Abrir ") + title);
         var main = document.createElement("span");
         main.className = "fold-main";
         var titleEl = document.createElement("span");
@@ -57482,6 +58458,8 @@
         card.appendChild(head);
         card.appendChild(body);
         head.addEventListener("click", function () {
+          /* seção lateral das Táticas não fecha pelo título */
+          if (card.hasAttribute("data-tac-section-card")) return;
           var nowOpen = !card.classList.contains("open");
           if (nowOpen) foldAttach(body);
           card.classList.toggle("open", nowOpen);
@@ -59485,11 +60463,54 @@
       if (!ui.swapSelId) return "";
       return p.id === ui.swapSelId ? " swap-selected" : " swap-target";
     }
+    /* Elenco por posições (v2.0.5, pedido do Everton): lista
+       completa dividida em Goleiros, Zagueiros, Laterais,
+       Meio-campo e Ataque pela posição de origem — sem separar
+       titular/reserva em seções (o status segue como informação
+       na linha). Dentro do grupo: posição específica, depois
+       overall desc. É esta ordem exibida que o deslize lateral
+       da ficha segue. */
+    var SQUAD_GROUPS = [
+      { key: "goleiros", label: "Goleiros", icon: "shieldCheck",
+        roles: ["GOL"] },
+      { key: "zagueiros", label: "Zagueiros", icon: "shield",
+        roles: ["ZAG", "LIB"] },
+      { key: "laterais", label: "Laterais", icon: "activity",
+        roles: ["LD", "LE", "ALD", "ALE"] },
+      { key: "meio", label: "Meio-campo", icon: "layers",
+        roles: ["VOL", "MC", "MD", "ME", "ARM"] },
+      { key: "ataque", label: "Ataque", icon: "flame",
+        roles: ["MAT", "PONTA", "PD", "PE", "SA", "CA", "F9", "PIVO"] }
+    ];
+    function squadGroupOf(p) {
+      for (var i = 0; i < SQUAD_GROUPS.length; i++)
+        if (SQUAD_GROUPS[i].roles.indexOf(p.natRole) >= 0)
+          return SQUAD_GROUPS[i];
+      /* origem desconhecida: cai pelo setor, ninguém some da lista */
+      var byPos = { GOL: 0, DEF: 1, MEI: 3, ATA: 4 };
+      return SQUAD_GROUPS[byPos[p.pos] != null ? byPos[p.pos] : 3];
+    }
+    function squadGroupedPlayers(t) {
+      var out = [];
+      SQUAD_GROUPS.forEach(function (g) {
+        t.players.filter(function (p) { return squadGroupOf(p) === g; })
+          .sort(function (a, b) {
+            return g.roles.indexOf(a.natRole) - g.roles.indexOf(b.natRole) ||
+              b.ovr - a.ovr || String(a.n).localeCompare(String(b.n));
+          })
+          .forEach(function (p) { out.push(p); });
+      });
+      return out;
+    }
     function renderSquad() {
+
       var t = myTeam();
-      var sorted = t.players.slice().sort(function (a, b) { return ROLE_ORDER[a.natRole] - ROLE_ORDER[b.natRole] || b.ovr - a.ovr; });
-      var starters = sorted.filter(function (p) { return p.starter; });
-      var reserves = sorted.filter(function (p) { return !p.starter; });
+      var groupedAll = squadGroupedPlayers(t);
+      var grouped = SQUAD_GROUPS.map(function (g) {
+        return { g: g, list: groupedAll.filter(function (p) {
+          return squadGroupOf(p) === g;
+        }) };
+      });
       var xiNow = assignSlots(t, S.formation, true);
       var capToday = captainFor(t, xiNow);
       var roleOf = {};
@@ -59576,7 +60597,7 @@
         var actionsOpen = ui.squadActionsId === p.id;
         /* números do jogador em texto quieto embaixo do nome, ao lado
            dos ícones de aviso — nada solto na linha do nome */
-        var meta = [];
+        var meta = [pulseChipHTML(p, true)];
         if (p.vers >= 65) meta.push(versLabel(p.vers).toLowerCase());
         if (p.goals) meta.push(icon("ball") + p.goals + (p.goals === 1 ? " gol" : " gols"));
         if (p.assists) meta.push(p.assists + " assist.");
@@ -59587,7 +60608,10 @@
             (meta.length ? '<span class="pl-meta">' + meta.join(' <span class="pl-dot">·</span> ') + "</span>" : "") +
             (tags ? '<span class="pl-alerts">' + tags + "</span>" : "") + "</span>"
           : "";
-        var row = '<tr data-swap-id="' + p.id + '" class="' + (p.starter ? "me" : "") + swapRowCls(p) + '">' +
+        /* v2.0.5: Elenco é só consulta — sem data-swap-id, a linha
+           não seleciona pra trocar nem no clique longo; substituição
+           é só nas Táticas */
+        var row = '<tr class="' + (p.starter ? "me" : "") + '">' +
           '<td><span class="pos ' + sectorOfRole(shownRole) +
           (outOfPos && !isFirm(p, role) ? " pos-out" : "") + '" title="' +
           escQ(ROLES[shownRole].label + (outOfPos
@@ -59606,8 +60630,7 @@
           '<td class="c num hide-sm" title="Forma">' + p.forma + "</td>" +
           '<td class="c hide-sm"><span class="moralbar"><i style="width:' + p.cond + "%;background:" + morColor(p.cond) + '"></i></span> <span class="num small" style="color:' + morColor(p.cond) + '">' + p.cond + "</span></td>" +
           '<td class="c hide-sm"><span class="moralbar"><i style="width:' + p.mor + "%;background:" + morColor(p.mor) + '"></i></span> <span class="num small" style="color:' + morColor(p.mor) + '">' + p.mor + "</span></td>" +
-          '<td class="c squad-status"><button class="btn ghost sm" data-toggle="' + pi + '"' + (p.inj > 0 || ntAway(p) ? " disabled" : "") + ">" + (p.starter ? "Titular" : "Reserva") + "</button></td>" +
-          '<td class="c squad-swap"><button class="btn ghost sm swap-btn" data-swap-btn="' + p.id + '" title="Trocar de posição com outro jogador" aria-label="Trocar ' + escQ(p.n) + ' de posição com outro jogador">' + icon("swap") + '</button></td>' +
+          '<td class="c squad-status"><span class="tag ' + (p.starter ? "tit" : "res") + '">' + (p.starter ? "Titular" : "Reserva") + "</span></td>" +
           /* canto direito: o botão ⋯ libera as ações (vender/emprestar)
              numa faixa embaixo do jogador, em vez de dois botões sempre
              ocupando a linha */
@@ -59618,7 +60641,7 @@
           /* colspan = colunas visíveis: no celular 5 colunas somem
              (hide-sm) e um colspan maior criaria colunas fantasmas,
              espremendo a lista pra esquerda */
-          var span = window.matchMedia && window.matchMedia("(max-width: 560px)").matches ? 6 : 10;
+          var span = window.matchMedia && window.matchMedia("(max-width: 560px)").matches ? 5 : 9;
           row += '<tr class="squad-actions-row"><td colspan="' + span + '"><div class="squad-actions-inner">' + (p.loan
             ? '<span class="loan-note">' + icon("repeat") + "Emprestado pelo " + esc(S.teams[p.loan.fromIdx].n) +
               " — o passe não é seu: devolva ou exerça a opção de compra no Mercado.</span>"
@@ -59628,10 +60651,10 @@
         }
         return row;
       }
-      var squadHead = '<thead><tr><th class="col-pos">Pos</th><th class="col-player">Jogador</th><th class="c col-ovr">Nível</th><th class="c hide-sm">Idade</th><th class="c hide-sm">Forma</th><th class="c hide-sm">Condição</th><th class="c hide-sm">Moral</th><th class="c col-status">Status</th><th class="c col-swap" title="Trocar de posição">' + icon("swap") + '</th><th class="col-actions"></th></tr></thead>';
-      function squadWindow(cls, title, list, right, emptyMsg) {
+      var squadHead = '<thead><tr><th class="col-pos">Pos</th><th class="col-player">Jogador</th><th class="c col-ovr">Nível</th><th class="c hide-sm">Idade</th><th class="c hide-sm">Forma</th><th class="c hide-sm">Condição</th><th class="c hide-sm">Moral</th><th class="c col-status">Status</th><th class="col-actions"></th></tr></thead>';
+      function squadWindow(cls, title, list, right, emptyMsg, ic) {
         return '<div class="squad-window ' + cls + '">' +
-          '<div class="squad-window-head">' + icon(cls === "starters" ? "shirt" : "squad") + '<span>' + title + '</span>' +
+          '<div class="squad-window-head">' + icon(ic || (cls === "starters" ? "shirt" : "squad")) + '<span>' + title + '</span>' +
           '<span class="count">' + list.length + (list.length === 1 ? " jogador" : " jogadores") + "</span>" +
           (right ? '<span class="right">' + right + "</span>" : "") + "</div>" +
           '<div class="squad-window-body">' +
@@ -59669,11 +60692,12 @@
         '<div class="kpi kpi-img theme-kit"><small>' + icon("chat") + 'Relação com você</small><b>' + Math.round(t.players.reduce(function (s, p) { return s + p.rel; }, 0) / t.players.length) + "</b></div>" +
         '<div class="kpi kpi-img theme-medical"><small>' + icon("cross") + 'Lesionados</small><b>' + t.players.filter(function (p) { return p.inj > 0; }).length + "</b></div></div>" +
         '<div class="card squad-card themed-soft theme-kit"><h2>' + icon("squad") + 'Elenco <span class="right">' + t.players.length + " jogadores · Folha: " + fmtMoney(payroll(t)) + '/mês</span></h2>' +
-        '<p class="small muted" style="margin:4px 0 12px">Toque no nome pra ficha · clique longo (ou ⇄) pra trocar de posição · ⋯ pra vender/emprestar.</p>' +
-        swapBannerHTML() +
-        squadWindow("starters", "Escalação titular", starters, "Esquema " + S.formation, "Nenhum titular escalado.") +
-        squadWindow("reserves", "Reservas", reserves, "", "Nenhum reserva no elenco.") +
-        '<button class="btn ghost" id="btn-auto" style="margin-top:12px">' + icon("wand") + 'Escalação automática (melhor encaixe por função)</button></div>' +
+        '<p class="small muted" style="margin:4px 0 12px">Lista completa por posições · toque no nome pra ficha · ⋯ pra vender/emprestar · substituição e escalação só nas Táticas.</p>' +
+        grouped.map(function (gr) {
+          return squadWindow("pos-group pos-" + gr.g.key, gr.g.label,
+            gr.list, "", "Nenhum jogador nesta posição.", gr.g.icon);
+        }).join("") +
+        '</div>' +
         menuSection("crown", "Liderança e hierarquia",
           "Capitão, cobradores e o patamar de cada um no clube") +
         rolesHTML +
@@ -59713,7 +60737,183 @@
        completos lado a lado (no celular, empilhados), com o em uso
        destacado. Usar troca tudo com um toque; editar é aplicar,
        mexer abaixo/no Elenco e salvar as alterações no card. */
+    /* ---------- Táticas laterais (v2.0.5, pedido do Everton) ----------
+       Campo → Esquemas → Estilo → Variações são seções laterais:
+       deslize horizontal dominante no conteúdo (mesmos limiares
+       do deslize da ficha: 56px e dominância 1.4) ou clique na
+       aba de cima troca a seção no lugar, com entrada lateral na
+       direção da troca, sem rolar a página e sem perder a
+       posição. Nas pontas para — não fecha nem volta de tela. */
+    var TAC_SECTIONS = ["campo", "esquemas", "estilo", "variacoes"];
+    var TAC_SECTION_LABELS = { campo: "Campo", esquemas: "Esquemas",
+      estilo: "Estilo", variacoes: "Variações" };
+    function tacSection() {
+      return TAC_SECTIONS.indexOf(ui.tacSection) >= 0 ? ui.tacSection : "campo";
+    }
+    function tacCardCls(key) {
+      return "card themed-soft theme-training" +
+        (tacSection() === key ? "" : " tac-off");
+    }
+    function tacSectionForFold(prefix) {
+      var p = String(prefix || "");
+      if (p.indexOf("Esquemas") === 0) return "esquemas";
+      if (p.indexOf("Estilo") === 0) return "estilo";
+      if (p.indexOf("Varia") === 0) return "variacoes";
+      return null;
+    }
+    function tacNavHTML() {
+      var cur = tacSection();
+      return '<div class="tac-nav-bar"><nav class="fifa-nav" ' +
+        'aria-label="Seções das táticas">' +
+        TAC_SECTIONS.map(function (key) {
+          return '<button type="button"' +
+            (key === cur ? ' class="active"' : "") +
+            ' data-tac-section="' + key + '" aria-pressed="' +
+            (key === cur) + '">' + TAC_SECTION_LABELS[key] + "</button>";
+        }).join("") + "</nav></div>";
+    }
+    /* troca a seção visível no DOM, sem renderizar a tela de novo:
+       a rolagem da página fica exatamente onde está (só o corte
+       natural do navegador se a seção nova for mais curta que a
+       posição atual) e a entrada desliza na direção da troca */
+    function tacSwitchTo(key, dir) {
+      var cur = tacSection();
+      if (key === cur || TAC_SECTIONS.indexOf(key) < 0) return false;
+      var y = window.scrollY || 0;
+      ui.tacSection = key;
+      document.querySelectorAll("[data-tac-section]").forEach(function (btn) {
+        var on = btn.getAttribute("data-tac-section") === key;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("[data-tac-section-card]").forEach(function (card) {
+        var on = card.getAttribute("data-tac-section-card") === key;
+        card.classList.toggle("tac-off", !on);
+        card.classList.remove("tac-enter-next", "tac-enter-prev", "tac-snap");
+        card.style.transform = "";
+        card.style.opacity = "";
+        if (on && dir) {
+          void card.offsetWidth; /* reinicia a animação de entrada */
+          card.classList.add(dir > 0 ? "tac-enter-next" : "tac-enter-prev");
+        }
+      });
+      if ((window.scrollY || 0) !== y) window.scrollTo(0, y);
+      /* fileira de abas: clique numa aba visível não rola a
+         fileira (keepOnce da rolagem refinada); no deslize, a
+         ativa só é trazida pra vista se estiver fora dela.
+         O nome da função difere entre Espaço e publicado. */
+      if (typeof scrollActiveTabRows === "function") scrollActiveTabRows();
+      else if (typeof scrollActiveTabsIntoView === "function")
+        scrollActiveTabsIntoView();
+      return true;
+    }
+    function tacSwitchBy(delta) {
+      var i = TAC_SECTIONS.indexOf(tacSection()) + delta;
+      if (i < 0 || i >= TAC_SECTIONS.length) return false;
+      return tacSwitchTo(TAC_SECTIONS[i], delta);
+    }
+    /* deslize lateral na área de conteúdo das Táticas. Não nasce
+       em: cartinha do campo (arrastar/tocar/segurar do titular),
+       reserva (toque abre a ficha, segurar seleciona pra troca),
+       botão ⇄, título da seção, fileiras roláveis (abas, sub-abas
+       e .seg da postura), inputs/selects/sliders e links. Botão
+       comum (card de estilo/variação/esquema) pode ser o ponto de
+       partida: o toque continua valendo e, se virar deslize, o
+       clique que viria ao soltar é suprimido — nada é acionado
+       sem querer. Com folha aberta (ficha/painel de função) o
+       gesto é dela, nunca das Táticas. */
+    function bindTacticsSwipe() {
+      if (ui.tab !== "tactics") return;
+      var wrap = document.querySelector("[data-tac-sections]");
+      if (!wrap || wrap.__mbTacSwipe) return;
+      wrap.__mbTacSwipe = true;
+      var start = null, suppressUntil = 0;
+      function snapBack(card) {
+        if (!card) return;
+        card.classList.add("tac-snap");
+        card.style.transform = "";
+        card.style.opacity = "";
+        setTimeout(function () { card.classList.remove("tac-snap"); }, 200);
+      }
+      wrap.addEventListener("pointerdown", function (e) {
+        start = null;
+        if (e.isPrimary === false) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (typeof sheetStack !== "undefined" && sheetStack.length) return;
+        var t = e.target;
+        if (t.closest && t.closest(".dot, [data-swap-id], .swap-btn, " +
+            ".fold-head, .fifa-nav, .tabs, .subtabs, .seg, " +
+            ".table-subnav, .scroll-x, input, select, textarea, a, " +
+            "[contenteditable]")) return;
+        var card = t.closest ? t.closest("[data-tac-section-card]") : null;
+        if (!card) return;
+        start = { id: e.pointerId, x: e.clientX, y: e.clientY,
+          t0: Date.now(), card: card, swiping: false, dx: 0 };
+      }, { passive: true });
+      wrap.addEventListener("pointermove", function (e) {
+        if (!start || e.pointerId !== start.id) return;
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        start.dx = dx;
+        if (!start.swiping) {
+          /* vertical dominante: é rolagem da página, o gesto morre
+             aqui e não vira troca de seção no fim da rolagem */
+          if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(dx)) {
+            start = null;
+            return;
+          }
+          if (Math.abs(dx) <= 14 || Math.abs(dx) < Math.abs(dy) * 1.4)
+            return;
+          start.swiping = true;
+        }
+        e.preventDefault();
+        /* o conteúdo acompanha o dedo (amortecido); nas pontas o
+           elástico é curto, sinalizando que ali para */
+        var idx = TAC_SECTIONS.indexOf(tacSection());
+        var atEdge = (idx === 0 && dx > 0) ||
+          (idx === TAC_SECTIONS.length - 1 && dx < 0);
+        var tx = atEdge ? Math.max(-28, Math.min(28, dx * 0.18))
+          : Math.max(-72, Math.min(72, dx * 0.38));
+        start.card.classList.remove("tac-snap");
+        start.card.style.transform = "translateX(" + tx.toFixed(1) + "px)";
+        start.card.style.opacity =
+          String(1 - Math.min(0.18, Math.abs(tx) / 400));
+      }, { passive: false });
+      function endSwipe(e, cancelled) {
+        if (!start || e.pointerId !== start.id) { start = null; return; }
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        var card = start.card, wasSwiping = start.swiping;
+        var quick = Date.now() - start.t0 < 260;
+        start = null;
+        if (cancelled || !wasSwiping) {
+          if (wasSwiping) snapBack(card);
+          return;
+        }
+        /* deslize que não trocou também não clica no botão de
+           onde o dedo saiu */
+        suppressUntil = Date.now() + 450;
+        ui.suppressClickUntil =
+          Math.max(ui.suppressClickUntil || 0, suppressUntil);
+        var enough = Math.abs(dx) >= 56 || (quick && Math.abs(dx) >= 36);
+        if (enough && Math.abs(dx) >= Math.abs(dy) * 1.4 &&
+            tacSwitchBy(dx < 0 ? 1 : -1))
+          return; /* trocou: a seção nova entra deslizando */
+        snapBack(card); /* ponta ou gesto curto: volta pro lugar */
+      }
+      wrap.addEventListener("pointerup", function (e) { endSwipe(e, false); });
+      wrap.addEventListener("pointercancel", function (e) { endSwipe(e, true); });
+      wrap.addEventListener("click", function (e) {
+        if (Date.now() < suppressUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+        }
+      }, true);
+      wrap.addEventListener("dragstart", function (e) {
+        if (start) e.preventDefault();
+      });
+    }
     function renderTacticSchemes() {
+
       var t = myTeam();
       ensureTacticSchemes();
       var dirty = tacticSchemeDirty();
@@ -59763,7 +60963,7 @@
           '<div class="scheme-xi">' + xiLine + "</div>" +
           '<div class="scheme-actions">' + actions + "</div></div>";
       }).join("");
-      return '<div class="card themed-soft theme-training"><h2>' + icon("layers") + 'Esquemas salvos' +
+      return '<div class="' + tacCardCls("esquemas") + '" data-tac-section-card="esquemas"><h2>' + icon("layers") + 'Esquemas salvos' +
         ' <span class="right">até 3 · um toque troca tudo</span></h2>' +
         '<p class="small muted" style="margin:4px 0 0">Escalação, variação, estilo e postura num toque — o esquema em uso é a tática pré-definida.</p>' +
         '<div class="scheme-grid">' + cards + "</div></div>";
@@ -59810,6 +61010,7 @@
           cardKindLabel(p, Math.round(slotEff(p, role))).toLowerCase() +
           (isMediaStar(p) ? ", estrela midiática" : "") +
           ", overall na função " + Math.round(slotEff(p, role)) +
+          (pulseVal(p) ? ", pulso " + pulseText(p) : "") +
           (apt < 88 ? ", improvisado na função, aptidão " + apt + "%" : "") +
           '. Arraste até outro jogador para trocar de posição, toque para selecionar, ou segure para mudar a função dele nesta vaga.">' +
           (apt < 88 ? '<span class="fc-warn" title="Improviso: aptidão ' + apt + '%">!</span>' : "") +
@@ -59817,6 +61018,7 @@
             { star: false }) +
           (capTactics && p.id === capTactics.p.id
             ? '<span class="cap-badge" title="Capitão hoje: ' + escQ(p.n) + '">C</span>' : "") +
+          pulseBadgeHTML(p) +
           "</button>";
       }).join("");
       /* linhas de entrosamento: ligam vizinhos do mesmo setor e cada
@@ -59905,11 +61107,7 @@
         '<span class="stars" aria-hidden="true">' + stars + "</span></span>" +
         '<span class="fifa-meter fifa-chem">Entrosamento <span class="fifa-chem-bar"><i style="width:' +
         entrosamento + '%"></i></span><b>' + entrosamento + "</b></span></div>" +
-        '<nav class="fifa-nav" aria-label="Seções das táticas">' +
-        '<button type="button" class="active" data-tac-jump="#tactics-head">Campo</button>' +
-        '<button type="button" data-tac-jump="Esquemas salvos">Esquemas</button>' +
-        '<button type="button" data-tac-jump="Estilo e força">Estilo</button>' +
-        '<button type="button" data-tac-jump="Variações táticas">Variações</button></nav></div>';
+        '</div>';
       /* reservas embaixo do campo: toque no ⇄ (ou segure) e depois no
          titular da vaga; com um titular selecionado, tocar no reserva
          já completa a troca */
@@ -59919,8 +61117,8 @@
         });
       var benchHTML = '<div class="bench-strip"><div class="bench-head">' +
         '<span class="field-label">' + icon("squad") + "Reservas</span>" +
-        '<span class="small muted">' + bench.length + " no banco · segure um reserva (ou toque no ⇄) " +
-        "e depois toque no titular da vaga dele</span></div>" +
+        '<span class="small muted">' + bench.length + " no banco · toque num reserva pra ficha · " +
+        "segure (ou toque no ⇄) e depois toque no titular pra trocar</span></div>" +
         (bench.length
           ? '<div class="bench-grid">' + bench.map(function (p) {
               return '<div class="bench-card' + swapRowCls(p) +
@@ -59933,6 +61131,7 @@
                 escQ(p.n) + ' com um titular">' + icon("swap") + "</button>" +
                 (p.inj > 0 ? '<span class="fc-warn" title="Lesionado">!</span>'
                   : ntAway(p) ? '<span class="fc-warn" title="Na seleção (Data FIFA)">!</span>' : "") +
+                pulseBadgeHTML(p) +
                 benchCardHTML(p, t) + "</div>";
             }).join("") + "</div>"
           : '<p class="small muted" style="margin:8px 0 0">Nenhum reserva no elenco.</p>') + "</div>";
@@ -59984,7 +61183,9 @@
           }).join("");
         return '<div class="form-family"><h3>' + icon("tactics") + fam[0] + " <span>" + fam[1] + '</span></h3><div class="form-grid">' + cards + "</div></div>";
       }).join("");
-      return '<div class="card themed-soft theme-training"><h2>' + icon("tactics") + S.formation + '</h2>' +
+      return tacNavHTML() +
+        '<div class="tac-sections" data-tac-sections>' +
+        '<div class="' + tacCardCls("campo") + '" data-tac-section-card="campo"><h2>' + icon("tactics") + S.formation + '</h2>' +
         fifaHead +
         captainLineHTML(t, r.xi) +
         swapBannerHTML() +
@@ -60022,12 +61223,12 @@
         '<span><span class="star-insignia" aria-hidden="true">' + icon("star") +
         '</span>estrela midiática / ídolo</span></div>' +
         benchHTML +
-        '<p class="small" style="margin:12px 0 0"><b>Arraste</b> uma cartinha até outra pra trocar · <b>segure</b> pra mudar a função da vaga.</p>' +
+        '<p class="small" style="margin:12px 0 0"><b>Arraste</b> uma cartinha até outra pra trocar · <b>segure</b> pra mudar a função da vaga · <b>deslize pro lado</b> pra trocar entre Campo, Esquemas, Estilo e Variações.</p>' +
         '<p class="small muted" style="margin:10px 0 0">' + f.desc + "</p>" + modChips(f) +
         '<p class="small muted" style="margin:10px 0 0">! = improviso na função — o nível cai conforme a aptidão, e ele se adapta jogando ali.</p>' +
         '<button class="btn ghost" id="btn-auto" style="margin-top:12px">' + icon("wand") + 'Escalação automática (melhor encaixe por função)</button></div>' +
         renderTacticSchemes() +
-        '<div class="card themed-soft theme-training"><h2>' + icon("gauge") + 'Estilo e força</h2>' +
+        '<div class="' + tacCardCls("estilo") + '" data-tac-section-card="estilo"><h2>' + icon("gauge") + 'Estilo e força</h2>' +
         '<div class="field-label">' + icon("layers") + 'Estilo coletivo do time</div>' +
         '<p class="small muted" style="margin:0 0 4px">Quanto mais titulares combinam com o estilo, maior a sinergia.</p>' +
         '<div class="ts-grid" role="group" aria-label="Estilo coletivo do time">' +
@@ -60051,9 +61252,9 @@
         '<p class="small muted" style="margin:10px 0 0">Defensivo protege e cria menos · ofensivo pressiona e se expõe. Mudança em jogo vale só pra partida.</p>' +
         oppLine +
         '<button class="btn ghost sm" data-goto="training" style="margin-top:10px">' + icon("training") + 'Ajustar treino da semana</button></div>' +
-        '<div class="card themed-soft theme-training"><h2>' + icon("layers") + 'Variações táticas <span class="right">' + Object.keys(FORMATIONS).length + ' desenhos</span></h2>' +
+        '<div class="' + tacCardCls("variacoes") + '" data-tac-section-card="variacoes"><h2>' + icon("layers") + 'Variações táticas <span class="right">' + Object.keys(FORMATIONS).length + ' desenhos</span></h2>' +
         '<p class="small muted" style="margin:4px 0 0">Trocar de variação mantém os mesmos 11, reencaixados no novo desenho.</p>' +
-        families + "</div>";
+        families + "</div></div>";
     }
 
     /* ============ BUSCA DE JOGADORES (filtros de transferência) ============
@@ -60262,6 +61463,7 @@
         (effectiveSquadSize() > t.players.length
           ? " (+" + (effectiveSquadSize() - t.players.length) + " a caminho)" : "") + ".</p>" +
         tbMarketBannerHTML() +
+        finMarketLineHTML() +
         renderDateBar();
       /* acordos pendentes */
       if (S.pendingDeals.length) {
@@ -60477,7 +61679,8 @@
             else if (e.kind === "club") action = '<button class="btn sm" data-search-negotiate="' + pl.id + '">' +
               icon("market") + "Negociar</button>";
             else action = '<button class="btn sm" data-search-buy="' + pl.id + '"' +
-              (S.budget >= tbBuyPlan(e.price, pl.sal).entry && effectiveSquadSize() < 40 ? "" : " disabled") + ">" +
+              (finVerba() >= finBuyCommitment(e.price, pl.sal, false).total &&
+               S.budget >= tbBuyPlan(e.price, pl.sal).entry && effectiveSquadSize() < 40 ? "" : " disabled") + ">" +
               icon("userPlus") + (w.open ? "Contratar" : "Fechar acordo") + "</button>";
             return '<tr><td><span class="pos ' + pl.pos + '" title="' +
               escQ(ROLES[pl.natRole].label) + '">' + pl.natRole + "</span></td>" +
@@ -60538,6 +61741,7 @@
         (saldoRodada >= 0 ? "pos-num" : "neg-num") + '">' +
         (saldoRodada >= 0 ? "+ " + fmtMoney(saldoRodada) : "− " + fmtMoney(-saldoRodada)) +
         "</b></div></div>";
+      html += finRealHTML();
       html += menuSection("ticket", "Pra decidir", "Ingresso, estádio e banco");
       html += '<div class="grid-2"><div class="card themed theme-stadium"><h2>' + icon("ticket") + 'Bilheteria</h2>' +
         '<div class="field-label">' + icon("ticket") + 'Preço do ingresso: <span class="num" id="ticket-val">R$ ' + S.ticket + "</span></div>" +
@@ -60560,12 +61764,31 @@
         '<button class="btn" data-area-open="estadio" style="margin:8px 0 14px">' + icon("stadium") +
         (wFin ? "Ver a obra do estádio" : "Ampliar com construtora (+4.000 lugares)") + "</button>" +
         '<div class="fin-row"><span>' + icon("bank") + 'Pedir empréstimo</span><b class="num">' +
-        (bankLoanPending() ? "análise em andamento · " + fmtMoney(bankLoanPending().amount)
+        (bankLoanPending() ? "análise em andamento · " + fmtMoney(bankLoanPending().amount) +
+            " (" + (bankLoanPending().purpose === "verba" ? "pra verba" : "pro caixa") + ")"
           : creditAvailable() > 0 ? fmtMoney(creditAvailable()) + " disponíveis" : "limite atingido") + "</b></div>" +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
+        (ensureFinReal().bankVerba > 0 || ensureFinReal().bankCaixa > 0
+          ? '<div class="fin-row"><span>' + icon("receipt") +
+            "Dívida por finalidade</span><b class=\"num\">verba " +
+            fmtMoney(ensureFinReal().bankVerba) + " · caixa " +
+            fmtMoney(ensureFinReal().bankCaixa) + "</b></div>"
+          : "") +
+        '<div class="field-label" style="margin-top:8px">' + icon("market") +
+        "Pra verba de transferências (juros de 8%, garantia em TV/vendas, " +
+        "carimbado: não paga salário nem estrutura)</div>" +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
         [0.25, 0.5, 1].map(function (f) {
           var v = Math.max(0, Math.round(creditAvailable() * f / 500) * 500);
-          return '<button class="btn ghost" data-loan="' + v + '"' + (v > 0 && !bankLoanPending() ? "" : " disabled") + '>' +
+          return '<button class="btn ghost" data-loan="' + v + ':verba"' + (v > 0 && !bankLoanPending() ? "" : " disabled") + '>' +
+            icon("market") + fmtMoney(v) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="field-label" style="margin-top:8px">' + icon("wallet") +
+        "Pro caixa do clube (juros de 5%, livre pro dia a dia, não aumenta " +
+        "a verba)</div>" +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        [0.25, 0.5, 1].map(function (f) {
+          var v = Math.max(0, Math.round(creditAvailable() * f / 500) * 500);
+          return '<button class="btn ghost" data-loan="' + v + ':caixa"' + (v > 0 && !bankLoanPending() ? "" : " disabled") + '>' +
             icon("fin") + fmtMoney(v) + "</button>";
         }).join("") + "</div>" +
         '<p class="small muted" style="margin:8px 0 0">Limite de crédito de ' + fmtMoney(creditLimit()) +
@@ -61488,7 +62711,7 @@
     }
     function payStadiumMaintenance() {
       var st = stadiumState(), cost = stadiumMaintCost();
-      if (S.budget < cost) { toast("Caixa insuficiente: a manutenção custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast("Caixa insuficiente: a manutenção custa " + fmtMoney(cost) + "."); return; }
       debitClub("Estádio", "Manutenção programada do estádio", cost);
       var wasInterdicted = st.interdicted;
       st.overdue = false; st.interdicted = false; st.warned = false;
@@ -61582,8 +62805,8 @@
         return null;
       }
       if (cost === null) { toast(def.name + " já está no nível máximo."); return null; }
-      if (S.budget < cost) {
-        toast("Caixa insuficiente: a obra custa " + fmtMoney(cost) + ".");
+      if (finFreeCash() < cost) {
+        toast("Caixa livre insuficiente: a obra custa " + fmtMoney(cost) + ".");
         return null;
       }
       var days = facWorkDays(lvl + 1);
@@ -61600,8 +62823,8 @@
           workDueLabel(w) + ".");
         return null;
       }
-      if (S.budget < b.cost) {
-        toast("Caixa insuficiente: a obra da " + b.name +
+      if (finFreeCash() < b.cost) {
+        toast("Caixa livre insuficiente: a obra da " + b.name +
           " custa " + fmtMoney(b.cost) + ".");
         return null;
       }
@@ -61794,7 +63017,7 @@
           def.minLvl + " (atual: " + lvl + ").");
         return;
       }
-      if (S.budget < def.price) {
+      if (finFreeCash() < def.price) {
         toast("Caixa insuficiente: " + def.name + " custa " + fmtMoney(def.price) + ".");
         return;
       }
@@ -61811,7 +63034,7 @@
         '<button class="btn" id="cf-equip-buy">' + icon("check") +
         "Comprar · " + fmtMoney(def.price) + "</button></div>");
       document.getElementById("cf-equip-buy").addEventListener("click", function () {
-        if (S.budget < def.price || equipState(key)) return;
+        if (finFreeCash() < def.price || equipState(key)) return;
         debitClub("Equipamentos", def.name + " (" + equipAreaName(def.area) + ")", def.price);
         ensureEquip();
         S.equip[key] = { cond: 100, boughtAbs: absDay(), warnedLow: false, broken: false };
@@ -61823,7 +63046,7 @@
       var def = equipDef(key), st = equipState(key);
       if (!def || !st) return;
       var cost = equipMaintCost(def);
-      if (S.budget < cost) {
+      if (finFreeCash() < cost) {
         toast("Caixa insuficiente: " + (st.broken ? "trocar " : "manutenção de ") +
           def.name + " custa " + fmtMoney(cost) + ".");
         return;
@@ -61842,7 +63065,7 @@
         (st.broken ? "Trocar · " : "Fazer manutenção · ") + fmtMoney(cost) +
         "</button></div>");
       document.getElementById("cf-equip-maint").addEventListener("click", function () {
-        if (S.budget < cost) return;
+        if (finFreeCash() < cost) return;
         debitClub("Equipamentos", (st.broken ? "Troca" : "Manutenção") +
           " — " + def.name, cost);
         st.cond = 100; st.broken = false; st.warnedLow = false;
@@ -61940,8 +63163,8 @@
           workDueLabel(w) + ". Uma obra por área por vez.");
         return;
       }
-      if (S.budget < b.cost) {
-        toast("Caixa insuficiente: a obra da " + b.name +
+      if (finFreeCash() < b.cost) {
+        toast("Caixa livre insuficiente: a obra da " + b.name +
           " custa " + fmtMoney(b.cost) + ".");
         return;
       }
@@ -62152,7 +63375,7 @@
         toast("Já há uma campanha no ar — espere ela terminar pra lançar outra."); return;
       }
       var cost = campaignCost(c);
-      if (S.budget < cost) { toast("Caixa insuficiente: a campanha custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast("Caixa livre insuficiente: a campanha custa " + fmtMoney(cost) + "."); return; }
       debitClub("Marketing", c.name + " (" + c.days + " dias)", cost);
       ops.campaign = { key: key, untilAbs: absDay() + c.days };
       if (key === "socio") {
@@ -62191,7 +63414,7 @@
       if (!sc || sc.level >= 3) return;
       var next = SCOUT_TIERS[sc.level]; /* level 1 -> tier índice 1 */
       var cost = Math.round((next.cost - SCOUT_TIERS[sc.level - 1].cost) * 0.8);
-      if (S.budget < cost) { toast("Caixa insuficiente: melhorar o olheiro custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast("Caixa insuficiente: melhorar o olheiro custa " + fmtMoney(cost) + "."); return; }
       debitClub("Base e olheiros", "Capacitação de " + sc.name + " (" + next.name + ")", cost);
       sc.level = next.level; sc.tierName = next.name; sc.sal = next.sal;
       render(); toast(sc.name + " agora é " + next.name.toLowerCase() + ".");
@@ -62200,7 +63423,7 @@
       var ops = ensureClubOps();
       if (ops.peneiraSeason === S.season) { toast("A peneira deste ano já foi realizada."); return; }
       var cost = 120 + S.fac.base * 90;
-      if (S.budget < cost) { toast("Caixa insuficiente: a peneira custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast("Caixa livre insuficiente: a peneira custa " + fmtMoney(cost) + "."); return; }
       debitClub("Base e olheiros", "Peneira anual da base", cost);
       ops.peneiraSeason = S.season;
       var room = Math.max(0, 14 - S.youth.length);
@@ -62323,6 +63546,7 @@
         if (ops.debtRenegSeason === S.season) return;
         if (S.budget < 0) S.budget = 0;
         S.debt = newDebt;
+        finSyncBankDebt();
         ops.debtPlanUntil = absDay() + 182;
         ops.debtRenegSeason = S.season;
         finLog("Jurídico/financeiro", "Renegociação de dívida (+12% de juros, prazo alongado)", 0);
@@ -62471,7 +63695,7 @@
           '<div class="fin-row"><span>' + icon("base") + "Peneira anual (estrutura nível " + lvl +
           "): aprova até " + (2 + lvl) + " garotos, potencial conforme a base</span>" +
           '<button class="btn sm" id="btn-peneira"' +
-          (opsBase.peneiraSeason === S.season || S.budget < peneiraCost ? " disabled" : "") + ">" +
+          (opsBase.peneiraSeason === S.season || finFreeCash() < peneiraCost ? " disabled" : "") + ">" +
           icon("search") + (opsBase.peneiraSeason === S.season ? "Peneira já feita neste ano"
             : "Realizar peneira · " + fmtMoney(peneiraCost)) + "</button></div>" +
           (prospect
@@ -62901,16 +64125,19 @@
         escQ(p.n) + '"><h3>Atributos</h3>' +
         '<div class="pf-side-attrs">' +
         ATTR_KEYS.map(function (k) {
-          var v = p.attrs[k];
+          var v = p.attrs[k] + pulseVal(p);
           return '<div class="pf-side-row ' + pfStatClass(v) +
             (k === best ? " is-best" : "") + '">' +
             '<div class="pf-side-top"><span>' + attrLabel(p, k) +
             (k === best
               ? '<span class="pf-best-mark" aria-hidden="true">★</span>'
               : "") +
-            '</span><b data-pf-count="' + v + '">' + v + "</b></div>" +
+            '</span><span><b data-pf-count="' + v + '">' + v + "</b>" +
+            (pulseVal(p) ? '<span class="pf-attr-pulse ' + (pulseVal(p) > 0 ? "up" : "down") + '">' +
+              pulseSigned(pulseVal(p)) + "</span>" : "") +
+            "</span></div>" +
             '<div class="pf-side-bar"><i data-pf-bar="' + v +
-            '" style="width:' + v + '%"></i></div></div>';
+            '" style="width:' + clamp(v, 0, 100) + '%"></i></div></div>';
         }).join("") + "</div></aside>";
     }
     /* abaixo do card de identidade: estado atual de um lado e
@@ -62937,6 +64164,10 @@
       return '<div class="pf-groups">' +
         '<div class="pf-side-group"><h4>Estado atual</h4>' +
         '<dl class="pf-side-facts">' +
+        fact("Pulso", pulseChipHTML(p) +
+          '<span class="pf-pulse-why">' + esc(ensurePulse(p).why) +
+          (pulseVal(p) ? " · atributos efetivos " + pulseSigned(pulseVal(p)) + " na partida"
+            : " · sem bônus nem penalidade na partida") + "</span>") +
         fact("Forma", pfNumHTML(p.forma)) +
         fact("Condição", pfNumHTML(p.cond)) +
         fact("Moral", pfNumHTML(p.mor)) +
@@ -63017,16 +64248,19 @@
       return '<div class="pf-oncard" aria-label="Atributos de ' +
         escQ(p.n) + '"><div class="pf-oncard-grid">' +
         ATTR_KEYS.map(function (k) {
-          var v = p.attrs[k];
+          var v = p.attrs[k] + pulseVal(p);
           return '<div class="pf-oncard-item ' + pfStatClass(v) +
             (k === best ? " is-best" : "") + '">' +
             '<div class="pf-oncard-top"><span>' + attrLabel(p, k) +
             (k === best
               ? '<span class="pf-best-mark" aria-hidden="true">★</span>'
               : "") +
-            '</span><b data-pf-count="' + v + '">' + v + "</b></div>" +
+            '</span><span><b data-pf-count="' + v + '">' + v + "</b>" +
+            (pulseVal(p) ? '<span class="pf-attr-pulse ' + (pulseVal(p) > 0 ? "up" : "down") + '">' +
+              pulseSigned(pulseVal(p)) + "</span>" : "") +
+            "</span></div>" +
             '<div class="pf-oncard-bar"><i data-pf-bar="' + v +
-            '" style="width:' + v + '%"></i></div></div>';
+            '" style="width:' + clamp(v, 0, 100) + '%"></i></div></div>';
         }).join("") + "</div></div>";
     }
     /* extras da carta grande: texto pequeno e discreto embaixo
@@ -63046,7 +64280,9 @@
           fmtMoney(youthAskingPrice(p, ctx.clubTeam)) + "</b>"
         : "Potencial <b>" + p.pot + "</b>" + sep + "valor <b>" +
           fmtMoney(valueOf(p)) + "</b>";
-      return '<p class="pf-extra">Forma ' + num(p.forma) + sep +
+      return '<p class="pf-extra">Pulso ' + pulseChipHTML(p) +
+        ' <span class="pf-pulse-why" style="display:inline">' +
+        esc(ensurePulse(p).why) + "</span><br>Forma " + num(p.forma) + sep +
         "Condição " + num(p.cond) + sep + "Moral " + num(p.mor) +
         (ctx.external ? "" : sep + "Relação " + num(p.rel)) + "<br>" +
         (ctx.inSquad || ctx.external
@@ -63242,7 +64478,8 @@
     function pfCaptureNav(el, id) {
       if (!el || !el.closest) return null;
       var inSheet = !!el.closest("#sheet");
-      var scope = el.closest(".card, .bench-strip, table, .sheet") ||
+      var scope = el.closest(".squad-card") ||
+        el.closest(".card, .bench-strip, table, .sheet") ||
         (inSheet ? document.getElementById("sheet") : document);
       function collect(root) {
         var ids = [], seen = {};
@@ -63278,7 +64515,7 @@
         } else if (inYouth) {
           ids = S.youth.map(function (x) { return x.id; });
         } else if (inSquad) {
-          ids = myTeam().players.map(function (x) { return x.id; });
+          ids = squadGroupedPlayers(myTeam()).map(function (x) { return x.id; });
         } else if (external) {
           ids = buildMarketSearch().map(function (e) { return e.p.id; });
         }
@@ -63685,7 +64922,7 @@
       });
       var bonus = document.getElementById("pm-bonus");
       if (bonus) bonus.addEventListener("click", function () {
-        if (S.budget < bonusCost) return;
+        if (finFreeCash() < bonusCost) return;
         S.budget -= bonusCost;
         p.mor = clamp(p.mor + ri(7, 12), 5, 99); p.rel = clamp(p.rel + ri(6, 10), 5, 99);
         toast(p.n + " recebeu o bônus de " + fmtMoney(bonusCost) + " e saiu feliz da vida.");
@@ -63748,7 +64985,10 @@
         } else if (marketEntry.kind === "club") {
           negotiateSheet(marketEntry);
         } else {
-          if (S.budget < marketEntry.price) { toast("Caixa insuficiente pra fechar esse acordo."); return; }
+          var finBlockFicha = finCanSpendVerba(
+            finBuyCommitment(marketEntry.price, p.sal, false).total,
+            tbBuyPlan(marketEntry.price, p.sal).entry, "a compra de " + p.n);
+          if (finBlockFicha) { toast(finBlockFicha); return; }
           if (effectiveSquadSize() >= 40) { toast("Elenco cheio (40 contando quem está a caminho)."); return; }
           if (S.market.indexOf(p) >= 0) S.market.splice(S.market.indexOf(p), 1);
           if (S.freeAgents.indexOf(p) >= 0) S.freeAgents.splice(S.freeAgents.indexOf(p), 1);
@@ -67498,7 +68738,7 @@
           var attempt = trySubChange(function () { return applyTogglePreservingSlot(p); });
           if (!attempt.ok) { toast(attempt.msg); return; }
           if (!attempt.res) { toast("Não há quem possa entrar nessa troca."); return; }
-          render();
+          renderKeepScroll();
           toast(toggleToast(t, attempt.res, S.formation));
         });
       });
@@ -67534,7 +68774,7 @@
           if (!attempt.ok) { toast(attempt.msg); return; }
           if (!attempt.res) { toast("Não há quem possa entrar nessa troca."); return; }
           refreshMatchXI();
-          render();
+          renderKeepScroll();
           toast(toggleToast(t, attempt.res, S.formation) +
             " Restam " + subsLeft(ui.match) + " trocas.");
         });
@@ -67707,37 +68947,157 @@
     /* ============ TROCA DE POSIÇÃO: GESTOS ============
        Três jeitos de fazer a mesma troca: arrastar a bolinha no campo
        (Táticas), clique longo na lista e depois toque no outro jogador,
-       ou o botão ⇄. Todos caem em swapPlayers/swapSlotIndexes. */
+       ou o botão ⇄. Todos caem em swapPlayers/swapSlotIndexes.
+       v2.0.5 (vídeo do Everton): selecionar piscava a tela e concluir
+       a substituição descia a página. Causa: seleção e troca faziam
+       render() da tela inteira (fotos redesenhadas do placeholder) e
+       o banner de seleção entrava no fluxo empurrando o campo pra
+       baixo — ao concluir, o banner saía e tudo subia de volta.
+       Agora: selecionar/cancelar pinta no lugar (classe + banner
+       flutuante, sem render, sem remontar nada) e toda ação das
+       Táticas que redesenha usa renderKeepScroll. */
+    function renderKeepScroll() {
+      var y = window.scrollY || 0;
+      /* fotos já carregadas são reaproveitadas nó a nó: sem isso
+         cada render nasce do placeholder e a foto decodifica de
+         novo — era o pisca. O nó velho recebe os atributos do
+         novo (classe/tamanho/alt) e mantém o bitmap pronto. */
+      var oldImgs = {};
+      document.querySelectorAll("#app img").forEach(function (img) {
+        var key = (img.getAttribute("data-mb-file") ||
+          img.getAttribute("src") || "").split("/").pop();
+        if (key && img.complete && img.naturalWidth > 1)
+          (oldImgs[key] = oldImgs[key] || []).push(img);
+      });
+      ui._tabEnter = false; /* sem animação de entrada de aba */
+      /* trava a altura do app durante a remontagem: sem isso a
+         página colapsa por um instante, o navegador corta a
+         rolagem (ex.: 1054 -> 284) e o scrollTo de volta não
+         pegava — era a tela "descendo" ao concluir a troca */
+      /* o elemento tocado sai do DOM na remontagem; com foco
+         nele, o navegador rola a página de volta pra onde ele
+         estava (~250ms depois) — era a tela descendo mesmo com
+         a rolagem restaurada. Solta o foco antes de remontar. */
+      var ae = document.activeElement;
+      if (ae && ae.blur && document.getElementById("app") &&
+          document.getElementById("app").contains(ae)) ae.blur();
+      var appEl = document.getElementById("app");
+      var prevMinH = appEl ? appEl.style.minHeight : "";
+      if (appEl) appEl.style.minHeight = appEl.offsetHeight + "px";
+      render();
+      document.querySelectorAll("#app img").forEach(function (img) {
+        var key = (img.getAttribute("data-mb-file") ||
+          img.getAttribute("src") || "").split("/").pop();
+        var queue = key && oldImgs[key];
+        if (!queue || !queue.length || !img.parentNode) return;
+        var old = queue.shift();
+        Array.prototype.slice.call(img.attributes).forEach(function (a) {
+          if (a.name !== "src") old.setAttribute(a.name, a.value);
+        });
+        old.removeAttribute("data-mb-pending");
+        old.removeAttribute("data-mb-broken");
+        img.parentNode.replaceChild(old, img);
+      });
+      function restoreY() {
+        if ((window.scrollY || 0) !== y)
+          window.scrollTo({ left: 0, top: y, behavior: "instant" });
+      }
+      restoreY();
+      /* o navegador ainda tenta rolar de volta pro elemento
+         tocado/focado que saiu do DOM, centenas de ms depois da
+         remontagem (medido: salto ~250-450ms após a troca).
+         Vigia por 600ms e restaura; se o jogador rolar de
+         propósito nesse meio-tempo, a vigia cancela na hora. */
+      var cancelled = false;
+      function cancelGuard() { cancelled = true; }
+      ["touchstart", "wheel", "keydown"].forEach(function (ev) {
+        window.addEventListener(ev, cancelGuard,
+          { passive: true, once: true });
+      });
+      [0, 120, 300, 600].forEach(function (ms) {
+        setTimeout(function () {
+          if (!cancelled) restoreY();
+          if (ms === 600) {
+            ["touchstart", "wheel", "keydown"].forEach(function (ev) {
+              window.removeEventListener(ev, cancelGuard);
+            });
+            if (appEl) appEl.style.minHeight = prevMinH;
+          }
+        }, ms);
+      });
+      requestAnimationFrame(restoreY);
+    }
+    /* seleção pra troca pintada no lugar: destaque na cartinha/
+       reserva/linha e banner flutuante — nenhum render, nenhuma
+       remontagem, rolagem e posição do conteúdo intactas */
+    function swapSelectionPaint() {
+      var sel = ui.swapSelId;
+      document.querySelectorAll("[data-swap-dot]").forEach(function (dot) {
+        dot.classList.toggle("selected",
+          !!sel && parseInt(dot.getAttribute("data-swap-dot"), 10) === sel);
+      });
+      document.querySelectorAll("[data-swap-id]").forEach(function (row) {
+        var id = parseInt(row.getAttribute("data-swap-id"), 10);
+        row.classList.toggle("swap-selected", !!sel && id === sel);
+        row.classList.toggle("swap-target", !!sel && id !== sel);
+      });
+      document.querySelectorAll(".swap-banner").forEach(function (b) {
+        b.remove();
+      });
+      if (!sel) return;
+      var app = document.getElementById("app");
+      if (!app) return;
+      var holder = document.createElement("div");
+      holder.innerHTML = swapBannerHTML();
+      var banner = holder.firstChild;
+      if (!banner) return;
+      app.appendChild(banner);
+      var cancel = banner.querySelector("[data-swap-cancel]");
+      if (cancel) cancel.addEventListener("click", function () {
+        ui.swapSelId = null;
+        swapSelectionPaint();
+        toast("Troca cancelada.");
+      });
+    }
     function handleSwapPick(id) {
+
       var target = playerById(myTeam(), id);
       if (!target) return;
       if (!ui.swapSelId) {
         ui.swapSelId = id;
         haptic("select");
-        render();
-        toast(target.n + " selecionado. Agora toque em outro jogador para trocar de posição com ele.");
+        swapSelectionPaint(); /* no lugar: sem render, sem piscar */
         return;
       }
       if (ui.swapSelId === id) {
         ui.swapSelId = null;
-        render();
+        swapSelectionPaint();
         toast("Troca cancelada.");
         return;
       }
       var sel = swapSelPlayer();
+      if (!sel) { /* selecionado saiu do elenco: recomeça a seleção */
+        ui.swapSelId = null;
+        handleSwapPick(id);
+        return;
+      }
       var attempt = trySubChange(function () { return swapPlayers(sel, target); });
       if (!attempt.ok) { toast(attempt.msg); return; }
       var res = attempt.res;
       if (res.ok) {
         ui.swapSelId = null;
         if (ui.match) refreshMatchXI();
-        render();
+        renderKeepScroll(); /* troca feita sem descer a página */
       }
       toast(res.msg);
     }
     function bindSwapList() {
       document.querySelectorAll("[data-swap-cancel]").forEach(function (el) {
-        el.addEventListener("click", function () { ui.swapSelId = null; render(); });
+        el.addEventListener("click", function () {
+          ui.swapSelId = null;
+          swapSelectionPaint();
+          toast("Troca cancelada.");
+        });
       });
       document.querySelectorAll("[data-swap-id]").forEach(function (row) {
         var id = parseInt(row.getAttribute("data-swap-id"), 10);
@@ -67770,6 +69130,11 @@
           if (btn || ui.swapSelId) {
             e.preventDefault(); e.stopPropagation();
             handleSwapPick(id);
+          } else if (row.classList.contains("bench-card")) {
+            /* toque no reserva abre a ficha dele; segurar (ou ⇄)
+               seleciona pra trocar com um titular */
+            e.preventDefault(); e.stopPropagation();
+            playerModal(id);
           }
         }, true);
       });
@@ -67782,7 +69147,7 @@
           var parts = el.getAttribute("data-slot-role").split(":");
           var msg = setSlotRole(parseInt(parts[0], 10), parts[1]);
           if (ui.match) refreshMatchXI();
-          render();
+          renderKeepScroll();
           if (msg) toast(msg);
         });
       });
@@ -67855,7 +69220,7 @@
           var parts = el.getAttribute("data-role-panel").split(":");
           var msg = setSlotRole(parseInt(parts[0], 10), parts[1]);
           closeSheet();
-          render();
+          renderKeepScroll();
           if (msg) toast(msg);
         });
       });
@@ -67868,6 +69233,7 @@
         var slot = parseInt(dot.getAttribute("data-slot"), 10);
         var playerId = parseInt(dot.getAttribute("data-swap-dot"), 10);
         var startX = 0, startY = 0, dragging = false, targetSlot = null;
+        var startLeft = "", startTop = "", startDs = "";
         /* arrasto leve: retângulo do campo e centros das vagas
            medidos UMA vez ao começar a arrastar (antes: remedida
            + layout a cada pointermove, pesando junto do brilho) */
@@ -67884,6 +69250,8 @@
         dot.addEventListener("pointerdown", function (e) {
           if (e.pointerType === "mouse" && e.button !== 0) return;
           startX = e.clientX; startY = e.clientY; dragging = false; targetSlot = null;
+          startLeft = dot.style.left; startTop = dot.style.top;
+          startDs = dot.style.getPropertyValue("--ds");
           longPressed = false;
           clearPress();
           pressVisual = setTimeout(function () { dot.classList.add("pressing"); }, 160);
@@ -67964,19 +69332,28 @@
           if (targetSlot !== null && targetSlot !== slot) {
             var msg = swapSlotIndexes(slot, targetSlot);
             ui.swapSelId = null;
-            render();
+            renderKeepScroll();
             if (msg) toast(msg);
           } else {
-            render(); /* soltou longe de qualquer bolinha: volta pra vaga */
+            snapDotBack(); /* soltou longe: volta pra vaga no lugar */
           }
         }
         dot.addEventListener("pointerup", endDrag);
+        function snapDotBack() {
+          dot.classList.remove("dragging");
+          dots.forEach(function (other) {
+            other.classList.remove("drop-target");
+          });
+          dot.style.left = startLeft;
+          dot.style.top = startTop;
+          if (startDs) dot.style.setProperty("--ds", startDs);
+        }
         dot.addEventListener("pointercancel", function () {
           clearPress(); longPressed = false;
           if (dragging) { dragging = false;
             if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
             dragRect = null; dragCenters = null; dragEv = null;
-            render(); }
+            snapDotBack(); }
         });
         /* botão direito no computador abre o mesmo painel; no celular o
            contextmenu do toque longo chega logo depois do painel abrir
@@ -68158,36 +69535,24 @@
           ui.navCat = navCatOf(ui.tab); ui.navCatTab = ui.tab;
           var fold = el.getAttribute("data-goto-fold");
           if (fold) ui.foldOpenPrefix = { tab: ui.tab, prefix: fold };
+          if (ui.tab === "tactics" && fold && tacSectionForFold(fold))
+            ui.tacSection = tacSectionForFold(fold);
           render(); window.scrollTo(0, 0);
         });
       });
-      /* navegação estilo FIFA no topo das Táticas: abre o card da
-         seção (esquemas, estilo, variações) e rola até ele */
-      document.querySelectorAll("[data-tac-jump]").forEach(function (el) {
+      /* abas das Táticas (v2.0.5): clique troca a seção
+         lateralmente, no lugar — sem rolar a página pra baixo/
+         cima e sem perder a posição (antes abria o card e rolava
+         até ele, e ele tinha que subir tudo pra trocar de aba) */
+      document.querySelectorAll("[data-tac-section]").forEach(function (el) {
         el.addEventListener("click", function () {
-          var dest = el.getAttribute("data-tac-jump");
-          if (dest.charAt(0) === "#") {
-            var target = document.querySelector(dest);
-            /* topo da seção abaixo do cabeçalho fixo (scroll-margin
-               do alvo): Força/Entrosamento visíveis, nada atrás dos
-               chips Caixa/Diretoria/Torcida */
-            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-            return;
-          }
-          var cards = document.querySelectorAll(".card.fold");
-          for (var i = 0; i < cards.length; i++) {
-            var title = cards[i].querySelector(".fold-title");
-            if (title && title.textContent.trim().indexOf(dest) === 0) {
-              if (!cards[i].classList.contains("open")) {
-                var head = cards[i].querySelector(".fold-head");
-                if (head) head.click();
-              }
-              cards[i].scrollIntoView({ behavior: "smooth", block: "start" });
-              return;
-            }
-          }
+          var key = el.getAttribute("data-tac-section");
+          var dir = TAC_SECTIONS.indexOf(key) -
+            TAC_SECTIONS.indexOf(tacSection());
+          tacSwitchTo(key, dir > 0 ? 1 : dir < 0 ? -1 : 0);
         });
       });
+      bindTacticsSwipe();
       document.querySelectorAll("[data-comp-card]").forEach(function (el) {
         el.addEventListener("click", function () {
           ui.tableComp = el.getAttribute("data-comp-card");
@@ -68331,16 +69696,7 @@
       document.querySelectorAll("[data-club-role]").forEach(function (el) {
         el.addEventListener("change", function () {
           setClubRole(el.getAttribute("data-club-role"), parseInt(el.value, 10));
-          render();
-        });
-      });
-      document.querySelectorAll("[data-toggle]").forEach(function (el) {
-        el.addEventListener("click", function () {
-          var t = myTeam(), p = t.players[parseInt(el.getAttribute("data-toggle"), 10)];
-          var res = applyTogglePreservingSlot(p);
-          if (!res) { toast("Não há quem possa entrar nessa troca."); return; }
-          render();
-          toast(toggleToast(t, res, S.formation));
+          renderKeepScroll();
         });
       });
       bindTagInfo();
@@ -68399,22 +69755,22 @@
         });
       });
       var auto = document.getElementById("btn-auto");
-      if (auto) auto.addEventListener("click", function () { ui.swapSelId = null; autoXI(myTeam(), S.formation); render(); toast("Escalação automática aplicada: melhor encaixe por função."); });
+      if (auto) auto.addEventListener("click", function () { ui.swapSelId = null; autoXI(myTeam(), S.formation); renderKeepScroll(); toast("Escalação automática aplicada: melhor encaixe por função."); });
 
       document.querySelectorAll("[data-form]").forEach(function (el) {
         el.addEventListener("click", function () {
-          setFormationKeepXI(el.getAttribute("data-form")); render();
+          setFormationKeepXI(el.getAttribute("data-form")); renderKeepScroll();
           toast("Mesmos 11 no " + S.formation + " — arraste as cartinhas pra trocar de posição, ou segure uma pra mudar a função dela.");
         });
       });
       document.querySelectorAll("[data-style]").forEach(function (el) {
-        el.addEventListener("click", function () { S.style = el.getAttribute("data-style"); render(); });
+        el.addEventListener("click", function () { S.style = el.getAttribute("data-style"); renderKeepScroll(); });
       });
       document.querySelectorAll("[data-team-style]").forEach(function (el) {
         el.addEventListener("click", function () {
           var k = el.getAttribute("data-team-style");
           if (S.teamStyle === k) return;
-          setTeamStyle(k); render();
+          setTeamStyle(k); renderKeepScroll();
           toast("Estilo coletivo: " + TEAM_STYLES[k].label + " — " +
             styleFitCount(assignSlots(myTeam(), S.formation, true), k) +
             " dos 11 titulares têm estilo individual que combina.");
@@ -68444,7 +69800,7 @@
           var saved = isSave ? saveTacticScheme(i, name) : renameTacticScheme(i, name);
           closeSheet();
           if (!saved) { toast("Dê um nome pro esquema."); return; }
-          render();
+          renderKeepScroll();
           toast(isSave
             ? "Esquema " + saved.name + " salvo e em uso: " + tacticSchemeLabel(saved) + "."
             : "Esquema renomeado pra " + saved.name + ".");
@@ -68459,7 +69815,7 @@
         el.addEventListener("click", function () {
           var res = applyTacticScheme(parseInt(el.getAttribute("data-scheme-apply"), 10));
           if (!res) return;
-          render();
+          renderKeepScroll();
           toast("Esquema " + res.scheme.name + " em uso: " + tacticSchemeLabel(res.scheme) +
             " — essa é a tática pré-definida agora." +
             (res.adjusted.length
@@ -68477,7 +69833,7 @@
         el.addEventListener("click", function () {
           var saved = saveTacticScheme(parseInt(el.getAttribute("data-scheme-update"), 10), null);
           if (!saved) return;
-          render();
+          renderKeepScroll();
           toast("Alterações salvas no esquema " + saved.name + ": " + tacticSchemeLabel(saved) + ".");
         });
       });
@@ -68495,7 +69851,7 @@
             '<button class="btn" id="cf-scheme-overwrite">' + icon("save") + "Salvar por cima</button></div>");
           document.getElementById("cf-scheme-overwrite").addEventListener("click", function () {
             var saved = saveTacticScheme(i, null);
-            closeSheet(); render();
+            closeSheet(); renderKeepScroll();
             if (saved) toast("Esquema " + saved.name + " atualizado e em uso: " + tacticSchemeLabel(saved) + ".");
           });
         });
@@ -68521,7 +69877,7 @@
             '<button class="btn danger" id="cf-scheme-delete">' + icon("trash") + "Apagar esquema</button></div>");
           document.getElementById("cf-scheme-delete").addEventListener("click", function () {
             var gone = deleteTacticScheme(i);
-            closeSheet(); render();
+            closeSheet(); renderKeepScroll();
             if (gone) toast("Esquema " + gone.name + " apagado. Espaço livre pra montar outro.");
           });
         });
@@ -68558,11 +69914,10 @@
         el.addEventListener("click", function () {
           var e = searchEntryById(el.getAttribute("data-search-buy"));
           if (!e) return;
-          if (S.budget < tbBuyPlan(e.price, e.p.sal).entry) {
-            toast("Caixa insuficiente pra entrada de " +
-              fmtMoney(tbBuyPlan(e.price, e.p.sal).entry) + " desse acordo.");
-            return;
-          }
+          var finBlockSearch = finCanSpendVerba(
+            finBuyCommitment(e.price, e.p.sal, false).total,
+            tbBuyPlan(e.price, e.p.sal).entry, "a compra de " + e.p.n);
+          if (finBlockSearch) { toast(finBlockSearch); return; }
           if (effectiveSquadSize() >= 40) { toast("Elenco cheio (40 contando quem está a caminho)."); return; }
           var inMarket = S.market.indexOf(e.p) >= 0, inFree = S.freeAgents.indexOf(e.p) >= 0;
           if (inMarket) S.market.splice(S.market.indexOf(e.p), 1);
@@ -68676,7 +70031,13 @@
       if (tvAdvBtn) tvAdvBtn.addEventListener("click", advanceTvRevenue);
       document.querySelectorAll("[data-loan]").forEach(function (el) {
         el.addEventListener("click", function () {
-          takeBankLoan(parseInt(el.getAttribute("data-loan"), 10) || 0);
+          var parts = String(el.getAttribute("data-loan")).split(":");
+          takeBankLoan(parseInt(parts[0], 10) || 0, parts[1]);
+        });
+      });
+      document.querySelectorAll("[data-board-req]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          finBoardRequest(parseInt(el.getAttribute("data-board-req"), 10) || 0);
         });
       });
       document.querySelectorAll("[data-tb-pay-overdue]").forEach(function (el) {
@@ -68778,7 +70139,7 @@
             return;
           }
           var cost = facUpgradeCost(key);
-          if (cost === null || S.budget < cost) return;
+          if (cost === null || finFreeCash() < cost) return;
           var days = facWorkDays(S.fac[key] + 1);
           var due = calOfOrdinal((typeof S.day === "number" ? S.day : 0) + days).label;
           var preview = key === "estadio" ? ""
@@ -68822,7 +70183,7 @@
           var slot = SPONSOR_SLOTS.filter(function (s) { return s.key === slotKey; })[0];
           var current = S.sponsors[slotKey];
           var resc = current ? Math.round(current.per * current.left * 0.5) : 0;
-          if (S.budget < resc) return;
+          if (finFreeCash() < resc) return;
           openSheet("<h2>" + icon("pen") + "Assinar com a " + esc(offer.brand) + "?</h2><p>" + slot.name + ": <b>" + fmtMoney(offer.per) + "/rodada</b> por " + offer.dur +
             " rodadas, bônus de vitória de " + fmtMoney(offer.bonusWin) +
             (offer.bonusPos ? " e bônus de " + fmtMoney(offer.bonusPos.value) + " se terminar até " + offer.bonusPos.target + "º" + (myDiv() >= 2 ? " (zona de acesso)" : "") : "") + "." +
@@ -68880,7 +70241,7 @@
       document.querySelectorAll("[data-hire-scout]").forEach(function (el) {
         el.addEventListener("click", function () {
           var tier = SCOUT_TIERS[parseInt(el.getAttribute("data-hire-scout"), 10)];
-          if (S.budget < tier.cost || S.scouts.length >= 3) return;
+          if (finFreeCash() < tier.cost || S.scouts.length >= 3) return;
           S.budget -= tier.cost;
           var scout = { id: S.scoutSeq++, name: fakeName(), level: tier.level, tierName: tier.name, sal: tier.sal, mission: null };
           S.scouts.push(scout);
@@ -68930,7 +70291,9 @@
               return;
             }
             if (S.youth.length >= 14) { toast("Sua base está cheia (14 promessas). Promova ou dispense alguém antes."); return; }
-            if (S.budget < p.price) { toast("Caixa insuficiente pra contratar essa promessa."); return; }
+            var finBlockFind = finCanSpendVerba(p.price, p.price,
+              "a contratação da promessa " + p.n);
+            if (finBlockFind) { toast(finBlockFind); return; }
             openSheet(sheetPlayerHeadHTML("userPlus", "Contratar " + esc(p.n) + " pra sua base?", p, owner, { ovr: p.shownOvr }) + "<p>" + nationChip(p) + " " + ROLES[p.natRole].label +
               " · " + p.age + " anos · base do " + esc(owner.n) +
               " · nível estimado " + p.shownOvr + " · potencial estimado " + p.shownPot +
@@ -68949,7 +70312,9 @@
                 return;
               }
               var price = p.price;
+              finDebitVerba(price, price);
               S.budget -= price;
+              aiReceiveSale(own2, price);
               rep.finds.splice(rep.finds.indexOf(p), 1);
               if (!rep.finds.length) S.reports.splice(S.reports.indexOf(rep), 1);
               closeSheet();
@@ -68965,7 +70330,10 @@
             preContractSheet(p, null, p.region || "clube de origem");
             return;
           }
-          if (S.budget < p.price) { toast("Caixa insuficiente pra fechar esse acordo."); return; }
+          var finBlockFind2 = finCanSpendVerba(
+            finBuyCommitment(p.price, p.sal, false).total,
+            tbBuyPlan(p.price, p.sal).entry, "a contratação de " + p.n);
+          if (finBlockFind2) { toast(finBlockFind2); return; }
           if (effectiveSquadSize() >= 40) { toast("Elenco cheio (40 contando quem está a caminho)."); return; }
           var w = windowStatus();
           openSheet(sheetPlayerHeadHTML("userPlus", "Contratar " + esc(p.n) + "?", p, null, { ovr: p.shownOvr }) + "<p>" + nationChip(p) + " " + ROLES[p.natRole].label +
