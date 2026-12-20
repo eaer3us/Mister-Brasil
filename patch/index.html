@@ -12921,7 +12921,7 @@
         <svg class="mb-official intro-veil-logo" viewBox="0 0 295 180" role="img" aria-label="Mister Brasil"><defs><mask id="mb-speed-cut-early" maskUnits="userSpaceOnUse" x="-30" y="0" width="380" height="160"><rect x="-30" y="0" width="380" height="160" fill="#ffffff"/><polygon points="-30,95 330,84 330,91 -30,102" fill="#000000"/></mask></defs><g transform="translate(24 0) skewX(-9)"><g mask="url(#mb-speed-cut-early)"><path d="M32 122 V24 L84 84 L136 24 V122" fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M180 122 V24 H234 a25 25 0 0 1 0 50 H180 M180 74 H240 a24 24 0 0 1 0 48 H180" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M32 104 C70 42 116 130 164 64 C182 40 198 72 205 94" fill="none" stroke="#2ecc71" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="32" cy="104" r="9" fill="none" stroke="#2ecc71" stroke-width="5"/><circle cx="32" cy="104" r="3" fill="#2ecc71"/><circle cx="224" cy="98" r="18" fill="#159947" stroke="#ffd94d" stroke-width="5"/><circle cx="224" cy="98" r="9" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"/><circle cx="224" cy="98" r="3" fill="#ffffff"/></g><text x="150" y="164" text-anchor="middle" font-family="'Saira Condensed','Barlow Condensed',sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="currentColor" fill-opacity=".94">MISTER BRASIL</text></svg>
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.40 · patch 50</div>
+      <div class="intro-version" aria-hidden="true">v1.40 · patch 51</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -12938,8 +12938,8 @@
         /* rótulo do patch REALMENTE aplicado, já no véu e antes
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
-           Espaço, e vale a versão sincronizada (patch 50) */
-        var versionLabel = "v1.40 · patch 50";
+           Espaço, e vale a versão sincronizada (patch 51) */
+        var versionLabel = "v1.40 · patch 51";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -13234,6 +13234,71 @@
           try { history.pushState({ mbEarlyIntro: 1 }, ""); } catch (e) {}
           if (state.phase === "hq") showLogin();
         });
+        /* voltar NATIVO do Android (patch 51): no app instalado o
+           gesto/botao nao pode depender so do historico da
+           WebView — com o documento do patch, as entradas de
+           guarda podem nao existir e o voltar saia do jogo
+           direto, sem fechar camada nenhuma. Registramos o
+           listener backButton do plugin App pela ponte nativa
+           (PluginHeaders + nativeCallback, mesmo caminho das
+           notificacoes, ja que Capacitor.Plugins nao e populado
+           sem o JS do @capacitor/core). Com listener registrado,
+           quem decide e o jogo: fecha uma camada por vez e so
+           sai na base, com segundo toque. Antes do script
+           principal, aqui na casca: cena HQ desce pra tela de
+           inicio e na tela de inicio o segundo voltar sai.
+           Depois que o jogo carrega, delega pra pilha de camadas
+           dele (__MB_HANDLE_BACK__). No Espaco, sem Capacitor,
+           nada muda: vale o historico. */
+        try {
+          var capB = window.Capacitor;
+          if (capB && !window.__MB_BACK_NATIVE__ &&
+              (!capB.isNativePlatform || capB.isNativePlatform())) {
+            var exitArmB = 0;
+            var onNativeBackB = function () {
+              if (typeof window.__MB_HANDLE_BACK__ === "function") {
+                window.__MB_HANDLE_BACK__(); return;
+              }
+              if (state.phase === "hq") { showLogin(); return; }
+              var nowB = Date.now();
+              if (nowB - exitArmB < 2500) {
+                exitArmB = 0;
+                try {
+                  if (capB.Plugins && capB.Plugins.App &&
+                      capB.Plugins.App.exitApp) capB.Plugins.App.exitApp();
+                  else if (typeof capB.nativePromise === "function")
+                    capB.nativePromise("App", "exitApp", {});
+                } catch (e) {}
+                return;
+              }
+              exitArmB = nowB;
+            };
+            var registeredB = false;
+            if (capB.Plugins && capB.Plugins.App &&
+                capB.Plugins.App.addListener) {
+              capB.Plugins.App.addListener("backButton", onNativeBackB);
+              registeredB = true;
+            } else if (typeof capB.nativeCallback === "function" &&
+                (capB.PluginHeaders || []).some(function (h) {
+                  return h && h.name === "App";
+                })) {
+              capB.nativeCallback("App", "addListener",
+                { eventName: "backButton" }, onNativeBackB);
+              registeredB = true;
+            }
+            if (registeredB) {
+              window.__MB_BACK_NATIVE__ = true;
+              window.__MB_BACK_EXIT__ = function () {
+                try {
+                  if (capB.Plugins && capB.Plugins.App &&
+                      capB.Plugins.App.exitApp) capB.Plugins.App.exitApp();
+                  else if (typeof capB.nativePromise === "function")
+                    capB.nativePromise("App", "exitApp", {});
+                } catch (e) {}
+              };
+            }
+          }
+        } catch (e) {}
         document.addEventListener("keydown", function (e) {
           if (state.adopted || state.done) return;
           if (e.key === "Escape" && state.phase === "hq") showLogin();
@@ -19642,11 +19707,29 @@
       for (var i = 0; i < sheetStack.length; i++) layers.push("sheet");
       if (typeof ui === "undefined" || !ui) return layers;
       if (typeof S !== "undefined" && S) {
-        if (ui.tab === "social" && ui.social &&
-            (ui.social.chat || ui.social.view !== "feed"))
-          layers.push("socialView");
+        /* Y em camadas (patch 51): comentarios abertos fecham
+           primeiro, depois o post destacado do sininho, depois
+           a conversa volta pra lista de DMs, depois sininho/DMs
+           voltam pro feed — nunca direto pra fora do jogo */
+        if (ui.tab === "social" && ui.social) {
+          var cmts = ui.social.comments || {};
+          var anyCmt = Object.keys(cmts).some(function (k) {
+            return !!cmts[k];
+          });
+          if (anyCmt) layers.push("socialComments");
+          if (ui.social.focus && ui.social.view === "feed" &&
+              !ui.social.chat) layers.push("socialFocus");
+          if (ui.social.chat || ui.social.view !== "feed")
+            layers.push("socialView");
+        }
+        if (ui.trainLive) layers.push("trainLive");
         if (ui.match) layers.push("match");
-        else {
+        else if (!ui.trainLive) {
+          /* selecao das Taticas e acoes abertas do elenco/base
+             sao camada: voltar desfaz a selecao antes de sair
+             da aba */
+          if (ui.swapSelId || ui.squadActionsId || ui.baseActionsId)
+            layers.push("uiAction");
           if (navBrowsing()) layers.push("navCat");
           if (ui.tab === "table" && ui.tableComp) layers.push("tableComp");
           if (ui.tab === "club" && ui.clubArea) layers.push("clubArea");
@@ -19666,9 +19749,40 @@
       else if (top === "intro" || top === "introMenu" || top === "introPanel")
         return introBack(); /* false na tela de início: é a base */
       else if (top === "sheet") { closeSheet(); }
+      else if (top === "socialComments") {
+        var yC = window.scrollY || 0;
+        if (ui.social) ui.social.comments = {};
+        render(); window.scrollTo(0, yC);
+      }
+      else if (top === "socialFocus") {
+        var yF = window.scrollY || 0;
+        if (ui.social) ui.social.focus = null;
+        render(); window.scrollTo(0, yF);
+      }
       else if (top === "socialView") {
-        if (ui.social) { ui.social.chat = null; ui.social.view = "feed"; }
+        if (ui.social && ui.social.chat) {
+          ui.social.chat = null; ui.social.view = "dms";
+        } else if (ui.social) {
+          ui.social.chat = null; ui.social.view = "feed";
+        }
         render(); window.scrollTo(0, 0);
+      }
+      else if (top === "trainLive") {
+        var tlB = ui.trainLive;
+        if (tlB && tlB.phase === "running") {
+          toast("Treino em andamento — conclua ou pule pra voltar.");
+        } else {
+          if (tlB && tlB.timer) clearInterval(tlB.timer);
+          ui.trainLive = null;
+          if (typeof gotoTab === "function") gotoTab("training");
+          else { ui.tab = "training"; render(); window.scrollTo(0, 0); }
+        }
+      }
+      else if (top === "uiAction") {
+        var yA = window.scrollY || 0;
+        ui.swapSelId = null; ui.squadActionsId = null;
+        ui.baseActionsId = null;
+        render(); window.scrollTo(0, yA);
       }
       else if (top === "navCat") {
         ui.navCat = navCatOf(ui.tab);
@@ -19695,6 +19809,7 @@
       return true;
     }
     function syncNav() {
+      if (!window.__MB_BACK_NATIVE__) navInitNativeBack();
       var layers = navLayers().length;
       if (layers > 0) navExitArmAt = 0;
       /* guarda: sempre uma entrada acima das camadas, pra o
@@ -19707,25 +19822,84 @@
         catch (e) { return; } /* histórico indisponível: tenta no próximo sync */
       }
     }
-    window.addEventListener("popstate", function () {
-      if (navTraps > 0) navTraps--;
+    /* um voltar, uma camada — venha ele do gesto nativo do
+       Android ou do historico (Espaco/navegador). Se os dois
+       dispararem pelo mesmo toque, o segundo e ignorado. */
+    var navLastBackAt = 0;
+    function navExitApp() {
+      /* saida confirmada na base: no app instalado quem sai e
+         o plugin App; no Espaco, pula nossas entradas */
+      if (typeof window.__MB_BACK_EXIT__ === "function") {
+        try { window.__MB_BACK_EXIT__(); return; } catch (e) {}
+      }
+      try { history.go(-(navTraps + 1)); } catch (e) {}
+    }
+    function navHandleBack() {
+      var now = Date.now();
+      if (now - navLastBackAt < 250) return;
+      navLastBackAt = now;
       if (navLayers().length && closeTopLayer()) {
         navExitArmAt = 0;
         syncNav(); /* repõe a guarda acima das camadas restantes */
         return;
       }
       /* sem camada pra fechar (Início ou tela de início): o
-         primeiro voltar avisa, o segundo sai de verdade pulando
-         todas as nossas entradas */
-      var now = Date.now();
+         primeiro voltar avisa, o segundo sai de verdade */
       if (now - navExitArmAt < 2500) {
         navExitArmAt = 0;
-        try { history.go(-(navTraps + 1)); } catch (e) {}
+        navExitApp();
         return;
       }
       navExitArmAt = now;
       toast("Toque em voltar de novo pra sair do jogo");
       syncNav(); /* repõe a guarda */
+    }
+    window.__MB_HANDLE_BACK__ = navHandleBack;
+    /* listener nativo do backButton (patch 51): a casca da
+       abertura ja registra desde o primeiro quadro; aqui e a
+       rede de seguranca se ela nao conseguiu (ponte chegou
+       depois), com poucas tentativas via syncNav. Sem
+       Capacitor (Espaco), vale so o historico abaixo. */
+    var navNativeTries = 0;
+    function navInitNativeBack() {
+      if (window.__MB_BACK_NATIVE__) return;
+      try {
+        var cap = window.Capacitor;
+        if (!cap) return;
+        if (cap.isNativePlatform && !cap.isNativePlatform()) return;
+        var registered = false;
+        if (cap.Plugins && cap.Plugins.App &&
+            cap.Plugins.App.addListener) {
+          cap.Plugins.App.addListener("backButton", navHandleBack);
+          registered = true;
+        } else if (typeof cap.nativeCallback === "function" &&
+            (cap.PluginHeaders || []).some(function (h) {
+              return h && h.name === "App";
+            })) {
+          cap.nativeCallback("App", "addListener",
+            { eventName: "backButton" }, navHandleBack);
+          registered = true;
+        }
+        if (registered) {
+          window.__MB_BACK_NATIVE__ = true;
+          if (typeof window.__MB_BACK_EXIT__ !== "function")
+            window.__MB_BACK_EXIT__ = function () {
+              try {
+                if (cap.Plugins && cap.Plugins.App &&
+                    cap.Plugins.App.exitApp) cap.Plugins.App.exitApp();
+                else if (typeof cap.nativePromise === "function")
+                  cap.nativePromise("App", "exitApp", {});
+              } catch (e) {}
+            };
+        } else if (navNativeTries++ < 20) {
+          setTimeout(navInitNativeBack, 500);
+        }
+      } catch (e) {}
+    }
+    navInitNativeBack();
+    window.addEventListener("popstate", function () {
+      if (navTraps > 0) navTraps--;
+      navHandleBack();
     });
     /* Esc faz o papel do voltar no computador */
     document.addEventListener("keydown", function (e) {
@@ -26589,6 +26763,53 @@
           "Sem APK novo e sem baixar nada de novo: chega por atualização dentro do jogo, com sua carreira intacta. Notificações, retrato, Tabelas, fotos e a cartinha do jogador seguem como aprovados."
         ],
         fotoUnicaCompleta: []
+      },
+      /* v1.40.51 (2026-12-19): ajuste da Y pedido pelo Everton
+         com print — post do Corinthians e o Hugo Souza comentou
+         citando o Memphis Depay sem relacao. Nome de jogador
+         agora so aparece no comentario quando o post e daquele
+         jogador, quando a midia do post e ele ou quando o texto
+         realmente cita o nome dele. Post de clube, imprensa ou
+         torcedor sem jogador-assunto: companheiro verificado
+         comenta o clube, a torcida, o tecnico e o momento, sem
+         nome solto de outro jogador. Auditoria da classe
+         inteira em todos os times: vitoria, goleada, classico
+         (empate de classico nao comemora), derrota do seu clube
+         com seu elenco falando (nao o vencedor), gol/destaque
+         sem autor identificado nao inventa nome, titulo (vice
+         nao comemora), crise, mercado separado em chegada,
+         saida/despedida e janela, troca de tecnico/proposta ao
+         mister, base e mundo. Torcedor segue com nome e @
+         ficticios sem selo, imprensa sem selo, companheiro
+         verificado, sem repetir frase nem pessoa em sequencia.
+         Junto, o voltar do Android restaurado em camadas
+         (relato do Everton: comentarios da Y abertos e o voltar
+         saia do jogo): listener nativo backButton do plugin App
+         pela ponte (PluginHeaders + nativeCallback, mesmo
+         caminho das notificacoes) registrado ja na casca da
+         abertura e delegando pra pilha de camadas do jogo;
+         historico segue como reserva no Espaco. Camadas novas
+         auditadas no jogo inteiro: comentarios da Y fecham
+         primeiro, post do sininho, conversa volta pra lista de
+         DMs, sininho/DMs voltam pro feed; ficha/folhas, carta
+         grande, cenas, treino ao vivo, selecao das Taticas e
+         acoes do elenco/base, categoria espiada, competicao na
+         Tabela, area da Estrutura, aba volta pro Inicio,
+         partida nao sai (avisa), abertura desce painel/menu/
+         tela de inicio. So sem camada nenhuma o voltar sai, e
+         com segundo toque de confirmacao (exitApp nativo).
+         Sem APK novo, packs 1-297, notificacoes, retrato e
+         cartinha intactos. */
+      "v1.40.51": {
+        label: "v1.40 · patch 51",
+        novidades: [
+          "Ajuste fino na Y: nome de jogador só aparece nos comentários quando o post é daquele jogador ou fala dele de verdade. Em post do clube, o companheiro comenta o clube, a torcida, o técnico e o momento — sem nome solto de outro jogador no meio da frase.",
+          "Vale pra todos os times e contextos: vitória, goleada, clássico, gol, título, crise, mercado e troca de técnico. Contratação recebe boas-vindas, saída ganha despedida e janela aberta vira conversa sobre o momento do clube.",
+          "Torcedores seguem com nome e @ próprios comentando pelo contexto do jogo, sem repetir frase nem pessoa em sequência. Companheiro de elenco segue verificado; torcedor e imprensa, sem selo.",
+          "Voltar do celular restaurado em camadas, como num app nativo: comentários da Y abertos fecham primeiro, conversa volta pra lista de mensagens, ficha volta pra tela anterior, aba volta pro Início — e só no menu principal, sem nada aberto, o voltar sai do jogo, pedindo um segundo toque pra confirmar.",
+          "Sem APK novo e sem baixar nada de novo: chega por atualização dentro do jogo, com sua carreira intacta. Notificações, retrato, Tabelas, fotos e a cartinha do jogador seguem como aprovados."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -27469,7 +27690,50 @@
         "Esse clube me faz rir, chorar e voltar toda semana.",
         "Na boa ou na ruim, eu tô com o {c}.",
         "Que o time honre a camisa em cada jogo da {s}.",
-        "Torcedor não escolhe fase, escolhe clube. O meu é o {c}."]
+        "Torcedor não escolhe fase, escolhe clube. O meu é o {c}."],
+      /* tecnico: post sobre comando/proposta ao mister, sem nome
+         de jogador solto (patch 51) */
+      tecnico: [
+        "Que o mister tenha respaldo pra trabalhar. A torcida quer resultado.",
+        "Comando novo, esperança renovada. Pra cima, {c}!",
+        "Técnico precisa de tempo e elenco comprometido. Cobrança na medida.",
+        "A arquibancada apoia quem trabalha sério pelo clube.",
+        "Que a comissão acerte a mão rápido. A temporada não espera.",
+        "Mister, a torcida tá contigo — mas quer resposta em campo.",
+        "Troca de comando é sempre teste de ambição do {c}.",
+        "Elenco fechado com o técnico é meio caminho andado.",
+        "Que venha uma fase de trabalho e vitória. A gente merece.",
+        "A torcida abraça, mas cobra. É assim no {c}.",
+        "Plano claro e entrega máxima: é o que a arquibancada pede.",
+        "Confiança no comando, cobrança no resultado. Seguimos!"],
+      /* mercadoChegada/mercadoSaida: {j} so entra porque o post
+         e sobre aquele jogador (contratacao/despedida) */
+      mercadoChegada: [
+        "Bem-vindo ao {c}, {j}! A torcida já te abraçou.",
+        "Reforço de peso! {j} eleva o nível do elenco.",
+        "Que contratação! Agora é fazer história com essa camisa, {j}.",
+        "A arquibancada sonhava com um nome assim. Bem-vindo!",
+        "{j} no {c}: notícia que anima qualquer torcedor.",
+        "Chegou pra decidir. A torcida confia, {j}!",
+        "Elenco mais forte e esperança renovada. Pra cima!",
+        "Quem chega tem que entender o peso da camisa. Confio em você, {j}.",
+        "Contratação que muda o patamar do time. Que venha a estreia!",
+        "Bem-vindo, craque! Aqui a gente empurra junto.",
+        "Diretoria acertou nessa. {j} é nome pra brigar por título.",
+        "A festa da arquibancada já começou. Bem-vindo ao {c}!"],
+      mercadoSaida: [
+        "Valeu por tudo, {j}. A torcida não esquece quem honrou a camisa.",
+        "Saída que dói. Que a reposição esteja à altura.",
+        "Boa sorte na nova fase, {j}. Aqui você deixou história.",
+        "Vender bem também é gestão, mas o coração aperta.",
+        "Obrigado pela entrega, {j}. Portas abertas pra voltar um dia.",
+        "Que o {c} use bem esse dinheiro e reponha à altura.",
+        "Despedida difícil. A arquibancada agradece, {j}.",
+        "Ciclo que se fecha. Valeu, craque!",
+        "Quem sai bem deixa saudade. Sucesso, {j}!",
+        "Agora é olhar pra frente e montar elenco forte de novo.",
+        "A torcida entende o mercado, mas queria você aqui, {j}.",
+        "História escrita e respeito eterno. Valeu por tudo!"]
     };
     var MATE_PHRASES = {
       vitoria: [
@@ -27581,7 +27845,136 @@
         "É isso, {j}: entrega, humildade e ambição sempre.",
         "Seguimos firmes, craque. O objetivo é grande.",
         "Orgulho de dividir o vestiário contigo, {j}.",
-        "Pra cima, irmão! O {c} merece o nosso melhor."]
+        "Pra cima, irmão! O {c} merece o nosso melhor."],
+      despedida: [
+        "Valeu por tudo, {j}. Privilégio dividir o vestiário contigo.",
+        "Boa sorte na nova fase, irmão. Aqui você é família.",
+        "Obrigado pela entrega de sempre, {j}. Sucesso lá fora!",
+        "Despedida difícil, parceiro. Portas abertas pra voltar.",
+        "Você honrou essa camisa, {j}. Respeito eterno do grupo.",
+        "Que a nova fase seja gigante, irmão. Tamo junto sempre.",
+        "Grupo vai sentir sua falta, {j}. Valeu por cada jogo.",
+        "Sucesso na caminhada, craque. A gente torce por você.",
+        "História bonita aqui dentro, {j}. Obrigado por tudo.",
+        "Até logo, parceiro. O {c} sempre será sua casa."]
+    };
+    /* ---- companheiro em post SEM jogador-assunto (patch 51,
+       ordem do Everton com print): post do clube/imprensa/
+       torcedor que nao e de um jogador nem fala dele nao cita
+       nome solto de ninguem — o companheiro verificado comenta
+       o clube, a torcida, o tecnico e o momento. {j} nao existe
+       nestes pools de proposito. ---- */
+    var CLUB_MATE_PHRASES = {
+      vitoria: [
+        "Vitória do grupo inteiro. O {c} mereceu essa noite!",
+        "Três pontos com a cara desse elenco: unido e competitivo.",
+        "A torcida empurrou e a gente respondeu em campo. Seguimos!",
+        "Trabalho da semana aparecendo no jogo. Orgulho desse grupo.",
+        "É assim que o {c} tem que jogar: intensidade do início ao fim.",
+        "Vitória pra dar moral pra todo mundo aqui dentro. Pra cima!",
+        "O mister preparou, o grupo executou. Noite redonda.",
+        "Quem veste essa camisa sabe o peso. Hoje honramos ela.",
+        "Resultado construído junto, do primeiro ao último minuto.",
+        "Semana leve depois de uma vitória dessas. Foco no próximo."],
+      derrota: [
+        "Cabeça erguida. O {c} responde já no próximo jogo.",
+        "Hoje doeu, mas o grupo segue fechado e trabalhando.",
+        "Sem desculpa: a gente deve uma resposta pra torcida.",
+        "Perdemos juntos e vamos reagir juntos. Simples assim.",
+        "Semana de correção no CT. O próximo jogo é a nossa final.",
+        "A torcida merece mais e a gente sabe disso. Reação já.",
+        "Momento de união no vestiário. Ninguém solta a mão aqui.",
+        "Derrota não define esse grupo. A resposta vem em campo.",
+        "Foco total na recuperação. O {c} é maior que um resultado.",
+        "Trabalho, humildade e reação. É o caminho agora."],
+      empate: [
+        "Um ponto somado. No próximo, a gente busca os três.",
+        "Faltou pouco. O grupo segue evoluindo junto.",
+        "Empate com lição: ajustar e voltar mais forte.",
+        "Competimos até o fim. Agora é transformar em vitória.",
+        "Ponto fora de casa e foco total no próximo desafio.",
+        "O {c} tá no caminho. Detalhe resolve e o gol sai.",
+        "Grupo organizado, cabeça no lugar. Seguimos firmes.",
+        "Não era o resultado que a torcida queria, mas somamos.",
+        "Cada ponto conta. Trabalho continua na semana.",
+        "Quase deu. A gente ajusta e volta pra buscar mais."],
+      goleada: [
+        "Que noite do {c}! Grupo inteiro de parabéns.",
+        "Goleada com autoridade. Orgulho de fazer parte disso.",
+        "Hoje a rede cansou de balançar. Seguimos com fome!",
+        "Atropelo coletivo: intensidade, qualidade e união.",
+        "A torcida fez festa e o time correspondeu em campo.",
+        "Placar elástico e grupo em festa. Noite pra guardar.",
+        "É assim que o {c} se impõe: do início ao fim.",
+        "Trabalho da comissão aparecendo. Que atuação do grupo!",
+        "Goleada histórica pra embalar a temporada. Pra cima!",
+        "Quem entrou, entregou. Elenco forte é isso."],
+      classico: [
+        "Clássico é nosso! Grupo com alma do início ao fim.",
+        "A torcida merecia essa noite. Festa do {c}!",
+        "Rival respeita quando a gente entra focado assim.",
+        "Noite de clássico guardada na memória. Seguimos!",
+        "Grupo fechado, coração na ponta da chuteira. É nosso!",
+        "Ganhar clássico tem outro sabor. Orgulho desse elenco.",
+        "O mister preparou o jogo grande e o grupo entregou.",
+        "Hoje a cidade acorda com as cores do {c}.",
+        "Clássico se vence assim: união e entrega máxima.",
+        "Festa nossa, família. Que venha o próximo desafio!"],
+      crise: [
+        "Grupo fechado sai de qualquer fase. Tamo junto.",
+        "Crise passa, caráter fica. A resposta vem em campo.",
+        "Sem terra arrasada: trabalho e união agora.",
+        "O vestiário tá unido pelo {c}. Reação já no próximo.",
+        "Momento difícil se enfrenta junto. Ninguém solta a mão.",
+        "Cabeça no lugar e entrega máxima. Vai virar.",
+        "A torcida merece resposta, não discurso. Foco total.",
+        "A gente sabe do nosso valor. Semana de trabalho forte.",
+        "Unidos a gente sai dessa. O {c} é maior que a fase.",
+        "Confiança no grupo e na comissão. Pra cima juntos!"],
+      mercado: [
+        "Grupo focado no trabalho, janela é com a diretoria.",
+        "Quem chegar pra somar, será bem recebido aqui dentro.",
+        "Elenco forte se monta com planejamento. Seguimos firmes.",
+        "Nosso foco é o próximo jogo. O resto é bastidor.",
+        "Grupo unido e ambicioso: é isso que importa agora.",
+        "Reforço bom eleva o nível de todo mundo. Pra cima!",
+        "A gente confia no planejamento do {c}.",
+        "Vestiário fechado, cabeça no campeonato.",
+        "Quem veste essa camisa tem que querer título. Seguimos.",
+        "Trabalho diário é o que muda temporada. Foco total."],
+      titulo: [
+        "CAMPEÃO! História feita com esse grupo, família!",
+        "É título do {c}! Noite eterna pra todo mundo aqui.",
+        "Taça na mão e grupo em festa. A gente merece demais!",
+        "Campeão com alma e união. Orgulho infinito desse elenco.",
+        "A torcida empurrou a temporada inteira. Esse título é dela também!",
+        "Trabalho, sacrifício e glória. É nosso, {c}!",
+        "Que temporada desse grupo! Campeão com merecimento.",
+        "Entramos pra história do clube. Noite pra sempre.",
+        "O mister acreditou, o grupo entregou. CAMPEÃO!",
+        "Festa completa: título, torcida e grupo unido. É nosso!"],
+      tecnico: [
+        "Grupo fechado com a comissão técnica. Foco no trabalho.",
+        "Confiamos no mister e no plano. Seguimos juntos.",
+        "Nova fase, mesmo objetivo: vencer pelo {c}.",
+        "Vestiário unido atrás do comando. Pra cima!",
+        "O grupo tá fechado e pronto pra responder em campo.",
+        "Trabalho da comissão e entrega do elenco. É assim.",
+        "Momento de união: elenco, comissão e torcida juntos.",
+        "Cabeça no próximo jogo. O resto a gente resolve trabalhando.",
+        "Respaldo total ao trabalho. Seguimos firmes, família.",
+        "Quem comanda tem o grupo junto. Foco total agora."],
+      generico: [
+        "Grupo fechado e focado. Seguimos pelo {c}!",
+        "Trabalho diário e ambição grande. Pra cima, família!",
+        "Orgulho de vestir essa camisa todo dia.",
+        "A torcida empurra e a gente entrega em campo.",
+        "Vestiário unido é meio caminho pra temporada boa.",
+        "Foco no processo e fome de vitória. Seguimos!",
+        "O {c} conta com esse grupo em cada jogo.",
+        "Humildade, entrega e ambição. É o nosso caminho.",
+        "Semana de trabalho forte no CT. Que venha o jogo!",
+        "Juntos a gente vai longe. Pra cima, {c}!"]
     };
     var PRESS_PHRASES = [
       "Leitura do jogo: o {c} mostrou organização e intensidade.",
@@ -27601,10 +27994,16 @@
       "Desempenho individual e coletivo em pauta após esse jogo.",
       "A {s} segue aberta e o {c} está no centro da conversa."];
     function socialFillPhrase(tpl, club, playerName) {
-      return String(tpl || "")
+      var out = String(tpl || "")
         .split("{c}").join(club ? club.n : "clube")
-        .split("{j}").join(playerName || "craque")
         .split("{s}").join(socialDivLabel(club ? club.div : myDiv()));
+      /* nome de jogador so entra com assunto real (patch 51):
+         sem playerName, {j} sai da frase em vez de virar nome
+         solto ou "craque" generico apontando pra ninguem */
+      if (playerName) out = out.split("{j}").join(playerName);
+      else out = out.replace(/\s*,?\s*\{j\}/g, "")
+        .replace(/\s+([.!?])/g, "$1").replace(/\s{2,}/g, " ");
+      return out;
     }
     function socialPick(key, arr) {
       return arr[socialHash(key) % arr.length];
@@ -29141,6 +29540,18 @@
       }
       return "";
     }
+    /* ---- contexto do comentario (patch 51, print do Everton):
+       nome de jogador so aparece quando o post E daquele
+       jogador (autor), quando a midia do post e ele, ou quando
+       o texto realmente cita o nome dele. Post de clube,
+       imprensa ou torcedor sem jogador-assunto: companheiro
+       verificado comenta clube/torcida/tecnico/momento pelos
+       pools CLUB_MATE_PHRASES, sem nome solto de outro jogador
+       (antes o {j} caia no craque do elenco: Hugo Souza citando
+       Memphis Depay num post do Corinthians). Vale pra todos
+       os times e contextos: vitoria, gol/destaque, titulo,
+       crise, mercado (chegada/saida/janela), tecnico, clube,
+       imprensa e torcedor. ---- */
     function socialCommentContext(post) {
       var club = post.clubIdx != null ? S.teams[post.clubIdx] : null;
       var author = null, authorTeam = null;
@@ -29148,21 +29559,25 @@
         var loc = locatePlayer(post.pid);
         if (loc && loc.p) { author = loc.p; authorTeam = loc.team || null; }
       }
-      if (!author && post.media && post.media.type === "player" &&
+      var mediaPlayer = null, mediaTeam = null;
+      if (post.media && post.media.type === "player" &&
           typeof locatePlayer === "function") {
         var loc2 = locatePlayer(post.media.pid);
-        if (loc2 && loc2.p) { author = loc2.p; authorTeam = loc2.team || null; }
+        if (loc2 && loc2.p) { mediaPlayer = loc2.p; mediaTeam = loc2.team || null; }
       }
       if (post.kind === "jogador" && authorTeam) club = authorTeam;
-      if (!club) club = myTeam();
+      if (!club) club = mediaTeam || myTeam();
       var commentClub = post.mineClub ? myTeam() : club;
       var hay = ((post.chip || "") + " " + (post.headline || "") + " " +
-        (post.text || "")).toLowerCase();
+        (post.text || "") + " " +
+        (post.media ? (post.media.title || "") + " " +
+          (post.media.info || "") : "")).toLowerCase();
       function has() {
         for (var i = 0; i < arguments.length; i++)
           if (hay.indexOf(arguments[i]) >= 0) return true;
         return false;
       }
+      var chip = String(post.chip || "").toLowerCase();
       var cat = "generico", score = null;
       if (post.media && post.media.type === "score") {
         var m = post.media, ht = S.teams[m.h], at = S.teams[m.a];
@@ -29177,40 +29592,159 @@
           cat = (mineSide === "h" ? m.gh > m.ga : m.ga > m.gh)
             ? "vitoria" : "derrota";
         else cat = "vitoria";
-      }
-      if (has("clássico", "classico", "derby") && cat !== "derrota")
-        cat = "classico";
-      if (cat === "generico" || post.kind === "jogador") {
-        if (has("campeão", "campeao", "título", "titulo", "levantou a taça",
-                "acesso", "subimos")) cat = "titulo";
-        else if (has("crise", "ultimato", "demitido", "transfer ban",
-                "pressão aumenta", "pressao aumenta", "tropeça", "tropeca") &&
-            cat === "generico") cat = "crise";
-        else if (has("contrata", "reforço", "reforco", "assinou", "fechou com",
-                "proposta", "mercado", "vendido", "empréstimo", "emprestimo",
-                "pré-contrato", "pre-contrato", "renovou") &&
-            cat === "generico") cat = "mercado";
+        /* classico so comemora com vitoria/goleada: empate de
+           classico segue empate, derrota segue derrota */
+        if ((cat === "vitoria" || cat === "goleada") &&
+            has("clássico", "classico", "derby")) cat = "classico";
+      } else if (chip === "troca de técnico" ||
+          chip === "mercado de técnicos" || chip === "proposta pra você")
+        cat = "tecnico";
+      else if (chip === "crise" || chip === "transfer ban") cat = "crise";
+      else if (chip === "transferência" || chip === "mercado")
+        cat = "mercado";
+      else if (chip === "destaque" || chip === "boa fase") cat = "destaque";
+      else {
+        /* palavras soltas nao decidem contexto: o post de
+           apresentacao cita "mercado, crise e festa" e e
+           generico; crise/mercado pedem frase de verdade.
+           Vice/eliminado/rebaixado vem antes de "campeao"
+           (vice-campeao contem campeao). */
+        if (has("rebaixamento", "rebaixado", "perdeu 3 pontos",
+                "pode perder pontos")) cat = "crise";
+        else if (has("vice-campeão", "vice campeao", "eliminado",
+                "eliminada")) cat = "derrota";
+        else if (has("campeão", "campeao", "levantou a taça",
+                "conquistou o título", "conquistou o titulo",
+                "título de campeão", "acesso", "subimos")) cat = "titulo";
+        else if (has("classificado", "classificada", "na final",
+                "chegou à final", "chegou a final")) cat = "vitoria";
+        else if (has("novo técnico", "novo tecnico", "novo comando",
+                "troca no comando", "apresentação oficial",
+                "apresentacao oficial", "como novo treinador"))
+          cat = "tecnico";
+        else if (has("crise no", "crise na", "em crise", "ultimato",
+                "demitido", "transfer ban", "pressão aumenta",
+                "pressao aumenta", "tropeça", "tropeca",
+                "sequência sem vencer", "sequencia sem vencer",
+                "zona de rebaixamento", "não reage", "nao reage"))
+          cat = "crise";
+        else if (has("contratação", "contratacao", "contratado",
+                "assinou", "fechou com", "reforço", "reforco",
+                "vendido", "venda de", "saiu de graça", "saiu de graca",
+                "empréstimo fechado", "emprestimo fechado", "emprestado",
+                "pré-contrato", "pre-contrato", "renovou",
+                "contrato renovado", "promovido da base",
+                "promovido ao elenco", "chegou ao",
+                "janela de transferências", "janela de transferencias",
+                "janela aberta", "janela fechada")) cat = "mercado";
         else if (has("goleada", "atropel", "chocolate")) cat = "goleada";
-        else if (has("vitória", "vitoria", "venceu", "vence ", "ganhou",
-                "três pontos", "tres pontos", "vitórias seguidas",
-                "vitorias seguidas", "boa fase", "comemora")) cat = "vitoria";
+        else if (has("clássico", "classico", "derby") &&
+            has("vitória", "vitoria", "venceu", "ganhou", "é nosso",
+                "e nosso")) cat = "classico";
+        else if (has("vitória", "vitoria", "venceu", "vence ",
+                "ganhou", "três pontos", "tres pontos",
+                "vitórias seguidas", "vitorias seguidas", "boa fase",
+                "comemora")) cat = "vitoria";
         else if (has("derrota", "perdeu", "derrotado")) cat = "derrota";
         else if (has("empate", "empatou", "tudo igual")) cat = "empate";
-        else if (post.kind === "jogador" || has("gol", "artilheiro",
-                "craque", "destaque", "decidiu")) cat = "destaque";
+        else if (has("artilheiro", "craque da", "craque do", "decidiu",
+                "gol de placa", "hat-trick", "três gols", "tres gols",
+                "dois gols", "virou ídolo", "virou idolo", "virou lenda",
+                "ídolo do clube", "idolo do clube", "convocado",
+                "convocações", "convocacoes", "seleção do mês",
+                "selecao do mes", "escalação do mês", "escalacao do mes",
+                "premiação", "premiacao", "fez o gol", "marcou o gol",
+                "gol da vitória", "gol da vitoria")) cat = "destaque";
       }
-      var topName = null;
-      if (!author && club.players && club.players.length) {
-        var topP = socialTopPlayer(club);
-        topName = topP ? topP.n : null;
+      /* jogador-assunto: autor do post, midia do post ou nome
+         citado no texto — nunca o craque do elenco por padrao */
+      var subject = null, subjectTeam = null, subjectName = null;
+      if (post.kind === "jogador") {
+        subject = author; subjectTeam = authorTeam || club;
+        subjectName = author ? author.n : (post.name || null);
+      } else if (mediaPlayer) {
+        subject = mediaPlayer; subjectTeam = mediaTeam;
+        subjectName = mediaPlayer.n;
       }
-      return { cat: cat, club: club, commentClub: commentClub,
-        author: author, authorName: author ? author.n
-          : post.kind === "jogador" ? post.name : topName, score: score };
+      if (!subjectName) {
+        function mentionedIn(list) {
+          var best = null;
+          (list || []).forEach(function (pl) {
+            if (pl && pl.n && pl.n.length >= 4 &&
+                hay.indexOf(pl.n.toLowerCase()) >= 0 &&
+                (!best || pl.n.length > best.n.length)) best = pl;
+          });
+          return best;
+        }
+        var inClub = mentionedIn(club.players);
+        if (inClub) { subject = inClub; subjectTeam = club; }
+        if (!subject && (cat === "mercado" || cat === "destaque")) {
+          /* venda/destaque: o citado pode ja estar em outro
+             clube; nome completo no texto e o assunto real */
+          var bestAll = null, bestTeam = null;
+          (S.teams || []).forEach(function (tm) {
+            var hit = mentionedIn(tm.players);
+            if (hit && (!bestAll || hit.n.length > bestAll.n.length)) {
+              bestAll = hit; bestTeam = tm;
+            }
+          });
+          if (bestAll) { subject = bestAll; subjectTeam = bestTeam; }
+        }
+        if (!subject && club.players && club.players.length) {
+          /* primeiro nome unico no elenco citado como palavra
+             ("Memphis decidiu"), fora nome do tecnico/clube —
+             tecnico Everton nao vira jogador Everton */
+          var banned = {};
+          ((club.coach || "") + " " +
+            (typeof coachName === "function" ? coachName() : "") + " " +
+            club.n).toLowerCase().split(/\s+/).forEach(function (w) {
+              if (w) banned[w] = 1;
+            });
+          var firstCount = {};
+          club.players.forEach(function (pl) {
+            var f = String(pl.n || "").toLowerCase().split(/\s+/)[0];
+            if (f) firstCount[f] = (firstCount[f] || 0) + 1;
+          });
+          var padded = " " + hay.replace(/[.,!?;:()"]/g, " ") + " ";
+          club.players.forEach(function (pl) {
+            if (subject) return;
+            var f = String(pl.n || "").toLowerCase().split(/\s+/)[0];
+            if (f && f.length >= 4 && firstCount[f] === 1 && !banned[f] &&
+                padded.indexOf(" " + f + " ") >= 0) {
+              subject = pl; subjectTeam = club;
+            }
+          });
+        }
+        if (subject) subjectName = subject.n;
+      }
+      /* destaque/gol sem jogador identificado nao inventa nome:
+         volta pro momento do clube */
+      if (cat === "destaque" && !subjectName) cat = "generico";
+      /* mercado: chegada x saida x janela generica */
+      var sub = "";
+      if (cat === "mercado" && subjectName) {
+        var saiuDaqui = has("saiu do " + club.n.toLowerCase(),
+          "deixou o " + club.n.toLowerCase(), "despedida");
+        if (saiuDaqui || (subjectTeam && subjectTeam.idx !== club.idx &&
+            has("vendido", "venda de", "saiu", "emprestado",
+                "transferido", "deixou")))
+          sub = "saida";
+        else sub = "chegada";
+      }
+      /* quem comenta e do clube do assunto: na derrota do seu
+         clube quem fala e seu elenco (nao o vencedor), no
+         destaque do rival quem fala e o elenco dele, na saida
+         quem se despede e o clube que ele deixou */
+      var mateClub = sub === "saida" ? club
+        : (subjectTeam || commentClub);
+      return { cat: cat, sub: sub, club: club,
+        commentClub: commentClub, mateClub: mateClub,
+        author: author, subject: subject,
+        subjectName: subjectName, score: score };
     }
     function socialCommentsHTML(post) {
       var ctx = socialCommentContext(post);
-      var club = ctx.commentClub;
+      var club = ctx.mateClub || ctx.commentClub;
       var seq = parseInt(String(post.id || "").replace(/\D/g, ""), 10);
       if (!seq || isNaN(seq)) seq = socialHash(post.key || post.id) % 997;
       var out = [];
@@ -29219,32 +29753,53 @@
          comemoracao de jogo/titulo como se tivesse jogado */
       var celebrate = ["vitoria", "goleada", "classico", "titulo",
         "destaque"].indexOf(ctx.cat) >= 0;
-      var mates = (ctx.club.players || []).filter(function (p) {
+      var mates = (club.players || []).filter(function (p) {
         if (ctx.author && p.id === ctx.author.id) return false;
+        if (ctx.subject && p.id === ctx.subject.id) return false;
+        if (ctx.subjectName && p.n === ctx.subjectName) return false;
         if (post.pid != null && p.id === post.pid) return false;
         if (celebrate && p.inj > 0) return false;
         return true;
       }).slice().sort(function (a, b) { return b.ovr - a.ovr; }).slice(0, 16);
+      /* pool pelo assunto (patch 51): com jogador-assunto o
+         companheiro fala dele; sem assunto, fala do clube/
+         torcida/tecnico/momento e nenhuma frase com {j} entra.
+         A trava do filtro vale mesmo se um pool novo errar. */
+      function safePool(pool, fallback) {
+        var ok = (pool || []).filter(function (tpl) {
+          return ctx.subjectName || tpl.indexOf("{j}") < 0;
+        });
+        return ok.length ? ok : fallback;
+      }
+      var mateCat = ctx.sub === "saida" ? "despedida"
+        : ctx.sub === "chegada" ? "mercado" : ctx.cat;
+      var poolM = ctx.subjectName && ctx.cat !== "tecnico"
+        ? safePool(MATE_PHRASES[mateCat] || MATE_PHRASES.generico,
+            CLUB_MATE_PHRASES.generico)
+        : safePool(CLUB_MATE_PHRASES[ctx.cat] ||
+            CLUB_MATE_PHRASES.generico, CLUB_MATE_PHRASES.generico);
       var mateCount = post.kind === "jogador" ? 2 : 1;
       if (mates.length) {
         var start = (seq * 3) % mates.length;
-        var poolM = MATE_PHRASES[ctx.cat] || MATE_PHRASES.generico;
         for (var i = 0; i < Math.min(mateCount, mates.length); i++) {
           var mate = mates[(start + i) % mates.length];
           var tplM = poolM[(seq * 7 + i) % poolM.length];
-          out.push({ kind: "jogador", player: mate, team: ctx.club,
+          out.push({ kind: "jogador", player: mate, team: club,
             name: mate.n, handle: "@" + socialSlug(mate.n),
-            role: "jogador do " + ctx.club.n,
-            text: socialFillPhrase(tplM, ctx.club, ctx.authorName) });
+            role: "jogador do " + club.n,
+            text: socialFillPhrase(tplM, club, ctx.subjectName) });
         }
       }
-      var poolF = FAN_PHRASES[ctx.cat] || FAN_PHRASES.generico;
+      var fanCat = ctx.sub === "saida" ? "mercadoSaida"
+        : ctx.sub === "chegada" ? "mercadoChegada" : ctx.cat;
+      var poolF = safePool(FAN_PHRASES[fanCat] || FAN_PHRASES.generico,
+        FAN_PHRASES.generico);
       for (var j = 0; j < 2; j++) {
         var fan = socialFanIdentity(seq * 5 + j, club);
         var tplF = poolF[(seq * 7 + j) % poolF.length];
         out.push({ kind: "torcedor", name: fan.name, handle: fan.handle,
           role: "torcedor do " + club.n + " · sem selo",
-          text: socialFillPhrase(tplF, club, ctx.authorName) });
+          text: socialFillPhrase(tplF, club, ctx.subjectName) });
       }
       if (post.kind === "clube") {
         var press = SOCIAL_PRESS[seq % SOCIAL_PRESS.length];
@@ -29252,7 +29807,7 @@
           handle: press.handle, role: "imprensa · sem selo",
           text: socialFillPhrase(
             PRESS_PHRASES[(seq * 7) % PRESS_PHRASES.length],
-            club, ctx.authorName) });
+            club, null) });
       }
       return '<div class="rsn-comments">' + out.map(function (c, i) {
         var ava;
