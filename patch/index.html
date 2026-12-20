@@ -12921,7 +12921,7 @@
         <svg class="mb-official intro-veil-logo" viewBox="0 0 295 180" role="img" aria-label="Mister Brasil"><defs><mask id="mb-speed-cut-early" maskUnits="userSpaceOnUse" x="-30" y="0" width="380" height="160"><rect x="-30" y="0" width="380" height="160" fill="#ffffff"/><polygon points="-30,95 330,84 330,91 -30,102" fill="#000000"/></mask></defs><g transform="translate(24 0) skewX(-9)"><g mask="url(#mb-speed-cut-early)"><path d="M32 122 V24 L84 84 L136 24 V122" fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M180 122 V24 H234 a25 25 0 0 1 0 50 H180 M180 74 H240 a24 24 0 0 1 0 48 H180" fill="none" stroke="currentColor" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt"/></g><path d="M32 104 C70 42 116 130 164 64 C182 40 198 72 205 94" fill="none" stroke="#2ecc71" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/><circle cx="32" cy="104" r="9" fill="none" stroke="#2ecc71" stroke-width="5"/><circle cx="32" cy="104" r="3" fill="#2ecc71"/><circle cx="224" cy="98" r="18" fill="#159947" stroke="#ffd94d" stroke-width="5"/><circle cx="224" cy="98" r="9" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="3"/><circle cx="224" cy="98" r="3" fill="#ffffff"/></g><text x="150" y="164" text-anchor="middle" font-family="'Saira Condensed','Barlow Condensed',sans-serif" font-size="25" font-weight="700" letter-spacing="7" fill="currentColor" fill-opacity=".94">MISTER BRASIL</text></svg>
       </div>
       <button type="button" class="intro-sound" aria-label="Ligar o som da abertura"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <div class="intro-version" aria-hidden="true">v1.40 · patch 49</div>
+      <div class="intro-version" aria-hidden="true">v1.40 · patch 50</div>
       <div class="intro-progress" aria-hidden="true"><i></i></div>
       <button type="button" class="intro-skip" aria-label="Pular para a tela de início">Pular<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></svg></button>
     </div>
@@ -12938,8 +12938,8 @@
         /* rótulo do patch REALMENTE aplicado, já no véu e antes
            do boot-ok: no app quem manda é o estado do loader
            (sem patch aplicado, só a base); sem loader é o
-           Espaço, e vale a versão sincronizada (patch 49) */
-        var versionLabel = "v1.40 · patch 49";
+           Espaço, e vale a versão sincronizada (patch 50) */
+        var versionLabel = "v1.40 · patch 50";
         try {
           if (window.MBPatch && window.MBPatch.state) {
             var pst = window.MBPatch.state();
@@ -19301,7 +19301,7 @@
        tela atual, sem ninguém precisar lembrar de sincronizar. */
     var NAV_CATS = [
       { id: "inicio", label: "Início", icon: "home", tabs: [
-        ["home", "Início", "Próximo jogo e alertas"],
+        ["home", "Início", "Próximo jogo e a Y"],
         ["social", "Y", "Feed, mensagens e sininho"] ] },
       { id: "time", label: "Meu Time", icon: "squad", tabs: [
         ["squad", "Elenco", "Titulares, reservas e funções"],
@@ -19354,12 +19354,12 @@
     var TUTORIAL = {
       home: { title: "Bem-vindo ao Mister Brasil!",
         text: "Você comanda o clube inteiro: escala, tática, contratações, base, finanças e a sua carreira de técnico. Na navegação ficam <b>5 categorias</b> — Início, Meu Time, Clube, Competições e Carreira — e tocar numa abre as abas dela. Na primeira vez que você abrir cada aba, aparece uma explicação curtinha como esta.",
-        tips: ["Aqui no Início ficam o próximo jogo, os alertas e o card da Y — a rede social do jogo, com feed, mensagens e sininho.",
+        tips: ["Aqui no Início ficam o próximo jogo e o card da Y — a rede social do jogo, com feed, mensagens e sininho. Os avisos do clube chegam nas mensagens da Y, vindos do departamento responsável.",
                "Os dias entre partidas são seus: avance 1 dia, 1 semana ou vá direto ao dia do jogo pelo botão verde.",
                "No apito final, abaixo da narração, aparecem os resultados da rodada inteira.",
                "No fim desta tela tem o Mapa do jogo, com atalho pra todas as áreas."] },
       social: { title: "Y — a rede do Mister Brasil",
-        text: "O futebol continua fora de campo: no <b>Feed</b> preto e branco você acompanha sua série primeiro — clube e jogador com selinho de verificado, imprensa e torcedor sem selo. No topo, <b>mensagens</b> abre as DMs (médico, diretoria, empresário, imprensa, base, financeiro e jogadores, tudo que era e-mail) e o <b>sininho</b> avisa só notícia do seu clube e dos seus jogadores.",
+        text: "O futebol continua fora de campo: no <b>Feed</b> preto e branco você acompanha sua série primeiro — clube e jogador com selinho de verificado, imprensa e torcedor sem selo, e companheiros de elenco comentando os posts dos jogadores. No topo, <b>mensagens</b> abre as DMs dos departamentos do clube (médico, psicologia, comissão técnica, jurídico, diretoria, base e jogadores) e o <b>sininho</b> avisa só notícia do seu clube e dos seus jogadores.",
         tips: ["Toque numa notificação do sininho pra cair direto na matéria do feed.",
                "Responder DM tem consequência: moral, relação e confiança mexem de verdade.",
                "Transferência, crise, troca de técnico e transfer ban aparecem no feed conforme a carreira anda."] },
@@ -26553,6 +26553,42 @@
           "Tudo o resto continua como aprovado: canal Volta pro jogo, frases e frequência dos chamados, teste em 10 segundos nas Configurações, retrato, Y, transfer ban nas Contas do clube, Tabelas oficiais, fotos e a cartinha do jogador intocada."
         ],
         fotoUnicaCompleta: []
+      },
+      /* v1.40.50 (2026-12-19): os avisos da tela inicial saem da
+         Inicio e chegam como DM do funcionario responsavel na Y
+         (ordem do Everton com print: pendurado, lesionados,
+         insatisfeitos, ultima temporada, idolo insatisfeito e
+         acordos pendentes — e a classe inteira dos 23 chips).
+         Insatisfeitos e idolo: Psicologa do clube. Lesionados:
+         Medico chefe. Pendurado/suspenso: Analista de desempenho
+         da comissao tecnica. Acordos, contratos e opcao de compra:
+         Juridico. Ultima temporada e ultimato: Diretor de futebol.
+         Janela, propostas, selecao e noites de copa/continente:
+         Gerente de futebol. Patrocinios: Gerente comercial.
+         Relatorios: Chefe de scouting. Copinha e promessas:
+         Coordenador da base. Propostas de clube pra voce: seu
+         agente (a DM antiga dele nao duplica). Cada aviso e
+         derivado do estado: nasce uma vez, atualiza e volta a nao
+         lido quando a situacao muda, some quando resolve; save
+         antigo migra sem duplicar. Resposta e frase feita (sem
+         digitacao livre), registrada na conversa, com consequencia
+         declarada e efeito pequeno quando aplicavel, uma vez por
+         situacao. Botao na DM leva direto ao assunto. Sininho
+         segue SO noticia do proprio clube/jogadores. Sem APK novo,
+         packs 1-297, notificacoes do patch 49, retrato e cartinha
+         intactos. */
+      "v1.40.50": {
+        label: "v1.40 · patch 50",
+        novidades: [
+          "Os avisos saíram da tela inicial e agora chegam como mensagem do funcionário responsável na Y: jogador insatisfeito quem te avisa é a Psicóloga do clube, lesionado é o Médico chefe, pendurado é o Analista de desempenho, acordo pendente é o Jurídico — e assim com todos os avisos do clube.",
+          "Cada departamento tem sua conversa nas mensagens da Y, com nome e função de quem avisa. O contador de mensagens mostra o que chegou, e o botão dentro da conversa te leva direto ao assunto: Departamento Médico, Elenco, Mercado, Base e onde mais precisar.",
+          "Dá pra responder cada aviso com frases prontas, sem digitar: acolher ou cobrar o grupo, poupar ou acelerar retorno, conversar com o ídolo, priorizar acordo, planejar reposição. A resposta fica registrada na conversa e tem consequência quando faz sentido.",
+          "Sem duplicar e sem spam: o aviso chega uma vez, atualiza quando a situação muda e some quando resolve. Sua carreira antiga migra sozinha, com os avisos atuais esperando nas mensagens.",
+          "O sininho continua só com notícia do seu clube e dos seus jogadores — aviso de departamento é mensagem, nunca sininho.",
+          "A Y ganhou vida de verdade: torcedores com nome e @ próprios comentando cada post pelo contexto do jogo — vitória, goleada, clássico, crise, mercado e título — sem repetir frase nem pessoa em sequência. E quando um jogador posta comemorando, os companheiros de elenco comentam no post dele, com selo de jogador; torcedor e imprensa seguem sem selo.",
+          "Sem APK novo e sem baixar nada de novo: chega por atualização dentro do jogo, com sua carreira intacta. Notificações, retrato, Tabelas, fotos e a cartinha do jogador seguem como aprovados."
+        ],
+        fotoUnicaCompleta: []
       }
     };
     var patchNotesPending = [];
@@ -27199,7 +27235,15 @@
       { name: "Mercado MB", handle: "@mercado.mb" },
       { name: "Apito Final", handle: "@apitofinal" },
       { name: "Diário do Apito", handle: "@diariodoapito" },
-      { name: "Mesa Redonda MB", handle: "@mesaredonda.mb" }
+      { name: "Mesa Redonda MB", handle: "@mesaredonda.mb" },
+      { name: "Bola na Rede MB", handle: "@bolanarede.mb" },
+      { name: "Vestiário Aberto", handle: "@vestiarioaberto" },
+      { name: "Crônica da Rodada", handle: "@cronicadarodada" },
+      { name: "Futebol de Verdade", handle: "@futeboldeverdade.mb" },
+      { name: "Plantão do Apito", handle: "@plantaodoapito" },
+      { name: "Resenha Esportiva", handle: "@resenhaesportiva" },
+      { name: "Tática e Bola", handle: "@taticaebola" },
+      { name: "Arquibancada News", handle: "@arquibancadanews" }
     ];
     function socialSlug(s) {
       return String(s || "").toLowerCase()
@@ -27210,6 +27254,376 @@
       var h = 0, str = String(s || "");
       for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
       return h;
+    }
+
+    /* ---- torcedores ficticios da Y (patch 50, ordem do Everton):
+       nada de todo mundo chamar "Arquibancada". Identidade sai de
+       nome x sobrenome x padrao de @ (milhares de combinacoes),
+       frase sai de pools por contexto (vitoria/derrota/empate/
+       goleada/classico/destaque/crise/mercado/titulo/generico).
+       Anti-repeticao: a escolha anda em bloco pela sequencia do
+       post (frase +7, identidade +5, companheiro +3 a cada post),
+       entao post vizinho nunca repete frase, torcedor nem
+       companheiro do anterior; dentro do post tambem nao repete.
+       Torcedor e imprensa sem selo; clube e jogador verificados. */
+    var FAN_FIRST = ["Rafael","Lucas","Gabriel","Matheus","Felipe","Bruno",
+      "Thiago","Vinícius","Caio","Diego","André","Rodrigo","Marcelo",
+      "Fernando","Gustavo","Leonardo","Eduardo","Ricardo","Paulo","Marcos",
+      "João Pedro","Igor","Renan","Wesley","Alan","Douglas","Fábio",
+      "Henrique","Ivan","Jorge","Kleber","Leandro","Murilo","Otávio",
+      "Ramon","Samuel","Tales","Victor","Yuri","Amanda","Beatriz","Camila",
+      "Daniela","Fernanda","Gabriela","Juliana","Larissa","Mariana",
+      "Patrícia","Renata","Vanessa","Aline","Bruna","Carla","Débora",
+      "Elaine","Flávia","Gisele","Helena","Isabela","Jéssica","Karina",
+      "Luana","Michele","Natália","Priscila","Raquel","Sabrina","Tatiane",
+      "Viviane"];
+    var FAN_LAST = ["Silva","Santos","Oliveira","Souza","Costa","Pereira",
+      "Almeida","Ferreira","Rodrigues","Gomes","Martins","Araújo",
+      "Ribeiro","Carvalho","Barbosa","Rocha","Dias","Nascimento",
+      "Andrade","Moreira","Cardoso","Teixeira","Correia","Pinto",
+      "Cavalcanti","Monteiro","Freitas","Fernandes","Vieira","Barros",
+      "Melo","Campos","Farias","Macedo","Peixoto","Queiroz","Ramos",
+      "Sales","Tavares","Uchoa","Valente","Xavier","Zanetti","Braga",
+      "Coutinho","Duarte","Esteves","Fonseca","Galvão"];
+    function socialFanIdentity(seedIdx, club) {
+      var total = FAN_FIRST.length * FAN_LAST.length;
+      var idx = ((seedIdx % total) + total) % total;
+      var first = FAN_FIRST[idx % FAN_FIRST.length];
+      var last = FAN_LAST[(idx * 13 + Math.floor(idx / FAN_FIRST.length)) % FAN_LAST.length];
+      var f = socialSlug(first), l = socialSlug(last);
+      var sig = club ? socialSlug(club.s || club.n) : "y";
+      var pat = idx % 4;
+      var handle = pat === 0 ? "@" + f + "." + l
+        : pat === 1 ? "@" + f + "_" + sig
+        : pat === 2 ? "@" + l + "." + f + (10 + idx % 89)
+        : "@" + f + l + (idx % 97);
+      return { name: first + " " + last, handle: handle, idx: idx };
+    }
+    var FAN_PHRASES = {
+      vitoria: [
+        "É isso! O {c} jogou com alma hoje, vitória pra guardar.",
+        "Três pontos na conta e a semana fica leve. Valeu, {c}!",
+        "Time encaixado, torcida empurrando: assim o {c} vai longe.",
+        "Hoje eu durmo feliz. Que atuação do {c}!",
+        "Vitória com cara de time grande. Segue o {c}!",
+        "O mister acertou tudo hoje. Três pontos merecidos!",
+        "Quem criticava, agora aplaude. O {c} respondeu em campo.",
+        "Jogo controlado do início ao fim. É assim que se faz!",
+        "A arquibancada fez a parte dela e o time fez a dele. Vitória!",
+        "Ponto a ponto a gente chega lá. Hoje foi dia de comemorar.",
+        "Esse {c} de hoje é o que a gente quer ver toda rodada.",
+        "Vitória que dá moral pro grupo inteiro. Pra cima!",
+        "Sofri, gritei, comemorei. Futebol é isso, obrigado {c}!",
+        "Três pontos e nenhum susto maior. Noite perfeita.",
+        "O time tá com fome. Que venha o próximo adversário!",
+        "Hoje ninguém tira o sorriso da cara do torcedor do {c}."],
+      derrota: [
+        "Derrota que dói. Apoio sempre, mas precisa responder já.",
+        "Hoje não deu. Que sirva de lição pro próximo jogo, {c}.",
+        "Cobrança justa: esse time pode muito mais que isso.",
+        "Perder faz parte, mas do jeito de hoje não dá pra repetir.",
+        "A gente lota o estádio e merece mais entrega em campo.",
+        "Cabeça erguida e trabalho. O {c} já saiu de piores.",
+        "Mister, a torcida tá de olho: queremos reação imediata.",
+        "Jogo pra esquecer rápido e corrigir a semana inteira.",
+        "Faltou intensidade hoje. Na próxima, tem que sobrar.",
+        "Derrota amarga, mas eu não abandono o {c} nunca.",
+        "O placar não mente: hoje o adversário quis mais.",
+        "Que a derrota vire combustível, não desculpa.",
+        "Torcedor cobra porque ama. Responde em campo, {c}!",
+        "Sem terra arrasada, mas sem passar pano também.",
+        "Próximo jogo é final pra gente. Reação ou reação.",
+        "Hoje doeu. Amanhã a gente volta a acreditar, como sempre."],
+      empate: [
+        "Empate com gosto de quero mais. Dava pra ter ganho.",
+        "Um ponto fora de casa até serve, mas ficou o gostinho.",
+        "O {c} teve a chance e não matou o jogo. Pena.",
+        "Nem céu nem inferno: empate justo pelo que foi o jogo.",
+        "Faltou o último passe. O time tá perto de encaixar.",
+        "Ponto somado, mas a torcida queria os três.",
+        "Jogo travado, resultado travado. Segue a luta na {s}.",
+        "Se caprichar na frente, esse empate vira vitória.",
+        "Defesa firme, ataque devendo. Resumo do dia.",
+        "Empatar assim cansa, mas perder seria pior. Bora pro próximo.",
+        "O {c} competiu. Agora é transformar empate em vitória.",
+        "Sabor agridoce. Que o próximo jogo seja o da virada.",
+        "Um ponto que pode valer muito lá na frente. Anota aí.",
+        "Quase! A bola não quis entrar hoje.",
+        "Time organizado, só faltou o gol. Paciência e trabalho.",
+        "Empate fora não é tragédia. Em casa tem que vencer."],
+      goleada: [
+        "GOLEADA! Hoje o {c} passou o carro sem dó!",
+        "Que chocolate! Jogo pra rever a semana inteira.",
+        "Isso não foi jogo, foi aula do {c}. Respeita!",
+        "Placar elástico e arquibancada em festa. Noite histórica!",
+        "O adversário vai sonhar com esse jogo por meses.",
+        "Time soltou o freio e atropelou. Que atuação coletiva!",
+        "Goleada com autoridade: assim que time grande se impõe.",
+        "Hoje foi baile. Quem piscou perdeu gol do {c}.",
+        "Atropelo do início ao fim. Orgulho define!",
+        "Se todo jogo fosse assim, eu nem tinha pressão alta.",
+        "Goleada pra calar crítico e embalar o grupo.",
+        "O {c} fez o simples parecer fácil. Que noite!",
+        "Placar de videogame, torcida de verdade. Valeu demais!",
+        "Hoje a rede balançou até cansar. Segue o líder do meu coração.",
+        "Autoridade total. Esse {c} assusta qualquer adversário.",
+        "Goleada merecida: intensidade, qualidade e fome de gol."],
+      classico: [
+        "Clássico se ganha, e hoje quem ganhou foi o {c}!",
+        "Rivalidade é isso: coração na boca até o apito final.",
+        "No clássico, quem tem mais alma leva. Hoje fomos nós!",
+        "Semana de clássico é diferente. E a festa é nossa!",
+        "Ganhar do rival tem um sabor que não se explica.",
+        "Clássico é guerra de torcida também. A nossa fez a diferença.",
+        "Hoje a cidade acorda com as cores do {c}.",
+        "Jogo pegado, torcida gigante. Isso é clássico de verdade!",
+        "Rival respeita quando o {c} entra focado assim.",
+        "Derby é pra quem tem coragem. O {c} teve de sobra.",
+        "Coração disparado o jogo todo. Clássico é outro esporte.",
+        "A gente vive por noites assim. Valeu, {c}!",
+        "Clássico não se joga, se vence. Missão cumprida!",
+        "Que atmosfera! A torcida do {c} deu show à parte.",
+        "Rivalidade sadia, festa nossa. Até o próximo clássico!",
+        "Hoje o vizinho vai dormir quietinho. Clássico é nosso!"],
+      destaque: [
+        "{j} tá jogando demais. Que fase absurda!",
+        "O {j} decidiu de novo. Craque é craque!",
+        "Assistir o {j} em campo é privilégio. Que jogador!",
+        "{j} chamou a responsabilidade e entregou tudo.",
+        "Se o {j} manter esse nível, ninguém segura o {c}.",
+        "Que atuação do {j}! Merece todos os aplausos.",
+        "{j} é diferente: lê o jogo antes de todo mundo.",
+        "A camisa do {c} caiu perfeita no {j}.",
+        "{j} em campo, torcida tranquila. Simples assim.",
+        "O homem tá impossível. Parabéns, {j}!",
+        "{j} fez o estádio levantar. Momento de craque.",
+        "Renova logo com o {j}, diretoria! Não deixa escapar.",
+        "{j} joga e faz os outros jogarem. Líder em campo.",
+        "Que orgulho ver o {j} defendendo o {c} assim.",
+        "{j} decidiu quando o jogo pediu. É pra isso que serve craque.",
+        "A torcida já tem nome pra gritar: {j}!"],
+      crise: [
+        "Momento difícil, mas o {c} é maior que qualquer crise.",
+        "Cobrança sim, abandono nunca. A torcida segue junto.",
+        "Que a diretoria e o elenco falem a mesma língua agora.",
+        "Crise se resolve com trabalho e transparência. Acorda, {c}!",
+        "A gente cobra porque sabe o tamanho desse clube.",
+        "Fase ruim passa. O que não passa é a nossa paixão.",
+        "Precisamos de resposta em campo, não de nota oficial.",
+        "O torcedor tá cansado de promessa. Quer atitude.",
+        "Unidos a gente sai dessa. Divididos, afunda.",
+        "Que o vestiário se feche e responda jogando bola.",
+        "Crise nenhuma apaga a história do {c}. Pra cima!",
+        "Mister, a arquibancada quer ver entrega máxima agora.",
+        "Momento de apoiar quem veste a camisa e cobrar quem manda.",
+        "Se cada um fizer sua parte, a maré vira rapidinho.",
+        "Torcedor de verdade aparece também na fase ruim.",
+        "Respira, trabalha e reage. O {c} já provou que consegue."],
+      mercado: [
+        "Mercado movimentado! Que venha reforço pra elevar o nível.",
+        "Contratação boa é a que resolve problema, não a que faz barulho.",
+        "Se fechar mesmo, o {c} ganha muito com esse nome.",
+        "Diretoria, capricha: a torcida quer time pra brigar por título.",
+        "Janela aberta é teste de ambição. Mostra serviço, {c}!",
+        "Reforço pontual vale mais que cinco apostas.",
+        "Quem chega tem que entender o peso dessa camisa.",
+        "Mercado é xadrez: quem se mexe melhor, sai na frente.",
+        "A torcida sonha, mas o caixa manda. Equilíbrio, por favor.",
+        "Se vender, que seja por muito e com reposição pronta.",
+        "Nome interessante! Agora é fechar sem novela.",
+        "Elenco forte se monta com planejamento, não com desespero.",
+        "Que a janela traga o que o time realmente precisa.",
+        "Contratar bem é meio caminho pra temporada boa.",
+        "Olho no mercado e pé no chão: o {c} merece o melhor.",
+        "Reforço chegando, esperança renovada na arquibancada."],
+      titulo: [
+        "É CAMPEÃO! O {c} no topo, como manda a história!",
+        "Título pra guardar na memória e contar pros netos!",
+        "A festa é nossa! O {c} levantou a taça com autoridade.",
+        "Campeão com alma, raça e futebol. Orgulho infinito!",
+        "Hoje ninguém dorme: o {c} é campeão!",
+        "Taça na mão e torcida em êxtase. Que temporada!",
+        "O {c} escreveu mais um capítulo gigante da sua história.",
+        "Campeão! Quem acreditou desde o início, comemora dobrado.",
+        "Essa taça tem o nome de cada torcedor que empurrou o time.",
+        "É título, é festa, é o {c} no lugar dele: o topo!",
+        "Temporada coroada do jeito que a torcida merece.",
+        "Chora, torcedor: o {c} é campeão de novo!",
+        "A taça vai pra sala de troféus e a festa pra rua.",
+        "Campeão com merecimento total. Respeita o {c}!",
+        "Noite que fica pra sempre. Obrigado, {c}!",
+        "O grito de campeão ecoa na cidade inteira hoje!"],
+      generico: [
+        "O {c} é minha religião de fim de semana.",
+        "Na {s}, quem piscar fica pra trás. Olho vivo, {c}!",
+        "Torcer pro {c} é teste de coração toda rodada.",
+        "A temporada promete. A gente empurra da arquibancada.",
+        "Futebol brasileiro é isso: emoção até o último minuto.",
+        "O {c} tem história, tem torcida e tem futuro.",
+        "Cada rodada é uma final pra quem ama esse clube.",
+        "A {s} tá pegando fogo esse ano, ninguém tem vida fácil.",
+        "Quem veste essa camisa sabe o peso que carrega.",
+        "A gente cobra, apoia e lota o estádio. Seguimos!",
+        "O {c} acima de tudo, sempre.",
+        "Temporada longa: paciência, trabalho e arquibancada cheia.",
+        "Esse clube me faz rir, chorar e voltar toda semana.",
+        "Na boa ou na ruim, eu tô com o {c}.",
+        "Que o time honre a camisa em cada jogo da {s}.",
+        "Torcedor não escolhe fase, escolhe clube. O meu é o {c}."]
+    };
+    var MATE_PHRASES = {
+      vitoria: [
+        "Boa, {j}! Você puxou o time pra vitória hoje. Seguimos!",
+        "Que atuação, irmão! Vitória do grupo, com você decidindo.",
+        "{j} jogou demais hoje. Três pontos na conta, família!",
+        "É isso, {j}! Quando você tá assim, ninguém segura a gente.",
+        "Vitória merecida, {j}. Você fez a diferença de novo.",
+        "Craque! Hoje você comandou o {c} do início ao fim.",
+        "Seguimos firmes, {j}. Que venha o próximo desafio!",
+        "Você merece, {j}. Trabalho da semana pago em campo.",
+        "Time fechado e você brilhando, {j}. É assim que se faz!",
+        "Boa demais, parceiro! Vitória com a sua assinatura."],
+      derrota: [
+        "Cabeça erguida, {j}. A gente volta mais forte juntos.",
+        "Hoje doeu, mas o grupo tá fechado. Seguimos, {j}.",
+        "Sem apontar dedo: perdemos juntos, vencemos juntos.",
+        "{j}, confia no processo. A resposta vem no próximo jogo.",
+        "Grupo unido na derrota também. Pra cima, família!",
+        "Aprender e reagir, {j}. O {c} é maior que um jogo.",
+        "Tamo junto, irmão. Semana de trabalho e reação.",
+        "Ninguém aqui desiste, {j}. O próximo jogo é nosso.",
+        "Derrota amarga, mas o vestiário segue fechado contigo.",
+        "Levanta a cabeça, {j}. A torcida merece nossa resposta."],
+      empate: [
+        "Um ponto somado, {j}. No próximo a gente busca os três.",
+        "Faltou pouco hoje, parceiro. Seguimos trabalhando.",
+        "{j}, o time competiu. Agora é transformar empate em vitória.",
+        "Ponto fora de casa e foco no próximo, {j}.",
+        "Quase deu, irmão. A gente ajusta e volta mais forte.",
+        "Empate com lição, {j}. O grupo segue evoluindo.",
+        "Seguimos, {j}. Cada ponto conta na caminhada.",
+        "Hoje não entrou, mas o trabalho tá no caminho certo.",
+        "Time organizado, {j}. O gol vai sair no próximo.",
+        "Bora pro próximo, parceiro. Cabeça no lugar e foco total."],
+      goleada: [
+        "Que baile, {j}! Hoje a gente atropelou juntos!",
+        "Goleada histórica, irmão! Você comandou o show.",
+        "{j}, hoje foi aula. Orgulho de jogar do seu lado!",
+        "Placar elástico e grupo em festa, {j}. Seguimos!",
+        "Você fez o jogo parecer fácil, craque. Que noite!",
+        "Atropelo coletivo, {j}. É assim que o {c} se impõe!",
+        "Hoje a rede cansou de balançar, parceiro. Valeu!",
+        "Que atuação do grupo, {j} à frente. Noite pra guardar!",
+        "Goleada com autoridade, irmão. Que venha o próximo!",
+        "{j} em modo craque e o time voando. Perfeito!"],
+      classico: [
+        "Clássico é nosso, {j}! Você jogou com a alma hoje.",
+        "Ganhar do rival com você decidindo é bom demais, irmão!",
+        "{j}, você entendeu o tamanho do clássico. Craque!",
+        "Noite de clássico e você gigante, parceiro. Seguimos!",
+        "A torcida merecia essa, {j}. E você entregou tudo.",
+        "Clássico se vence assim: grupo fechado e {j} brilhando.",
+        "Que orgulho dividir o campo contigo num jogo desses, {j}.",
+        "Rival respeita, {j}. Hoje o {c} mandou no clássico.",
+        "Você chamou a responsabilidade no jogo grande, irmão.",
+        "Festa nossa, {j}! Clássico guardado na memória."],
+      destaque: [
+        "Você é diferente, {j}. Que fase absurda, irmão!",
+        "{j} decidiu de novo. Privilégio jogar do seu lado!",
+        "Craque demais, parceiro. O {c} agradece sua entrega.",
+        "Segue voando, {j}! O grupo inteiro cresce contigo.",
+        "{j} em campo é outro nível. Parabéns pela atuação!",
+        "Você faz os outros jogarem, {j}. Líder de verdade.",
+        "Que momento você vive, irmão. Aproveita e segue firme!",
+        "{j}, hoje você foi o nome do jogo. Merecido demais.",
+        "Trabalho, talento e humildade: você é exemplo, {j}.",
+        "O homem tá impossível! Segue assim, craque."],
+      crise: [
+        "Tamo junto, {j}. Grupo fechado sai de qualquer fase.",
+        "Sem terra arrasada, irmão. Trabalho e união agora.",
+        "{j}, confia: o vestiário tá contigo e com o {c}.",
+        "Momento difícil se enfrenta junto, parceiro. Seguimos.",
+        "A gente sabe do nosso valor, {j}. Reação já no próximo.",
+        "Cabeça no lugar e entrega máxima, irmão. Vai virar.",
+        "Grupo unido, {j}. Ninguém solta a mão de ninguém aqui.",
+        "Crise passa, caráter fica. Tamo junto, {j}.",
+        "Foco no trabalho, parceiro. A resposta vem em campo.",
+        "Você tem o grupo contigo, {j}. Pra cima juntos!"],
+      mercado: [
+        "Bem-vindo ao {c}, {j}! Grupo te recebe de braços abertos.",
+        "Reforço de peso, {j}. Bora fazer história juntos!",
+        "Que bom te ter aqui, parceiro. O {c} ganha muito contigo.",
+        "{j} chegou pra elevar o nível. Seguimos juntos!",
+        "Conta com o grupo, {j}. Aqui a gente joga um pelo outro.",
+        "Contratação que anima o vestiário, irmão. Pra cima!",
+        "Seja bem-vindo, craque. A torcida vai te abraçar rápido.",
+        "{j} no {c} é notícia boa pra todo mundo aqui dentro.",
+        "Bora trabalhar, parceiro. Objetivo é título juntos.",
+        "Grupo mais forte com você, {j}. Seguimos firmes!"],
+      titulo: [
+        "CAMPEÃO, {j}! A gente fez história juntos, irmão!",
+        "É título, parceiro! Você foi gigante nessa caminhada.",
+        "{j}, levanta essa taça com orgulho: você merece demais!",
+        "Campeão com esse grupo é especial. Valeu, {j}!",
+        "A gente sonhou junto e conquistou junto, irmão!",
+        "Que temporada, {j}! O {c} no topo e você decidindo.",
+        "Taça na mão e grupo em festa, parceiro. É nosso!",
+        "Você entrou pra história do {c}, {j}. Parabéns, craque!",
+        "Campeão! Obrigado por cada jogo, irmão. Seguimos!",
+        "Noite eterna, {j}. Esse título é de todo o grupo!"],
+      generico: [
+        "Seguimos juntos, {j}. Grupo fechado sempre!",
+        "Boa, parceiro! O {c} conta contigo em cada jogo.",
+        "Tamo junto, {j}. Trabalho e foco na caminhada.",
+        "Você representa essa camisa, irmão. Seguimos!",
+        "Grupo forte, {j}. Que venha o próximo desafio!",
+        "Conta comigo dentro e fora de campo, parceiro.",
+        "É isso, {j}: entrega, humildade e ambição sempre.",
+        "Seguimos firmes, craque. O objetivo é grande.",
+        "Orgulho de dividir o vestiário contigo, {j}.",
+        "Pra cima, irmão! O {c} merece o nosso melhor."]
+    };
+    var PRESS_PHRASES = [
+      "Leitura do jogo: o {c} mostrou organização e intensidade.",
+      "O momento do {c} na {s} merece atenção da tabela inteira.",
+      "Análise fria: resultado que mexe com a confiança do grupo.",
+      "O desempenho coletivo do {c} foi o destaque da rodada.",
+      "Pressão e resposta: o {c} vive semana decisiva na {s}.",
+      "Taticamente, o {c} encontrou equilíbrio entre os setores.",
+      "A torcida empurrou e o time correspondeu em campo.",
+      "Números à parte, a entrega do {c} chamou atenção hoje.",
+      "O próximo compromisso dirá se o momento é virada ou ilusão.",
+      "Gestão de elenco e resultado: o {c} colhe o que plantou.",
+      "Jogo que expõe virtudes e fragilidades do {c} na {s}.",
+      "A sequência do {c} pede leitura além do placar isolado.",
+      "Ambiente, campo e tabela: tudo conectado no momento do {c}.",
+      "O {c} entra na reta decisiva com moral em alta ou sob cobrança.",
+      "Desempenho individual e coletivo em pauta após esse jogo.",
+      "A {s} segue aberta e o {c} está no centro da conversa."];
+    function socialFillPhrase(tpl, club, playerName) {
+      return String(tpl || "")
+        .split("{c}").join(club ? club.n : "clube")
+        .split("{j}").join(playerName || "craque")
+        .split("{s}").join(socialDivLabel(club ? club.div : myDiv()));
+    }
+    function socialPick(key, arr) {
+      return arr[socialHash(key) % arr.length];
+    }
+    function socialDisplayName(post) {
+      if (post.kind === "torcedor" &&
+          String(post.name || "").indexOf("Arquibancada") === 0) {
+        var club = post.clubIdx != null ? S.teams[post.clubIdx] : myTeam();
+        return socialFanIdentity(socialHash(post.id || post.key), club).name;
+      }
+      return post.name;
+    }
+    function socialDisplayHandle(post) {
+      if (post.kind === "torcedor" &&
+          String(post.handle || "").indexOf("@arquibancada") === 0) {
+        var club = post.clubIdx != null ? S.teams[post.clubIdx] : myTeam();
+        return socialFanIdentity(socialHash(post.id || post.key), club).handle;
+      }
+      return post.handle;
     }
     function socialCounts(key, weight) {
       var h = socialHash(key), base = Math.max(1, weight || 1);
@@ -27292,11 +27706,11 @@
     function socialFanPost(key, club, text, o) {
       o = o || {};
       if (!club) return null;
+      var fan = socialFanIdentity(socialHash(key), club);
       return socialPost({ key: key, kind: "torcedor",
-        name: "Arquibancada do " + club.n,
-        handle: "@arquibancada." + socialSlug(club.s || club.n),
+        name: fan.name, handle: fan.handle,
         allegiance: "Torcedor do " + club.n, text: text,
-        chip: "Arquibancada", clubIdx: club.idx,
+        chip: "Torcedor", clubIdx: club.idx,
         mineClub: club.idx === S.my, weight: o.weight || 0.8 });
     }
     function socialClubPost(key, club, text, o) {
@@ -27445,21 +27859,38 @@
       var loser = winner === ht ? at : winner === at ? ht : null;
       var zebra = winner && loser && loser.str - winner.str >= 6;
       var text, chip;
+      var scoreTxt = ht.n + " " + r.gh + " x " + r.ga + " " + at.n;
       if (!winner) {
-        text = "Tudo igual: " + ht.n + " " + r.gh + " x " + r.ga + " " + at.n +
-          ". Ponto pra cada lado e a tabela segue pegando fogo.";
+        text = socialPick(key, [
+          "Tudo igual: " + scoreTxt + ". Ponto pra cada lado e a tabela segue pegando fogo.",
+          "Empate em " + scoreTxt + ". Ninguém saiu satisfeito, ninguém saiu derrotado.",
+          scoreTxt + ": jogo travado, chances dos dois lados e um ponto pra cada um.",
+          "Ficou no empate: " + scoreTxt + ". A " + socialDivLabel(ht.div) + " segue embolada.",
+          "Sem vencedor em " + scoreTxt + ". O próximo jogo vira decisão pros dois."]);
         chip = "Empate";
       } else if (mine && winner.idx === S.my) {
-        text = "Vitória do " + winner.n + ": " + ht.n + " " + r.gh + " x " + r.ga +
-          " " + at.n + ". A torcida fez a festa e o time respondeu em campo.";
+        text = socialPick(key, [
+          "Vitória do " + winner.n + ": " + scoreTxt + ". A torcida fez a festa e o time respondeu em campo.",
+          "Três pontos do " + winner.n + "! " + scoreTxt + " e a arquibancada em festa.",
+          "O " + winner.n + " venceu: " + scoreTxt + ". Atuação pra dar moral ao grupo inteiro.",
+          "Noite feliz pro torcedor do " + winner.n + ": " + scoreTxt + ", vitória com autoridade.",
+          "Vitória construída em campo: " + scoreTxt + ". O " + winner.n + " segue firme na " + socialDivLabel(winner.div) + "."]);
         chip = "Seu clube";
       } else if (mine) {
-        text = "Derrota do " + myTeam().n + ": " + ht.n + " " + r.gh + " x " + r.ga +
-          " " + at.n + ". A arquibancada cobra resposta já no próximo jogo.";
+        text = socialPick(key, [
+          "Derrota do " + myTeam().n + ": " + scoreTxt + ". A arquibancada cobra resposta já no próximo jogo.",
+          "Tropeço do " + myTeam().n + ": " + scoreTxt + ". Semana de trabalho e cobrança no CT.",
+          "O " + myTeam().n + " saiu derrotado: " + scoreTxt + ". A torcida pede reação imediata.",
+          "Derrota amarga: " + scoreTxt + ". O grupo promete resposta na próxima rodada.",
+          "Noite pra esquecer pro " + myTeam().n + ": " + scoreTxt + ". Foco total na recuperação."]);
         chip = "Seu clube";
       } else {
-        text = (zebra ? "Zebra na rodada! " : "") + "O " + winner.n + " venceu o " +
-          loser.n + " por " + Math.max(r.gh, r.ga) + " a " + Math.min(r.gh, r.ga) +
+        text = (zebra ? "Zebra na rodada! " : "") + socialPick(key, [
+          "O " + winner.n + " venceu o " + loser.n + " por " + Math.max(r.gh, r.ga) + " a " + Math.min(r.gh, r.ga),
+          "Vitória do " + winner.n + " sobre o " + loser.n + ": " + scoreTxt,
+          "O " + winner.n + " levou os três pontos contra o " + loser.n + " (" + scoreTxt + ")",
+          "Resultado que mexe na tabela: " + scoreTxt + ", vitória do " + winner.n,
+          "O " + loser.n + " tropeçou diante do " + winner.n + ": " + scoreTxt]) +
           (zebra ? " e bagunçou as previsões da " + socialDivLabel(winner.div) : "") + ".";
         chip = zebra ? "Zebra da rodada" : "Resultado";
       }
@@ -27640,16 +28071,17 @@
         var streakW = socialStreak(myTeam(), "W");
         var streakL = socialStreak(myTeam(), "L");
         if (roundPlayed % 2 === 0) {
-          if (socialFanPost("fan-me-" + S.season + "-" + roundPlayed, myTeam(),
-            won ? "É isso! O " + myTeam().n + " jogou com alma hoje" +
-              (streakW >= 3 ? " — já são " + streakW + " vitórias seguidas" : "") +
-              ". A arquibancada empurra e o time responde."
-            : lost ? "Derrota que dói. A gente apoia, mas o " + myTeam().n +
-              " precisa responder" + (streakL >= 3
-                ? " — " + streakL + " derrotas seguidas não dá pra aceitar" : "") +
-              ". Mister, a torcida tá de olho."
-            : "Empate com gosto de quero mais. O " + myTeam().n +
-              " teve chance de ganhar — que o próximo jogo seja o da virada."))
+          var fanCat = won ? "vitoria" : lost ? "derrota" : "empate";
+          var fanTxt = socialFillPhrase(
+            FAN_PHRASES[fanCat][(roundPlayed * 7 + S.season) %
+              FAN_PHRASES[fanCat].length], myTeam(), null) +
+            (won && streakW >= 3
+              ? " Já são " + streakW + " vitórias seguidas!"
+              : lost && streakL >= 3
+                ? " São " + streakL + " derrotas seguidas — precisa reagir."
+                : "");
+          if (socialFanPost("fan-me-" + S.season + "-" + roundPlayed,
+              myTeam(), fanTxt))
             made++;
         } else if (socialPressPost("press-me-" + S.season + "-" + roundPlayed,
           won ? myTeam().n + " vence e ganha moral na " + socialDivLabel(div)
@@ -27809,11 +28241,9 @@
               media: { type: "crest", clubIdx: club.idx, title: "Seu futuro em pauta",
                 info: "Proposta oficial do " + club.n } }))
             so.dayGenCount++;
-          socialDmPush("agente", { id: "dm-" + key, title: "Proposta do " + club.n,
-            text: "Mister, chegou proposta oficial do " + club.n + " (" +
-              socialDivLabel(club.div) + ") pra você. Não respondi nada ainda: " +
-              "os detalhes estão na aba Técnico, em Propostas de clubes. " +
-              "Quer ouvir ou prefere seguir firme no " + myTeam().n + "?" });
+          /* a DM do agente sobre a proposta e o aviso de
+             departamento (syncDeptAlertDMs): uma so, com acao e
+             respostas prontas — nao empurrar outra aqui */
         });
       } catch (e) {}
       /* coletiva aguardando: a imprensa chama na DM também */
@@ -27827,14 +28257,24 @@
       try { socialMaybeUnhappyDM(); } catch (e) {}
     }
     /* ---- DMs ---- */
+    /* conversas da Y: cada departamento fala como funcionario do
+       clube (person + " do " + clube, ex.: Psicologa do
+       Corinthians); agente, empresarios, imprensa e equipe nao sao
+       do clube e ficam sem o sufixo */
     var SOCIAL_THREADS = {
-      medico: { name: "Departamento Médico", role: "Saúde do elenco", ic: "cross" },
-      diretoria: { name: "Diretoria", role: "Presidência e futebol", ic: "shield" },
+      medico: { person: "Médico chefe", role: "Departamento Médico", ic: "cross" },
+      psicologia: { person: "Psicóloga", role: "Psicologia do elenco", ic: "heart" },
+      comissao: { person: "Analista de desempenho", role: "Comissão técnica", ic: "chart" },
+      diretoria: { person: "Diretor de futebol", role: "Diretoria e planejamento", ic: "shield" },
+      futebol: { person: "Gerente de futebol", role: "Departamento de futebol", ic: "squad" },
+      juridico: { person: "Jurídico", role: "Contratos e acordos", ic: "scale" },
+      comercial: { person: "Gerente comercial", role: "Comercial e marketing", ic: "medal" },
+      scouting: { person: "Chefe de scouting", role: "Olheiros e relatórios", ic: "file" },
+      base: { person: "Coordenador da base", role: "Coordenação da Base", ic: "base" },
+      financeiro: { person: "Gerente financeiro", role: "Financeiro e compromissos", ic: "wallet" },
       empresario: { name: "Empresários", role: "Propostas e contratos dos jogadores", ic: "wallet" },
       agente: { name: "Seu agente", role: "Sua carreira de técnico", ic: "whistle" },
       imprensa: { name: "Imprensa", role: "Coletivas e bastidores", ic: "mic" },
-      base: { name: "Coordenação da Base", role: "Categorias de base", ic: "base" },
-      financeiro: { name: "Financeiro e Jurídico", role: "Contas e compromissos do clube", ic: "scale" },
       equipe: { name: "Equipe Mister Brasil", role: "Novidades do jogo", ic: "mega" },
       clube: { name: "", role: "Comunicados do clube", ic: "shield" }
     };
@@ -27896,7 +28336,9 @@
           ic: "squad", player: p || null, team: (loc && loc.team) || myTeam() };
       }
       var def = SOCIAL_THREADS[key] || SOCIAL_THREADS.clube;
-      return { key: key, name: def.name || myTeam().n,
+      return { key: key,
+        name: def.person ? def.person + " do " + myTeam().n
+          : def.name || myTeam().n,
         role: def.role + " · " + myTeam().n, ic: def.ic };
     }
     function socialDmPush(threadKey, msg) {
@@ -27910,8 +28352,577 @@
         when: currentCalDate().short, abs: absDay(), read: !!msg.read,
         options: msg.options || null, answered: null };
       list.push(entry);
-      if (list.length > 40) list.splice(0, list.length - 40);
+      while (list.length > 40) {
+        var cut = 0;
+        while (cut < list.length && list[cut].deptAlert) cut++;
+        if (cut >= list.length) break;
+        list.splice(cut, 1);
+      }
       return entry;
+    }
+
+    /* ---- avisos de departamento (patch 50, ordem do Everton):
+       os avisos que moravam em chips na tela inicial agora chegam
+       como DM do funcionario responsavel na Y — ex.: insatisfeitos
+       quem avisa e a Psicologa do clube. Sininho segue SO noticia
+       do proprio clube/jogadores; aviso de departamento e mensagem,
+       nunca sininho. Cada aviso e derivado do estado atual: nasce
+       uma vez (id estavel por tipo), atualiza o texto quando a
+       situacao muda (e volta a nao lido), some quando resolve e
+       nunca duplica a cada abertura. Save antigo migra no primeiro
+       render: os avisos ativos chegam como DMs nao lidas. Resposta
+       e frase feita (sem digitacao livre), registrada na conversa,
+       uma vez por situacao (fingerprint). ---- */
+    function deptAlertDMs() {
+      var t = myTeam(), out = [];
+      function names(list) {
+        return list.map(function (p) { return p.n; }).join(", ");
+      }
+      function R(label, hint, reply, fx) {
+        return { label: label, hint: hint, reply: reply, fx: fx || "" };
+      }
+      function add(id, thread, title, text, fp, go, fold, goLabel, replies) {
+        out.push({ id: "dept-alert-" + id, thread: thread, title: title,
+          text: text, fp: id + "|" + fp, go: go, fold: fold || "",
+          goLabel: goLabel, replies: replies || [] });
+      }
+      var unsigned = SPONSOR_SLOTS.filter(function (s) {
+        return !(S.sponsors || {})[s.key];
+      }).length;
+      if (unsigned) add("sponsors", "comercial",
+        unsigned === 1 ? "Um patrocínio sem assinar"
+          : unsigned + " patrocínios sem assinar",
+        "Mister, passando pra avisar: ainda temos " + unsigned +
+          (unsigned === 1 ? " espaço" : " espaços") +
+          " de patrocínio sem assinar. Cada espaço assinado é receita " +
+          "entrando toda rodada — deixei o caminho aberto em Clube, " +
+          "em Patrocínios, pra você fechar quando quiser.",
+        unsigned, "club", "Patrocínios", "Abrir os Patrocínios", [
+          R("Fecha o que der pra fechar — receita toda rodada importa.",
+            "O comercial prioriza assinar os espaços abertos.",
+            "Perfeito, mister. Vou apertar as negociações e te aviso " +
+            "assim que cada espaço assinar."),
+          R("Espera um pouco, quero valorizar a camisa antes.",
+            "Os espaços seguem abertos, sem receita até assinar.",
+            "Entendido. Seguro as propostas e volto quando o momento " +
+            "do time valorizar mais a camisa.")
+        ]);
+      var co = ensureCoach();
+      if (co && co.ultimatum) add("ultimatum", "diretoria",
+        "Ultimato em andamento",
+        "Mister, precisamos falar do ultimato: são " + co.ultimatum.pts +
+          " de " + co.ultimatum.target + " pontos, faltam " +
+          co.ultimatum.left + " jogo(s). Não atingir a meta significa " +
+          "demissão — a diretoria está acompanhando jogo a jogo.",
+        co.ultimatum.pts + "/" + co.ultimatum.target + "/" + co.ultimatum.left,
+        "coach", "Moral", "Ver sua situação na aba Técnico", [
+          R("Assumo a cobrança. O time vai responder em campo.",
+            "A diretoria ganha confiança na sua postura (+1).",
+            "É isso que a diretoria queria ouvir, mister. Agora é " +
+            "pontuar — estamos juntos nessa reta.", "ult-assumir"),
+          R("Preciso de mais apoio da diretoria pra sair dessa.",
+            "Cobrar apoio azeda a diretoria (-1), mas a torcida gosta (+1).",
+            "Registrado, mister. A diretoria ouviu — mas o apoio " +
+            "maior vem com resultado, você sabe.", "ult-cobrar")
+        ]);
+      if (co && (co.offers || []).length) add("coach-offers", "agente",
+        co.offers.length === 1 ? "Proposta de clube pra você"
+          : co.offers.length + " propostas de clubes pra você",
+        "Mister, chegou proposta oficial pra você: " +
+          co.offers.map(function (o) {
+            var c = S.teams[o.clubIdx];
+            return c ? c.n : "um clube";
+          }).join(", ") +
+          ". Não respondi nada ainda — os detalhes estão na aba " +
+          "Técnico, em Propostas de clubes. Quer ouvir ou segue firme " +
+          "no " + t.n + "?",
+        co.offers.map(function (o) { return o.clubIdx; }).join(","),
+        "coach", "Propostas de clubes", "Ver as propostas na aba Técnico", [
+          R("Ouvir não custa: me passa os detalhes com calma.",
+            "As propostas seguem na mesa, sem compromisso.",
+            "Combinado, mister. Deixo tudo na aba Técnico pra você " +
+            "decidir sem pressa e sem vazamento."),
+          R("Meu foco é aqui. Agradece e encerra por enquanto.",
+            "Seu agente segura as sondagens; nada é recusado na aba.",
+            "Perfeito. Agradeço o interesse e deixo a porta entreaberta " +
+            "pro futuro — foco total no " + t.n + ".")
+        ]);
+      var nextComp = myNextCompKey();
+      var suspendedNext = t.players.filter(function (p) {
+        return isSuspended(p, nextComp);
+      });
+      if (suspendedNext.length) add("suspended", "comissao",
+        suspendedNext.length === 1 ? "Suspenso pro próximo jogo"
+          : "Suspensos pro próximo jogo",
+        "Mister, atenção da comissão técnica: " + names(suspendedNext) +
+          (suspendedNext.length === 1 ? " está suspenso" : " estão suspensos") +
+          " pro próximo jogo da " + compShortOf(nextComp) +
+          ". Já deixamos o plano de reposição pronto pras Táticas.",
+        nextComp + ":" + names(suspendedNext), "squad", "",
+        "Abrir o Elenco", [
+          R("Monta o time sem ele, sem drama.",
+            "A comissão prepara o substituto no mesmo plano de jogo.",
+            "Fechado, mister. O substituto treina na função a semana " +
+            "toda e o plano não muda."),
+          R("Quero o substituto treinando na função desde já.",
+            "O substituto ganha a semana de treino na posição.",
+            "Já está na programação do CT, mister. Ele chega no jogo " +
+            "sabendo exatamente o que fazer.")
+        ]);
+      var ntOut = myNtAway();
+      if (ntOut.length) add("nt-away", "futebol",
+        ntOut.length === 1 ? "Jogador na seleção (Data FIFA)"
+          : "Jogadores nas seleções (Data FIFA)",
+        "Mister, do departamento de futebol: " + names(ntOut) +
+          (ntOut.length === 1 ? " está na seleção" : " estão nas seleções") +
+          " nesta Data FIFA — volta" + (ntOut.length === 1 ? "" : "m") +
+          " em " + calOfOrdinal(ntOut[0].ntUntil + 1).short +
+          ". A logística de retorno já está organizada.",
+        names(ntOut) + ":" + ntOut[0].ntUntil, "squad", "",
+        "Abrir o Elenco", [
+          R("Recebe bem na volta e avalia a condição física.",
+            "O retorno passa por avaliação antes de escalar.",
+            "Combinado, mister. Na chegada ele passa pelo médico e " +
+            "pela preparação física antes de qualquer decisão."),
+          R("Na volta, prioridade é recuperar antes de pensar em escalar.",
+            "Recuperação primeiro; escalação só com ele inteiro.",
+            "Perfeito. Deixo a recuperação como prioridade e te passo " +
+            "o relatório assim que ele voltar.")
+        ]);
+      if (S.copinha && S.copinha.season === S.season && !S.copinha.champion &&
+          !S.copinha.myOut && currentCalDate().m === 1)
+        add("copinha", "base", "Copinha sub-20: base viva",
+          "Mister, da coordenação da base: nossa base segue viva na " +
+          "Copinha sub-20. Os relatórios de cada jogo estão na aba " +
+          "Base — tem garoto pedindo passagem pro profissional.",
+          S.season, "base", "", "Abrir a Base", [
+            R("Segue acompanhando e me traz os destaques.",
+              "A base te reporta quem se destacar na Copinha.",
+              "Pode deixar, mister. Depois de cada jogo te trago os " +
+              "nomes que merecem seu olhar."),
+            R("Prioriza quem pode subir pro profissional.",
+              "O olhar da base foca em quem está pronto pra subir.",
+              "Entendido. Vou separar quem já aguenta o profissional " +
+              "de quem precisa de mais um ano de base.")
+          ]);
+      var pendurados = t.players.filter(function (p) {
+        var e = p.cs && p.cs[nextComp];
+        return e && e.y === 2 && !e.ban;
+      });
+      if (pendurados.length) add("pendurados", "comissao",
+        pendurados.length === 1 ? "Jogador pendurado na " + compShortOf(nextComp)
+          : "Jogadores pendurados na " + compShortOf(nextComp),
+        "Mister, do analista de desempenho: " + names(pendurados) +
+          (pendurados.length === 1 ? " está pendurado" : " estão pendurados") +
+          " na " + compShortOf(nextComp) + " com 2 cartões amarelos — " +
+          "mais um e cumpre suspensão no jogo seguinte da competição. " +
+          "Vale pesar poupar ou arriscar.",
+        nextComp + ":" + names(pendurados), "squad", "",
+        "Abrir o Elenco", [
+          R("Vou avaliar poupar quem está pendurado.",
+            "Poupar evita a suspensão, mas mexe no time titular.",
+            "Boa, mister. Deixo o substituto aquecido no plano — a " +
+            "decisão final é sua na escalação."),
+          R("Mantém o plano: joga com cuidado redobrado.",
+            "Ele joga pendurado: um amarelo e fica fora do seguinte.",
+            "Combinado. Vou reforçar com ele pra evitar falta boba e " +
+            "reclamação com a arbitragem.")
+        ]);
+      var injured = t.players.filter(function (p) { return p.inj > 0; });
+      if (injured.length) add("injured", "medico",
+        injured.length === 1 ? "Um jogador no Departamento Médico"
+          : injured.length + " jogadores no Departamento Médico",
+        "Mister, aqui é o Departamento Médico do " + t.n + ": temos " +
+          injured.length + (injured.length === 1
+            ? " jogador lesionado" : " jogadores lesionados") +
+          " no momento — " + names(injured) +
+          ". Diagnóstico, fase da recuperação e previsão de retorno " +
+          "de cada um estão no Departamento Médico, em Clube › Estrutura.",
+        names(injured), "medical", "", "Abrir o Departamento Médico", [
+          R("Segue o plano de recuperação, sem forçar retorno.",
+            "Quem está lesionado ganha moral com o cuidado (+2).",
+            "Perfeito, mister. Recuperação completa, sem atalho — " +
+            "recaída sai mais cara que esperar.", "inj-poupar"),
+          R("Quem estiver quase pronto, acelera a transição pro campo.",
+            "Acelera a forma de quem volta, mas pesa na moral (-2).",
+            "Entendido. Aperto a transição de quem está no fim do " +
+            "processo, com o risco de recaída no radar.", "inj-acelerar")
+        ]);
+      var unhappy = unhappyPlayers();
+      if (unhappy.length) add("unhappy", "psicologia",
+        unhappy.length === 1 ? "Um jogador insatisfeito"
+          : unhappy.length + " jogadores insatisfeitos",
+        "Mister, aqui é a Psicóloga do " + t.n + ". Preciso te avisar: " +
+          unhappy.length + (unhappy.length === 1
+            ? " jogador está insatisfeito" : " jogadores estão insatisfeitos") +
+          " no elenco — " + names(unhappy) +
+          ". Estou acompanhando cada um, mas uma conversa sua muda o " +
+          "clima do vestiário. Na ficha de cada jogador, no Elenco, " +
+          "você vê como cada um está.",
+        names(unhappy), "squad", "", "Abrir o Elenco", [
+          R("Vou conversar com eles e acolher quem está mal.",
+            "Acolher sobe a moral e a relação de quem está insatisfeito.",
+            "Obrigada, mister. Saber que você chamou pra conversar já " +
+            "muda o clima — te passo como cada um reagiu.", "unh-acolher"),
+          R("Aqui vaga se conquista no treino — cobra o grupo.",
+            "Cobrança firme: relação sobe um pouco, moral cai um pouco.",
+            "Entendido. Vou trabalhar a cabeça deles pra responder " +
+            "treinando, não reclamando.", "unh-cobrar")
+        ]);
+      if ((S.reports || []).length) add("reports", "scouting",
+        S.reports.length === 1 ? "Relatório de olheiro chegou"
+          : S.reports.length + " relatórios de olheiros chegaram",
+        "Mister, do chefe de scouting: " + S.reports.length +
+          (S.reports.length === 1
+            ? " relatório de olheiro está" : " relatórios de olheiros estão") +
+          " na sua mesa, na aba Base. Tem nome interessante pra " +
+          "avaliarmos juntos antes da próxima janela.",
+        S.reports.length, "base", "Relatório de",
+        "Abrir os relatórios na Base", [
+          R("Vou ler os relatórios com calma hoje.",
+            "Os relatórios ficam te esperando na aba Base.",
+            "Perfeito, mister. Qualquer nome que te chamar atenção, " +
+            "a gente aprofunda a observação."),
+          R("Prioriza os nomes que cabem no nosso orçamento.",
+            "O scouting foca em alvo viável pro caixa do clube.",
+            "Combinado. Separo quem cabe no orçamento de quem é " +
+            "sonho distante e te trago a lista curta.")
+        ]);
+      if (S.copaPending) add("copa-pending", "futebol",
+        "Semana de Copa do Brasil",
+        "Mister, do departamento de futebol: é semana de Copa do " +
+          "Brasil e o jogo do mata-mata está aguardando. Logística, " +
+          "viagem e concentração já estão organizadas — falta só " +
+          "você comandar o time.",
+        S.season + ":" + S.round, "table", "", "Abrir as Tabelas", [
+          R("Time focado: mata-mata não perdoa distração.",
+            "A preparação da semana gira em torno do jogo da Copa.",
+            "É isso, mister. Semana fechada, foco total no mata-mata."),
+          R("Prepara a logística e o plano pro adversário.",
+            "O departamento cuida de viagem, concentração e análise.",
+            "Já está tudo andando, mister. Você só se preocupa com " +
+            "o time em campo.")
+        ]);
+      if (S.contPending && S.cont && S.cont[S.contPending.compKey])
+        add("cont-pending", "futebol",
+          "Noite de " + S.cont[S.contPending.compKey].short,
+          "Mister, do departamento de futebol: noite de " +
+            S.cont[S.contPending.compKey].short +
+            " e o jogo continental está aguardando. A estrutura de " +
+            "viagem e concentração já está pronta pro elenco.",
+          S.contPending.compKey + ":" + S.season + ":" + S.round,
+          "table", "", "Abrir as Tabelas", [
+            R("Noite continental é pra fazer história. Time focado.",
+              "A semana gira em torno do jogo continental.",
+              "Perfeito, mister. O clube inteiro está mobilizado pra " +
+              "essa noite."),
+            R("Cuida da logística que eu cuido do time.",
+              "Viagem e concentração por conta do departamento.",
+              "Pode deixar. Você recebe o elenco pronto pra jogar.")
+          ]);
+      if (S.mundialPending) add("mundial-pending", "futebol",
+        "Mundial de Clubes: jogo aguardando",
+        "Mister, do departamento de futebol: o jogo do Mundial de " +
+          "Clubes está aguardando. É o palco maior do clube — " +
+          "logística e concentração já estão organizadas.",
+        S.season + ":" + S.round, "table", "", "Abrir as Tabelas", [
+          R("É Mundial: o " + t.n + " entra pra competir com qualquer um.",
+            "O elenco recebe a mensagem de ambição máxima.",
+            "É essa a energia, mister. O grupo comprou a ideia."),
+          R("Prepara tudo nos detalhes, sem deixar nada ao acaso.",
+            "O departamento revisa viagem, hotel e treinos.",
+            "Revisão completa feita, mister. Nada fora do lugar.")
+        ]);
+      if (S.interPending) add("inter-pending", "futebol",
+        "Intercontinental: jogo aguardando",
+        "Mister, do departamento de futebol: o jogo da Copa " +
+          "Intercontinental está aguardando. Título mundial em " +
+          "jogo — a estrutura já está pronta pro elenco.",
+        S.season + ":" + S.round, "table", "", "Abrir as Tabelas", [
+          R("Final é pra ganhar. Time concentrado do início ao fim.",
+            "Concentração máxima até o apito final.",
+            "Combinado, mister. O grupo está fechado nessa final."),
+          R("Cuida da logística que eu cuido do time.",
+            "Viagem e concentração por conta do departamento.",
+            "Pode deixar. Você recebe o elenco pronto pra jogar.")
+        ]);
+      var finalSeasonMine = t.players.filter(function (pl) {
+        return ensureLegacy(pl).finalSeason === S.season;
+      });
+      if (finalSeasonMine.length) add("final-season", "diretoria",
+        finalSeasonMine.length === 1
+          ? finalSeasonMine[0].n + ": última temporada"
+          : "Última temporada antes da aposentadoria",
+        "Mister, da diretoria e do planejamento: " +
+          names(finalSeasonMine) +
+          (finalSeasonMine.length === 1
+            ? " está na última temporada" : " estão na última temporada") +
+          " antes de se aposentar. Vale planejar a reposição desde " +
+          "já e pensar numa despedida à altura da história dele no " +
+          t.n + ".",
+        S.season + ":" + names(finalSeasonMine), "squad", "",
+        "Abrir o Elenco", [
+          R("Vamos planejar a reposição desde já.",
+            "O planejamento mapeia substituto no mercado e na base.",
+            "Perfeito, mister. Começamos o mapeamento agora pra não " +
+            "ser pego de surpresa no fim da temporada."),
+          R("Ele merece uma despedida à altura — prepara a homenagem.",
+            "A homenagem levanta a moral dele e a torcida abraça (+1).",
+            "Que bonito, mister. A diretoria prepara a homenagem e " +
+            "a torcida vai fazer a parte dela.", "fin-homenagem")
+        ]);
+      var unhappyIdols = unhappy.filter(function (pl) {
+        return legacyStatus(pl, t).level >= 4;
+      });
+      if (unhappyIdols.length) add("idol-unhappy", "psicologia",
+        "Ídolo do clube insatisfeito",
+        "Mister, aqui é a Psicóloga do " + t.n + " de novo, e esse " +
+          "caso é delicado: " + names(unhappyIdols) +
+          ", ídolo do clube, está insatisfeito. A torcida já percebeu " +
+          "o clima. Uma conversa pessoal sua com ele vale mais que " +
+          "qualquer palestra minha.",
+        names(unhappyIdols), "squad", "", "Abrir o Elenco", [
+          R("Vou conversar pessoalmente com ele hoje.",
+            "Conversa pessoal levanta moral e relação do ídolo.",
+            "Obrigada, mister. Ídolo ouvido pelo técnico muda o " +
+            "vestiário inteiro — te conto como ele saiu da conversa.",
+            "idol-conversar"),
+          R("Ídolo também é cobrado: ele precisa entregar em campo.",
+            "Cobrança no ídolo: a relação sente o golpe.",
+            "Entendido, mister. Vou preparar ele pra ouvir a cobrança " +
+            "sem quebrar a relação com você.", "idol-cobrar")
+        ]);
+      if ((S.homecomingOffers || []).length) add("homecoming", "futebol",
+        S.homecomingOffers.length === 1
+          ? "Retorno pra casa em pauta" : "Retornos pra casa em pauta",
+        "Mister, do departamento de futebol: temos " +
+          S.homecomingOffers.length +
+          (S.homecomingOffers.length === 1
+            ? " retorno pra casa em pauta" : " retornos pra casa em pauta") +
+          " — jogador com história aqui querendo voltar. Os detalhes " +
+          "estão no Mercado, em Retorno pra casa.",
+        S.homecomingOffers.length, "market", "Retorno pra casa",
+        "Abrir o Mercado", [
+          R("Traz os números que eu avalio o retorno.",
+            "O departamento detalha custo e encaixe no elenco.",
+            "Te trago a conta completa, mister: salário, idade e " +
+            "onde ele jogaria hoje."),
+          R("Só se couber no orçamento e no elenco.",
+            "Retorno só com viabilidade financeira e esportiva.",
+            "Combinado. Sem caber no caixa e no time, nem te " +
+            "incomodo com o assunto.")
+        ]);
+      var expiringMine = t.players.filter(function (pl) {
+        return pl.contract <= 0 && !pl.preContract && !pl.loan;
+      });
+      if (expiringMine.length) add("expiring", "juridico",
+        expiringMine.length === 1 ? "Contrato vencendo"
+          : expiringMine.length + " contratos vencendo",
+        "Mister, aqui é o Jurídico do " + t.n + ": " +
+          expiringMine.length +
+          (expiringMine.length === 1
+            ? " contrato vence" : " contratos vencem") +
+          " no fim de " + seasonYear() + " — " + names(expiringMine) +
+          ". Quem você quer segurar, melhor renovar antes de outro " +
+          "clube assinar pré-contrato. Está tudo no Mercado, em " +
+          "Seus contratos vencendo.",
+        seasonYear() + ":" + names(expiringMine), "market",
+        "Seus contratos vencendo", "Abrir os contratos no Mercado", [
+          R("Prioriza renovar com quem é importante pro time.",
+            "O jurídico acelera as renovações prioritárias.",
+            "Perfeito, mister. Começo pelos nomes que você mais usa " +
+            "e te trago cada proposta antes de assinar."),
+          R("Quem não renovar, a gente repõe no mercado.",
+            "Sem renovação forçada; o planejamento busca reposição.",
+            "Entendido. Deixo as portas abertas e já mapeio " +
+            "substitutos pra não ficar refém de ninguém.")
+        ]);
+      if ((S.pendingDeals || []).length) add("pending-deals", "juridico",
+        S.pendingDeals.length === 1 ? "Acordo de transferência pendente"
+          : S.pendingDeals.length + " acordos de transferência pendentes",
+        "Mister, aqui é o Jurídico do " + t.n + ": temos " +
+          S.pendingDeals.length +
+          (S.pendingDeals.length === 1
+            ? " acordo pendente" : " acordos pendentes") +
+          " de transferência aguardando conclusão. Estão no Mercado, " +
+          "em Mercado da bola — me diz se priorizo fechar ou se " +
+          "deixo fluir no ritmo da janela.",
+        S.pendingDeals.length, "market", "Mercado da bola",
+        "Abrir o Mercado da bola", [
+          R("Prioriza fechar esses acordos.",
+            "O jurídico aperta o outro lado pra concluir logo.",
+            "Pode deixar, mister. Aperto os clubes e os agentes e " +
+            "te aviso a cada acordo concluído."),
+          R("Sem pressa: só fecha no que for bom pro clube.",
+            "Os acordos andam no ritmo da janela, sem forçar.",
+            "Combinado. Nada de fechar por ansiedade — só o que " +
+            "for bom pro " + t.n + ".")
+        ]);
+      var optionExpiring = loanedInPlayers().filter(function (pl) {
+        return pl.loan && pl.loan.buyOption &&
+          pl.loan.untilSeason <= S.season && !pl.pendingDealId;
+      });
+      if (optionExpiring.length) add("loan-option", "juridico",
+        "Opção de compra vencendo",
+        "Mister, aqui é o Jurídico do " + t.n + ": a opção de compra " +
+          "de " + names(optionExpiring) +
+          " vence no fim da temporada. Se a gente não exercer, ele " +
+          "volta pro clube de origem. Os detalhes estão no Mercado, " +
+          "em Empréstimos em andamento.",
+        names(optionExpiring), "market", "Empréstimos em andamento",
+        "Abrir os empréstimos no Mercado", [
+          R("Avalia custo-benefício e me traz a conta.",
+            "O jurídico detalha valor da opção e salário total.",
+            "Te trago a conta completa, mister, pra decidir com " +
+            "número na mão."),
+          R("Se ele rendeu aqui, a gente exerce a opção.",
+            "O departamento prepara o exercício da compra.",
+            "Perfeito. Deixo a papelada pronta pra exercer assim " +
+            "que você confirmar.")
+        ]);
+      if ((S.incomingOffers || []).length) add("incoming-offers", "futebol",
+        S.incomingOffers.length === 1
+          ? "Proposta recebida por jogador seu"
+          : S.incomingOffers.length + " propostas recebidas por jogadores seus",
+        "Mister, do departamento de futebol: chegou " +
+          S.incomingOffers.length +
+          (S.incomingOffers.length === 1
+            ? " proposta por jogador seu" : " propostas por jogadores seus") +
+          ". Estão no Mercado, em Propostas recebidas, pra você " +
+          "aceitar, recusar ou pedir mais — ninguém sai sem seu aval.",
+        S.incomingOffers.length, "market", "Propostas recebidas",
+        "Abrir as propostas no Mercado", [
+          R("Ouvir proposta não é vender: me mostra os valores.",
+            "As propostas ficam na mesa pra sua avaliação.",
+            "Te mostro cada valor com calma, mister. Vender só se " +
+            "for negócio de verdade pro clube."),
+          R("Jogador meu não sai barato — segura a negociação.",
+            "O departamento endurece o preço nas conversas.",
+            "Combinado. Quem quiser jogador nosso vai ter que pagar " +
+            "o que ele vale.")
+        ]);
+      var winNow = windowStatus();
+      if (winNow.open) add("window-open", "futebol",
+        winNow.name + " aberta",
+        "Mister, do departamento de futebol: a " +
+          winNow.name.toLowerCase() + " está " + winNow.label +
+          ". É a hora de reforçar onde o elenco pede — o Mercado " +
+          "está aberto pra você montar o time do seu jeito.",
+        winNow.key + ":" + seasonYear(), "market", "",
+        "Abrir o Mercado", [
+          R("Vamos mapear alvos dentro do orçamento.",
+            "O departamento lista alvos viáveis por posição.",
+            "Mapeamento começando, mister. Te trago nomes que " +
+            "cabem no caixa e elevam o time."),
+          R("Só contrato se for pra elevar o nível do time.",
+            "Sem contratação por contratar nesta janela.",
+            "Perfeito. Qualidade acima de quantidade — só te " +
+            "incomodo com nome que muda o patamar.")
+        ]);
+      var ready = (S.youth || []).filter(function (p) {
+        return baseAgeOk(p) &&
+          p.ovr >= ({ 1:68, 2:64, 3:61, 4:59 }[myDiv()] || 68);
+      });
+      if (ready.length) add("youth-ready", "base",
+        ready.length === 1 ? "Promessa pronta na base"
+          : ready.length + " promessas prontas na base",
+        "Mister, da coordenação da base: " + ready.length +
+          (ready.length === 1
+            ? " promessa está pronta" : " promessas estão prontas") +
+          " pra subir pro profissional — " + names(ready) +
+          ". Estão na aba Base, em Base de juniores, esperando " +
+          "sua decisão.",
+        names(ready), "base", "Base de juniores", "Abrir a Base", [
+          R("Prepara a subida de quem estiver pronto.",
+            "A base prepara a transição pro profissional.",
+            "Pode deixar, mister. Eles sobem sabendo o que você " +
+            "espera de cada um."),
+          R("Mais um tempo de base pra amadurecer.",
+            "Os garotos seguem na base ganhando minutagem.",
+            "Entendido. Maturidade primeiro — quando subir, sobe " +
+            "pra ficar.")
+        ]);
+      return out;
+    }
+    function syncDeptAlertDMs() {
+      if (!S || !S.teams || !S.teams[S.my]) return;
+      var so = ensureSocial();
+      if (!so) return;
+      var alerts;
+      try { alerts = deptAlertDMs(); } catch (e) { return; }
+      var active = {};
+      alerts.forEach(function (a) { active[a.id] = a; });
+      /* resolvido sai da conversa; legado da proposta de clube
+         (DM antiga do agente) nao duplica com o aviso novo */
+      Object.keys(so.dmExtra).forEach(function (key) {
+        so.dmExtra[key] = (so.dmExtra[key] || []).filter(function (m) {
+          if (m.deptAlert) return !!active[m.id];
+          if (key === "agente" && m.id &&
+              String(m.id).indexOf("dm-coach-offer-") === 0) return false;
+          return true;
+        });
+      });
+      alerts.forEach(function (a) {
+        if (!so.dmExtra[a.thread]) so.dmExtra[a.thread] = [];
+        var list = so.dmExtra[a.thread];
+        var msg = null;
+        list.forEach(function (m) { if (m.id === a.id) msg = m; });
+        if (!msg) {
+          list.push({ id: a.id, from: "them", title: a.title,
+            text: a.text, when: currentCalDate().short, abs: absDay(),
+            read: false, options: null, answered: null,
+            deptAlert: true, deptFp: a.fp, deptGo: a.go,
+            deptFold: a.fold, deptLabel: a.goLabel,
+            deptReplies: a.replies, deptAnsweredFp: "" });
+          return;
+        }
+        var changed = msg.deptFp !== a.fp;
+        msg.title = a.title; msg.text = a.text;
+        msg.deptGo = a.go; msg.deptFold = a.fold;
+        msg.deptLabel = a.goLabel; msg.deptReplies = a.replies;
+        if (changed) {
+          msg.deptFp = a.fp;
+          msg.read = false;
+          msg.when = currentCalDate().short;
+          msg.abs = absDay();
+          list.splice(list.indexOf(msg), 1);
+          list.push(msg);
+        }
+      });
+    }
+    function deptReplyEffect(fx) {
+      var t = myTeam();
+      function bump(list, dmor, drel, dforma) {
+        list.forEach(function (p) {
+          if (dmor) p.mor = clamp(p.mor + dmor, 5, 99);
+          if (drel) p.rel = clamp(p.rel + drel, 5, 99);
+          if (dforma) p.forma = clamp(p.forma + dforma, 5, 99);
+        });
+      }
+      if (fx === "ult-assumir") S.confidence = clamp(S.confidence + 1, 0, 100);
+      else if (fx === "ult-cobrar") {
+        S.confidence = clamp(S.confidence - 1, 0, 100);
+        S.fans = clamp((S.fans == null ? 70 : S.fans) + 1, 0, 100);
+      } else if (fx === "inj-poupar")
+        bump(t.players.filter(function (p) { return p.inj > 0; }), 2, 0, 0);
+      else if (fx === "inj-acelerar")
+        bump(t.players.filter(function (p) { return p.inj > 0; }), -2, 0, 2);
+      else if (fx === "unh-acolher") bump(unhappyPlayers(), 3, 2, 0);
+      else if (fx === "unh-cobrar") bump(unhappyPlayers(), -2, 1, 0);
+      else if (fx === "idol-conversar")
+        bump(unhappyPlayers().filter(function (pl) {
+          return legacyStatus(pl, t).level >= 4;
+        }), 4, 3, 0);
+      else if (fx === "idol-cobrar")
+        bump(unhappyPlayers().filter(function (pl) {
+          return legacyStatus(pl, t).level >= 4;
+        }), -2, -3, 0);
+      else if (fx === "fin-homenagem") {
+        S.fans = clamp((S.fans == null ? 70 : S.fans) + 1, 0, 100);
+        bump(t.players.filter(function (pl) {
+          return ensureLegacy(pl).finalSeason === S.season;
+        }), 3, 2, 0);
+      }
     }
     function socialMaybeUnhappyDM() {
       if (!S || typeof unhappyPlayers !== "function") return;
@@ -28083,7 +29094,9 @@
       if (post.kind === "imprensa")
         return '<span class="rsn-ava">' + icon("mic") + "</span>";
       if (post.kind === "torcedor") {
-        var ini = club ? (club.s || club.n).slice(0, 2).toUpperCase() : "Y";
+        var ini = socialDisplayName(post).split(" ").map(function (w) {
+          return w.charAt(0);
+        }).join("").slice(0, 2).toUpperCase() || "Y";
         var cls = ["fan-a", "fan-b", "fan-c", "fan-d"][
           socialHash(post.name) % 4];
         return '<span class="rsn-ava is-fan ' + cls + '" aria-hidden="true">' +
@@ -28128,23 +29141,138 @@
       }
       return "";
     }
+    function socialCommentContext(post) {
+      var club = post.clubIdx != null ? S.teams[post.clubIdx] : null;
+      var author = null, authorTeam = null;
+      if (post.pid != null && typeof locatePlayer === "function") {
+        var loc = locatePlayer(post.pid);
+        if (loc && loc.p) { author = loc.p; authorTeam = loc.team || null; }
+      }
+      if (!author && post.media && post.media.type === "player" &&
+          typeof locatePlayer === "function") {
+        var loc2 = locatePlayer(post.media.pid);
+        if (loc2 && loc2.p) { author = loc2.p; authorTeam = loc2.team || null; }
+      }
+      if (post.kind === "jogador" && authorTeam) club = authorTeam;
+      if (!club) club = myTeam();
+      var commentClub = post.mineClub ? myTeam() : club;
+      var hay = ((post.chip || "") + " " + (post.headline || "") + " " +
+        (post.text || "")).toLowerCase();
+      function has() {
+        for (var i = 0; i < arguments.length; i++)
+          if (hay.indexOf(arguments[i]) >= 0) return true;
+        return false;
+      }
+      var cat = "generico", score = null;
+      if (post.media && post.media.type === "score") {
+        var m = post.media, ht = S.teams[m.h], at = S.teams[m.a];
+        score = { gh: m.gh, ga: m.ga, ht: ht, at: at };
+        var mineSide = commentClub.idx === m.h ? "h"
+          : commentClub.idx === m.a ? "a" : null;
+        if (Math.abs(m.gh - m.ga) >= 3 && mineSide &&
+            ((mineSide === "h" && m.gh > m.ga) ||
+             (mineSide === "a" && m.ga > m.gh))) cat = "goleada";
+        else if (m.gh === m.ga) cat = "empate";
+        else if (mineSide)
+          cat = (mineSide === "h" ? m.gh > m.ga : m.ga > m.gh)
+            ? "vitoria" : "derrota";
+        else cat = "vitoria";
+      }
+      if (has("clássico", "classico", "derby") && cat !== "derrota")
+        cat = "classico";
+      if (cat === "generico" || post.kind === "jogador") {
+        if (has("campeão", "campeao", "título", "titulo", "levantou a taça",
+                "acesso", "subimos")) cat = "titulo";
+        else if (has("crise", "ultimato", "demitido", "transfer ban",
+                "pressão aumenta", "pressao aumenta", "tropeça", "tropeca") &&
+            cat === "generico") cat = "crise";
+        else if (has("contrata", "reforço", "reforco", "assinou", "fechou com",
+                "proposta", "mercado", "vendido", "empréstimo", "emprestimo",
+                "pré-contrato", "pre-contrato", "renovou") &&
+            cat === "generico") cat = "mercado";
+        else if (has("goleada", "atropel", "chocolate")) cat = "goleada";
+        else if (has("vitória", "vitoria", "venceu", "vence ", "ganhou",
+                "três pontos", "tres pontos", "vitórias seguidas",
+                "vitorias seguidas", "boa fase", "comemora")) cat = "vitoria";
+        else if (has("derrota", "perdeu", "derrotado")) cat = "derrota";
+        else if (has("empate", "empatou", "tudo igual")) cat = "empate";
+        else if (post.kind === "jogador" || has("gol", "artilheiro",
+                "craque", "destaque", "decidiu")) cat = "destaque";
+      }
+      var topName = null;
+      if (!author && club.players && club.players.length) {
+        var topP = socialTopPlayer(club);
+        topName = topP ? topP.n : null;
+      }
+      return { cat: cat, club: club, commentClub: commentClub,
+        author: author, authorName: author ? author.n
+          : post.kind === "jogador" ? post.name : topName, score: score };
+    }
     function socialCommentsHTML(post) {
-      var club = post.clubIdx != null ? S.teams[post.clubIdx] : myTeam();
-      var pool = post.mineClub
-        ? ["A arquibancada do " + myTeam().n + " tá junto, mister!",
-           "Isso aí é o " + myTeam().n + " que a gente quer ver.",
-           "Cobra, apoia e lota o estádio. Seguimos!"]
-        : ["Futebol brasileiro é isso: ninguém tem vida fácil.",
-           "A " + socialDivLabel(club ? club.div : myDiv()) + " tá pegando fogo esse ano.",
-           "Quem piscar, fica pra trás na tabela."];
-      var h = socialHash(post.id);
-      return '<div class="rsn-comments">' + [0, 1].map(function (i) {
-        var txt = pool[(h + i) % pool.length];
-        var ini = club ? (club.s || "Y").slice(0, 2).toUpperCase() : "Y";
-        return '<div class="rsn-comment"><span class="rsn-ava is-fan fan-' +
-          "abcd"[(h + i) % 4] + '" aria-hidden="true">' + esc(ini) + "</span>" +
-          "<span><b>Arquibancada</b><small>torcedor · sem selo</small>" +
-          "<p>" + esc(txt) + "</p></span></div>";
+      var ctx = socialCommentContext(post);
+      var club = ctx.commentClub;
+      var seq = parseInt(String(post.id || "").replace(/\D/g, ""), 10);
+      if (!seq || isNaN(seq)) seq = socialHash(post.key || post.id) % 997;
+      var out = [];
+      /* companheiros reais do mesmo clube no save: autor fora,
+         quem saiu nao esta no elenco atual, lesionado nao comenta
+         comemoracao de jogo/titulo como se tivesse jogado */
+      var celebrate = ["vitoria", "goleada", "classico", "titulo",
+        "destaque"].indexOf(ctx.cat) >= 0;
+      var mates = (ctx.club.players || []).filter(function (p) {
+        if (ctx.author && p.id === ctx.author.id) return false;
+        if (post.pid != null && p.id === post.pid) return false;
+        if (celebrate && p.inj > 0) return false;
+        return true;
+      }).slice().sort(function (a, b) { return b.ovr - a.ovr; }).slice(0, 16);
+      var mateCount = post.kind === "jogador" ? 2 : 1;
+      if (mates.length) {
+        var start = (seq * 3) % mates.length;
+        var poolM = MATE_PHRASES[ctx.cat] || MATE_PHRASES.generico;
+        for (var i = 0; i < Math.min(mateCount, mates.length); i++) {
+          var mate = mates[(start + i) % mates.length];
+          var tplM = poolM[(seq * 7 + i) % poolM.length];
+          out.push({ kind: "jogador", player: mate, team: ctx.club,
+            name: mate.n, handle: "@" + socialSlug(mate.n),
+            role: "jogador do " + ctx.club.n,
+            text: socialFillPhrase(tplM, ctx.club, ctx.authorName) });
+        }
+      }
+      var poolF = FAN_PHRASES[ctx.cat] || FAN_PHRASES.generico;
+      for (var j = 0; j < 2; j++) {
+        var fan = socialFanIdentity(seq * 5 + j, club);
+        var tplF = poolF[(seq * 7 + j) % poolF.length];
+        out.push({ kind: "torcedor", name: fan.name, handle: fan.handle,
+          role: "torcedor do " + club.n + " · sem selo",
+          text: socialFillPhrase(tplF, club, ctx.authorName) });
+      }
+      if (post.kind === "clube") {
+        var press = SOCIAL_PRESS[seq % SOCIAL_PRESS.length];
+        out.push({ kind: "imprensa", name: press.name,
+          handle: press.handle, role: "imprensa · sem selo",
+          text: socialFillPhrase(
+            PRESS_PHRASES[(seq * 7) % PRESS_PHRASES.length],
+            club, ctx.authorName) });
+      }
+      return '<div class="rsn-comments">' + out.map(function (c, i) {
+        var ava;
+        if (c.kind === "jogador")
+          ava = '<span class="rsn-ava is-player">' +
+            playerPhotoSVG(c.player, c.team, false) + "</span>";
+        else if (c.kind === "imprensa")
+          ava = '<span class="rsn-ava">' + icon("mic") + "</span>";
+        else {
+          var ini = c.name.split(" ").map(function (w) {
+            return w.charAt(0);
+          }).join("").slice(0, 2).toUpperCase();
+          ava = '<span class="rsn-ava is-fan fan-' + "abcd"[(seq + i) % 4] +
+            '" aria-hidden="true">' + esc(ini) + "</span>";
+        }
+        return '<div class="rsn-comment">' + ava +
+          "<span><b>" + esc(c.name) +
+          (c.kind === "jogador" ? socialSeal() : "") + "</b><small>" +
+          esc(c.handle) + " · " + esc(c.role) + "</small>" +
+          "<p>" + esc(c.text) + "</p></span></div>";
       }).join("") + "</div>";
     }
     function socialPostHTML(post) {
@@ -28163,8 +29291,8 @@
           esc(post.source || post.name) + "</span></div>";
       else if (post.kind === "torcedor")
         kindLine = '<div class="rsn-kind-line">' + icon("mega") +
-          "<b>Arquibancada</b><span>" + esc(post.allegiance || "Torcedor") +
-          "</span></div>";
+          "<b>Torcedor</b><span>" +
+          esc(post.allegiance || "Torcedor") + " · sem selo</span></div>";
       var headline = post.kind === "imprensa" && post.headline
         ? '<h4 class="rsn-headline">' + esc(post.headline) + "</h4>" : "";
       var commentsOpen = !!(st.comments && st.comments[post.id]);
@@ -28177,8 +29305,9 @@
         (focused ? '<span class="rsn-focus-tag">' + icon("bell") +
           "Do sininho · seu clube</span>" : "") +
         '<div class="rsn-post-head">' + socialAva(post) +
-        '<span class="rsn-who"><b>' + esc(post.name) +
-        (verified ? socialSeal() : "") + "</b><small>" + esc(post.handle) +
+        '<span class="rsn-who"><b>' + esc(socialDisplayName(post)) +
+        (verified ? socialSeal() : "") + "</b><small>" +
+        esc(socialDisplayHandle(post)) +
         " · " + esc(String(post.when || "").replace(/ de \d{4}$/, "")) +
         "</small></span>" +
         (post.chip ? '<span class="rsn-chip ' + post.chipCls + '">' +
@@ -28238,10 +29367,12 @@
           var isUnread = !so.bellRead[p.id];
           return '<button type="button" class="rsn-note' +
             (isUnread ? " is-unread" : "") + '" data-rsn-notif="' + p.id +
-            '" aria-label="Abrir no feed: ' + escQ(p.headline || p.name) + '">' +
+            '" aria-label="Abrir no feed: ' +
+            escQ(p.headline || socialDisplayName(p)) + '">' +
             socialAva(p) +
             '<span class="rsn-note-main"><b>' +
-            esc(p.headline || p.name) + "</b><p>" + esc(p.text) + "</p></span>" +
+            esc(p.headline || socialDisplayName(p)) +
+            "</b><p>" + esc(p.text) + "</p></span>" +
             '<span class="rsn-when">' +
           esc(String(p.when || "").replace(/ de \d{4}$/, "")) + "</span>" +
             (isUnread ? '<span class="rsn-dot" aria-label="Não lida"></span>' : "") +
@@ -28260,8 +29391,9 @@
     function socialDMsHTML() {
       var threads = socialThreads();
       return '<div class="rsn-sec-head"><h4>Mensagens</h4></div>' +
-        '<p class="rsn-note-hint">Tudo que era e-mail virou conversa: médico, ' +
-        'diretoria, empresário, imprensa, base, financeiro e jogadores.</p>' +
+        '<p class="rsn-note-hint">Tudo que era e-mail virou conversa, e os ' +
+        'avisos do clube chegam do departamento responsável: médica, ' +
+        'psicologia, comissão técnica, jurídico, diretoria, base e jogadores.</p>' +
         (threads.length ? threads.map(function (th) {
           var def = socialThreadDef(th.key);
           return '<button type="button" class="rsn-dm' +
@@ -28376,10 +29508,32 @@
         if (m.from === "me")
           return '<div class="rsn-msg me">' + esc(m.text) +
             "<small>Você · " + esc(m.when || "") + "</small></div>";
-        return '<div class="rsn-msg them">' +
+        var out = '<div class="rsn-msg them">' +
           (m.title ? "<b>" + esc(m.title) + "</b>" : "") +
           esc(m.text).replace(/\n/g, "<br>") +
           "<small>" + esc(m.when || "") + "</small></div>";
+        var dm = m.msg || {};
+        if (dm.deptAlert) {
+          /* acao direta pro assunto + respostas prontas (frase
+             feita, sem digitacao livre), uma vez por situacao */
+          out += '<div class="rsn-thread-actions"><button type="button" ' +
+            'class="rsn-btn ghost" data-rsn-dept-go="' +
+            escQ(threadKey + ":" + dm.id) + '">' + icon("arrowR") +
+            esc(dm.deptLabel || "Abrir") + "</button></div>";
+          if (dm.deptAnsweredFp !== dm.deptFp &&
+              (dm.deptReplies || []).length)
+            out += '<p class="rsn-ask">Responder</p>' +
+              dm.deptReplies.map(function (opt, i) {
+                return '<button type="button" class="rsn-opt tone-firm" ' +
+                  'data-rsn-dept-reply="' +
+                  escQ(threadKey + ":" + dm.id + ":" + i) + '">' +
+                  '<span class="rsn-opt-ic">' + icon("chat") + "</span>" +
+                  "<span><b>\u201c" + esc(opt.label) + "\u201d</b>" +
+                  (opt.hint ? "<small>" + esc(opt.hint) + "</small>" : "") +
+                  "</span></button>";
+              }).join("");
+        }
+        return out;
       }).join("");
       if (S.pendingEvent && socialEventThreadKey(S.pendingEvent) === threadKey) {
         html += '<div class="rsn-msg them"><b>' + esc(S.pendingEvent.title) +
@@ -28537,7 +29691,7 @@
           "[data-rsn-tab],[data-rsn-like],[data-rsn-save],[data-rsn-repost]," +
           "[data-rsn-comments],[data-rsn-notif],[data-rsn-read-all]," +
           "[data-rsn-chat],[data-rsn-dm-opt],[data-rsn-event],[data-rsn-reply]," +
-          "[data-rsn-go]");
+          "[data-rsn-go],[data-rsn-dept-go],[data-rsn-dept-reply]");
         if (!t) return;
         var so = ensureSocial();
         var y = window.scrollY || 0;
@@ -28616,6 +29770,37 @@
           socialApplyReply(rp[0], rp[1]);
         } else if (t.hasAttribute("data-rsn-go")) {
           newsGo(parseInt(t.getAttribute("data-rsn-go"), 10));
+        } else if (t.hasAttribute("data-rsn-dept-go") ||
+            t.hasAttribute("data-rsn-dept-reply")) {
+          var isReply = t.hasAttribute("data-rsn-dept-reply");
+          var parts = t.getAttribute(isReply
+            ? "data-rsn-dept-reply" : "data-rsn-dept-go").split(":");
+          var dThread = parts[0], dId = parts[1];
+          var dMsg = (so.dmExtra[dThread] || []).filter(function (m) {
+            return m.id === dId;
+          })[0];
+          if (!dMsg) return;
+          if (isReply) {
+            var opt = (dMsg.deptReplies || [])[parseInt(parts[2], 10)];
+            if (!opt || dMsg.deptAnsweredFp === dMsg.deptFp) return;
+            dMsg.deptAnsweredFp = dMsg.deptFp;
+            dMsg.read = true;
+            if (opt.fx) { try { deptReplyEffect(opt.fx); } catch (e) {} }
+            socialDmPush(dThread, { from: "me", text: opt.label,
+              read: true });
+            socialDmPush(dThread, { from: "them", text: opt.reply,
+              read: true });
+            render(); window.scrollTo(0, document.body.scrollHeight);
+            return;
+          }
+          dMsg.read = true;
+          var dest = dMsg.deptGo;
+          if (dest === "medical") { gotoArea("medico"); return; }
+          ui.tab = dest; ui.clubArea = null;
+          ui.navCat = navCatOf(ui.tab); ui.navCatTab = ui.tab;
+          if (dMsg.deptFold)
+            ui.foldOpenPrefix = { tab: ui.tab, prefix: dMsg.deptFold };
+          render(); window.scrollTo(0, 0);
         }
       });
     }
@@ -55567,6 +56752,9 @@
          lançar (estado antigo/corrompido), a tela tem que desenhar
          do mesmo jeito — senão o jogo congela na tela atual */
       if (S) { try { deliverPatchNotes(); ensureNumbers(myTeam()); ensureNumbers({ players: S.youth }); ensureClubRoles(); ensureLifeState(); ensureMedicalState(); } catch (e) {} }
+      /* avisos de departamento em dia antes de qualquer contador:
+         nasce/atualiza/resolve sem duplicar (patch 50) */
+      if (S) { try { syncDeptAlertDMs(); } catch (e) {} }
       applyClubAccent();
       var app = document.getElementById("app");
       if (!S) { app.setAttribute("data-screen", "picker"); app.innerHTML = renderPicker(); bindPicker(); syncNav(); return; }
@@ -57159,76 +58347,11 @@
         '<div class="kpi kpi-img theme-kit"><small>' + icon("smile") + 'Clima do elenco</small><b style="color:' + morColor(chem) + '">' + chem + "</b></div>" +
         '<div class="kpi kpi-img theme-commercial"><small>' + icon("medal") + 'Patrocínios / rodada</small><b class="pos-num">' + fmtMoney(sponsorIncome()) + "</b></div>" +
         '<div class="kpi kpi-img theme-training"><small>' + icon("training") + 'Treino da semana</small><b class="kpi-txt">' + trainFocusName() + "</b></div>";
-      /* alertas acionáveis */
-      var alerts = [];
-      var unsigned = SPONSOR_SLOTS.filter(function (s) { return !S.sponsors[s.key]; }).length;
-      if (unsigned) alerts.push('<button class="alert-chip" data-goto="club" data-goto-fold="Patrocínios">' + icon("medal") + unsigned + (unsigned === 1 ? " patrocínio" : " patrocínios") + " sem assinar" + icon("arrowR") + "</button>");
-      var coHome = ensureCoach();
-      if (coHome && coHome.ultimatum) alerts.push('<button class="alert-chip" data-goto="coach" data-goto-fold="Moral">' + icon("alert") + "ULTIMATO: " + coHome.ultimatum.pts + "/" + coHome.ultimatum.target + " pontos, faltam " + coHome.ultimatum.left + " jogo(s)" + icon("arrowR") + "</button>");
-      if (coHome && coHome.offers.length) alerts.push('<button class="alert-chip" data-goto="coach" data-goto-fold="Propostas de clubes">' + icon("whistle") + coHome.offers.length + (coHome.offers.length === 1 ? " proposta de clube" : " propostas de clubes") + " pra você, " + esc(coachName()) + icon("arrowR") + "</button>");
-      var nextComp = myNextCompKey();
-      var suspendedNext = t.players.filter(function (p) { return isSuspended(p, nextComp); });
-      if (suspendedNext.length) alerts.push('<button class="alert-chip" data-goto="squad">' + icon("ban") +
-        suspendedNext.map(function (p) { return esc(p.n); }).join(", ") +
-        (suspendedNext.length === 1 ? " suspenso" : " suspensos") +
-        " pro próximo jogo da " + compShortOf(nextComp) + icon("arrowR") + "</button>");
-      var ntOutHome = myNtAway();
-      if (ntOutHome.length) alerts.push('<button class="alert-chip" data-goto="squad">' + icon("globe") +
-        ntOutHome.map(function (p) { return esc(p.n); }).join(", ") +
-        (ntOutHome.length === 1 ? " está na seleção" : " estão nas seleções") +
-        " (Data FIFA) — volta" + (ntOutHome.length === 1 ? "" : "m") + " em " +
-        calOfOrdinal(ntOutHome[0].ntUntil + 1).short + icon("arrowR") + "</button>");
-      if (S.copinha && S.copinha.season === S.season && !S.copinha.champion &&
-          !S.copinha.myOut && currentCalDate().m === 1)
-        alerts.push('<button class="alert-chip" data-goto="base">' + icon("base") +
-          "Copinha sub-20: sua base segue viva — relatórios na aba Base" +
-          icon("arrowR") + "</button>");
-      var pendurados = t.players.filter(function (p) {
-        var e = p.cs && p.cs[nextComp];
-        return e && e.y === 2 && !e.ban;
-      });
-      if (pendurados.length) alerts.push('<button class="alert-chip" data-goto="squad">' + icon("card") +
-        pendurados.length + (pendurados.length === 1 ? " jogador pendurado" : " jogadores pendurados") +
-        " na " + compShortOf(nextComp) + " (2 amarelos)" + icon("arrowR") + "</button>");
-      var injured = t.players.filter(function (p) { return p.inj > 0; });
-      if (injured.length) alerts.push('<button class="alert-chip" data-goto="medical">' + icon("cross") + injured.length + (injured.length === 1 ? " jogador lesionado" : " jogadores lesionados") + icon("arrowR") + "</button>");
-      var unhappy = unhappyPlayers();
-      if (unhappy.length) alerts.push('<button class="alert-chip" data-goto="squad">' + icon("frown") + unhappy.length + (unhappy.length === 1 ? " jogador insatisfeito" : " jogadores insatisfeitos") + icon("arrowR") + "</button>");
-      if (S.reports.length) alerts.push('<button class="alert-chip" data-goto="base" data-goto-fold="Relatório de">' + icon("file") + S.reports.length + (S.reports.length === 1 ? " relatório de olheiro" : " relatórios de olheiros") + icon("arrowR") + "</button>");
-      if (S.copaPending) alerts.push('<button class="alert-chip" data-goto="table">' + icon("trophy") + 'Semana de Copa do Brasil: jogo do mata-mata aguardando' + icon("arrowR") + "</button>");
-      if (S.contPending) alerts.push('<button class="alert-chip" data-goto="table">' + icon("trophy") + "Noite de " + S.cont[S.contPending.compKey].short + ": jogo aguardando" + icon("arrowR") + "</button>");
-      if (S.mundialPending) alerts.push('<button class="alert-chip" data-goto="table">' + icon("globe") + 'Mundial de Clubes: jogo aguardando' + icon("arrowR") + "</button>");
-      if (S.interPending) alerts.push('<button class="alert-chip" data-goto="table">' + icon("globe") + 'Intercontinental: jogo aguardando' + icon("arrowR") + "</button>");
-      var finalSeasonMine = t.players.filter(function (pl) {
-        return ensureLegacy(pl).finalSeason === S.season;
-      });
-      if (finalSeasonMine.length) alerts.push('<button class="alert-chip" data-goto="squad">' + icon("flag") +
-        finalSeasonMine.map(function (pl) { return esc(pl.n); }).join(", ") +
-        (finalSeasonMine.length === 1 ? " está na última temporada" : " estão na última temporada") +
-        " antes de se aposentar" + icon("arrowR") + "</button>");
-      var unhappyIdols = unhappy.filter(function (pl) { return legacyStatus(pl, t).level >= 4; });
-      if (unhappyIdols.length) alerts.push('<button class="alert-chip" data-goto="squad">' + icon("star") +
-        esc(unhappyIdols[0].n) + ", ídolo do clube, está insatisfeito" + icon("arrowR") + "</button>");
-      if ((S.homecomingOffers || []).length) alerts.push('<button class="alert-chip" data-goto="market" data-goto-fold="Retorno pra casa">' + icon("home") +
-        S.homecomingOffers.length + (S.homecomingOffers.length === 1
-          ? " retorno pra casa em pauta" : " retornos pra casa em pauta") + icon("arrowR") + "</button>");
-      var expiringMine = t.players.filter(function (pl) { return pl.contract <= 0 && !pl.preContract && !pl.loan; });
-      if (expiringMine.length) alerts.push('<button class="alert-chip" data-goto="market" data-goto-fold="Seus contratos vencendo">' + icon("pen") + expiringMine.length + (expiringMine.length === 1 ? " contrato vencendo" : " contratos vencendo") + " no fim de " + seasonYear() + icon("arrowR") + "</button>");
-      if (S.pendingDeals.length) alerts.push('<button class="alert-chip" data-goto="market" data-goto-fold="Mercado da bola">' + icon("clock") + S.pendingDeals.length + (S.pendingDeals.length === 1 ? " acordo pendente" : " acordos pendentes") + " de transferência" + icon("arrowR") + "</button>");
-      var optionExpiring = loanedInPlayers().filter(function (pl) {
-        return pl.loan.buyOption && pl.loan.untilSeason <= S.season && !pl.pendingDealId;
-      });
-      if (optionExpiring.length) alerts.push('<button class="alert-chip" data-goto="market" data-goto-fold="Empréstimos em andamento">' + icon("repeat") +
-        "Opção de compra de " + esc(optionExpiring[0].n) + " vence no fim da temporada" + icon("arrowR") + "</button>");
-      var winNow = windowStatus();
-      if ((S.incomingOffers || []).length) alerts.push('<button class="alert-chip" data-goto="market" data-goto-fold="Propostas recebidas">' + icon("mail") + S.incomingOffers.length + (S.incomingOffers.length === 1 ? " proposta recebida por jogador seu" : " propostas recebidas por jogadores seus") + icon("arrowR") + "</button>");
-      if (winNow.open) alerts.push('<button class="alert-chip" data-goto="market">' + icon("market") + winNow.name + " " + winNow.label + icon("arrowR") + "</button>");
-      var ready = S.youth.filter(function (p) { return baseAgeOk(p) && p.ovr >= ({ 1:68, 2:64, 3:61, 4:59 }[myDiv()] || 68); });
-      if (ready.length) alerts.push('<button class="alert-chip" data-goto="base" data-goto-fold="Base de juniores">' + icon("star") + ready.length + (ready.length === 1 ? " promessa pronta" : " promessas prontas") + " na base" + icon("arrowR") + "</button>");
       /* sexto KPI: a Y — centro de comunicação da carreira.
-         O número soma DMs não lidas + sininho + decisão
-         pendente; tocar abre a Y. Os alertas acionáveis seguem
-         visíveis logo abaixo, fora da rede social. */
+         O número soma DMs não lidas (avisos de departamento
+         inclusos, patch 50) + sininho + decisão pendente; tocar
+         abre a Y. Os avisos que moravam em chips aqui agora
+         chegam como DM do funcionário responsável. */
       var yDm = 0, yBell = 0;
       try { yDm = socialUnreadDMs(); yBell = socialUnreadBell(); } catch (e) {}
       var yCount = yDm + yBell + (S.pendingEvent ? 1 : 0);
@@ -57244,9 +58367,7 @@
           escQ(ySub) + '">' +
           '<small>' + icon("mega") + 'Y · rede social</small>' +
           '<b' + (yCount ? ' class="has"' : "") + ">" + yCount + "</b>" +
-          '<span class="notif-sub">' + ySub + "</span></button></div>" +
-        (alerts.length
-          ? '<div class="alert-row">' + alerts.join("") + "</div>" : "");
+          '<span class="notif-sub">' + ySub + "</span></button></div>";
       /* coletiva de imprensa aguardando resposta (dá pra pular) */
       html += pressCardHTML();
       /* decisão aguardando: resolve na DM da Y, com histórico */
