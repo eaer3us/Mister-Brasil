@@ -17,5 +17,5 @@
     "sync": "npx cap sync android",
     "prepare": "python3 scripts/reassemble-intro-pack.py"
   },
-  "version": "2.0.0"
+  "version": "2.0.9"
 }
