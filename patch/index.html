@@ -19420,46 +19420,14 @@
       var on = POTM_CARD_ENABLED && (potm != null ? !!potm : isPotmCard(p));
       return base + (on ? " tier-potm" : "");
     }
-    /* Joia no metal da raridade (v2.0.4): assinatura de TODAS
-       as raridades, sem asas e com ZERO roxo — nem dentro da
-       carta, nem nas pontas da moldura principal. Resta um
-       ornamento preso à borda: a joia da ponta superior
-       direita, pintada pelas variáveis --orn-*, que apontam
-       para o metal da raridade (--rar-*). Sem moldura interna,
-       sem louros subindo pelas laterais sobre a foto, sem
-       detalhe no canto inferior esquerdo e sem pontos
-       espalhados: o rosto fica livre. A presença cresce na
-       escada Bronze→Prata→Ouro→Especial→Ídolo→Lenda, sem
-       mudar silhueta, foto, overall, posição nem nome. */
+    /* v2.0.7 (print do Luciano, ordem do Everton): sem a joia
+       solta por dentro da cartinha no canto superior direito —
+       era o ultimo ornamento interno que restava da v2.0.4.
+       Vale pra todas as raridades e formatos (frente, verso e
+       amostras de raridade chamam esta funcao). Nos/rebites da
+       moldura, gema da base, estrelas e coroa intactos. */
     function cardOrnamentHTML(p, ovr, idol, forceKind) {
-      var kind = forceKind || cardKind(p, ovr, idol);
-      var tier = cardTier(ovr);
-      var rank = kind === "lenda" ? 8
-        : kind === "idolo" ? 7
-        : kind === "famoso" ? 6
-        : kind === "especial" ? 3 + (tier === "ouro" ? 2 : tier === "prata" ? 1 : 0)
-        : tier === "ouro" ? 2 : tier === "prata" ? 1 : 0;
-      var node = 2.1 + rank * .22;
-      var parts = "";
-      /* v2.0.4 (fichas Alex Sandro/Hugo Souza + círculos do
-         Everton na prévia): fora louros/filetes das laterais
-         internas, joias dos demais vértices, todo o roxo e o
-         detalhe do canto inferior esquerdo (caule + folhas,
-         que tinha virado dourado) — resta só a joia superior
-         direita no metal da raridade. */
-      function jewel(cx, cy, r) {
-        return '<polygon points="' + cx + ',' + (cy - r) + ' ' +
-          (cx + r * .72) + ',' + cy + ' ' + cx + ',' + (cy + r) + ' ' +
-          (cx - r * .72) + ',' + cy + '" ' +
-          'style="fill:var(--orn-a);stroke:var(--orn-c)" stroke-width=".7" ' +
-          'stroke-linejoin="round"/>' +
-          '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .28).toFixed(2) +
-          '" fill="#ffffff" opacity=".9"/>';
-      }
-      parts += jewel(89, 15, node);
-      return '<svg class="card-ornament" viewBox="0 0 100 139" ' +
-        'preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-        parts + "</svg>";
+      return "";
     }
     /* cores do clube como variáveis inline, pro filete da moldura
        acompanhar também selo de nível e etiqueta fora da cartinha */
@@ -25561,7 +25529,7 @@
        que a abertura, o menu e as Patch Notes leem a versão, e
        é contra ela que o aviso de atualização compara o
        manifesto — base igual, nenhum banner falso. */
-    var GAME_VERSION = "v2.0.6";
+    var GAME_VERSION = "v2.0.7";
     /* ============ ESPACO x APP INSTALADO (regra permanente) ====
        O menu principal do ESPACO tem UM botao "Menu de teste"
        agrupando todos os itens de teste/previa (Cartinhas,
@@ -27411,6 +27379,13 @@
           "Copa Intercontinental da FIFA com card próprio na tela de Competições o ano inteiro, ao lado de Copa do Brasil, Libertadores, Sul-Americana e Mundial: troféu dela, formato, Dérbi das Américas dia 10 de dezembro, final dia 17 contra o campeão europeu e os rankings de artilharia, assistências e notas da competição."
         ],
         fotoUnicaCompleta: []
+      },
+      "v2.0.7": {
+        label: "v2.0.7",
+        date: "20 de dezembro de 2026",
+        novidades: [
+          "Cartinhas ainda mais limpas: saiu o adereço solto por dentro da carta no canto superior direito, em todas as raridades e tamanhos — grande, ficha, mini, campo, reservas e verso. Moldura, nós das pontas, gema da base, estrelas e coroa continuam exatamente como estavam; o rosto do jogador fica livre."
+        ]
       },
       "v2.0.6": {
         label: "v2.0.6",
