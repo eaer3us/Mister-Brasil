@@ -1201,29 +1201,9 @@
       .mf-grid select, .mf-grid input { width: 100%; }
       .mf-row { display: flex; gap: 6px; align-items: center; }
       .mf-row input { min-width: 0; }
-      /* Mercado: Livres agora × Fim de contrato separados e visíveis
-         logo no topo (v2.0.8) — verde entra já, dourado é pré-contrato */
-      .avail-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-      .avail-btn { text-align: left; border-radius: 12px; padding: 10px 12px; cursor: pointer;
-        font: inherit; color: var(--ink); box-shadow: var(--shadow); }
-      .avail-btn .avail-title { display: flex; align-items: center; gap: 6px;
-        font-weight: 800; font-size: .98rem; line-height: 1.2; }
-      .avail-btn .avail-title .ic { width: 1.1em; height: 1.1em; flex: 0 0 auto; }
-      .avail-btn .avail-count { margin-left: auto; flex: 0 0 auto; font-size: .8rem; font-weight: 800;
-        padding: 1px 9px; border-radius: 999px; background: var(--card); color: var(--ink); }
-      .avail-btn .avail-sub { display: block; margin-top: 3px; font-size: .78rem;
-        line-height: 1.35; font-weight: 600; color: var(--ink-2); }
-      .avail-btn.avail-free { border: 1.5px solid var(--pitch); background: var(--green-soft); }
-      .avail-btn.avail-expiring { border: 1.5px solid var(--amber); background: var(--amber-soft); }
-      .avail-btn.avail-free.active { background: linear-gradient(150deg, var(--pitch-dark), var(--pitch));
-        border-color: var(--pitch-dark); color: #fff; }
-      .avail-btn.avail-free.active .avail-sub { color: rgba(255,255,255,.88); }
-      .avail-btn.avail-free.active .avail-count { background: #fff; color: var(--pitch-dark); }
-      .avail-btn.avail-expiring.active { background: linear-gradient(150deg, var(--amber), var(--gold));
-        border-color: var(--amber); color: #241a00; }
-      .avail-btn.avail-expiring.active .avail-sub { color: rgba(36,26,0,.78); }
-      .avail-btn.avail-expiring.active .avail-count { background: #241a00; color: #ffd94d; }
-      .avail-btn:focus-visible, .btn.ghost.mf-active:focus-visible {
+      /* Mercado: atalhos Livres agora x Fim de contrato na busca
+         (v2.0.8) — sem cards grandes no topo, a pedido do Everton */
+      .btn.ghost.mf-active:focus-visible {
         outline: 2px solid var(--pitch-bright); outline-offset: 2px; }
       .btn.ghost.mf-active { background: var(--pitch); border-color: var(--pitch-dark);
         color: #fff; font-weight: 800; }
@@ -25207,7 +25187,7 @@
         novidades: [
           "Passes livres de verdade no Mercado: 26 jogadores reais sem clube ou perto de aposentar — Everton Ribeiro, Willian, Bolasie, Thiago Galhardo, Praxedes, Ralf, Acerbi, Guerreiro, Zinchenko, Vardy e mais — equilibrados por posição, com foto própria. Eles assinam já na primeira janela, sem passe: só salário (com desconto de quem está sem clube) e luvas, pensado pra time pequeno reforçar o elenco curto sem esperar a próxima janela.",
           "Resposta na Y agora é instrução de verdade: tudo que você responde nas DMs dos departamentos é executado no jogo na hora, e o funcionário confirma o que fez, com números. Mandou segurar a negociação? A contraproposta de +20% já sai enviada e aparece no Mercado. Mandou fechar patrocínio, renovar com os importantes, poupar pendurado, subir promessa da base ou exercer opção de compra? Acontece — confira na tela do assunto.",
-          "Livres agora e Fim de contrato separados, sem misturar: logo no topo do Mercado, dois botões grandes com a contagem de cada um — Livres agora (verde, sem clube, assina e entra já) e Fim de contrato (dourado, tem clube, pré-contrato grátis e chega na virada da temporada). Toque num deles e a busca abre já filtrada só daquele lado; toque de novo pra mostrar todos. Na busca, o filtro Disponibilidade e os atalhos seguem a mesma separação, e cada jogador leva o selo do lado dele. A lista completa também mora na seção Passes livres — livres agora. Carreira em andamento recebe a lista também, sem duplicar ninguém. A IA só contrata passe livre no meio do ano e na virada de temporada: na primeira janela, a lista é sua."
+          "Livres agora e Fim de contrato separados, sem misturar: na busca do Mercado, os atalhos Livres agora (sem clube, assina e entra já) e Fim de contrato (tem clube, pré-contrato grátis e chega na virada da temporada), cada um com a contagem, e o filtro Disponibilidade seguem a mesma separação — toque num atalho e a busca abre já filtrada só daquele lado; toque de novo pra mostrar todos. Cada jogador leva o selo do lado dele. A lista completa também mora na seção Passes livres — livres agora. Carreira em andamento recebe a lista também, sem duplicar ninguém. A IA só contrata passe livre no meio do ano e na virada de temporada: na primeira janela, a lista é sua."
         ]
       },
       "v2.0.7": {
@@ -57835,28 +57815,6 @@
       var searchEntries = buildMarketSearch();
       var freeCount = searchEntries.filter(function (e) { return e.kind === "free"; }).length;
       var expiringCount = searchEntries.filter(function (e) { return e.kind === "expiring"; }).length;
-      var availRow =
-        '<div class="field-label" style="margin-top:12px">' + icon("gift") +
-        "Reforço sem passe — escolha um dos dois</div>" +
-        '<div class="avail-row" role="group" aria-label="Livres agora ou fim de contrato">' +
-        '<button type="button" class="avail-btn avail-free' + (f.avail === "free" ? " active" : "") +
-        '" data-mf-avail="free" aria-pressed="' + (f.avail === "free") + '">' +
-        '<span class="avail-title">' + icon("userPlus") + "Livres agora" +
-        '<span class="avail-count">' + freeCount + "</span></span>" +
-        '<span class="avail-sub">Sem clube · ' +
-        (w.open ? "assina e entra já nesta janela" : "fecha o acordo agora e entra na próxima janela") +
-        "</span></button>" +
-        '<button type="button" class="avail-btn avail-expiring' + (f.avail === "expiring" ? " active" : "") +
-        '" data-mf-avail="expiring" aria-pressed="' + (f.avail === "expiring") + '">' +
-        '<span class="avail-title">' + icon("pen") + "Fim de contrato" +
-        '<span class="avail-count">' + expiringCount + "</span></span>" +
-        '<span class="avail-sub">Tem clube · pré-contrato grátis, chega na virada da temporada</span>' +
-        "</button></div>" +
-        (f.avail === "free" || f.avail === "expiring"
-          ? '<p class="small muted" style="margin:6px 0 0">Filtro ligado: só ' +
-            (f.avail === "free" ? "<b>livres agora</b> (sem clube)" : "<b>fim de contrato</b> (pré-contrato)") +
-            " na busca abaixo. Toque de novo pra mostrar todos.</p>"
-          : "");
       var html = '<div class="card themed-soft theme-commercial"><h2>' + icon("market") + "Mercado da bola" +
         ' <span class="right">' + icon("wallet") + "Caixa: " + fmtMoney(S.budget) + "</span></h2>" +
         '<p style="margin:8px 0 0"><b>' + icon(w.open ? "check" : "clock") + w.name + "</b> — " + w.label +
@@ -57865,7 +57823,6 @@
         " Elenco: " + t.players.length + "/40" +
         (effectiveSquadSize() > t.players.length
           ? " (+" + (effectiveSquadSize() - t.players.length) + " a caminho)" : "") + ".</p>" +
-        availRow +
         tbMarketBannerHTML() +
         finMarketLineHTML() +
         renderDateBar();
