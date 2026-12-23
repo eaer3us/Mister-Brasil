@@ -4408,6 +4408,50 @@
           white-space: normal; line-height: 1.05; font-size: 1.02rem; }
         .test-menu-brand img { width: 96px; }
       }
+    /* ===== AVANCO DE DATA EM FAIXA DE 5 DIAS (aprovado 23/12) =====
+         Faixa hoje+4 no card de data (Início, Mercado, Calendário),
+         avanço dia a dia parando em jogo, prazo de negociação ou
+         evento da janela. Identidade grafite premium, verde no
+         CTA, filete dourado. Saiu do Menu de teste e entrou no
+         jogo (regra permanente: aprovado sai da prévia). */
+      .adv-strip { display: grid; grid-template-columns: repeat(5, 1fr);
+        gap: 7px; margin-top: 12px; }
+      .adv-day { position: relative; padding: 10px 4px 9px; text-align: center;
+        border-radius: 14px; border: 1px solid var(--line);
+        background: linear-gradient(170deg, #232d3a, #151c25 75%);
+        color: #c7d0da; transition: transform .25s ease,
+        border-color .25s ease, background .25s ease, opacity .25s ease; }
+      .adv-day small { display: block; font-size: .68rem; font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase; color: #93a1af; }
+      .adv-day b { display: block; margin: 1px 0 2px;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.7rem;
+        line-height: 1; color: #fff; }
+      .adv-day .adv-mon { font-size: .68rem; color: #93a1af;
+        text-transform: uppercase; letter-spacing: .06em; }
+      .adv-day .adv-tag { display: flex; align-items: center; justify-content: center;
+        gap: 3px; margin-top: 7px; min-height: 26px; padding: 3px 2px;
+        border-radius: 8px; font-size: .66rem; font-weight: 700;
+        line-height: 1.15; background: rgba(255,255,255,.06); color: #c7d0da; }
+      .adv-day .adv-tag .ic { width: 13px; height: 13px; flex: 0 0 auto; }
+      .adv-day.past { opacity: .45; }
+      .adv-day.today { border-color: var(--green); transform: translateY(-4px);
+        background: linear-gradient(170deg, #1d3a2b, #12241b 78%);
+        box-shadow: 0 10px 24px rgba(0,0,0,.4), inset 0 2px 0 var(--gold); }
+      .adv-day.today small { color: var(--gold); }
+      .adv-day.stop-jogo .adv-tag { background: rgba(47,191,113,.22); color: #b9f4d2; }
+      .adv-day.stop-prazo .adv-tag { background: rgba(255,180,60,.2); color: #ffd9a0; }
+      .adv-day.stop-evento .adv-tag { background: rgba(90,160,255,.2); color: #c4dcff; }
+      .adv-day.stopped { border-color: var(--gold);
+        box-shadow: 0 0 0 2px rgba(255,217,77,.45), 0 12px 26px rgba(0,0,0,.45); }
+      @media (max-width: 560px) {
+        .adv-day b { font-size: 1.35rem; }
+        .adv-day .adv-tag { font-size: .6rem; }
+      }
+      .date-bar .adv-strip { margin-top: 11px; }
+      .adv-day[title] { cursor: help; }
+      @media (prefers-reduced-motion: reduce) {
+        .adv-day { transition: none; }
+      }
 
       /* ===== CAMPINHO 3D DA PARTIDA =====
          Aprovado pelo Everton (22/12) a partir da previa do Menu
@@ -5473,6 +5517,124 @@
       @media (prefers-reduced-motion: reduce) {
         .gtp-bar i { transition: none; }
       }
+
+      /* ===== PREVIA: REFORCO PELO ESQUEMA (SO Espaco) =====
+         Diretor esportivo que le o esquema (formacao + estilo
+         coletivo), acha os buracos vaga a vaga e sugere nomes
+         do mercado que encaixam, com preco contra a verba.
+         Estado so em memoria da previa (dspState), leitura pura
+         da carreira quando ha uma: nao toca no jogo nem no save. */
+      .dsp-quote { margin-top: 12px; padding: 13px 14px;
+        border-radius: 14px; background: rgba(255,217,77,.09);
+        border: 1px solid rgba(255,217,77,.45); }
+      .dsp-quote small { display: block; color: var(--gold);
+        font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+        text-transform: uppercase; }
+      .dsp-quote p { margin: 5px 0 0; font-size: .95rem;
+        line-height: 1.5; color: var(--ink-2); }
+      .dsp-quote p b { color: #fff; }
+      .dsp-controls { display: grid; gap: 12px; margin-top: 12px;
+        grid-template-columns: 1fr; }
+      @media (min-width: 560px) {
+        .dsp-controls { grid-template-columns: 1fr 1.4fr; }
+      }
+      .dsp-styles { display: flex; flex-wrap: wrap; gap: 6px; }
+      .dsp-styles button { flex: 1 1 30%; min-height: 44px;
+        padding: 7px 6px; border-radius: 11px; cursor: pointer;
+        font-weight: 800; font-size: .8rem; line-height: 1.2;
+        color: var(--ink-2); background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.18); }
+      .dsp-styles button.on { color: #10161f; background: var(--gold);
+        border-color: var(--gold); }
+      .dsp-slots { display: grid; gap: 8px; margin-top: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); }
+      .dsp-slot { padding: 10px 11px; border-radius: 13px;
+        cursor: pointer; text-align: left; color: var(--ink-2);
+        background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.13); }
+      .dsp-slot .dsp-slot-top { display: flex; align-items: center;
+        gap: 7px; }
+      .dsp-slot .dsp-role { font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.05rem; font-weight: 700; letter-spacing: .04em;
+        color: #fff; }
+      .dsp-slot .dsp-need { margin-left: auto; flex: 0 0 auto;
+        padding: 2px 8px; border-radius: 999px; font-size: .68rem;
+        font-weight: 800; letter-spacing: .03em; color: #10161f;
+        background: #2fbf71; }
+      .dsp-slot.need-mid .dsp-need { background: #ffd94d; }
+      .dsp-slot.need-high .dsp-need { background: #ff9a3d; }
+      .dsp-slot b.dsp-who { display: -webkit-box; margin-top: 4px;
+        font-size: .88rem; line-height: 1.25; color: #fff;
+        -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        overflow: hidden; }
+      .dsp-slot small { display: block; margin-top: 2px;
+        font-size: .76rem; line-height: 1.35; color: var(--ink-3); }
+      .dsp-slot.on { background: var(--green-soft);
+        border-color: rgba(85,223,147,.65);
+        box-shadow: inset 0 0 0 1px rgba(85,223,147,.4); }
+      .dsp-prio { margin: 12px 0 0; padding: 0; list-style: none;
+        display: flex; flex-direction: column; gap: 7px; }
+      .dsp-prio li { display: flex; gap: 10px; align-items: flex-start;
+        padding: 10px 12px; border-radius: 12px; font-size: .88rem;
+        line-height: 1.45; color: var(--ink-2);
+        background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.1); }
+      .dsp-prio .dsp-rank { flex: 0 0 auto; width: 26px; height: 26px;
+        border-radius: 9px; display: grid; place-items: center;
+        font-weight: 800; font-size: .82rem; color: #10161f;
+        background: var(--gold); }
+      .dsp-prio b { color: #fff; }
+      .dsp-cand { margin-top: 12px; padding: 13px;
+        border-radius: 15px; background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.13); }
+      .dsp-cand.marked { border-color: rgba(85,223,147,.65);
+        background: var(--green-soft); }
+      .dsp-cand-head { display: flex; gap: 12px; align-items: flex-start; }
+      .dsp-cand .pcv-mini { width: 54px; flex: 0 0 auto; }
+      .dsp-cand-who { flex: 1 1 auto; min-width: 0; }
+      .dsp-cand-who b.dsp-name { display: block; font-size: 1.02rem;
+        line-height: 1.2; }
+      .dsp-cand-who small { display: block; margin-top: 3px;
+        color: var(--ink-3); font-size: .8rem; line-height: 1.4; }
+      .dsp-fit { flex: 0 0 auto; text-align: center; }
+      .dsp-fit b { display: block; font-family: "Barlow Condensed",
+        sans-serif; font-size: 1.7rem; font-weight: 800; line-height: 1;
+        color: #7dedb0; }
+      .dsp-fit small { color: var(--ink-3); font-size: .68rem;
+        font-weight: 800; letter-spacing: .05em;
+        text-transform: uppercase; }
+      .dsp-why { margin: 11px 0 0; padding: 0; list-style: none;
+        display: flex; flex-direction: column; gap: 5px; }
+      .dsp-why li { display: flex; gap: 8px; align-items: flex-start;
+        font-size: .86rem; line-height: 1.42; color: var(--ink-2); }
+      .dsp-why .ic { flex: 0 0 auto; width: 15px; height: 15px;
+        margin-top: 2px; color: #7dedb0; }
+      .dsp-why li.warn .ic { color: #ffd94d; }
+      .dsp-why b { color: #fff; }
+      .dsp-price { display: flex; flex-wrap: wrap; gap: 7px;
+        margin-top: 11px; }
+      .dsp-price span { padding: 6px 11px; border-radius: 999px;
+        font-size: .82rem; color: var(--ink-2);
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.18); }
+      .dsp-price span.ok { border-color: rgba(85,223,147,.55);
+        color: #dff5e8; }
+      .dsp-price span.over { border-color: rgba(255,217,77,.55);
+        color: #ffe9a8; }
+      .dsp-price b { color: #fff; }
+      .dsp-list-row { display: flex; align-items: center; gap: 10px;
+        padding: 9px 0; font-size: .9rem; color: var(--ink-2);
+        border-top: 1px solid rgba(255,255,255,.09); }
+      .dsp-list-row:first-of-type { border-top: 0; }
+      .dsp-list-row b { color: #fff; }
+      .dsp-list-row .dsp-list-price { margin-left: auto;
+        flex: 0 0 auto; font-weight: 800; color: #fff; }
+      .dsp-list-row button { flex: 0 0 auto; width: 36px; height: 36px;
+        border-radius: 10px; cursor: pointer; display: grid;
+        place-items: center; color: var(--ink-2);
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.2); }
+      .dsp-list-row button .ic { width: 15px; height: 15px; }
 
       /* ===== PREVIA DO IMPORTADOR POR CODIGOS (SO Espaco) =====
          Personalizacao local por arquivo numerado (clube-001.png,
@@ -15640,6 +15802,147 @@
         font-size: .98rem; line-height: 1.5;
       }
 
+      /* ================================================================
+         HORIZONTAL / TV BOX (aprovado pelo Everton, 23/12 — saiu da
+         prévia do Menu de teste e entrou no jogo). Só liga em
+         landscape com largura mínima: o retrato aprovado não muda
+         um pixel. Trilho lateral de abas sempre visível, conteúdo
+         largo em colunas, foco dourado bem visível pra controle/
+         setas/mouse/teclado, toque valendo igual. Abertura,
+         secretária e menu adaptados sem corte (logo pela altura,
+         menu em duas colunas, folha da secretária à direita da
+         foto). Testado nos tamanhos da prévia: TV box 1920×1080,
+         notebook 1366×768, tablet deitado 1180×820 e celular
+         deitado 844×390.
+         ================================================================ */
+      @media (orientation: landscape) and (min-width: 700px) {
+        :root { --mb-rail: 92px; }
+        /* conteúdo ganha a largura da tela, descontando o trilho */
+        .wrap { max-width: 1560px; }
+        /* o respiro do trilho só existe onde o trilho existe
+           (carreira); escolha de clube e partida centralizam */
+        .wrap:has(> .tabs-bar) { margin-left: var(--mb-rail);
+          margin-right: auto; width: calc(100% - var(--mb-rail)); }
+        /* trilho lateral: a fileira de abas vira coluna fixa */
+        .tabs-bar { position: fixed; left: 0; top: 0; bottom: 0;
+          width: var(--mb-rail); margin: 0; z-index: 41;
+          padding: 12px 8px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          border-bottom: 0; border-right: 3px solid var(--gold);
+          border-radius: 0 18px 18px 0; overflow-y: auto;
+          overflow-x: hidden; scrollbar-width: none;
+          background-position: 0 0, 0 0, center var(--head-img-y); }
+        .tabs-bar::-webkit-scrollbar { display: none; }
+        .tabs-bar .topbar-in { max-width: none; }
+        .tabs-bar .tabs { flex-direction: column; flex-wrap: nowrap;
+          overflow: visible; gap: 4px; padding: 0;
+          -webkit-mask-image: none; mask-image: none; }
+        .tabs-bar .tab.main-tab { flex: 0 0 auto; width: 100%;
+          padding: 6px 2px; }
+        /* cabeçalho do clube acompanha a largura nova */
+        .topbar { margin: 0 -14px; }
+        /* colunas de verdade nas telas com grade */
+        .grid-2, .grid-main { grid-template-columns: 1.5fr 1fr; }
+        .club-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        /* barra principal respeita o trilho */
+        .primary-bar { left: calc(var(--mb-rail) + (100vw - var(--mb-rail)) / 2); }
+        /* foco do controle/teclado: dourado, grosso, sem sumir */
+        button:focus-visible, a:focus-visible, select:focus-visible,
+        input:focus-visible, [tabindex]:focus-visible,
+        summary:focus-visible {
+          outline: 3px solid var(--gold-bright, #ffd94d) !important;
+          outline-offset: 2px; }
+        .tab.main-tab:focus-visible .tab-tile {
+          box-shadow: 0 0 0 3px var(--gold-bright, #ffd94d); }
+        /* ---- abertura sem corte ---- */
+        .intro-hq-img { object-fit: contain; }
+        .intro-veil .intro-veil-logo {
+          width: min(56vw, 260px, 96dvh); }
+        .intro-login-bg { object-fit: contain; }
+        .intro-scribbles { left: 50%; right: auto;
+          transform: translateX(-50%);
+          width: min(100%, calc(100dvh * .5625)); }
+        .intro-login-main { padding: calc(4dvh + var(--safe-top, 0px)) 18px
+          calc(9dvh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .intro-login-logo { width: min(78vw, 380px, 88dvh); }
+        .intro-tap { margin-top: clamp(16px, 4dvh, 44px); }
+        /* menu principal em duas colunas: logo | botões */
+        .main-menu { flex-direction: row; flex-wrap: wrap;
+          justify-content: center; align-content: center;
+          column-gap: clamp(28px, 6vw, 84px); row-gap: 10px;
+          min-height: 100dvh; overflow-y: auto;
+          padding: calc(18px + var(--safe-top, 0px)) 22px
+            calc(44px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .main-menu-logo { width: min(36vw, 320px, 78dvh); }
+        .main-menu-nav { margin-top: 0;
+          width: min(460px, 52vw); }
+        .main-menu-credit { flex: 1 1 100%; margin-top: 4px; }
+        .menu-panel { width: min(860px, 100%); }
+        .menu-panel.test-wide { width: min(1060px, 100%); }
+        /* ---- secretária: foto à esquerda, folha à direita ---- */
+        .sec-prev { width: 100%; }
+        /* foto vertical inteira, sem corte: contida à esquerda
+           sobre o fundo desfocado dela mesma */
+        .sec-stage img.sec-photo { object-fit: contain;
+          object-position: 24% 50%; }
+        .sec-caption, .sec-dialog {
+          align-self: flex-end;
+          width: min(540px, 47vw);
+          margin-right: calc(16px + env(safe-area-inset-right, 0px)); }
+        .sec-dialog { max-height: 56dvh;
+          margin-bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .sec-dialog:has(.sec-clubs) { max-height: 62dvh; }
+        .sec-clubs { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+      }
+      /* TV / tela grande deitada: fonte e alvos maiores, leitura
+         de longe do sofá */
+      @media (orientation: landscape) and (min-width: 1500px) {
+        :root { --mb-rail: 108px; }
+        body { font-size: 18px; }
+        button, [role="button"], select, summary,
+        input:not([type="checkbox"], [type="radio"]) { min-height: 2.6rem; }
+        .tab-tile { width: 52px; height: 52px; }
+        .tab-tile svg { width: 27px; height: 27px; }
+        .tab-label { font-size: .8rem; }
+        .menu-btn { padding: 16px 20px; }
+        .main-menu-logo { width: min(30vw, 380px, 78dvh); }
+        .sec-caption p { font-size: .95rem; }
+      }
+      /* celular deitado / janela baixa: tudo encolhe pela altura,
+         nada corta em cima nem embaixo */
+      @media (orientation: landscape) and (max-height: 540px) {
+        :root { --mb-rail: 76px; }
+        .tabs-bar { padding-top: 8px; }
+        .tabs-bar .tab.main-tab { padding: 4px 2px; }
+        .tab-tile { width: 38px; height: 38px; border-radius: 11px; }
+        .tab-tile svg { width: 20px; height: 20px; }
+        .tab-label { font-size: .62rem; }
+        .topbar { padding-top: 7px; }
+        .club-line h1 { font-size: 1.3rem; }
+        .hud .chip { padding: 3px 10px; font-size: .8rem; }
+        .intro-login-logo { width: min(62dvh, 300px); }
+        .intro-tap { margin-top: 12px; font-size: 1.05rem; }
+        .intro-login-main { padding-top: calc(10px + var(--safe-top, 0px));
+          padding-bottom: calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .intro-login-credit { bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .main-menu-logo { width: min(34vw, 72dvh); }
+        .main-menu-nav { gap: 8px; }
+        .menu-btn { padding: 9px 14px; }
+        .menu-btn .mb-ic { width: 38px; height: 38px; }
+        .menu-btn .mb-title { font-size: 1.22rem; }
+        .menu-btn .mb-meta { font-size: .8rem; }
+        .sec-dialog { max-height: 60dvh; }
+        .sec-dialog:has(.sec-clubs) { max-height: 66dvh; }
+        .sec-diffs { grid-template-columns: 1fr; }
+        .adv-day { padding: 7px 3px 6px; }
+        .adv-day b { font-size: 1.3rem; }
+        .adv-day .adv-tag { min-height: 22px; margin-top: 5px; }
+        .primary-bar { padding: 7px; }
+        .primary-bar-btn { min-height: 48px; }
+      }
+      @media (orientation: landscape) and (min-width: 700px) and (prefers-reduced-motion: reduce) {
+        .adv-day { transition: none; }
+      }
+
     </style>
 <script>
  
@@ -16445,7 +16748,7 @@
         ["Agustín Rossi","GOL",84,32,"GOL"],["Andrew","GOL",74,24,"GOL"],["Léo Pereira","DEF",82,29,"ZAG"],
         ["Léo Ortiz","DEF",82,28,"ZAG"],["Danilo","DEF",80,34,"ZAG"],["Alex Sandro","DEF",80,34,"LE"],
         ["Ayrton Lucas","DEF",79,28,"LE"],["Guillermo Varela","DEF",78,33,"LD"],["Emerson Royal","DEF",78,26,"LD"],
-        ["Vitão","DEF",79,26,"ZAG"],["Arrascaeta","MEI",86,31,"ARM"],["Jorginho","MEI",82,33,"VOL"],
+        ["Vitão","DEF",79,26,"ZAG"],["Arrascaeta","MEI",86,31,"ARM"],["Jorginho","MEI",82,33,"VOL","IT"],
         ["Erick Pulgar","MEI",81,31,"VOL"],["Nicolás de la Cruz","MEI",81,28,"MC"],["Saúl Ñíguez","MEI",80,30,"MC"],
         ["Jorge Carrascal","MEI",79,27,"ARM"],["Lucas Paquetá","MEI",84,29,"ARM"],
         ["Evertton Araújo","MEI",76,22,"VOL"],["Pedro","ATA",83,28,"CA"],["Bruno Henrique","ATA",81,34,"PE"],
@@ -16608,7 +16911,7 @@
       { n:"Coritiba", s:"CFC", c1:"#1d7a41", c2:"#0d4d2c", str:75, orc:16000, cap:40000, coach:"Guila Bossle", p:[
         ["Pedro Morisco","GOL",76,21,"GOL"],["Pedro Rangel","GOL",73,25,"GOL"],["Jacy","DEF",74,28,"ZAG"],
         ["Bruno Melo","DEF",74,33,"ZAG"],["Felipe Jonatan","DEF",75,28,"LE"],["Tiago Cóser","DEF",75,22,"ZAG"],
-        ["Tinga","DEF",73,32,"LD"],["Josué","MEI",75,34,"ARM"],["Sebastián Gómez","MEI",75,28,"VOL"],
+        ["Tinga","DEF",73,32,"LD"],["Josué","MEI",75,34,"ARM","PT"],["Sebastián Gómez","MEI",75,28,"VOL"],
         ["Vini Paulista","MEI",74,26,"MC"],["Nicolás Fonseca","MEI",75,25,"VOL"],["Gustavo","MEI",73,24,"MC"],
         ["Thiago Santos","MEI",74,36,"VOL"],["Lucas Ronier","ATA",76,20,"PD"],["Brian Ocampo","ATA",75,26,"PE"],
         ["Pedro Rocha","ATA",76,32,"SA"],["Breno Lopes","ATA",77,29,"PE"],["Fabinho","ATA",73,27,"PD"],
@@ -16897,7 +17200,7 @@
         ["Flávio","MEI",64,25,"VOL",35],["Nicolas Fogaça","ATA",66,26,"CA",29],["Renan Bernardi","ATA",64,24,"PD",7],
         ["Marlyson","ATA",65,26,"PE",11],["Felipe Augusto","ATA",64,31,"SA",13],["Anderson Conceição","DEF",67,36,"ZAG",3],
         ["Arthur Henrique","DEF",67,31,"LE",6],["Renan Areias","MEI",68,27,"VOL",5],["Raynan","MEI",67,24,"VOL",15],
-        ["Jorginho","MEI",66,34,"ARM",20],["Igor Bolt","MEI",66,25,"MC",8],["Hyuri","ATA",67,34,"CA",9],
+        ["Jorginho","MEI",66,34,"ARM","BR",20],["Igor Bolt","MEI",66,25,"MC",8],["Hyuri","ATA",67,34,"CA",9],
         ["João Marcos","ATA",67,28,"CA",19],["Maiky","ATA",66,20,"SA",39]]},
       { n:"Ferroviária", s:"FER", c1:"#6b1f2a", c2:"#f5c400", str:68, orc:4000, cap:20000, div:3, p:[
         ["Dênis Júnior","GOL",67,28,"GOL",1],["Saulo","GOL",64,40,"GOL",12],["Gustavo Medina","DEF",66,26,"ZAG",4],
@@ -16984,7 +17287,7 @@
       { n:"Confiança", s:"CON", c1:"#2f7fd0", c2:"#141414", str:66, orc:3000, cap:15500, div:3, p:[
         ["Felipe Scheibig","GOL",66,27,"GOL",1],["Rafael Pascoal","GOL",63,25,"GOL",22],["Eduardo Moura","DEF",65,32,"ZAG",4],
         ["Maicon Souza","DEF",64,31,"ZAG",15],["Valdir Júnior","DEF",64,28,"LE",6],["Weriton","DEF",63,25,"LD",13],
-        ["Renilson","DEF",63,28,"ZAG",24],["André Lima","MEI",64,29,"MC",18],["Fábio Silva","MEI",62,25,"VOL",25],
+        ["Renilson","DEF",63,28,"ZAG",24],["André Lima","MEI",64,29,"MC",18],["Fábio Silva","MEI",62,25,"VOL","BR",25],
         ["Neto Oliveira","ATA",65,29,"CA",19],["Rodriguinho Alves","ATA",64,26,"PD",17],["Breyner Camilo","ATA",63,24,"PE",11],
         ["Lucas Rian","ATA",62,23,"SA",29],["Matheus Emiliano","GOL",66,25,"GOL",12],["Lucas Cunha","DEF",66,31,"ZAG",3],
         ["Mateus Ludke","DEF",65,24,"LD",2],["Ícaro","DEF",65,25,"ZAG",14],["Bruno Silva","MEI",64,38,"VOL",5],
@@ -17820,7 +18123,7 @@
       { n:"LDU Quito", s:"LDU", c1:"#f6f6f2", c2:"#d9232e", str:77, cap:41575, div:6, foreign:1, country:"Equador", conf:"CONMEBOL", p:[
         ["Gonzalo Valle","GOL",75,29,"GOL"],["Ricardo Adé","DEF",75,35,"ZAG"],["José Quintero","DEF",74,33,"LD"],
         ["Luis Segovia","DEF",72,28,"ZAG"],["Fernando Cornejo","MEI",74,29,"VOL"],
-        ["Lisandro Alzugaray","MEI",76,35,"ARM"],["Michael Estrada","ATA",75,29,"CA"],["Deyverson","ATA",76,34,"CA"]] },
+        ["Lisandro Alzugaray","MEI",76,35,"ARM"],["Michael Estrada","ATA",75,29,"CA"],["Deyverson","ATA",76,34,"CA","BR"]] },
       { n:"Independiente del Valle", s:"IDV", c1:"#1b3a8c", c2:"#161616", str:77, cap:12000, div:6, foreign:1, country:"Equador", conf:"CONMEBOL", p:[
         ["Guido Villar","GOL",74,28,"GOL"],["Mateo Carabajal","DEF",74,28,"ZAG"],["Gustavo Cortez","DEF",73,27,"LE"],
         ["Jordy Alcívar","MEI",74,26,"VOL"],["Junior Sornoza","MEI",76,31,"ARM"],["Michael Hoyos","ATA",75,34,"CA"]] },
@@ -18340,7 +18643,8 @@
       NO:["Noruega","🇳🇴"], PL:["Polônia","🇵🇱"], CZ:["Tchéquia","🇨🇿"],
       SK:["Eslováquia","🇸🇰"], HU:["Hungria","🇭🇺"], GR:["Grécia","🇬🇷"],
       TR:["Turquia","🇹🇷"], UA:["Ucrânia","🇺🇦"], GE:["Geórgia","🇬🇪"],
-      XK:["Kosovo","🇽🇰"],
+      XK:["Kosovo","🇽🇰"], GW:["Guiné-Bissau","🇬🇼"],
+      UZ:["Uzbequistão","🇺🇿"], AZ:["Azerbaijão","🇦🇿"],
       MA:["Marrocos","🇲🇦"], DZ:["Argélia","🇩🇿"], TN:["Tunísia","🇹🇳"],
       EG:["Egito","🇪🇬"], NG:["Nigéria","🇳🇬"], GH:["Gana","🇬🇭"],
       CM:["Camarões","🇨🇲"], SN:["Senegal","🇸🇳"], CI:["Costa do Marfim","🇨🇮"],
@@ -18375,6 +18679,7 @@
       "Léo Coelho":"BR","Eduardo Lima":"BR","Joaquim Pereira":"BR","John Kennedy":"BR",
       "Thiago Santana":"BR","Erik":"BR","Erick Farias":"BR","Jesiel":"BR",
       "Marcinho":"BR","Lucas Ribeiro":"BR","Rodrigo Rodrigues":"BR","Eduardo Bauermann":"BR",
+      "Deyverson":"BR",  
        
       "Agustín Rossi":"AR","Giay":"AR","Alexander Barboza":"AR","Flaco López":"AR",
       "Villalba":"AR","Gabriel Rojas":"AR","Lucas Romero":"AR","Freytes":"AR",
@@ -18457,7 +18762,7 @@
       "Jules Koundé":"FR","William Saliba":"FR","Marcus Thuram":"FR","Pierre Kalulu":"FR",
       "Hugo Lloris":"FR","André-Pierre Gignac":"FR","Theo Hernández":"FR","Michael Olise":"FR",
       "Antonio Rüdiger":"DE","Florian Wirtz":"DE","Karim Adeyemi":"DE",
-      "Jorginho":"IT","Gianluigi Donnarumma":"IT",
+      "Gianluigi Donnarumma":"IT",  
       "Jesse Lingard":"EN","Jude Bellingham":"EN","Phil Foden":"EN","Harry Kane":"EN",
       "Bukayo Saka":"EN","Cole Palmer":"EN","Levi Colwill":"EN","Scott McTominay":"SC",
       "Memphis Depay":"NL","Virgil van Dijk":"NL","Cody Gakpo":"NL","Frenkie de Jong":"NL",
@@ -18523,7 +18828,7 @@
       "Thiago Almada":"AR", "Antoine Griezmann":"FR", "Giacomo Raspadori":"IT", "Alexander Meyer":"DE",
       "Waldemar Anton":"DE", "Ramy Bensebaini":"DZ", "Yan Couto":"BR", "Daniel Svensson":"SE",
       "Felix Nmecha":"DE", "Pascal Groß":"DE", "Salih Özcan":"TR", "Jobe Bellingham":"EN",
-      "Carney Chukwuemeka":"EN", "Maximilian Beier":"DE", "Fábio Silva":"PT", "Julien Duranville":"BE",
+      "Carney Chukwuemeka":"EN", "Maximilian Beier":"DE", "Julien Duranville":"BE",  
       "Mattia Perin":"IT", "Federico Gatti":"IT", "Lloyd Kelly":"EN", "Andrea Cambiaso":"IT",
       "João Mário":"PT", "Khéphren Thuram":"FR", "Weston McKennie":"US", "Teun Koopmeiners":"NL",
       "Vasilije Adžić":"ME", "Edon Zhegrova":"XK", "Jonathan David":"CA", "Loïs Openda":"BE",
@@ -18551,7 +18856,19 @@
       "Abdulrahman Ghareeb":"SA", "Wesley":"BR", "Kingsley Coman":"FR", "Mohammed Al-Yami":"SA",
       "Hassan Tambakti":"SA", "Ali Lajami":"SA", "Moteb Al-Harbi":"SA", "João Cancelo":"PT",
       "Nasser Al-Dawsari":"SA", "Mohamed Kanno":"SA", "Musab Al-Juwayr":"SA", "Salem Al-Dawsari":"SA",
-      "Marcos Leonardo":"BR", "Kaio César":"BR", "Abdullah Al-Hamdan":"SA"
+      "Marcos Leonardo":"BR", "Kaio César":"BR", "Abdullah Al-Hamdan":"SA",
+       
+      "Lucho Acosta":"AR","Mateo Ponte":"UY","Jordan Barrera":"CO","Kadir Barría":"PA",
+      "Marco Moreno":"ES","Michel Araújo":"UY","Balbuena":"PY","Juan Nardoni":"AR",
+      "Erick Noriega":"PE","Andrés Hurtado":"EC","Miguelito":"BO","Gustavo Caballero":"PY",
+      "Gabriel Mercado":"AR","Juan Felipe Aguirre":"CO","Kerwin Vargas":"VE",
+      "Stiven Mendoza":"CO","Miguel Carvalho":"ES","Lucas Mugni":"AR","Renzo López":"UY",
+      "Rafael Ramos":"PT","Carlos de Pena":"UY","Mastriani":"UY","David Terans":"UY",
+      "Ronaldo Tavares":"PT","Sabit":"GH","João Pedro Silva":"GW","Diego Torres":"AR",
+      "Andres Robles":"CL","Romário Baldé":"GW","Mateo Suárez":"UY","Joel Jiménez":"PY",
+      "Richard Almeyda":"AZ","Facundo Mallo":"UY","Eric Ramírez":"VE","Vegetti":"AR",
+      "Álvaro Villete":"UY","Abdukodir Khusanov":"UZ","Luis Díaz":"CO","Marcos Aoás":"BR",
+      "Neto":"BR","Gonzalo Piovi":"AR","Carlos Rotondi":"AR"
     };
     function nationOf(p) { return (p && NATIONS[p.nation]) ? p.nation : "BR"; }
     function nationName(p) { return NATIONS[nationOf(p)][0]; }
@@ -18829,7 +19146,7 @@
     var SPONSOR_SLOTS = [
       { key:"camisa", icon:"shirt", name:"Patrocinador master (camisa)", base:1200 },
       { key:"material", icon:"tag", name:"Material esportivo", base:420 },
-      { key:"placas", icon:"mega", name:"Placas e naming do estádio", base:300 }
+      { key:"placas", icon:"mega", name:"Placas do estádio", base:300 }
     ];
     var SPONSOR_BRANDS = {
       camisa: ["Banco Vetor","Turbo Cola","Vetor Seguros","Nortel Telecom","Prisma Energia","Veloce Bank","Atlas Apostas","Orbita Pay"],
@@ -19986,7 +20303,8 @@
 
     function fmtMoney(v) {
       var neg = v < 0; v = Math.abs(v);
-      var s = v >= 1000 ? "R$ " + (v / 1000).toFixed(1).replace(".", ",") + " mi"
+      var s = v >= 1000000 ? "R$ " + (v / 1000000).toFixed(2).replace(".", ",") + " bi"
+        : v >= 1000 ? "R$ " + (v / 1000).toFixed(1).replace(".", ",") + " mi"
         : "R$ " + (Math.round(v * 10) % 10 ? (Math.round(v * 10) / 10).toFixed(1).replace(".", ",") : Math.round(v)) + " mil";
       return (neg ? "−" : "") + s;
     }
@@ -22265,7 +22583,7 @@
       home: { title: "Bem-vindo ao Mister Brasil!",
         text: "Você comanda o clube inteiro: escala, tática, contratações, base, finanças e a sua carreira de técnico. Na navegação, os ícones das abas ficam numa <b>linha única que rola de lado</b>: deslize pra ver todas e toque direto na que você quer. Na primeira vez que você abrir cada aba, aparece uma explicação curtinha como esta.",
         tips: ["Aqui no Início ficam o próximo jogo e o card da Y — a rede social do jogo, com feed, mensagens e sininho. Os avisos do clube chegam nas mensagens da Y, vindos do departamento responsável.",
-               "Os dias entre partidas são seus: avance 1 dia, 1 semana ou vá direto ao dia do jogo pelo botão verde.",
+               "Os dias entre partidas são seus: a faixa de 5 dias mostra jogo, prazo e evento chegando — avance 1 dia, avance até parar (para sozinho onde importa) ou vá direto ao dia do jogo pelo botão verde.",
                "No apito final, abaixo da narração, aparecem os resultados da rodada inteira.",
                "No fim desta tela tem o Mapa do jogo, com atalho pra todas as áreas."] },
       social: { title: "Y — a rede do Mister Brasil",
@@ -22292,6 +22610,7 @@
                "Olheiro em missão volta com nomes pra você contratar."] },
       club: { text: "A estrutura por trás do time: toque em cada card pra abrir a área. No Departamento Médico você trata os lesionados e contrata médico e fisioterapeuta; no CT ficam preparador físico, auxiliar tático e analista; na Base, o treinador de goleiros. Patrocínios e o registro de ídolos também ficam aqui.",
         tips: ["Assine os patrocínios pra receber toda rodada.",
+               "Naming rights da arena só com estádio e Loja e Marketing no nível máximo: três empresas disputam o nome em parcelas mensais.",
                "O teto de nível de cada profissional da comissão é o nível da área +1.",
                "Melhoria de estrutura é obra: leva semanas (ampliar o estádio, meses) e o benefício só vale na entrega.",
                "Ídolo se constrói com temporadas, jogos, gols e títulos."] },
@@ -22715,6 +23034,175 @@
         closeTopLayer();
         syncNav();
       }
+    });
+
+     
+    function mbLandscapeNav() {
+      try {
+        return window.matchMedia(
+          "(orientation: landscape) and (min-width: 700px)").matches;
+      } catch (e) { return false; }
+    }
+    function mbFocusScope() {
+      var overlay = document.querySelector(".overlay.open");
+      if (overlay) return overlay;
+      var intro = document.querySelector(".intro:not([hidden])");
+      if (intro && document.body.classList.contains("intro-lock"))
+        return intro;
+      return document;
+    }
+    function mbFocusables() {
+      var scope = mbFocusScope();
+      var els = scope.querySelectorAll(
+        'button:not(:disabled), a[href], select:not(:disabled), ' +
+        'input:not(:disabled):not([type="hidden"]), summary, ' +
+        '[tabindex]:not([tabindex="-1"])');
+      return Array.prototype.filter.call(els, function (el) {
+        if (el.closest && el.closest("[hidden]")) return false;
+        var r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) return false;
+        var st = window.getComputedStyle(el);
+        return st.visibility !== "hidden" && st.display !== "none" &&
+          st.opacity !== "0";
+      });
+    }
+    function mbFocusMove(dir) {
+      var els = mbFocusables();
+      if (!els.length) return false;
+      var cur = document.activeElement;
+      if (!cur || els.indexOf(cur) < 0) {
+         
+        var first = els.filter(function (el) {
+          return el.classList && (el.classList.contains("primary") ||
+            el.classList.contains("primary-bar-btn") ||
+            (el.classList.contains("tab") &&
+              el.classList.contains("active")));
+        })[0] || els[0];
+        first.focus({ preventScroll: false });
+        return true;
+      }
+      var cr = cur.getBoundingClientRect();
+      var cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
+      var best = null, bestScore = Infinity;
+      els.forEach(function (el) {
+        if (el === cur) return;
+        var r = el.getBoundingClientRect();
+        var dx = (r.left + r.width / 2) - cx;
+        var dy = (r.top + r.height / 2) - cy;
+        var primary, secondary;
+        if (dir === "left") { primary = -dx; secondary = Math.abs(dy); }
+        else if (dir === "right") { primary = dx; secondary = Math.abs(dy); }
+        else if (dir === "up") { primary = -dy; secondary = Math.abs(dx); }
+        else { primary = dy; secondary = Math.abs(dx); }
+        if (primary <= 4) return;
+        var score = primary + secondary * 2.5;
+        if (score < bestScore) { bestScore = score; best = el; }
+      });
+      if (best) {
+        best.focus({ preventScroll: false });
+        return true;
+      }
+      return false;
+    }
+    function mbNavBack() {
+      if (typeof introState !== "undefined" && introState &&
+          typeof introBack === "function") {
+        if (introBack()) return true;
+        return false;
+      }
+      if (navLayers().length) {
+        closeTopLayer();
+        syncNav();
+        return true;
+      }
+      return false;
+    }
+    document.addEventListener("keydown", function (e) {
+      if (!mbLandscapeNav()) return;
+      var t = e.target;
+      var typing = t && (t.tagName === "INPUT" ||
+        t.tagName === "TEXTAREA" || t.tagName === "SELECT" ||
+        t.isContentEditable);
+      if (typing) return;
+      var dir = e.key === "ArrowLeft" ? "left"
+        : e.key === "ArrowRight" ? "right"
+        : e.key === "ArrowUp" ? "up"
+        : e.key === "ArrowDown" ? "down" : null;
+      if (dir) {
+        if (mbFocusMove(dir)) e.preventDefault();
+      } else if (e.key === "Backspace") {
+        if (mbNavBack()) e.preventDefault();
+      }
+       
+    });
+     
+    var mbPadTimer = null, mbPadLast = 0, mbPadButtons = {};
+    function mbPadPoll() {
+      var pads = [];
+      try { pads = navigator.getGamepads ? navigator.getGamepads() : []; }
+      catch (e) { pads = []; }
+      var pad = null;
+      for (var i = 0; i < pads.length; i++)
+        if (pads[i] && pads[i].connected) { pad = pads[i]; break; }
+      if (!pad) return;
+      var now = Date.now();
+      function pressed(idx) {
+        var b = pad.buttons[idx];
+        return !!(b && (b.pressed || b.value > 0.5));
+      }
+      function edge(idx, fn) {
+        var on = pressed(idx);
+        if (on && !mbPadButtons[idx]) fn();
+        mbPadButtons[idx] = on;
+      }
+      edge(0, function () {
+        var el = document.activeElement;
+        if (el && el.click) el.click();
+        else mbFocusMove("down");
+      });
+      edge(1, function () { mbNavBack(); });
+      if (now - mbPadLast < 200) return;
+      var ax = pad.axes[0] || 0, ay = pad.axes[1] || 0;
+      var dir = pressed(14) || ax < -0.55 ? "left"
+        : pressed(15) || ax > 0.55 ? "right"
+        : pressed(12) || ay < -0.55 ? "up"
+        : pressed(13) || ay > 0.55 ? "down" : null;
+      if (dir) {
+        mbPadLast = now;
+        mbFocusMove(dir);
+      }
+    }
+    window.addEventListener("gamepadconnected", function () {
+      if (!mbPadTimer)
+        mbPadTimer = setInterval(mbPadPoll, 50);
+    });
+    window.addEventListener("gamepaddisconnected", function () {
+      var any = false;
+      try {
+        any = Array.prototype.some.call(
+          navigator.getGamepads() || [],
+          function (g) { return g && g.connected; });
+      } catch (e) {}
+      if (!any && mbPadTimer) {
+        clearInterval(mbPadTimer);
+        mbPadTimer = null;
+        mbPadButtons = {};
+      }
+    });
+     
+    function mbRailEnsureActive() {
+      if (!mbLandscapeNav()) return;
+      var rail = document.querySelector(".tabs-bar");
+      var active = rail && rail.querySelector(".tab.main-tab.active");
+      if (!rail || !active) return;
+      var top = active.offsetTop, bottom = top + active.offsetHeight;
+      if (top < rail.scrollTop)
+        rail.scrollTop = Math.max(0, top - 8);
+      else if (bottom > rail.scrollTop + rail.clientHeight)
+        rail.scrollTop = bottom - rail.clientHeight + 8;
+    }
+    window.addEventListener("resize", function () {
+      setTimeout(mbRailEnsureActive, 130);
     });
 
 
@@ -23636,6 +24124,7 @@
       if (!st.works || typeof st.works !== "object" || Array.isArray(st.works)) st.works = {};
        
       if (!st.equip || typeof st.equip !== "object" || Array.isArray(st.equip)) st.equip = {};
+      if (!st.naming || typeof st.naming !== "object" || Array.isArray(st.naming)) st.naming = null;
       if (!st.trainingDay || typeof st.trainingDay !== "object") st.trainingDay = null;
       if (st.fans == null) st.fans = 72;
       if (st.confidence == null) st.confidence = 70;
@@ -25112,7 +25601,7 @@
     }
 
      
-    var SERIE_C_EXTRA_V14 = {"Guarani": [["Mateus Claus", "GOL", 69, 31, "GOL", 1], ["Maurício Antônio", "DEF", 69, 33, "ZAG", 14], ["Renan Castro", "DEF", 68, 30, "LE", 6], ["Willian Farias", "MEI", 68, 36, "VOL", 5], ["Diego Torres", "MEI", 67, 35, "ARM", 10], ["Igor Pereira", "MEI", 68, 24, "MC", 8], ["Lucca", "ATA", 68, 35, "PE", 11], ["Guilherme Maranhão", "ATA", 68, 29, "CA", 9], ["Kewen", "ATA", 67, 20, "CA", 19]], "Paysandu": [["Jean Drosny", "GOL", 69, 31, "GOL", 1], ["Edílson", "DEF", 69, 30, "LD", 2], ["Bruno Bispo", "DEF", 68, 29, "ZAG", 3], ["Iarley", "DEF", 67, 20, "ZAG", 14], ["Facundo Bonifazi", "DEF", 67, 30, "LE", "UY", 6], ["Caio Mello", "MEI", 69, 25, "VOL", 5], ["Marcinho", "MEI", 68, 29, "ARM", 10], ["Ítalo Carvalho", "ATA", 69, 29, "CA", 9], ["Juninho", "ATA", 67, 21, "CA", 29], ["Nicolás Schiappacasse", "ATA", 68, 26, "SA", "UY", 19], ["Lucas Cardoso", "ATA", 67, 25, "PE", 11]], "Santa Cruz": [["Thiago Coelho", "GOL", 69, 30, "GOL", 1], ["Gabriel Souza", "GOL", 67, 21, "GOL", 22], ["Alex Ruan", "DEF", 69, 32, "LE", 6], ["Thiago Ennes", "DEF", 68, 29, "LD", 2], ["Matheus Vinícius", "DEF", 68, 26, "ZAG", 3], ["Andrey", "MEI", 69, 27, "VOL", 5], ["Fabinho", "MEI", 66, 38, "VOL", 35], ["Arilson", "MEI", 68, 31, "VOL", 25], ["Régis", "MEI", 67, 32, "ARM", 10], ["Everaldo", "ATA", 69, 29, "PD", 17]], "Amazonas": [["João Lopes", "GOL", 69, 29, "GOL", 1], ["Renan", "GOL", 67, 36, "GOL", 22], ["Diego Ivo", "DEF", 68, 36, "ZAG", 3], ["Marcondes", "DEF", 68, 32, "ZAG", 4], ["Rafael Furlan", "DEF", 68, 31, "LE", 6], ["Cicinho", "DEF", 66, 36, "LD", "BG", 2], ["Jhonny Lucas", "MEI", 69, 25, "MC", 8], ["Vinícius Leite", "MEI", 68, 32, "MD", 7], ["Ronaldo", "ATA", 68, 34, "CA", 9], ["Marcelo Cirino", "ATA", 68, 33, "PE", 11]], "Figueirense": [["Anderson Conceição", "DEF", 67, 36, "ZAG", 3], ["Arthur Henrique", "DEF", 67, 31, "LE", 6], ["Renan Areias", "MEI", 68, 27, "VOL", 5], ["Raynan", "MEI", 67, 24, "VOL", 15], ["Jorginho", "MEI", 66, 34, "ARM", 20], ["Igor Bolt", "MEI", 66, 25, "MC", 8], ["Hyuri", "ATA", 67, 34, "CA", 9], ["João Marcos", "ATA", 67, 28, "CA", 19], ["Maiky", "ATA", 66, 20, "SA", 39]], "Ferroviária": [["Rafael Carrilho", "DEF", 68, 28, "LD", 2], ["Guilherme Ferreira", "DEF", 67, 25, "ZAG", 3], ["Rhuan", "DEF", 67, 25, "LE", 6], ["Zé Vitor", "MEI", 68, 23, "VOL", 5], ["Alan Stence", "MEI", 67, 26, "ARM", 10], ["Alencar", "ATA", 68, 23, "PD", 7], ["Vinícius Faria", "ATA", 67, 26, "PE", 11], ["Pedro Estevam", "ATA", 67, 24, "CA", 9], ["Denílson", "ATA", 66, 28, "SA", 19]], "Maringá": [["Neto", "GOL", 68, 30, "GOL", 1], ["Jesiel", "DEF", 68, 31, "ZAG", 3], ["Gabriel Santos", "DEF", 67, 24, "ZAG", 4], ["Thiago Rosa", "DEF", 67, 26, "LE", 6], ["Kelvi Gomes", "MEI", 68, 23, "VOL", 5], ["Adeílson Maranhão", "MEI", 67, 27, "MC", 8], ["Danielzinho", "MEI", 67, 23, "ARM", 10], ["Edison Negueba", "ATA", 68, 25, "PE", 11], ["Giovane Gomez", "ATA", 67, 30, "CA", 9], ["Ronald Camarão", "ATA", 67, 25, "PD", 7]], "Botafogo-PB": [["Max Walef", "GOL", 67, 31, "GOL", 12], ["Yan Souto", "DEF", 67, 23, "ZAG", 3], ["Saimon", "DEF", 65, 34, "ZAG", 15], ["Lucas Sena", "DEF", 66, 27, "LD", 2], ["Lucas Cândido", "MEI", 67, 31, "VOL", 5], ["Jonas Toró", "MEI", 66, 26, "ARM", 20], ["Caio Garcia", "MEI", 65, 21, "VOL", 35], ["Rodolfo", "ATA", 67, 33, "PD", 17], ["Felipe Azevedo", "ATA", 64, 38, "PE", 21]], "Brusque": [["Paulo Gianezini", "GOL", 66, 34, "GOL", 12], ["Alisson Cassiano", "DEF", 67, 31, "ZAG", 3], ["Rafael Milhorim", "DEF", 66, 26, "ZAG", 4], ["Jeferson", "DEF", 66, 29, "LD", 2], ["Davi Gabriel", "DEF", 65, 28, "LE", 6], ["Pedro Martins", "MEI", 67, 25, "VOL", 5], ["Jonatan Lucca", "MEI", 66, 31, "MC", 8], ["Héber", "ATA", 66, 34, "CA", 19], ["Macário", "ATA", 66, 24, "CA", 29], ["Petterson", "ATA", 65, 21, "PE", 11]], "Caxias": [["Léo Lang", "GOL", 67, 27, "GOL", 1], ["Andres Robles", "DEF", 67, 27, "ZAG", 3], ["Mauricio Ribeiro", "DEF", 66, 25, "ZAG", 4], ["Roberto", "DEF", 65, 35, "LE", 6], ["Ronei", "DEF", 65, 29, "LD", 2], ["Marciel", "MEI", 67, 26, "MC", 8], ["Yann Rolim", "MEI", 66, 30, "ARM", 10], ["Salatiel", "ATA", 67, 27, "CA", 9], ["Jhonatan Ribeiro", "ATA", 66, 25, "PD", 7]], "Ituano": [["Saulo", "GOL", 67, 30, "GOL", 1], ["Lucas Wingert", "GOL", 66, 26, "GOL", 22], ["Leandro Sergipe", "DEF", 67, 26, "ZAG", 3], ["Richard", "DEF", 65, 20, "LE", 6], ["Guilherme Xavier", "MEI", 67, 31, "VOL", 5], ["Marthã", "MEI", 66, 28, "VOL", 25], ["Fernando Canesin", "MEI", 66, 33, "ARM", 10], ["Bruno Alves", "ATA", 67, 33, "PE", 11], ["Alason Carioca", "ATA", 66, 26, "SA", 9], ["Bruno Mezenga", "ATA", 64, 37, "CA", 29], ["Gabriel Razera", "ATA", 64, 21, "CA", 39]], "Volta Redonda": [["Felipe Avelino", "GOL", 67, 27, "GOL", 1], ["Lucas Adell", "DEF", 67, 25, "ZAG", 3], ["Fabrício", "DEF", 65, 35, "ZAG", 24], ["Alan Ferreira", "DEF", 66, 24, "ZAG", 14], ["Wagninho", "MEI", 67, 25, "VOL", 5], ["Victor Feitosa", "MEI", 66, 29, "VOL", 35], ["Ygor Catatau", "ATA", 67, 30, "PE", 11], ["Matheus Régis", "ATA", 66, 25, "PD", 17], ["Luciano Naninho", "ATA", 66, 32, "SA", 19], ["Zuniga", "ATA", 63, 19, "PE", "CO", 31]], "Ypiranga": [["Zé Carlos", "GOL", 65, 40, "GOL", 12], ["Léo Gobo", "DEF", 67, 29, "ZAG", 3], ["Walce", "DEF", 66, 26, "ZAG", 4], ["Cleiton", "DEF", 66, 32, "LD", 2], ["Dudu Dall'Agnol", "DEF", 65, 22, "LE", 6], ["Dionísio", "MEI", 67, 31, "MC", 8], ["Ramon Vinicius", "MEI", 66, 25, "VOL", 5], ["Gustavo Simões", "ATA", 67, 23, "CA", 9], ["Vinicius Charopem", "ATA", 66, 27, "CA", 19], ["Pedro Lucas", "ATA", 66, 24, "PD", 7]], "Anápolis": [["Ravel Pelegrini", "GOL", 66, 30, "GOL", 12], ["Rafael Costa", "DEF", 66, 25, "ZAG", 3], ["Igor Wilhelms", "DEF", 65, 28, "ZAG", 4], ["Kaik Viçoza", "DEF", 64, 20, "LD", 13], ["Lucas Milla", "MEI", 66, 22, "VOL", 5], ["João Borim", "MEI", 65, 23, "VOL", 35], ["João Vitor Gharib", "MEI", 65, 25, "MC", 8], ["Fernando Viana", "ATA", 66, 33, "CA", 9], ["Gustavo Henrique", "ATA", 65, 26, "PE", 11], ["Fernandinho", "ATA", 65, 22, "PD", 17]], "Confiança": [["Matheus Emiliano", "GOL", 66, 25, "GOL", 12], ["Lucas Cunha", "DEF", 66, 31, "ZAG", 3], ["Mateus Ludke", "DEF", 65, 24, "LD", 2], ["Ícaro", "DEF", 65, 25, "ZAG", 14], ["Bruno Silva", "MEI", 64, 38, "VOL", 5], ["Patrick", "MEI", 65, 26, "ARM", 10], ["Fabrício Oya", "MEI", 65, 27, "MC", 8], ["Sassá", "ATA", 66, 31, "CA", 9], ["Daniel Felizardo", "ATA", 65, 26, "PD", 7]], "Floresta": [["Tiepo", "GOL", 66, 27, "GOL", 1], ["Afonso", "DEF", 66, 32, "ZAG", 3], ["Cedric", "DEF", 65, 25, "LD", 2], ["Thomás", "DEF", 65, 23, "ZAG", 4], ["Jhony Douglas", "MEI", 66, 28, "VOL", 5], ["Nonato", "MEI", 65, 30, "MC", 8], ["Garraty", "MEI", 65, 26, "VOL", 25], ["Rafinha", "ATA", 66, 25, "PD", 17], ["Matheus Martins", "ATA", 65, 24, "PE", 11]], "Inter de Limeira": [["Pedro Nagel", "GOL", 66, 23, "GOL", 1], ["Robson", "DEF", 66, 32, "ZAG", 3], ["Lucas Santos", "DEF", 65, 32, "ZAG", 4], ["Yan Silva", "DEF", 65, 25, "LD", 2], ["Emerson Santos", "MEI", 66, 33, "VOL", 5], ["Marco Antônio", "MEI", 65, 28, "ARM", 10], ["Claudinho", "MEI", 65, 27, "ARM", 20], ["Getúlio", "ATA", 66, 27, "CA", 9], ["Rafael Oller", "ATA", 65, 30, "PD", 7]], "Barra-SC": [["Éverton Alemão", "DEF", 65, 32, "ZAG", 3], ["Vitão", "DEF", 64, 30, "ZAG", 15], ["Guilherme Lazaroni", "DEF", 64, 33, "LE", 6], ["Léo Duarte", "DEF", 63, 26, "LD", 13], ["Barba", "MEI", 65, 26, "MC", 8], ["Giovani Albuquerque", "ATA", 65, 24, "PD", 7], ["Nicolás", "ATA", 64, 24, "PE", 11], ["Lucas Vargas", "ATA", 63, 20, "CA", 19]], "Itabaiana": [["Geaze", "GOL", 65, 31, "GOL", 1], ["Ligger", "DEF", 63, 37, "ZAG", 15], ["Lucão", "DEF", 64, 27, "ZAG", 3], ["Manoel", "DEF", 64, 29, "LE", 6], ["Gustavo Crecci", "MEI", 65, 30, "VOL", 5], ["Renatinho", "MEI", 64, 33, "ARM", 10], ["Dione", "MEI", 64, 32, "MC", 8], ["Luan Silva", "ATA", 65, 32, "PE", 11], ["Brandon Mondaca", "ATA", 63, 20, "CA", "CL", 19], ["Romário Baldé", "ATA", 64, 28, "PD", "GW", 7]], "Maranhão": [["Victor Guilherme", "GOL", 65, 25, "GOL", 1], ["Iran", "DEF", 65, 30, "ZAG", 3], ["Lucão", "DEF", 64, 25, "ZAG", 4], ["Bal", "DEF", 64, 27, "LD", 2], ["Railson", "MEI", 65, 25, "VOL", 5], ["Jorge Rocha", "MEI", 64, 27, "ARM", 10], ["Vagalume", "MEI", 64, 26, "ARM", 20], ["Pimentinha", "ATA", 63, 37, "PE", 11], ["Rafael Teixeira", "ATA", 64, 24, "CA", 9], ["Joelson", "ATA", 64, 26, "PD", 7]]};
+    var SERIE_C_EXTRA_V14 = {"Guarani": [["Mateus Claus", "GOL", 69, 31, "GOL", 1], ["Maurício Antônio", "DEF", 69, 33, "ZAG", 14], ["Renan Castro", "DEF", 68, 30, "LE", 6], ["Willian Farias", "MEI", 68, 36, "VOL", 5], ["Diego Torres", "MEI", 67, 35, "ARM", 10], ["Igor Pereira", "MEI", 68, 24, "MC", 8], ["Lucca", "ATA", 68, 35, "PE", 11], ["Guilherme Maranhão", "ATA", 68, 29, "CA", 9], ["Kewen", "ATA", 67, 20, "CA", 19]], "Paysandu": [["Jean Drosny", "GOL", 69, 31, "GOL", 1], ["Edílson", "DEF", 69, 30, "LD", 2], ["Bruno Bispo", "DEF", 68, 29, "ZAG", 3], ["Iarley", "DEF", 67, 20, "ZAG", 14], ["Facundo Bonifazi", "DEF", 67, 30, "LE", "UY", 6], ["Caio Mello", "MEI", 69, 25, "VOL", 5], ["Marcinho", "MEI", 68, 29, "ARM", 10], ["Ítalo Carvalho", "ATA", 69, 29, "CA", 9], ["Juninho", "ATA", 67, 21, "CA", 29], ["Nicolás Schiappacasse", "ATA", 68, 26, "SA", "UY", 19], ["Lucas Cardoso", "ATA", 67, 25, "PE", 11]], "Santa Cruz": [["Thiago Coelho", "GOL", 69, 30, "GOL", 1], ["Gabriel Souza", "GOL", 67, 21, "GOL", 22], ["Alex Ruan", "DEF", 69, 32, "LE", 6], ["Thiago Ennes", "DEF", 68, 29, "LD", 2], ["Matheus Vinícius", "DEF", 68, 26, "ZAG", 3], ["Andrey", "MEI", 69, 27, "VOL", 5], ["Fabinho", "MEI", 66, 38, "VOL", 35], ["Arilson", "MEI", 68, 31, "VOL", 25], ["Régis", "MEI", 67, 32, "ARM", 10], ["Everaldo", "ATA", 69, 29, "PD", 17]], "Amazonas": [["João Lopes", "GOL", 69, 29, "GOL", 1], ["Renan", "GOL", 67, 36, "GOL", 22], ["Diego Ivo", "DEF", 68, 36, "ZAG", 3], ["Marcondes", "DEF", 68, 32, "ZAG", 4], ["Rafael Furlan", "DEF", 68, 31, "LE", 6], ["Cicinho", "DEF", 66, 36, "LD", "BG", 2], ["Jhonny Lucas", "MEI", 69, 25, "MC", 8], ["Vinícius Leite", "MEI", 68, 32, "MD", 7], ["Ronaldo", "ATA", 68, 34, "CA", 9], ["Marcelo Cirino", "ATA", 68, 33, "PE", 11]], "Figueirense": [["Anderson Conceição", "DEF", 67, 36, "ZAG", 3], ["Arthur Henrique", "DEF", 67, 31, "LE", 6], ["Renan Areias", "MEI", 68, 27, "VOL", 5], ["Raynan", "MEI", 67, 24, "VOL", 15], ["Jorginho", "MEI", 66, 34, "ARM", "BR", 20], ["Igor Bolt", "MEI", 66, 25, "MC", 8], ["Hyuri", "ATA", 67, 34, "CA", 9], ["João Marcos", "ATA", 67, 28, "CA", 19], ["Maiky", "ATA", 66, 20, "SA", 39]], "Ferroviária": [["Rafael Carrilho", "DEF", 68, 28, "LD", 2], ["Guilherme Ferreira", "DEF", 67, 25, "ZAG", 3], ["Rhuan", "DEF", 67, 25, "LE", 6], ["Zé Vitor", "MEI", 68, 23, "VOL", 5], ["Alan Stence", "MEI", 67, 26, "ARM", 10], ["Alencar", "ATA", 68, 23, "PD", 7], ["Vinícius Faria", "ATA", 67, 26, "PE", 11], ["Pedro Estevam", "ATA", 67, 24, "CA", 9], ["Denílson", "ATA", 66, 28, "SA", 19]], "Maringá": [["Neto", "GOL", 68, 30, "GOL", 1], ["Jesiel", "DEF", 68, 31, "ZAG", 3], ["Gabriel Santos", "DEF", 67, 24, "ZAG", 4], ["Thiago Rosa", "DEF", 67, 26, "LE", 6], ["Kelvi Gomes", "MEI", 68, 23, "VOL", 5], ["Adeílson Maranhão", "MEI", 67, 27, "MC", 8], ["Danielzinho", "MEI", 67, 23, "ARM", 10], ["Edison Negueba", "ATA", 68, 25, "PE", 11], ["Giovane Gomez", "ATA", 67, 30, "CA", 9], ["Ronald Camarão", "ATA", 67, 25, "PD", 7]], "Botafogo-PB": [["Max Walef", "GOL", 67, 31, "GOL", 12], ["Yan Souto", "DEF", 67, 23, "ZAG", 3], ["Saimon", "DEF", 65, 34, "ZAG", 15], ["Lucas Sena", "DEF", 66, 27, "LD", 2], ["Lucas Cândido", "MEI", 67, 31, "VOL", 5], ["Jonas Toró", "MEI", 66, 26, "ARM", 20], ["Caio Garcia", "MEI", 65, 21, "VOL", 35], ["Rodolfo", "ATA", 67, 33, "PD", 17], ["Felipe Azevedo", "ATA", 64, 38, "PE", 21]], "Brusque": [["Paulo Gianezini", "GOL", 66, 34, "GOL", 12], ["Alisson Cassiano", "DEF", 67, 31, "ZAG", 3], ["Rafael Milhorim", "DEF", 66, 26, "ZAG", 4], ["Jeferson", "DEF", 66, 29, "LD", 2], ["Davi Gabriel", "DEF", 65, 28, "LE", 6], ["Pedro Martins", "MEI", 67, 25, "VOL", 5], ["Jonatan Lucca", "MEI", 66, 31, "MC", 8], ["Héber", "ATA", 66, 34, "CA", 19], ["Macário", "ATA", 66, 24, "CA", 29], ["Petterson", "ATA", 65, 21, "PE", 11]], "Caxias": [["Léo Lang", "GOL", 67, 27, "GOL", 1], ["Andres Robles", "DEF", 67, 27, "ZAG", 3], ["Mauricio Ribeiro", "DEF", 66, 25, "ZAG", 4], ["Roberto", "DEF", 65, 35, "LE", 6], ["Ronei", "DEF", 65, 29, "LD", 2], ["Marciel", "MEI", 67, 26, "MC", 8], ["Yann Rolim", "MEI", 66, 30, "ARM", 10], ["Salatiel", "ATA", 67, 27, "CA", 9], ["Jhonatan Ribeiro", "ATA", 66, 25, "PD", 7]], "Ituano": [["Saulo", "GOL", 67, 30, "GOL", 1], ["Lucas Wingert", "GOL", 66, 26, "GOL", 22], ["Leandro Sergipe", "DEF", 67, 26, "ZAG", 3], ["Richard", "DEF", 65, 20, "LE", 6], ["Guilherme Xavier", "MEI", 67, 31, "VOL", 5], ["Marthã", "MEI", 66, 28, "VOL", 25], ["Fernando Canesin", "MEI", 66, 33, "ARM", 10], ["Bruno Alves", "ATA", 67, 33, "PE", 11], ["Alason Carioca", "ATA", 66, 26, "SA", 9], ["Bruno Mezenga", "ATA", 64, 37, "CA", 29], ["Gabriel Razera", "ATA", 64, 21, "CA", 39]], "Volta Redonda": [["Felipe Avelino", "GOL", 67, 27, "GOL", 1], ["Lucas Adell", "DEF", 67, 25, "ZAG", 3], ["Fabrício", "DEF", 65, 35, "ZAG", 24], ["Alan Ferreira", "DEF", 66, 24, "ZAG", 14], ["Wagninho", "MEI", 67, 25, "VOL", 5], ["Victor Feitosa", "MEI", 66, 29, "VOL", 35], ["Ygor Catatau", "ATA", 67, 30, "PE", 11], ["Matheus Régis", "ATA", 66, 25, "PD", 17], ["Luciano Naninho", "ATA", 66, 32, "SA", 19], ["Zuniga", "ATA", 63, 19, "PE", "CO", 31]], "Ypiranga": [["Zé Carlos", "GOL", 65, 40, "GOL", 12], ["Léo Gobo", "DEF", 67, 29, "ZAG", 3], ["Walce", "DEF", 66, 26, "ZAG", 4], ["Cleiton", "DEF", 66, 32, "LD", 2], ["Dudu Dall'Agnol", "DEF", 65, 22, "LE", 6], ["Dionísio", "MEI", 67, 31, "MC", 8], ["Ramon Vinicius", "MEI", 66, 25, "VOL", 5], ["Gustavo Simões", "ATA", 67, 23, "CA", 9], ["Vinicius Charopem", "ATA", 66, 27, "CA", 19], ["Pedro Lucas", "ATA", 66, 24, "PD", 7]], "Anápolis": [["Ravel Pelegrini", "GOL", 66, 30, "GOL", 12], ["Rafael Costa", "DEF", 66, 25, "ZAG", 3], ["Igor Wilhelms", "DEF", 65, 28, "ZAG", 4], ["Kaik Viçoza", "DEF", 64, 20, "LD", 13], ["Lucas Milla", "MEI", 66, 22, "VOL", 5], ["João Borim", "MEI", 65, 23, "VOL", 35], ["João Vitor Gharib", "MEI", 65, 25, "MC", 8], ["Fernando Viana", "ATA", 66, 33, "CA", 9], ["Gustavo Henrique", "ATA", 65, 26, "PE", 11], ["Fernandinho", "ATA", 65, 22, "PD", 17]], "Confiança": [["Matheus Emiliano", "GOL", 66, 25, "GOL", 12], ["Lucas Cunha", "DEF", 66, 31, "ZAG", 3], ["Mateus Ludke", "DEF", 65, 24, "LD", 2], ["Ícaro", "DEF", 65, 25, "ZAG", 14], ["Bruno Silva", "MEI", 64, 38, "VOL", 5], ["Patrick", "MEI", 65, 26, "ARM", 10], ["Fabrício Oya", "MEI", 65, 27, "MC", 8], ["Sassá", "ATA", 66, 31, "CA", 9], ["Daniel Felizardo", "ATA", 65, 26, "PD", 7]], "Floresta": [["Tiepo", "GOL", 66, 27, "GOL", 1], ["Afonso", "DEF", 66, 32, "ZAG", 3], ["Cedric", "DEF", 65, 25, "LD", 2], ["Thomás", "DEF", 65, 23, "ZAG", 4], ["Jhony Douglas", "MEI", 66, 28, "VOL", 5], ["Nonato", "MEI", 65, 30, "MC", 8], ["Garraty", "MEI", 65, 26, "VOL", 25], ["Rafinha", "ATA", 66, 25, "PD", 17], ["Matheus Martins", "ATA", 65, 24, "PE", 11]], "Inter de Limeira": [["Pedro Nagel", "GOL", 66, 23, "GOL", 1], ["Robson", "DEF", 66, 32, "ZAG", 3], ["Lucas Santos", "DEF", 65, 32, "ZAG", 4], ["Yan Silva", "DEF", 65, 25, "LD", 2], ["Emerson Santos", "MEI", 66, 33, "VOL", 5], ["Marco Antônio", "MEI", 65, 28, "ARM", 10], ["Claudinho", "MEI", 65, 27, "ARM", 20], ["Getúlio", "ATA", 66, 27, "CA", 9], ["Rafael Oller", "ATA", 65, 30, "PD", 7]], "Barra-SC": [["Éverton Alemão", "DEF", 65, 32, "ZAG", 3], ["Vitão", "DEF", 64, 30, "ZAG", 15], ["Guilherme Lazaroni", "DEF", 64, 33, "LE", 6], ["Léo Duarte", "DEF", 63, 26, "LD", 13], ["Barba", "MEI", 65, 26, "MC", 8], ["Giovani Albuquerque", "ATA", 65, 24, "PD", 7], ["Nicolás", "ATA", 64, 24, "PE", 11], ["Lucas Vargas", "ATA", 63, 20, "CA", 19]], "Itabaiana": [["Geaze", "GOL", 65, 31, "GOL", 1], ["Ligger", "DEF", 63, 37, "ZAG", 15], ["Lucão", "DEF", 64, 27, "ZAG", 3], ["Manoel", "DEF", 64, 29, "LE", 6], ["Gustavo Crecci", "MEI", 65, 30, "VOL", 5], ["Renatinho", "MEI", 64, 33, "ARM", 10], ["Dione", "MEI", 64, 32, "MC", 8], ["Luan Silva", "ATA", 65, 32, "PE", 11], ["Brandon Mondaca", "ATA", 63, 20, "CA", "CL", 19], ["Romário Baldé", "ATA", 64, 28, "PD", "GW", 7]], "Maranhão": [["Victor Guilherme", "GOL", 65, 25, "GOL", 1], ["Iran", "DEF", 65, 30, "ZAG", 3], ["Lucão", "DEF", 64, 25, "ZAG", 4], ["Bal", "DEF", 64, 27, "LD", 2], ["Railson", "MEI", 65, 25, "VOL", 5], ["Jorge Rocha", "MEI", 64, 27, "ARM", 10], ["Vagalume", "MEI", 64, 26, "ARM", 20], ["Pimentinha", "ATA", 63, 37, "PE", 11], ["Rafael Teixeira", "ATA", 64, 24, "CA", 9], ["Joelson", "ATA", 64, 26, "PD", 7]]};
     var MOVED_V14 = ["Jean Drosny", "Ítalo Carvalho", "Bruno Bispo", "Alex Ruan", "Éverton Alemão", "Rodolfo Potiguar", "Thiago Ennes", "Dionísio", "Bruno Silva", "Rikelmi", "Jean Pyerre", "Clessione", "Lídio", "Erick Varão", "André Krobel", "Igor Cássio", "Max Miller", "Maranhão", "Maurício Ferreira", "Karl", "Toty", "Dudu Vieira", "Jhonnatan", "Lucas Cunha", "Léo Lang", "Petterson", "Pedro Martins", "Andrey", "Romarinho"];
     function applyDataFixesV14() {
       if (!S || S.dataFixV14) return;
@@ -25974,6 +26463,47 @@
             : "") +
           ".");
     }
+     
+    function applyDataFixesV22() {
+      if (!S || S.dataFixV22) return;
+      collectPlayerEntries(S).forEach(function (e) {
+        if (e.p.n === "Deyverson" && e.p.pos === "ATA") e.p.nation = "BR";
+      });
+      S.dataFixV22 = true;
+    }
+     
+    function applyDataFixesV23() {
+      if (!S || S.dataFixV23) return;
+      var fix = {
+        "Lucho Acosta":"AR","Mateo Ponte":"UY","Jordan Barrera":"CO",
+        "Kadir Barría":"PA","Marco Moreno":"ES","Michel Araújo":"UY",
+        "Balbuena":"PY","Juan Nardoni":"AR","Erick Noriega":"PE",
+        "Andrés Hurtado":"EC","Miguelito":"BO","Gustavo Caballero":"PY",
+        "Gabriel Mercado":"AR","Juan Felipe Aguirre":"CO",
+        "Kerwin Vargas":"VE","Stiven Mendoza":"CO","Miguel Carvalho":"ES",
+        "Lucas Mugni":"AR","Renzo López":"UY","Rafael Ramos":"PT",
+        "Carlos de Pena":"UY","Mastriani":"UY","David Terans":"UY",
+        "Ronaldo Tavares":"PT","Sabit":"GH","João Pedro Silva":"GW",
+        "Diego Torres":"AR","Andres Robles":"CL","Romário Baldé":"GW",
+        "Mateo Suárez":"UY","Joel Jiménez":"PY","Richard Almeyda":"AZ",
+        "Facundo Mallo":"UY","Eric Ramírez":"VE","Vegetti":"AR",
+        "Álvaro Villete":"UY","Abdukodir Khusanov":"UZ","Luis Díaz":"CO",
+        "Marcos Aoás":"BR","Neto":"BR","Gonzalo Piovi":"AR",
+        "Carlos Rotondi":"AR",
+         
+        "Yuri Alberto":"BR","Memphis Depay":"NL","Pedro Raul":"BR",
+        "Kaio César":"BR","Zakaria Labyad":"MA","Gui Negão":"BR",
+        "Jesse Lingard":"EN"
+      };
+      collectPlayerEntries(S).forEach(function (e) {
+        var p = e.p;
+        if (fix[p.n]) { p.nation = fix[p.n]; return; }
+        if (p.n === "Josué" && (p.ovr || 0) >= 70) p.nation = "PT";
+        else if (p.n === "Jorginho" && (p.ovr || 0) < 75) p.nation = "BR";
+        else if (p.n === "Fábio Silva" && (p.ovr || 0) < 70) p.nation = "BR";
+      });
+      S.dataFixV23 = true;
+    }
     function restoreCareer(envelope) {
       if (!envelope || typeof envelope !== "object") throw new Error("save inválido");
       if (envelope.v > 1) throw new Error("save de uma versão mais nova do jogo");
@@ -26187,6 +26717,10 @@
       applyDataFixesV20();
        
       try { applyDataFixesV21(); } catch (e) {}
+       
+      try { applyDataFixesV22(); } catch (e) {}
+       
+      try { applyDataFixesV23(); } catch (e) {}
        
       try { pruneBaseRuleViolations(); } catch (e) {}
        
@@ -27044,7 +27578,7 @@
      
     var INTRO_CREATOR = "Everton Alves";
      
-    var GAME_VERSION = "v2.0.11";
+    var GAME_VERSION = "v2.0.12";
      
     function mbIsInstalledApp() {
       try {
@@ -28165,15 +28699,30 @@
         fotoUnicaCompleta: []
       },
        
+      "v2.0.12": {
+        label: "v2.0.12",
+        date: "23 de dezembro de 2026",
+        novidades: [
+          "Nacionalidades corrigidas: auditoria completa da base — Deyverson brasileiro na LDU, Yuri Alberto, Pedro Raul e Gui Negão brasileiros, Memphis holandês e mais de 50 bandeiras acertadas na ficha e no Mercado. Carreira em andamento é reparada ao abrir, sem perder nada.",
+          "Naming rights da arena: com estádio e Loja e Marketing no nível máximo, três empresas disputam o nome da sua arena — total fechado pago em parcelas mensais, com contraproposta, renovação e o nome novo valendo na partida, no Clube e nas Finanças. Abaixo do máximo, o card mostra o que falta pra proposta chegar.",
+          "Avanço de data em faixa de 5 dias: o card de data do Início (e do Mercado e do Calendário) mostra hoje e os próximos 4 dias, com jogo, prazo de negociação e evento da janela marcados na cara. Avançar até parar anda dia a dia e para sozinho onde importa — dia de jogo, último dia de proposta, resposta de contraproposta ou abertura/fechamento da janela. Nada importante é pulado no automático.",
+          "Jogo deitado de verdade: em TV box, notebook, tablet e celular na horizontal, as abas viram trilho lateral sempre visível, o conteúdo abre em colunas e o foco dourado navega por controle, setas do teclado e mouse — Enter confirma, voltar desce um nível e o toque continua valendo igual. O retrato aprovado não muda.",
+          "Abertura sem corte no horizontal: cena, tela de início, menu principal e a secretária se adaptam à tela deitada — logo inteira, menu em duas colunas e a folha da secretária ao lado da foto, sem cortar nada em cima nem embaixo."
+        ]
+      },
+       
       "v2.0.11": {
         label: "v2.0.11",
         date: "23 de dezembro de 2026",
         novidades: [
-          "Estrutura sem botão mudo: tocar em Melhorar agora sempre responde. A obra paga do caixa livre — o dinheiro que não está carimbado pra verba de transferências — e quando ele não cobre o custo, a tela mostra a conta inteira: custo da obra, caixa livre, quanto falta e quanto está reservado, com o caminho pra liberar (empréstimo pro caixa nas Finanças, venda de jogador ou receitas). O card da área avisa quando falta caixa livre, a tela da área mostra caixa livre e caixa total lado a lado, e a confirmação da obra mostra o caixa livre antes e depois. A mesma resposta vale pra equipamentos, ampliação do estádio, manutenção, campanha, olheiros, rescisão de patrocínio e bônus: nada mais falha em silêncio.",
-          "Ordens nas Táticas: nova seção com instruções individuais por jogador — até duas ordens por titular, seguindo o jogador e valendo no setor, em quem finaliza e arma e nos cartões —, planos por placar ligados aos seus esquemas salvos (vencendo, empatando ou perdendo) e troca automática de esquema durante o jogo: automática, perguntar antes ou só avisar. O desenho novo entra com quem já está em campo, sem gastar substituição, e volta ao esquema pré-definido no apito final.",
-          "Fileira de ícones com desfoque suave: ao rolar as abas, os ícones dos dois lados desfocam e somem aos poucos, sem corte seco — vale pras abas principais e pras fileiras de sub-abas."
+          "Estrutura corrigida: o botão de melhorar Estádio, CT, Base, Departamento Médico, Loja/Marketing e Análise responde de verdade em todas as áreas. Quando o caixa total cobre a obra mas o caixa livre não — o resto está carimbado pra verba de transferências — o card mostra quanto falta de caixa livre e o toque explica como liberar, em vez de falhar calado.",
+          "Ordens nas Táticas: nova seção com instruções individuais por jogador, além do esquema. Toque num titular (ou escolha um reserva, que vale quando entrar) e marque até 2 ordens, cada uma com o efeito e o custo escritos. A instrução segue o jogador: trocou de vaga pra outra família de função, ela fica guardada e volta a valer quando ele voltar. Na partida, mexe no posicionamento, em quem finaliza, quem arma e quem toma cartão.",
+          "Planos por placar: um plano pra cada cenário — ganhando, empatado ou perdendo — usando os esquemas que você já salva, com postura e minuto de entrada. O desenho entra com quem está em campo: ninguém entra nem sai, sem gastar substituição.",
+          "Troca automática do seu jeito: automática (o plano entra sozinho e a narração registra), perguntar antes (o auxiliar sugere na beira do campo e você decide, com o relógio esperando) ou só avisar. Cada plano dispara uma vez por cenário na partida e o que ele mudar vale só pra partida — no apito final, desenho e postura voltam à pré-definida.",
+          "Fileira de ícones com desfoque suave dos dois lados: ao rolar as abas, o ícone que sai de cena desfoca e some aos poucos, sem corte seco — igual dos dois lados."
         ]
       },
+       
       "v2.0.10": {
         label: "v2.0.10",
         date: "23 de dezembro de 2026",
@@ -33088,6 +33637,10 @@
           sub: stadiumLine(found) + " · sede neutra da final" };
       }
       var st = stadiumOf(home);
+      var namingName = home && S && home.idx === S.my ? namingArenaName() : null;
+      if (namingName) return { name: namingName, st: st, neutral: false,
+        sub: stadiumLine(st, home && home.cap) +
+          " · casa do " + home.n + " · naming rights" };
       if (st && st.name) return { name: st.name, st: st, neutral: false,
         sub: stadiumLine(st, home && home.cap) +
           (home ? " · casa do " + home.n : "") };
@@ -33721,6 +34274,15 @@
         "antes de qualquer decisão: nada aqui muda sua carreira, " +
         "seu save ou a página inicial real do jogo.</p>" +
         '<div class="test-menu-list">' +
+        '<button type="button" class="menu-btn" data-test-open="diretor">' +
+          '<span class="mb-ic">' + icon("clipboard") + "</span>" +
+          '<span class="mb-main"><span class="mb-title">' +
+          "Reforço pelo esquema — prévia</span>" +
+          '<span class="mb-meta">O diretor esportivo lê seu ' +
+          "esquema e seu estilo, acha o buraco do desenho e " +
+          "sugere nomes do mercado que encaixam, com preço " +
+          "contra a verba — só nesta prévia</span></span>" +
+          '<span class="mb-go">' + icon("chev1") + "</span></button>" +
         '<button type="button" class="menu-btn" data-test-open="dicas">' +
           '<span class="mb-ic">' + icon("compass") + "</span>" +
           '<span class="mb-main"><span class="mb-title">' +
@@ -34554,6 +35116,709 @@
         var id = parseInt(sel.value, 10);
         if (sel.getAttribute("data-gtp-cmp") === "a") gtpState.cmpA = id;
         else gtpState.cmpB = id;
+        update();
+      });
+    }
+     
+    var dspState = null;
+    function dspHasCareer() {
+      return !!(S && S.teams && S.my != null && myTeam() &&
+        myTeam().players && myTeam().players.length >= 11);
+    }
+     
+    function dspStyleKey(p) {
+      if (p.playStyle && PLAY_STYLES[p.playStyle]) return p.playStyle;
+      var known = KNOWN_STYLES[p.n];
+      if (known && PLAY_STYLES[known]) return known;
+      if (dspState && dspState.styleCache[p.id])
+        return dspState.styleCache[p.id];
+      var derived = deriveStyle(p.natRole || "MC",
+        p.attrs || { rit: 70, tec: 70, pas: 70, fin: 70, def: 70, fis: 70 },
+        p.ovr || 70, p.age || 25);
+      if (dspState) dspState.styleCache[p.id] = derived;
+      return derived;
+    }
+    function dspStyleDef(p) { return PLAY_STYLES[dspStyleKey(p)]; }
+     
+    function dspEff(p, roleKey) {
+      var ovr = isFinite(p.ovr) ? p.ovr : 65;
+      var forma = isFinite(p.forma) ? p.forma : 74;
+      var cond = isFinite(p.cond) ? p.cond : 92;
+      var pulse = (p.pulse && isFinite(p.pulse.v)) ? p.pulse.v : 0;
+      var eff = ovr + (forma - 70) * 0.05 + (cond - 85) * 0.04 -
+        (p.earlyReturnDays > 0 ? 1.2 : 0) + pulse;
+      var role = ROLES[roleKey];
+      if (role && p.attrs) {
+        var sum = 0, wsum = 0;
+        Object.keys(role.w).forEach(function (k) {
+          var av = (isFinite(p.attrs[k]) ? p.attrs[k] : ovr) + pulse;
+          sum += av * role.w[k]; wsum += role.w[k];
+        });
+        eff += clamp((sum / wsum - (ovr + pulse)) * 0.16, -1.8, 1.8);
+      }
+      eff += aptPenalty(p, roleKey);
+      var d = dspStyleDef(p);
+      if (d.roles.indexOf(roleKey) >= 0) eff += 0.55;
+      else if (role && roleDistance(d.roles[0], roleKey) >= 2.2)
+        eff -= 0.45;
+      return eff;
+    }
+    function dspFmt1(v) {
+      return (Math.round(v * 10) / 10).toFixed(1).replace(".", ",");
+    }
+     
+    function dspExample() {
+      function ex(id, n, natRole, age, ovr, pot, sal, contract,
+          style, off, starter) {
+        var attrs = {};
+        ATTR_KEYS.forEach(function (k) {
+          attrs[k] = clamp(ovr + ((off && off[k]) || 0), 35, 97);
+        });
+        return { id: id, n: n, pos: sectorOfRole(natRole),
+          natRole: natRole, age: age, ovr: ovr, pot: pot, sal: sal,
+          contract: contract, playStyle: style, attrs: attrs,
+          starter: !!starter, forma: 74, cond: 92, vers: 55,
+          num: Math.abs(id) % 30 + 1 };
+      }
+      var players = [
+        ex(-101, "Goleiro que sai jogando (exemplo)", "GOL", 28, 76, 77, 220, 3, "gol-ofensivo", { tec: 4, pas: 5, fin: 3, def: 4 }, true),
+        ex(-102, "Lateral ofensivo (exemplo)", "LD", 25, 75, 78, 180, 2, "lateral-ofensivo", { rit: 7, pas: 4 }, true),
+        ex(-103, "Zagueiro construtor (exemplo)", "ZAG", 27, 77, 78, 260, 3, "zag-construtor", { def: 5, pas: 6 }, true),
+        ex(-104, "Zagueiro firme (exemplo)", "ZAG", 29, 74, 74, 170, 2, "zag-destruidor", { def: 6, fis: 5, pas: -6 }, true),
+        ex(-105, "Lateral-esquerdo limitado (exemplo)", "LE", 28, 71, 71, 120, 1, "lateral-defensivo", { def: 5, rit: -2, pas: -5 }, true),
+        ex(-106, "Volante construtor (exemplo)", "VOL", 26, 78, 80, 300, 3, "construtor", { pas: 8, tec: 5, def: 3 }, true),
+        ex(-107, "Volante limitado (exemplo)", "VOL", 30, 71, 71, 110, 1, "contencao", { def: 5, pas: -7, tec: -6 }, true),
+        ex(-108, "Ponta do cruzamento (exemplo)", "MD", 27, 76, 76, 240, 2, "cruzamento", { pas: 7, rit: 5, tec: -2 }, true),
+        ex(-109, "Armador criativo (exemplo)", "ARM", 25, 79, 83, 380, 3, "armador", { tec: 8, pas: 8 }, true),
+        ex(-110, "Meia que chega (exemplo)", "ME", 24, 75, 80, 190, 3, "chega", { fin: 6, rit: 4 }, true),
+        ex(-111, "Centroavante veterano (exemplo)", "CA", 33, 76, 76, 320, 1, "homem-area", { fin: 8, fis: 5, rit: -8 }, true),
+        ex(-112, "Goleiro reserva (exemplo)", "GOL", 22, 70, 76, 70, 2, "gol-defensivo", { fin: 4, def: 3 }, false),
+        ex(-113, "Lateral-esquerdo da base (exemplo)", "LE", 19, 69, 78, 40, 3, "lateral-ofensivo", { rit: 8, pas: 2 }, false),
+        ex(-114, "Zagueiro reserva (exemplo)", "ZAG", 24, 73, 76, 110, 2, "zag-construtor", { def: 4, pas: 4 }, false),
+        ex(-115, "Volante reserva (exemplo)", "VOL", 28, 68, 68, 80, 1, "cao-guarda", { def: 4, fis: 4, pas: -5 }, false),
+        ex(-116, "Meia reserva (exemplo)", "MC", 23, 73, 79, 120, 2, "box-to-box", { fis: 5, rit: 4 }, false),
+        ex(-117, "Ponta promessa (exemplo)", "PE", 20, 72, 84, 90, 3, "ponta-driblador", { rit: 10, tec: 6 }, false),
+        ex(-118, "Centroavante reserva (exemplo)", "CA", 26, 70, 72, 100, 2, "artilheiro", { fin: 6, rit: 3 }, false)
+      ];
+      function mk(id, n, natRole, age, ovr, pot, sal, contract,
+          style, off, club, price, kind) {
+        return { p: ex(id, n, natRole, age, ovr, pot, sal, contract,
+            style, off, false),
+          club: club, team: null, price: price, kind: kind || "club" };
+      }
+      var market = [
+        mk(-201, "Lateral-esquerdo ofensivo (exemplo)", "LE", 24, 77, 81, 260, 3, "lateral-ofensivo", { rit: 8, pas: 6, tec: 3 }, "Clube da Série B (exemplo)", 9800),
+        mk(-202, "Lateral-esquerdo promessa (exemplo)", "LE", 20, 72, 84, 90, 2, "lateral-ofensivo", { rit: 10, tec: 5 }, "Clube da Série C (exemplo)", 4200),
+        mk(-203, "Lateral-esquerdo livre (exemplo)", "LE", 29, 74, 74, 200, 0, "lateral-defensivo", { def: 6, rit: 2 }, "Sem clube", 0, "free"),
+        mk(-204, "Volante construtor (exemplo)", "VOL", 25, 78, 81, 320, 2, "construtor", { pas: 9, tec: 6, def: 4 }, "Clube da Série A (exemplo)", 14500),
+        mk(-205, "Volante cão de guarda (exemplo)", "VOL", 26, 76, 77, 230, 3, "cao-guarda", { def: 8, fis: 6, rit: 4 }, "Clube da Série B (exemplo)", 7600),
+        mk(-206, "Meia central promessa (exemplo)", "MC", 21, 74, 86, 130, 3, "construtor", { pas: 8, tec: 7 }, "Clube da Série B (exemplo)", 8900),
+        mk(-207, "Ponta driblador (exemplo)", "PD", 23, 78, 84, 340, 2, "ponta-driblador", { rit: 10, tec: 7, fin: 3 }, "Clube da Série A (exemplo)", 16800),
+        mk(-208, "Meia pela direita (exemplo)", "MD", 25, 76, 79, 240, 2, "chega", { fin: 6, rit: 5, pas: 4 }, "Clube da Série B (exemplo)", 8200),
+        mk(-209, "Centroavante artilheiro (exemplo)", "CA", 26, 79, 81, 420, 3, "artilheiro", { fin: 9, rit: 5 }, "Clube da Série A (exemplo)", 19500),
+        mk(-210, "Falso 9 técnico (exemplo)", "CA", 24, 77, 82, 330, 2, "falso9", { tec: 9, pas: 7, fin: 4 }, "Clube da Série B (exemplo)", 12400),
+        mk(-211, "Centroavante promessa (exemplo)", "CA", 19, 71, 85, 70, 3, "artilheiro", { fin: 7, rit: 7 }, "Clube da Série C (exemplo)", 5100),
+        mk(-212, "Zagueiro construtor (exemplo)", "ZAG", 25, 78, 81, 300, 3, "zag-construtor", { def: 6, pas: 8 }, "Clube da Série B (exemplo)", 11200),
+        mk(-213, "Armador em fim de contrato (exemplo)", "ARM", 28, 78, 78, 360, 0, "armador", { tec: 8, pas: 9 }, "Clube da Série A (exemplo)", 0, "expiring"),
+        mk(-214, "Goleiro ofensivo (exemplo)", "GOL", 26, 78, 80, 280, 2, "gol-ofensivo", { tec: 6, pas: 6, fin: 4 }, "Clube da Série B (exemplo)", 6900),
+        mk(-215, "Lateral-direito (exemplo)", "LD", 24, 76, 80, 220, 2, "lateral-ofensivo", { rit: 8, pas: 5 }, "Clube da Série B (exemplo)", 7300),
+        mk(-216, "Meia-atacante (exemplo)", "MAT", 22, 76, 84, 260, 3, "chega", { fin: 7, tec: 6, rit: 5 }, "Clube da Série B (exemplo)", 10400)
+      ];
+      return { club: "Seu clube (exemplo)", players: players,
+        market: market, verba: 16000 };
+    }
+    function dspFreshState() {
+      var career = dspHasCareer();
+      var ex = career ? null : dspExample();
+      return {
+        career: career,
+        example: ex,
+        formation: career && FORMATIONS[S.formation]
+          ? S.formation : "4-2-3-1 Clássico",
+        teamStyle: career ? teamStyleOf(myTeam()) : "posse",
+        mode: "verba",
+        slot: null,
+        marked: [],
+        dismissed: {},
+        styleCache: {}
+      };
+    }
+    function dspSquad(st) {
+      if (st.career) return myTeam().players;
+      return st.example.players;
+    }
+    function dspVerba(st) {
+      if (!st.career) return st.example.verba;
+      try { return Math.max(0, finVerba()); } catch (e) { return 0; }
+    }
+     
+    function dspXI(st) {
+      var roles = st.career
+        ? rolesOf(myTeam(), st.formation)
+        : formationDef(st.formation).roles.slice();
+      var xi;
+      if (st.career) {
+        xi = assignSlots(myTeam(), st.formation,
+          st.formation === S.formation);
+      } else {
+        var fakeTeam = { idx: -1, players: st.example.players };
+         
+        xi = assignSlots(fakeTeam, st.formation,
+          st.formation === "4-2-3-1 Clássico");
+      }
+      return { xi: xi, roles: roles };
+    }
+     
+    function dspDiagnosis(st) {
+      var got = dspXI(st), xi = got.xi, roles = got.roles;
+      var squad = dspSquad(st);
+      var xiIds = {};
+      xi.forEach(function (p) { if (p) xiIds[p.id] = true; });
+      var effs = xi.map(function (p, i) {
+        return p ? dspEff(p, roles[i]) : 60;
+      });
+      var xiAvg = effs.reduce(function (s, v) { return s + v; }, 0) /
+        Math.max(effs.length, 1);
+      var slots = roles.map(function (role, i) {
+        var p = xi[i] || null;
+        var eff = effs[i];
+        var apt = p ? effApt(p, role) : 0;
+        var bench = squad.filter(function (q) {
+          return !xiIds[q.id] && !q.inj &&
+            (q.pos === sectorOfRole(role) || effApt(q, role) >= 92);
+        }).sort(function (a, b) {
+          return dspEff(b, role) - dspEff(a, role);
+        })[0] || null;
+        var benchEff = bench ? dspEff(bench, role) : null;
+        var styleFits = p
+          ? dspStyleDef(p).fits.indexOf(st.teamStyle) >= 0 : false;
+        var need = 0, reasons = [];
+        if (!p) { need = 30; reasons.push("vaga sem titular no desenho"); }
+        else {
+          var below = xiAvg - eff;
+          if (below > 0.4) {
+            need += below * 2.2;
+            reasons.push("titular rende " + dspFmt1(eff) +
+              " na função, abaixo da média do time (" +
+              dspFmt1(xiAvg) + ")");
+          }
+          if (apt < 95) {
+            need += (95 - apt) * 0.35;
+            reasons.push(esc(p.n) + " é " +
+              ROLES[p.natRole].label.toLowerCase() +
+              " improvisado aqui (aptidão " + apt + "%)");
+          }
+          if (p.inj > 0) {
+            need += 5;
+            reasons.push("titular está no departamento médico");
+          }
+          if (benchEff == null) {
+            need += 6;
+            reasons.push("sem reserva pra vaga no elenco");
+          } else if (eff - 2 - benchEff > 0.4) {
+            need += Math.min(10, eff - 2 - benchEff) * 0.7;
+            reasons.push("reserva imediato (" + esc(bench.n) +
+              ") rende " + dspFmt1(benchEff) +
+              " — queda grande se o titular sair");
+          }
+          if (p.age >= 32) {
+            need += 3;
+            reasons.push("titular com " + p.age +
+              " anos: hora de preparar o sucessor");
+          } else if (p.age >= 30) need += 1.5;
+          if (p.contract <= 0) {
+            need += 4;
+            reasons.push("titular em fim de contrato");
+          } else if (p.contract === 1) {
+            need += 2;
+            reasons.push("contrato do titular acaba na próxima temporada");
+          }
+          if (!styleFits) {
+            need += 2.5;
+            reasons.push("estilo dele (" + dspStyleDef(p).label +
+              ") não combina com " +
+              TEAM_STYLES[st.teamStyle].label);
+          }
+        }
+        return { i: i, role: role, p: p, eff: eff, apt: apt,
+          bench: bench, benchEff: benchEff, styleFits: styleFits,
+          need: Math.round(need * 10) / 10, reasons: reasons };
+      });
+      var fitCount = xi.filter(function (p) {
+        return p && dspStyleDef(p).fits.indexOf(st.teamStyle) >= 0;
+      }).length;
+      var improvised = slots.filter(function (s) {
+        return s.p && s.apt < 95;
+      }).length;
+      return { xi: xi, roles: roles, slots: slots, xiAvg: xiAvg,
+        fitCount: fitCount, improvised: improvised };
+    }
+     
+    function dspCandidates(st) {
+      if (!st.career) return st.example.market.slice();
+      var pending = {};
+      (S.pendingDeals || []).forEach(function (d) {
+        if (d.player) pending[d.player.id] = true;
+      });
+      var out = [];
+      S.teams.forEach(function (tm) {
+        if (tm.idx === S.my || tm.estOnly) return;
+        tm.players.forEach(function (pl) {
+          if (pl.loan || pending[pl.id]) return;
+          out.push({ p: pl, club: tm.n, team: tm,
+            kind: pl.contract <= 0 ? "expiring" : "club",
+            price: null });
+        });
+      });
+      (S.market || []).forEach(function (pl) {
+        if (pending[pl.id]) return;
+        out.push({ p: pl, club: pl.fromName || "Mercado", team: null,
+          kind: pl.marketKind || "transfer", price: pl.price || 0 });
+      });
+      (S.freeAgents || []).forEach(function (pl) {
+        if (pending[pl.id]) return;
+        out.push({ p: pl, club: "Sem clube", team: null,
+          kind: "free", price: 0 });
+      });
+      return out;
+    }
+    function dspPriceOf(cand) {
+      if (cand.price != null) return cand.price;
+      if (cand.kind === "expiring" || cand.kind === "free") return 0;
+      return askingPrice(cand.p, cand.team ? cand.team.div : 1,
+        cand.team);
+    }
+     
+    function dspSuggestions(st, slot) {
+      var verba = dspVerba(st);
+      var role = slot.role;
+      var pool = dspCandidates(st).filter(function (cand) {
+        var p = cand.p;
+        if (st.dismissed[p.id]) return false;
+        if ((p.pos === "GOL") !== (role === "GOL")) return false;
+        if (effApt(p, role) < 78) return false;
+        return true;
+      }).map(function (cand) {
+        var p = cand.p;
+        var eff = dspEff(p, role);
+        var apt = effApt(p, role);
+        var d = dspStyleDef(p);
+        var styleTeam = d.fits.indexOf(st.teamStyle) >= 0;
+        var styleRole = d.roles.indexOf(role) >= 0;
+        var pre = eff + (apt - 90) * 0.12 + (styleTeam ? 1.6 : 0) +
+          (styleRole ? 0.8 : 0) +
+          (p.age <= 23 ? Math.min(1.4, Math.max(0, (p.pot || p.ovr) - p.ovr) * 0.16) : 0);
+        return { cand: cand, p: p, eff: eff, apt: apt, style: d,
+          styleTeam: styleTeam, styleRole: styleRole, pre: pre };
+      }).sort(function (a, b) { return b.pre - a.pre; }).slice(0, 140);
+      var scored = pool.map(function (s) {
+        s.price = dspPriceOf(s.cand);
+        s.gain = s.eff - slot.eff;
+        var priceFit = s.price <= verba ? 5
+          : s.price <= verba * 1.6 ? 0 : -8;
+        s.fit = Math.round(clamp(52 + s.gain * 3.4 +
+          (s.apt - 90) * 0.35 + (s.styleTeam ? 7 : 0) +
+          (s.styleRole ? 4 : 0) +
+          (s.p.age <= 23
+            ? Math.min(6, Math.max(0, (s.p.pot || s.p.ovr) - s.p.ovr) * 0.7)
+            : 0) + priceFit +
+          (s.cand.kind === "free" || s.cand.kind === "expiring" ? 3 : 0),
+          35, 99));
+        return s;
+      }).filter(function (s) {
+        if (st.mode === "verba") return s.price <= verba;
+        if (st.mode === "esticar") return s.price <= verba * 1.6;
+         
+        return s.p.age <= 23 && (s.p.pot || s.p.ovr) >= s.p.ovr + 4 &&
+          s.price <= verba * 1.6;
+      }).sort(function (a, b) {
+        return b.fit - a.fit || b.eff - a.eff || a.price - b.price;
+      });
+      return scored.slice(0, 4);
+    }
+    function dspWhyHTML(st, slot, s) {
+      var p = s.p, role = slot.role, items = [];
+      function add(iconName, html, warn) {
+        items.push('<li' + (warn ? ' class="warn"' : "") + ">" +
+          icon(iconName) + "<span>" + html + "</span></li>");
+      }
+      if (s.gain >= 0.4)
+        add("arrowUp", "Sobe a vaga: rende <b>" + dspFmt1(s.eff) +
+          "</b> como " + ROLES[role].label.toLowerCase() +
+          ", <b>+" + dspFmt1(s.gain) + "</b> sobre " +
+          (slot.p ? esc(slot.p.n) : "o titular atual") + " (" +
+          dspFmt1(slot.eff) + ").");
+      else if (slot.benchEff != null && s.eff > slot.benchEff + 1)
+        add("shield", "Profundidade de verdade: hoje a reserva da " +
+          "vaga rende " + dspFmt1(slot.benchEff) + "; ele entra " +
+          "sem o time cair de nível.");
+      else
+        add("alert", "Não sobe o nível da vaga hoje (" +
+          dspFmt1(s.eff) + " contra " + dspFmt1(slot.eff) +
+          ") — o ganho é de elenco e futuro.", true);
+      if (p.natRole === role)
+        add("check", "É <b>" + ROLES[role].label.toLowerCase() +
+          " de origem</b>: chega e joga, sem adaptação.");
+      else
+        add("repeat", "Origem de " + ROLES[p.natRole].label.toLowerCase() +
+          ", aptidão de <b>" + s.apt + "%</b> na vaga" +
+          (s.apt >= 95 ? " — encaixe natural." :
+            " — vai se firmando jogando ali."));
+      var w = ROLES[role].w;
+      var keys = Object.keys(w).sort(function (a, b) {
+        return w[b] - w[a];
+      }).slice(0, 2);
+      add("target", "O que a função pede, ele tem: " +
+        keys.map(function (k) {
+          return "<b>" + ATTR_LABELS[k] + " " +
+            Math.round(p.attrs[k] || p.ovr) + "</b>";
+        }).join(" e ") + ".");
+      if (s.styleTeam)
+        add("layers", "Estilo <b>" + s.style.label +
+          "</b> combina com o seu " +
+          TEAM_STYLES[st.teamStyle].label + ".");
+      else
+        add("alert", "Estilo <b>" + s.style.label +
+          "</b> não é o perfil do seu " +
+          TEAM_STYLES[st.teamStyle].label +
+          " — rende, mas pede ajuste do desenho.", true);
+      if (p.age <= 23 && (p.pot || p.ovr) > p.ovr + 2)
+        add("base", p.age + " anos e potencial <b>" + p.pot +
+          "</b>: reforço de hoje e ativo de amanhã.");
+      else if (p.age >= 31)
+        add("clock", p.age + " anos: solução imediata, " +
+          "sem valor de revenda lá na frente.", true);
+      return '<ul class="dsp-why">' + items.join("") + "</ul>";
+    }
+    function dspCandHTML(st, slot, s) {
+      var p = s.p, verba = dspVerba(st);
+      var marked = st.marked.some(function (m) {
+        return m.id === p.id;
+      });
+      var card = "";
+      try {
+        card = playerCardHTML(p, s.cand.team, "mini");
+      } catch (e) { card = ""; }
+      var pricePill;
+      if (s.cand.kind === "free")
+        pricePill = '<span class="ok">Sem clube · <b>custo zero</b>, ' +
+          "só salário</span>";
+      else if (s.cand.kind === "expiring")
+        pricePill = '<span class="ok">Fim de contrato · ' +
+          "<b>pré-contrato grátis</b></span>";
+      else if (s.price <= verba)
+        pricePill = '<span class="ok">Preço pedido <b>' +
+          fmtMoney(s.price) + "</b> · cabe na verba</span>";
+      else
+        pricePill = '<span class="over">Preço pedido <b>' +
+          fmtMoney(s.price) + "</b> · faltam " +
+          fmtMoney(s.price - verba) + " de verba</span>";
+      return '<article class="dsp-cand' + (marked ? " marked" : "") +
+        '">' +
+        '<div class="dsp-cand-head">' + card +
+        '<div class="dsp-cand-who"><b class="dsp-name">' + esc(p.n) +
+        "</b><small>" + ROLES[p.natRole].label + " · " + p.age +
+        " anos · nível " + p.ovr + " · potencial " +
+        (p.pot || p.ovr) + "<br>" + esc(s.cand.club) +
+        (s.cand.team && !s.cand.team.foreign
+          ? " (" + compOfDiv(s.cand.team.div).short + ")"
+          : s.cand.team && s.cand.team.country
+            ? " (" + esc(s.cand.team.country) + ")" : "") +
+        " · " + s.style.label + "</small></div>" +
+        '<div class="dsp-fit"><b>' + s.fit + "</b>" +
+        "<small>encaixe</small></div></div>" +
+        '<div class="gtp-bar cool"><i style="width:' + s.fit +
+        '%"></i></div>' +
+        dspWhyHTML(st, slot, s) +
+        '<div class="dsp-price">' + pricePill +
+        "<span>Salário <b>" + fmtMoney(p.sal) + "/mês</b></span>" +
+        "<span>Rende <b>" + dspFmt1(s.eff) + "</b> na vaga</span>" +
+        "</div>" +
+        '<div class="tcp-actions">' +
+        '<button type="button" class="' +
+          (marked ? "" : "primary") + '" data-dsp-mark="' + p.id +
+          '" data-dsp-price="' + s.price + '">' +
+          icon(marked ? "check" : "bookmark") +
+          (marked ? "Na lista do diretor" : "Marcar como alvo") +
+          "</button>" +
+        '<button type="button" data-dsp-dismiss="' + p.id + '">' +
+          icon("x") + "Descartar</button>" +
+        "</div></article>";
+    }
+    function dspBodyHTML(st) {
+      var diag = dspDiagnosis(st);
+      var verba = dspVerba(st);
+      var ranked = diag.slots.slice().sort(function (a, b) {
+        return b.need - a.need;
+      });
+      if (st.slot == null || !diag.slots[st.slot])
+        st.slot = ranked[0].i;
+      var slot = diag.slots[st.slot];
+      var clubName = st.career ? myTeam().n : st.example.club;
+      var top = ranked[0];
+      var quote = "Mister, li o seu <b>" + esc(st.formation) +
+        "</b> jogando em <b>" + TEAM_STYLES[st.teamStyle].label +
+        "</b>. " +
+        (top.need >= 5
+          ? "O buraco do desenho é a vaga de <b>" +
+            ROLES[top.role].label.toLowerCase() + "</b>: " +
+            top.reasons[0] + ". Separei nomes que encaixam " +
+            "nesse esquema — não é reforço genérico, é peça " +
+            "pro seu desenho."
+          : "O desenho está bem servido: nenhuma vaga pede " +
+            "socorro. Se for reforçar, que seja pra subir o " +
+            "nível ou preparar o futuro — os nomes abaixo " +
+            "seguem esse critério.");
+      var formOptions = FORM_FAMILIES.map(function (fam) {
+        var opts = Object.keys(FORMATIONS).filter(function (fn) {
+          return FORMATIONS[fn].fam === fam[0];
+        }).map(function (fn) {
+          return '<option value="' + escQ(fn) + '"' +
+            (fn === st.formation ? " selected" : "") + ">" +
+            esc(fn) + "</option>";
+        }).join("");
+        return '<optgroup label="' + escQ(fam[0]) + '">' + opts +
+          "</optgroup>";
+      }).join("");
+      var styleBtns = Object.keys(TEAM_STYLES).map(function (k) {
+        return '<button type="button" class="' +
+          (k === st.teamStyle ? "on" : "") + '" data-dsp-style="' +
+          k + '" aria-pressed="' + (k === st.teamStyle) + '">' +
+          TEAM_STYLES[k].label + "</button>";
+      }).join("");
+      var windowPill = "";
+      if (st.career) {
+        try {
+          var w = windowStatus();
+          windowPill = "<span>" + (w.open
+            ? "<b>" + w.name + "</b> · " + w.label
+            : "<b>Janela fechada</b> · " + w.label) + "</span>";
+        } catch (e) { windowPill = ""; }
+      }
+      var slotBtns = diag.slots.map(function (s) {
+        var cls = s.need >= 12 ? "need-high"
+          : s.need >= 6 ? "need-mid" : "need-low";
+        var label = s.need >= 12 ? "prioridade"
+          : s.need >= 6 ? "atenção" : "ok";
+        return '<button type="button" class="dsp-slot ' + cls +
+          (s.i === st.slot ? " on" : "") + '" data-dsp-slot="' +
+          s.i + '" aria-pressed="' + (s.i === st.slot) + '">' +
+          '<span class="dsp-slot-top"><span class="dsp-role">' +
+          s.role + '</span><span class="dsp-need">' + label +
+          "</span></span>" +
+          '<b class="dsp-who">' +
+          (s.p ? esc(s.p.n) : "sem titular") + "</b>" +
+          "<small>" + ROLES[s.role].label + " · rende " +
+          dspFmt1(s.eff) +
+          (s.p && s.apt < 95 ? " · improviso " + s.apt + "%" : "") +
+          (s.bench ? "<br>reserva: " + esc(s.bench.n) + " (" +
+            dspFmt1(s.benchEff) + ")" : "<br>sem reserva") +
+          "</small></button>";
+      }).join("");
+      var prio = ranked.slice(0, 3).map(function (s, idx) {
+        return "<li><span class=\"dsp-rank\">" + (idx + 1) +
+          "</span><span><b>" + ROLES[s.role].label + "</b> — " +
+          (s.reasons.length
+            ? s.reasons.slice(0, 2).join("; ") + "."
+            : "vaga bem servida hoje; reforço aqui é luxo ou futuro.") +
+          "</span></li>";
+      }).join("");
+      var modes = [["verba", "Cabe na verba"],
+        ["esticar", "Esticar a verba"],
+        ["promessa", "Promessa"]].map(function (m) {
+        return '<button type="button" class="' +
+          (st.mode === m[0] ? "on" : "") + '" data-dsp-mode="' +
+          m[0] + '" aria-pressed="' + (st.mode === m[0]) + '">' +
+          m[1] + "</button>";
+      }).join("");
+      var sugs = dspSuggestions(st, slot);
+      var sugHTML = sugs.length
+        ? sugs.map(function (s) {
+            return dspCandHTML(st, slot, s);
+          }).join("")
+        : '<p class="tcp-summary">Nenhum nome nesse critério, ' +
+          "mister. " +
+          (st.mode === "verba"
+            ? "Com a verba de " + fmtMoney(verba) +
+              ", ou a gente espera um livre/fim de contrato, " +
+              "ou estica a verba — troca o critério acima e " +
+              "eu mostro quem aparece."
+            : "Troca o critério acima ou escolhe outra vaga " +
+              "do desenho.") + "</p>";
+      var markedTotal = st.marked.reduce(function (sum, m) {
+        return sum + (m.price || 0);
+      }, 0);
+      var listHTML;
+      if (st.marked.length) {
+        listHTML = st.marked.map(function (m) {
+          return '<div class="dsp-list-row"><span><b>' +
+            esc(m.name) + "</b> · " + ROLES[m.role].label +
+            '</span><span class="dsp-list-price">' +
+            (m.price ? fmtMoney(m.price) : "custo zero") +
+            '</span><button type="button" data-dsp-unmark="' +
+            m.id + '" aria-label="Tirar ' + escQ(m.name) +
+            ' da lista">' + icon("x") + "</button></div>";
+        }).join("") +
+          '<p class="tcp-summary">Custo total da lista: <b>' +
+          fmtMoney(markedTotal) + "</b> contra verba de <b>" +
+          fmtMoney(verba) + "</b> — " +
+          (markedTotal <= verba
+            ? "sobram <b>" + fmtMoney(verba - markedTotal) +
+              "</b>. Dá pra atacar as prioridades sem pedir " +
+              "liberação extra à diretoria."
+            : "faltam <b>" + fmtMoney(markedTotal - verba) +
+              "</b>: ou corta um nome, ou pede liberação " +
+              "extra nas Finanças antes de negociar.") + "</p>";
+      } else {
+        listHTML = '<p class="tcp-summary">Nenhum alvo marcado ' +
+          "ainda. Marca os nomes que te convencerem e eu somo " +
+          "a conta contra a sua verba aqui.</p>";
+      }
+      return '<p class="tcp-lead">Mister, o <b>diretor esportivo</b> ' +
+        "lê o seu esquema antes de olhar o mercado: ele acha o " +
+        "buraco do desenho e só sugere quem encaixa nele. " +
+        "Mexe no esquema, no estilo e na vaga — a leitura muda " +
+        "na hora. Nada aqui toca na sua carreira.</p>" +
+        '<section class="tcp-sec"><div class="tcp-sec-head">' +
+        '<span class="tcp-sec-ic">' + icon("clipboard") +
+        "</span><div><h3>1 · Leitura do esquema</h3>" +
+        "<p>" + esc(clubName) + " · formação e estilo coletivo " +
+        "que o diretor está lendo.</p></div></div>" +
+        '<div class="tcp-card">' +
+        '<div class="dsp-controls">' +
+        '<div class="tcp-field"><label for="dsp-formation">' +
+        "Esquema</label>" +
+        '<select id="dsp-formation" data-dsp-formation>' +
+        formOptions + "</select></div>" +
+        '<div class="tcp-field"><label>Estilo coletivo</label>' +
+        '<div class="dsp-styles">' + styleBtns + "</div></div>" +
+        "</div>" +
+        '<div class="dsp-quote"><small>Diretor esportivo</small>' +
+        "<p>" + quote + "</p></div>" +
+        '<div class="gtp-pills">' +
+        "<span>Verba de transferências <b>" + fmtMoney(verba) +
+        "</b></span>" + windowPill +
+        "<span>Média do time na função <b>" + dspFmt1(diag.xiAvg) +
+        "</b></span>" +
+        "<span>Combinam com o estilo <b>" + diag.fitCount +
+        "/11</b></span>" +
+        "<span>Vagas improvisadas <b>" + diag.improvised +
+        "</b></span></div>" +
+        (st.career
+          ? '<p class="tcp-note">Leitura da sua carreira de ' +
+            "verdade: elenco, mercado e verba reais, só leitura. " +
+            "Trocar esquema ou estilo aqui não muda suas " +
+            "Táticas.</p>"
+          : '<p class="tcp-note">Sem carreira carregada, elenco, ' +
+            "mercado e verba são de exemplo. Com carreira, o " +
+            "diretor lê o seu time e o mercado reais.</p>") +
+        "</div></section>" +
+        '<section class="tcp-sec"><div class="tcp-sec-head">' +
+        '<span class="tcp-sec-ic">' + icon("search") +
+        "</span><div><h3>2 · Onde o esquema pede reforço</h3>" +
+        "<p>Vaga a vaga: nível na função, improviso e reserva. " +
+        "Toca numa vaga pra ver os nomes dela.</p></div></div>" +
+        '<div class="tcp-card"><div class="dsp-slots">' +
+        slotBtns + '</div><ul class="dsp-prio">' + prio +
+        "</ul></div></section>" +
+        '<section class="tcp-sec"><div class="tcp-sec-head">' +
+        '<span class="tcp-sec-ic">' + icon("userPlus") +
+        "</span><div><h3>3 · Nomes pra vaga de " +
+        ROLES[slot.role].label.toLowerCase() + "</h3>" +
+        "<p>Encaixe no desenho primeiro, preço depois — com o " +
+        "motivo de cada nome.</p></div></div>" +
+        '<div class="tcp-card">' +
+        '<div class="tcp-seg">' + modes + "</div>" +
+        sugHTML +
+        '<div class="tcp-actions">' +
+        '<button type="button" data-dsp-reset>' + icon("refresh") +
+        "Nova leitura do diretor</button></div>" +
+        "</div></section>" +
+        '<section class="tcp-sec"><div class="tcp-sec-head">' +
+        '<span class="tcp-sec-ic">' + icon("bookmark") +
+        "</span><div><h3>4 · Lista do diretor</h3>" +
+        "<p>Seus alvos marcados, com a conta contra a verba." +
+        "</p></div></div>" +
+        '<div class="tcp-card">' + listHTML + "</div></section>" +
+        '<p class="tcp-note">Prévia do Menu de teste: <b>nada disso ' +
+        "entrou no jogo ainda</b>. No jogo, o diretor apareceria " +
+        "no <b>Mercado</b> com essa leitura e mandaria <b>DM na " +
+        "Y</b> quando a janela abrisse ou um buraco surgisse " +
+        "(lesão longa, venda, fim de contrato); marcar alvo " +
+        "viraria alvo de verdade pra negociar. Pontos pra você " +
+        "decidir: ele sugere só <b>dentro da verba</b> ou também " +
+        "esticando com pedido de liberação? E a DM chega <b>só " +
+        "na janela</b> ou sempre que o esquema pedir? Se " +
+        "aprovar, entra no jogo aqui no Espaço pra testar na " +
+        "carreira, acumulando pra próxima versão.</p>";
+    }
+    function dspPreviewHTML() {
+      dspState = dspFreshState();
+      return '<div class="tcp-prev"><div class="tcp-wrap" ' +
+        "data-dsp-root>" + dspBodyHTML(dspState) + "</div></div>";
+    }
+    function bindDspPreview(el) {
+      var root = el.querySelector("[data-dsp-root]");
+      if (!root || !dspState) return;
+      function update() { root.innerHTML = dspBodyHTML(dspState); }
+      root.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target : null;
+        if (!t) return;
+        var st = dspState, btn;
+        if ((btn = t.closest("[data-dsp-style]"))) {
+          st.teamStyle = btn.getAttribute("data-dsp-style");
+          st.slot = null;
+          update(); return;
+        }
+        if ((btn = t.closest("[data-dsp-slot]"))) {
+          st.slot = +btn.getAttribute("data-dsp-slot");
+          update(); return;
+        }
+        if ((btn = t.closest("[data-dsp-mode]"))) {
+          st.mode = btn.getAttribute("data-dsp-mode");
+          update(); return;
+        }
+        if ((btn = t.closest("[data-dsp-mark]"))) {
+          var id = +btn.getAttribute("data-dsp-mark");
+          var price = +btn.getAttribute("data-dsp-price") || 0;
+          var at = -1;
+          st.marked.forEach(function (m, i) {
+            if (m.id === id) at = i;
+          });
+          if (at >= 0) st.marked.splice(at, 1);
+          else {
+            var diag = dspDiagnosis(st);
+            var slot = diag.slots[st.slot];
+            var found = dspSuggestions(st, slot).filter(
+              function (s) { return s.p.id === id; })[0];
+            st.marked.push({ id: id,
+              name: found ? found.p.n : "Alvo",
+              role: slot.role, price: price });
+          }
+          update(); return;
+        }
+        if ((btn = t.closest("[data-dsp-unmark]"))) {
+          var uid = +btn.getAttribute("data-dsp-unmark");
+          st.marked = st.marked.filter(function (m) {
+            return m.id !== uid;
+          });
+          update(); return;
+        }
+        if ((btn = t.closest("[data-dsp-dismiss]"))) {
+          st.dismissed[+btn.getAttribute("data-dsp-dismiss")] = true;
+          update(); return;
+        }
+        if (t.closest("[data-dsp-reset]")) {
+          dspState = dspFreshState();
+          update(); return;
+        }
+      });
+      root.addEventListener("change", function (e) {
+        var sel = e.target.closest &&
+          e.target.closest("[data-dsp-formation]");
+        if (!sel) return;
+        dspState.formation = sel.value;
+        dspState.slot = null;
         update();
       });
     }
@@ -36659,19 +37924,21 @@
       var isImpPrev = kind === "import-preview";
       var isTrPrev = kind === "trophy-preview";
       var isTipsPrev = kind === "tips-preview";
+      var isDspPrev = kind === "diretor-preview";
       var title = isConfig ? "Configurações"
         : isTest ? "Menu de teste"
         : isImpPrev ? "Importador por códigos — prévia"
         : isTrPrev ? "Troféu 3D"
         : isTipsPrev ? "Dicas gerais — prévia"
+        : isDspPrev ? "Reforço pelo esquema — prévia"
         : "Patch Notes";
-      var backLabel = (isImpPrev || isTrPrev || isTipsPrev)
+      var backLabel = (isImpPrev || isTrPrev || isTipsPrev || isDspPrev)
         ? "Menu de teste" : "Menu";
       return '<div class="intro-login" data-intro-bg="' +
         introBgMode() + '">' +
         introBgHTML() +
         '<div class="menu-panel-wrap"><div class="menu-panel' +
-          ((isImpPrev || isTipsPrev) ? " test-wide" : "") +
+          ((isImpPrev || isTipsPrev || isDspPrev) ? " test-wide" : "") +
           '" role="dialog" aria-label="' +
           title + '">' +
         '<div class="menu-panel-head">' +
@@ -36683,6 +37950,7 @@
             : isImpPrev ? "upload"
             : isTrPrev ? "trophy"
             : isTipsPrev ? "compass"
+            : isDspPrev ? "clipboard"
             : isTest ? "eye" : "file") +
           title + "</h2>" +
         '<span class="menu-panel-version">' + introVersionLabel() + "</span>" +
@@ -36693,6 +37961,7 @@
             : isImpPrev ? importerPreviewHTML()
             : isTrPrev ? trophyPreviewHTML()
             : isTipsPrev ? tipsPreviewHTML()
+            : isDspPrev ? dspPreviewHTML()
             : patchNotesListHTML()) +
         "</div></div></div></div>";
     }
@@ -36704,7 +37973,8 @@
       else if (st.phase === "login" && st.showMenu) st.showMenu();
       else if ((st.phase === "import-preview" ||
           st.phase === "trophy-preview" ||
-          st.phase === "tips-preview") && st.showPanel)
+          st.phase === "tips-preview" ||
+          st.phase === "diretor-preview") && st.showPanel)
         st.showPanel("test");
       else if ((st.phase === "config" || st.phase === "notes" ||
           st.phase === "test") && st.showMenu)
@@ -36718,7 +37988,8 @@
       if (st.phase === "hq" && st.showLogin) { st.showLogin(); return true; }
       if ((st.phase === "import-preview" ||
           st.phase === "trophy-preview" ||
-          st.phase === "tips-preview") && st.showPanel) {
+          st.phase === "tips-preview" ||
+          st.phase === "diretor-preview") && st.showPanel) {
         st.showPanel("test"); return true;
       }
       if ((st.phase === "config" || st.phase === "notes" ||
@@ -36935,11 +38206,13 @@
         cleanupIntroHq();
         if (kind !== "config" && kind !== "notes" &&
             kind !== "test" && kind !== "import-preview" &&
-            kind !== "trophy-preview" && kind !== "tips-preview")
+            kind !== "trophy-preview" && kind !== "tips-preview" &&
+            kind !== "diretor-preview")
           kind = "notes";
          
         if ((kind === "test" || kind === "import-preview" ||
-            kind === "trophy-preview" || kind === "tips-preview") &&
+            kind === "trophy-preview" || kind === "tips-preview" ||
+            kind === "diretor-preview") &&
             !mbTestMenuVisible()) kind = "notes";
         st.phase = kind;
         st.menuGuard = true;  
@@ -36955,6 +38228,8 @@
               ? "Tela de campeão — troféu 3D — prévia"
             : kind === "tips-preview"
               ? "Dicas gerais — prévia"
+            : kind === "diretor-preview"
+              ? "Reforço pelo esquema — prévia"
             : "Patch Notes");
         var panel = el.querySelector(".menu-panel");
         if (panel) panel.addEventListener("click", function (e) {
@@ -36969,7 +38244,8 @@
             if (st.menuGuard) return;
             if (kind === "import-preview" ||
                 kind === "trophy-preview" ||
-                kind === "tips-preview")
+                kind === "tips-preview" ||
+                kind === "diretor-preview")
               showPanel("test");
             else showMenu();
           });
@@ -36986,6 +38262,8 @@
                 showPanel("trophy-preview");
               else if (openKind === "dicas")
                 showPanel("tips-preview");
+              else if (openKind === "diretor")
+                showPanel("diretor-preview");
             });
           });
         }
@@ -37000,6 +38278,10 @@
         if (kind === "tips-preview") {
            
           bindTipsPreview(el);
+        }
+        if (kind === "diretor-preview") {
+           
+          bindDspPreview(el);
         }
         if (kind === "config") {
           var body = el.querySelector(".menu-panel-body");
@@ -37185,6 +38467,7 @@
         introAdvance();
       });
       st.onKey = function (e) {
+         
         if (e.key === "Escape") {
           var t = e.target;
           if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" ||
@@ -37526,7 +38809,8 @@
       var player = {
         id: PID++, n: t[0], pos: t[1], ovr: t[2], age: t[3],
          
-        nation: (typeof t[5] === "string" && t[5].length === 2 && NATIONS[t[5]]) ? t[5]
+        nation: (typeof t[4] === "string" && typeof t[5] === "string" &&
+            t[5].length === 2 && NATIONS[t[5]]) ? t[5]
           : PLAYER_NATIONS[t[0]] || defaultNation || "BR",
          
         look: playerLookOf(t[0], clubName),
@@ -40166,6 +41450,7 @@
     }
      
     function processDay(summary) {
+      namingProcessDay(summary);  
       ensureMedicalState();
       chargeStaffMonthly(summary);  
       chargeTeamMonthly(summary);  
@@ -40317,6 +41602,11 @@
             ". Decida na aba Técnico — avançar a data de novo sem " +
             "responder encerra a proposta." });
       });
+      if (S.naming && S.naming.pending && S.naming.pending.dueAbs != null)
+        stops.push({ day: S.naming.pending.dueAbs -
+            (S.season - 1) * 365, kind: "resposta",
+          label: "resposta da " + S.naming.pending.brand +
+            " à contraproposta do naming rights" });
       myTeam().players.forEach(function (p) {
         if (!p.aiInterest || p.aiInterest.deadlineDay == null) return;
         var club = S.teams[p.aiInterest.clubIdx];
@@ -40335,6 +41625,19 @@
       return stops;
     }
      
+    function windowStopForDay(ord) {
+      var md = calOfOrdinal(ord).md;
+      if (md === 105) return { day: ord, kind: "evento",
+        label: "a janela de pré-temporada abriu" };
+      if (md === 304) return { day: ord, kind: "evento",
+        label: "a janela de pré-temporada fechou" };
+      if (md === 710) return { day: ord, kind: "evento",
+        label: "a janela do meio do ano abriu" };
+      if (md === 903) return { day: ord, kind: "evento",
+        label: "a janela do meio do ano fechou" };
+      return null;
+    }
+     
     function advanceDays(n, opts) {
       opts = opts || {};
       if (!S || S.fired || S.seasonOver || ui.match) return { days: 0, summary: [] };
@@ -40344,6 +41647,10 @@
       while (S.day < target) {
          
         var preStops = opts.skipStops ? [] : negotiationStops();
+        if (!opts.skipStops && opts.eventStops) {
+          var wStop = windowStopForDay(S.day + 1);
+          if (wStop) preStops.push(wStop);
+        }
         S.day++;
         processDay(summary);
         if (S.fired) break;
@@ -40368,7 +41675,8 @@
         }
       }
       if (days > 0) {
-        ui.lastAdvance = { days: days, summary: summary.slice(0, 4) };
+        ui.lastAdvance = { days: days, summary: summary.slice(0, 4),
+        stoppedFor: stoppedFor ? stoppedFor.label : null };
         autosaveDirty = true;
       }
       if (!opts.quiet) {
@@ -40414,11 +41722,132 @@
         (ci.daysLeft === 1 ? " dia" : " dias") + ".";
     }
      
+    var ADV_WEEK_SHORT = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+    var ADV_MONTH_SHORT = ["jan", "fev", "mar", "abr", "mai", "jun",
+      "jul", "ago", "set", "out", "nov", "dez"];
+    function advanceStripHTML(ci) {
+      var stops = [];
+      try { stops = negotiationStops(); } catch (e) { stops = []; }
+      var ords = [];
+      try { ords = matchOrdinals(); } catch (e) { ords = []; }
+      var cells = [0, 1, 2, 3, 4].map(function (off) {
+        var ord = S.day + off;
+        var cal = calOfOrdinal(ord);
+        var dow = new Date(Date.UTC(seasonYear(), 0, 1 + ord)).getUTCDay();
+        var kind, label, detail;
+        var stop = stops.filter(function (x) { return x.day === ord; })[0];
+        var wStop = windowStopForDay(ord);
+        if (off === 0) {
+          kind = "hoje"; label = "Hoje";
+          detail = "Você está aqui: " + weekdayOfOrdinal(ord) + ", " +
+            cal.label + ".";
+          if (ci.isToday && ci.kind === "match") {
+            label = "Jogo hoje"; kind = "jogo";
+            detail = "Dia de jogo: " + ci.label + ".";
+          } else if (stop) {
+            detail += " Parada de hoje: " + stop.label + ".";
+          }
+        } else if (ci.ordinal === ord && ci.kind === "match") {
+          kind = "jogo"; label = "Jogo";
+          detail = "PARA aqui: " + ci.label +
+            " — dia de jogo nunca é pulado.";
+        } else if (stop) {
+          kind = stop.kind === "prazo" ? "prazo" : "evento";
+          label = stop.kind === "prazo" ? "Prazo" : "Resposta";
+          detail = "PARA aqui: " + stop.label + ".";
+        } else if (wStop) {
+          kind = "evento"; label = "Janela";
+          detail = "PARA aqui: " + wStop.label + ".";
+        } else {
+          var sess = null;
+          try { sess = trainingSessionFor(ord, ords); } catch (e) {}
+          if (sess && sess.type === "folga") {
+            kind = "folga"; label = "Folga";
+            detail = "Folga do elenco — o dia passa no resumo, sem parada.";
+          } else {
+            kind = "treino"; label = "Treino";
+            detail = sess ? sess.label + " — sem parada."
+              : "Treino, recuperação e mercado andando — sem parada.";
+          }
+        }
+        var ic = kind === "jogo" ? "ball" : kind === "prazo" ? "scale"
+          : kind === "evento" ? "mega" : kind === "folga" ? "moon"
+          : kind === "hoje" ? "pin" : "dumbbell";
+        var cls = "adv-day" + (off === 0 ? " today" : "") +
+          (kind === "jogo" || kind === "prazo" || kind === "evento"
+            ? " stop-" + kind : "") +
+          (off === 0 && ui.lastAdvance && ui.lastAdvance.stoppedFor
+            ? " stopped" : "");
+        return '<div class="' + cls + '" title="' + escQ(detail) +
+          '" aria-label="' + escQ(ADV_WEEK_SHORT[dow] + ", " + cal.label +
+            " — " + label + ". " + detail) + '"><small>' +
+          ADV_WEEK_SHORT[dow] + "</small><b>" + cal.d +
+          '</b><span class="adv-mon">' + ADV_MONTH_SHORT[cal.m - 1] +
+          '</span><span class="adv-tag">' + icon(ic) + esc(label) +
+          "</span></div>";
+      }).join("");
+      return '<div class="adv-strip" role="list" ' +
+        'aria-label="Próximos 5 dias">' + cells + "</div>";
+    }
+     
+    function advanceUntilStop() {
+      if (!S || S.fired || S.seasonOver || ui.match || ui.advRunning)
+        return;
+      var reduced = false;
+      try {
+        reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)").matches;
+      } catch (e) {}
+      function finish(total, stoppedFor) {
+        ui.advRunning = false;
+        if (ui.tab === "calendar") syncCalendarToToday();
+        render();
+        var ci = commitmentInfo();
+        toast(total === 0
+          ? (ci.kind === "match" ? "Hoje é dia de jogo: " + ci.label + "."
+            : "Hoje é dia de compromisso: " + ci.label + ".")
+          : "Avançou " + total + (total === 1 ? " dia" : " dias") +
+            ". Hoje: " + weekdayOfOrdinal(S.day) + ", " +
+            currentCalDate().label +
+            (stoppedFor
+              ? " — avanço parado: " + stoppedFor +
+                ". Decida e avance de novo pra seguir."
+              : ci.isToday
+                ? (ci.kind === "match" ? " — dia de jogo!"
+                  : " — dia do compromisso.")
+                : " · " + ci.label + " em " + ci.daysLeft +
+                  (ci.daysLeft === 1 ? " dia." : " dias.")));
+        window.scrollTo(0, 0);
+      }
+      if (reduced) {
+        var res = advanceDays(400, { quiet: true, eventStops: true });
+        finish(res.days, res.stoppedFor);
+        return;
+      }
+      ui.advRunning = true;
+      render();
+      var total = 0, stoppedFor = null;
+      var timer = setInterval(function () {
+        if (!S || S.fired || S.seasonOver || ui.match) {
+          clearInterval(timer); finish(total, stoppedFor); return;
+        }
+        var step = advanceDays(1, { quiet: true, eventStops: true });
+        total += step.days;
+        if (step.stoppedFor) stoppedFor = step.stoppedFor;
+        render();
+        if (step.days === 0 || stoppedFor ||
+            commitmentInfo().isToday || S.fired || S.seasonOver) {
+          clearInterval(timer);
+          finish(total, stoppedFor);
+        }
+      }, 600);
+    }
+     
     function renderDateBar(hideMatchBtn) {
       if (!S || S.seasonOver || S.fired || ui.match) return "";
       ensureDayState();
       var ci = commitmentInfo(), w = windowStatus(), today = currentCalDate();
-      var canAdvance = ci.daysLeft > 0;
+      var canAdvance = ci.daysLeft > 0 && !ui.advRunning;
       var last = ui.lastAdvance;
       var tSession = todayTrainingSession();
       var trainLine = "";
@@ -40439,12 +41868,12 @@
         '<span class="date-meta">Próximo compromisso: <b>' + esc(ci.label) + "</b> · " +
         (ci.isToday ? (ci.kind === "match" ? "hoje, dia de jogo" : "hoje")
           : ci.cal.label + " · em " + ci.daysLeft + (ci.daysLeft === 1 ? " dia" : " dias")) + "</span>" +
-        trainLine + "</div>" +
+        trainLine + "</div>" + advanceStripHTML(ci) +
         '<div class="date-btns' + (hideMatchBtn ? " two" : "") + '">' +
         '<button class="btn ghost" data-advance="1"' + (canAdvance ? "" : " disabled") + ">" +
           icon("arrowR") + "Avançar 1 dia</button>" +
-        '<button class="btn ghost" data-advance="7"' + (canAdvance ? "" : " disabled") + ">" +
-          icon("ff") + "Avançar 1 semana</button>" +
+        '<button class="btn ghost" data-advance="stop"' + (canAdvance ? "" : " disabled") + ">" +
+          icon("ff") + "Avançar até parar</button>" +
         (hideMatchBtn ? "" :
           '<button class="btn" data-advance="match"' + (canAdvance ? "" : " disabled") + ">" +
             icon("play") + "Ir ao próximo jogo</button>") + "</div>" +
@@ -44090,7 +45519,7 @@
         activeTactic: null,  
         preMatchTactic: null,  
         moraleBenchV2: true,  
-        rosterFixV1: true, rosterFixV2: true, dataFixV3: true, dataFixV4: true, dataFixV13: true, dataFixV14: true, dataFixV15: true, dataFixV16: true, dataFixV17: true, dataFixV18: true, dataFixV19: true, dataFixV20: true,  
+        rosterFixV1: true, rosterFixV2: true, dataFixV3: true, dataFixV4: true, dataFixV13: true, dataFixV14: true, dataFixV15: true, dataFixV16: true, dataFixV17: true, dataFixV18: true, dataFixV19: true, dataFixV20: true, dataFixV22: true, dataFixV23: true,  
         lastFin: null, lastResults: [], seasonOver: false, fired: false,
         market: [],
         fac: {
@@ -44116,6 +45545,7 @@
         payrollMonthlyV1: true, payrollPaidMonth: null,  
         stadium: null,  
         clubOps: null,  
+        naming: null,  
         works: {}, worksV1: true,  
         equip: {}, equipV1: true,  
         trainingDay: { appliedAbs: null, result: [], label: "" }, trainingV1: true,  
@@ -45655,6 +47085,406 @@
         return sum + (S.sponsors[s.key] ? S.sponsors[s.key].per : 0);
       }, 0);
     }
+
+     
+    var NAMING_EXTRAS = [
+      { brand: "Vetor Farma", arena: "Vetor Farma Arena", tag: "Rede de farmácias" },
+      { brand: "Volta Motors", arena: "Volta Motors Arena", tag: "Montadora de elétricos" },
+      { brand: "Banco Vetor", arena: "Banco Vetor Arena", tag: "Banco digital" },
+      { brand: "Prisma Energia", arena: "Prisma Energia Arena", tag: "Energia e telecom" }
+    ];
+    function ensureNaming() {
+      if (!S) return null;
+      if (!S.naming || typeof S.naming !== "object" || Array.isArray(S.naming))
+        S.naming = { contract: null, offers: [], pending: null,
+          cooldownUntil: 0, unlockedNews: false, lastPaidMonth: null,
+          renewalFor: null };
+      var n = S.naming;
+      if (!Array.isArray(n.offers)) n.offers = [];
+      if (n.contract && (typeof n.contract !== "object" ||
+          !(n.contract.monthly > 0) || !(n.contract.left > 0))) n.contract = null;
+      if (n.pending && typeof n.pending !== "object") n.pending = null;
+      if (typeof n.cooldownUntil !== "number") n.cooldownUntil = 0;
+      return n;
+    }
+    function namingEligible() {
+      return !!(S && S.fac && S.fac.estadio >= 5 && S.fac.loja >= 5);
+    }
+    function namingContract() {
+      var n = ensureNaming();
+      return n ? n.contract : null;
+    }
+    function namingMonthly() {
+      var c = namingContract();
+      return c ? c.monthly : 0;
+    }
+    function namingArenaName() {
+      var c = namingContract();
+      return c ? c.arena : null;
+    }
+    function myStadiumDisplayName() {
+      var arena = namingArenaName();
+      if (arena) return arena;
+      var st = stadiumOf(myTeam());
+      return st && st.name ? st.name : "Estádio do " + myTeam().n;
+    }
+    function namingIncumbent() {
+      var c = namingContract();
+      if (c) return { brand: c.brand, arena: c.arena };
+      var st = stadiumOf(myTeam());
+      var name = st && st.name ? st.name : "";
+      var known = ["Neo Química", "BYD", "Caixa", "Nubank", "MorumBIS", "MRV"];
+      for (var i = 0; i < known.length; i++)
+        if (name.indexOf(known[i]) === 0)
+          return { brand: known[i], arena: name.split(" (")[0] };
+      return null;
+    }
+    function namingBaseTotal() {
+      var t = myTeam();
+      var divF = { 1: 1, 2: 0.35, 3: 0.18, 4: 0.08 }[t.div] || 0.5;
+      var strF = clamp((t.str - 68) / 14, 0.35, 1.15);
+      var capF = clamp((S.cap || 20000) / 50000, 0.4, 1.2);
+      var fansF = 0.9 + ((S.fans == null ? 72 : S.fans) - 70) * 0.003;
+      return Math.round(1150000 * divF * strF * capF * fansF / 1000) * 1000;
+    }
+    function genNamingOffers() {
+      var base = namingBaseTotal();
+      var inc = namingIncumbent();
+      var used = {};
+      function extra() {
+        for (var i = 0; i < NAMING_EXTRAS.length; i++)
+          if (!used[NAMING_EXTRAS[i].brand]) return NAMING_EXTRAS[i];
+        return NAMING_EXTRAS[0];
+      }
+      var defs = [];
+      var incDef = inc || extra();
+      defs.push({ brand: incDef.brand, arena: incDef.arena, months: 36,
+        f: 0.70, tag: inc ? "Atual detentora · renovação mais longa"
+                           : "Renovação do nome da arena" });
+      used[incDef.brand] = 1;
+      var byd = used["BYD"] ? extra()
+        : { brand: "BYD", arena: "BYD Arena", tag: "Montadora de elétricos · parcela mensal maior" };
+      defs.push({ brand: byd.brand, arena: byd.arena, months: 24,
+        f: rnd(0.96, 1.04), tag: byd.tag || "Parcela mensal maior" });
+      used[byd.brand] = 1;
+      var caixa = used["Caixa"] ? extra()
+        : { brand: "Caixa", arena: "Caixa Arena", tag: "Banco · contrato mais longo" };
+      defs.push({ brand: caixa.brand, arena: caixa.arena, months: 30,
+        f: rnd(0.86, 0.95), tag: caixa.tag || "Contrato mais longo" });
+      return defs.map(function (d) {
+        var total = Math.round(base * d.f / 1000) * 1000;
+        return { brand: d.brand, arena: d.arena, months: d.months,
+          total: total, monthly: Math.round(total / d.months),
+          tag: d.tag, ceiling: Math.round(total * rnd(1.08, 1.24) / 1000) * 1000,
+          countered: false };
+      }).sort(function (a, b) { return b.monthly - a.monthly; });
+    }
+    function namingOffersText(offers) {
+      return offers.map(function (o) {
+        return o.brand + ": " + fmtMoney(o.total) + " em " + o.months +
+          " parcelas de " + fmtMoney(o.monthly) + "/mês (" + o.arena + ")";
+      }).join("; ");
+    }
+    function requestNamingOffers(manual) {
+      var n = ensureNaming();
+      if (!namingEligible()) {
+        if (manual) toast("Naming rights só com estádio e Loja e Marketing no nível máximo (5).");
+        return false;
+      }
+      if (n.contract && n.contract.left > 6) {
+        if (manual) toast("O contrato atual ainda tem " + n.contract.left +
+          " parcelas — a janela de renovação abre faltando 6.");
+        return false;
+      }
+      if (absDay() < n.cooldownUntil) {
+        if (manual) toast("As empresas pediram um respiro: novas propostas em " +
+          (n.cooldownUntil - absDay()) + " dia(s).");
+        return false;
+      }
+      n.offers = genNamingOffers();
+      n.pending = null;
+      addNews("Naming rights: três empresas na mesa pela arena",
+        "Com o estádio e o marketing no máximo, o nome da arena virou " +
+        "disputa de gente grande. Propostas na aba Clube: " +
+        namingOffersText(n.offers) + ". O total é pago em parcelas " +
+        "mensais, todo dia 1º, e a diretoria carimba a fatia da verba " +
+        "de transferências. Dá pra contrapropor +15% — mas a empresa " +
+        "pode sair da mesa.", "club");
+      if (manual) { render(); toast("Propostas de naming rights na mesa!"); }
+      return true;
+    }
+    function counterNaming(i) {
+      var n = ensureNaming();
+      var offer = n.offers[i];
+      if (!offer) return;
+      if (n.pending) { toast("Já há uma contraproposta em análise — a resposta chega na caixa de entrada."); return; }
+      if (offer.countered) { toast("A " + offer.brand + " já respondeu à sua contraproposta: é pegar ou largar."); return; }
+      var asked = Math.round(offer.total * 1.15 / 1000) * 1000;
+      openSheet("<h2>" + icon("scale") + "Contrapropor pra " + esc(offer.brand) + "?</h2>" +
+        "<p>A proposta é <b>" + fmtMoney(offer.total) + "</b> em " + offer.months +
+        " parcelas de <b>" + fmtMoney(offer.monthly) + "/mês</b>. Você pede " +
+        "<b>" + fmtMoney(asked) + "</b> no total (" +
+        fmtMoney(Math.round(asked / offer.months)) + "/mês).</p>" +
+        "<p>A resposta leva <b>3 a 7 dias</b> e chega na caixa de entrada: " +
+        "a empresa pode aceitar, devolver um meio-termo ou <b>sair da mesa</b>. " +
+        "Só dá pra contrapropor 1x por empresa.</p>" +
+        '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' +
+        icon("x") + "Cancelar</button>" +
+        '<button class="btn" id="cf-naming-counter">' + icon("scale") +
+        "Pedir " + fmtMoney(asked) + "</button></div>");
+      document.getElementById("cf-naming-counter").addEventListener("click", function () {
+        if (n.pending) return;
+        n.pending = { brand: offer.brand, asked: asked, dueAbs: absDay() + ri(3, 7) };
+        closeSheet(); render();
+        toast("Contraproposta enviada pra " + offer.brand + ". Resposta em 3 a 7 dias.");
+      });
+    }
+    function resolveNamingCounter(summary) {
+      var n = ensureNaming();
+      var p = n.pending;
+      n.pending = null;
+      var offer = null;
+      n.offers.forEach(function (o) { if (o.brand === p.brand) offer = o; });
+      if (!offer) return;
+      var ceiling = offer.ceiling || offer.total;
+      if (p.asked <= ceiling && Math.random() < 0.65) {
+        offer.total = p.asked;
+        offer.monthly = Math.round(offer.total / offer.months);
+        offer.countered = true;
+        addNews("Naming rights: a " + offer.brand + " aceitou os " + fmtMoney(offer.total),
+          "A contraproposta foi aceita: " + fmtMoney(offer.total) + " em " +
+          offer.months + " parcelas de " + fmtMoney(offer.monthly) +
+          "/mês pela " + offer.arena + ". Assine na aba Clube pra fechar.", "club");
+        if (summary) summary.push("a " + offer.brand + " aceitou a contraproposta do naming rights");
+        return;
+      }
+      var middle = Math.min(ceiling,
+        Math.round((offer.total + p.asked) / 2 / 1000) * 1000);
+      if (middle > offer.total && Math.random() < 0.8) {
+        offer.total = middle;
+        offer.monthly = Math.round(offer.total / offer.months);
+        offer.countered = true;
+        addNews("Naming rights: a " + offer.brand + " devolveu " + fmtMoney(offer.total),
+          "Nem os " + fmtMoney(p.asked) + " pedidos, nem a proposta inicial: " +
+          "a " + offer.brand + " fechou em " + fmtMoney(offer.total) + " em " +
+          offer.months + " parcelas de " + fmtMoney(offer.monthly) +
+          "/mês. É pegar ou largar — assine na aba Clube.", "club");
+        if (summary) summary.push("a " + offer.brand + " fez contraproposta no naming rights");
+        return;
+      }
+      n.offers = n.offers.filter(function (o) { return o.brand !== p.brand; });
+      if (!n.offers.length) n.cooldownUntil = absDay() + 60;
+      addNews("Naming rights: a " + p.brand + " saiu da mesa",
+        "A empresa achou os " + fmtMoney(p.asked) + " pedidos acima do que " +
+        "o nome da arena vale pra ela e encerrou a negociação" +
+        (n.offers.length ? ". Restam " + n.offers.length + " proposta(s) na aba Clube."
+          : ". Sem propostas na mesa: novas empresas só daqui a 60 dias."), "club");
+      if (summary) summary.push("a " + p.brand + " saiu da mesa do naming rights");
+    }
+    function signNaming(i) {
+      var n = ensureNaming();
+      var offer = n.offers[i];
+      if (!offer) return;
+      if (!namingEligible()) {
+        toast("Naming rights só com estádio e Loja e Marketing no nível máximo (5).");
+        return;
+      }
+      var atual = n.contract;
+      var pct = Math.round(finSalePct() * 100);
+      openSheet("<h2>" + icon("pen") + "Fechar o naming rights com a " + esc(offer.brand) + "?</h2>" +
+        "<p>A arena passa a se chamar <b>" + esc(offer.arena) + "</b> nos jogos em casa. " +
+        "Total de <b>" + fmtMoney(offer.total) + "</b>, pago em <b>" + offer.months +
+        " parcelas mensais de " + fmtMoney(offer.monthly) + "</b>, todo dia 1º " +
+        "(a primeira cai no dia 1º do mês que vem).</p>" +
+        "<p>De cada parcela, a diretoria carimba <b>" + pct + "% pra verba de " +
+        "transferências</b> e o resto fica livre pro caixa/dívida — a mesma " +
+        "divisão da venda de jogador.</p>" +
+        (atual ? "<p>O contrato atual com a " + esc(atual.brand) + " (" + atual.left +
+          " parcelas restantes) é encerrado sem multa, dentro da janela de renovação.</p>" : "") +
+        '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' +
+        icon("x") + "Cancelar</button>" +
+        '<button class="btn" id="cf-naming-sign">' + icon("pen") +
+        "Assinar · " + fmtMoney(offer.monthly) + "/mês</button></div>");
+      document.getElementById("cf-naming-sign").addEventListener("click", function () {
+        var cal = currentCalDate();
+        n.contract = { brand: offer.brand, arena: offer.arena,
+          total: offer.total, monthly: offer.monthly, months: offer.months,
+          left: offer.months, paidMonths: 0, received: 0, signedAbs: absDay() };
+        n.offers = []; n.pending = null; n.renewalFor = null;
+        n.lastPaidMonth = seasonYear() + "-" + cal.m;  
+        addNews("Naming rights fechado: nasce a " + offer.arena,
+          "O " + myTeam().n + " vendeu o nome da arena pra " + offer.brand +
+          ": " + fmtMoney(offer.total) + " em " + offer.months +
+          " parcelas mensais de " + fmtMoney(offer.monthly) +
+          ". A primeira parcela cai no dia 1º do mês que vem, com a fatia " +
+          "da verba carimbada pela diretoria.", "club");
+        closeSheet(); render();
+        toast("Naming rights assinado: " + offer.arena + ", " +
+          fmtMoney(offer.monthly) + "/mês!");
+      });
+    }
+     
+    function namingProcessDay(summary) {
+      if (!S || !S.fac) return;
+      var n = ensureNaming();
+      if (!n) return;
+      if (namingEligible() && !n.unlockedNews) {
+        n.unlockedNews = true;
+        if (!n.contract && !n.offers.length && absDay() >= n.cooldownUntil) {
+          n.offers = genNamingOffers();
+          addNews("Empresas de olho no nome da arena",
+            "Estádio e Loja e Marketing no nível máximo: o nome da arena " +
+            "entrou no radar das grandes empresas e já há três propostas " +
+            "na aba Clube — " + namingOffersText(n.offers) + ". Tudo em " +
+            "parcelas mensais, com fatia carimbada pra verba.", "club");
+          if (summary) summary.push("propostas de naming rights chegaram");
+        } else {
+          addNews("Empresas de olho no nome da arena",
+            "Estádio e Loja e Marketing no nível máximo: seu clube agora " +
+            "recebe propostas de naming rights — a venda do nome da arena " +
+            "em parcelas mensais. Veja na aba Clube.", "club");
+        }
+      }
+      if (n.pending && absDay() >= n.pending.dueAbs)
+        resolveNamingCounter(summary);
+      var c = n.contract;
+      if (c && c.left > 0) {
+        var cal = currentCalDate();
+        var key = seasonYear() + "-" + cal.m;
+         
+        var due = cal.d === 1 || (cal.m === 1 && cal.d <= 10);
+        if (due && n.lastPaidMonth !== key) {
+          n.lastPaidMonth = key;
+          var amt = c.left === 1 ? Math.max(0, c.total - c.received) : c.monthly;
+          c.left--; c.paidMonths++; c.received += amt;
+          if (amt > 0) {
+            finReceiveSale(amt, "naming rights");
+            finLog("Naming rights", "Parcela mensal do naming rights (" +
+              c.brand + " · " + MONTHS_FULL_PT[cal.m - 1] + ")", amt);
+            if (summary) summary.push("naming rights rendeu " + fmtMoney(amt));
+          }
+          if (c.left <= 0) {
+            addNews("Naming rights encerrado: fim da " + c.arena,
+              "A última parcela da " + c.brand + " caiu: foram " +
+              fmtMoney(c.received) + " em " + c.months + " meses. A arena " +
+              "volta ao nome original e novas empresas podem disputar o " +
+              "nome daqui a 14 dias, na aba Clube.", "club");
+            n.contract = null; n.offers = []; n.pending = null;
+            n.cooldownUntil = absDay() + 14; n.renewalFor = null;
+            c = null;
+          }
+        }
+      }
+       
+      if (namingEligible() && !n.pending && !n.offers.length &&
+          absDay() >= n.cooldownUntil) {
+        if (!n.contract && n.unlockedNews) {
+          n.offers = genNamingOffers();
+          addNews("Naming rights: novas empresas na mesa",
+            "Três propostas pelo nome da arena na aba Clube: " +
+            namingOffersText(n.offers) + ".", "club");
+          if (summary) summary.push("novas propostas de naming rights chegaram");
+        } else if (n.contract && n.contract.left <= 6 &&
+            n.renewalFor !== n.contract.signedAbs) {
+          n.renewalFor = n.contract.signedAbs;
+          n.offers = genNamingOffers();
+          addNews("Naming rights: janela de renovação aberta",
+            "Faltam " + n.contract.left + " parcelas do contrato com a " +
+            n.contract.brand + " e as empresas já estão na mesa: " +
+            namingOffersText(n.offers) + ". Assinar agora encerra o " +
+            "contrato atual sem multa.", "club");
+          if (summary) summary.push("janela de renovação do naming rights abriu");
+        }
+      }
+    }
+    function namingHTML() {
+      var n = ensureNaming();
+      var elig = namingEligible();
+      var c = n.contract;
+      var html = '<div class="card themed-soft theme-commercial"><h2>' +
+        icon("stadium") + "Naming rights da arena" +
+        '<span class="right">' + (c ? esc(c.arena)
+          : elig ? "propostas abertas" : "estádio + marketing no máximo") +
+        "</span></h2>";
+      if (!elig && !c) {
+        html += '<div class="fin-row"><span>' + icon("stadium") +
+          "Estádio</span><b class=\"num\">nível " + S.fac.estadio + "/5" +
+          (S.fac.estadio >= 5 ? ' <span class="tag good">máximo</span>'
+            : ' <span class="tag warn">falta maxar</span>') + "</b></div>" +
+          '<div class="fin-row"><span>' + icon("store") +
+          "Loja e Marketing</span><b class=\"num\">nível " + S.fac.loja + "/5" +
+          (S.fac.loja >= 5 ? ' <span class="tag good">máximo</span>'
+            : ' <span class="tag warn">falta maxar</span>') + "</b></div>" +
+          '<p class="small muted" style="margin:8px 0 0">Só clube com ' +
+          "<b>estádio e marketing no nível máximo</b> recebe propostas de " +
+          "naming rights — a venda do nome da arena. Num clube grande da " +
+          "Série A a disputa gira nas centenas de milhões, pagos em " +
+          "parcelas mensais, com fatia carimbada pra verba de " +
+          "transferências. Maxe as duas estruturas pra entrar na mesa.</p>";
+        return html + "</div>";
+      }
+      if (c) {
+        html += '<div class="contract themed theme-commercial">' + icon("stadium") +
+          "<b>" + esc(c.arena) + "</b> · " + esc(c.brand) + " · <b>" +
+          fmtMoney(c.monthly) + "/mês</b> · total de " + fmtMoney(c.total) +
+          " em " + c.months + " parcelas</div>" +
+          '<div class="fin-row"><span>' + icon("receipt") +
+          "Parcelas pagas</span><b class=\"num\">" + c.paidMonths + " de " +
+          c.months + " · recebido " + fmtMoney(c.received) + "</b></div>" +
+          '<div class="fin-row"><span>' + icon("calendar") +
+          "Próxima parcela</span><b class=\"num\">" +
+          (c.left > 0 ? fmtMoney(c.monthly) + " no dia 1º · faltam " +
+            c.left + (c.left === 1 ? " parcela" : " parcelas") : "contrato encerrado") +
+          "</b></div>" +
+          (c.left > 6
+            ? '<p class="small muted" style="margin:8px 0 0">A janela de ' +
+              "renovação abre faltando 6 parcelas — aí as empresas voltam " +
+              "à mesa e dá pra renovar ou trocar de nome sem multa.</p>"
+            : "");
+      }
+      if (elig && (!c || c.left <= 6)) {
+        if (n.pending)
+          html += '<p class="small" style="margin:10px 0 0"><span class="tag warn">' +
+            icon("scale") + "Contraproposta em análise</span> Você pediu " +
+            fmtMoney(n.pending.asked) + " pra " + esc(n.pending.brand) +
+            " — a resposta chega na caixa de entrada.</p>";
+        if (n.offers.length) {
+          html += '<p class="small muted" style="margin:10px 0 0">Total pago ' +
+            "em parcelas mensais, todo dia 1º, com a fatia da verba " +
+            "carimbada pela diretoria. Contrapropor pede +15% no total — " +
+            "a empresa pode aceitar, devolver um meio-termo ou sair da mesa.</p>" +
+            '<div class="offer-grid">' + n.offers.map(function (o, i) {
+              var locked = !!n.pending && n.pending.brand === o.brand;
+              return '<div class="offer themed theme-commercial"><b class="brand">' +
+                icon("stadium") + esc(o.brand) + "</b>" +
+                '<span class="val">' + fmtMoney(o.monthly) +
+                '<span class="small muted">/mês</span></span>' +
+                '<span class="small muted">' + esc(o.arena) + "<br>" +
+                fmtMoney(o.total) + " em " + o.months + " parcelas<br>" +
+                esc(o.tag) +
+                (o.countered ? "<br>Valor já negociado" : "") + "</span>" +
+                '<button class="btn sm" data-naming-sign="' + i + '"' +
+                (locked ? " disabled" : "") + ">" + icon("pen") +
+                (locked ? "Aguardando resposta" : "Assinar") + "</button>" +
+                '<button class="btn ghost sm" data-naming-counter="' + i + '"' +
+                (o.countered || n.pending ? " disabled" : "") + ">" +
+                icon("scale") + (o.countered ? "Já contrapropôs"
+                  : "Pedir +15% · " +
+                    fmtMoney(Math.round(o.total * 1.15 / 1000) * 1000)) +
+                "</button></div>";
+            }).join("") + "</div>";
+        } else if (absDay() < n.cooldownUntil) {
+          html += '<p class="small muted" style="margin:10px 0 0">As empresas ' +
+            "pediram um respiro: novas propostas em " +
+            (n.cooldownUntil - absDay()) + " dia(s).</p>";
+        } else {
+          html += '<div class="row-btns" style="margin-top:10px">' +
+            '<button class="btn" data-naming-request>' + icon("mega") +
+            "Abrir negociação — pedir propostas</button></div>";
+        }
+      }
+      return html + "</div>";
+    }
     function tvIncome() {
        
       var d = myDiv(), str = myTeam().str;
@@ -45667,7 +47497,8 @@
      
     function creditLimit() {
       var recurring = sponsorIncome() + tvIncome() + lojaIncome() +
-        Math.round(socioMonthlyRevenue() / 4);
+        Math.round(socioMonthlyRevenue() / 4) +
+        Math.round(namingMonthly() / 4);
       var cap = { 1: 150000, 2: 60000, 3: 25000, 4: 10000 }[myDiv()] || 60000;
       return Math.max(1000, Math.min(cap, Math.round(recurring * 20 / 500) * 500));
     }
@@ -45728,7 +47559,8 @@
       ops.bankLoanReq = null;
       var limit = creditLimit(), avail = creditAvailable();
       var recurring = sponsorIncome() + tvIncome() + lojaIncome() +
-        Math.round(socioMonthlyRevenue() / 4);
+        Math.round(socioMonthlyRevenue() / 4) +
+        Math.round(namingMonthly() / 4);
       var purpose = req.purpose === "verba" ? "verba" : "caixa";
       var score = 0.88
         - (limit ? (req.amount / limit) * 0.38 : 0.4)
@@ -45845,6 +47677,7 @@
       }
       if (has("departamento médico", "cirurgia", "recaída", "lesão", "lesionado",
               "fisioterapia", "liberado pelo dm", "transição pro campo")) return "area:medico";
+      if (has("naming rights", "nome da arena")) return "club";
       if (has("banco:", "empréstimo bancário", "cota de participação", "patrocín",
               "financeiro", "jurídico", "dívida", "marketing", "sócio-torcedor",
               "tv adiantada", "folha da comissão", "bilheteria", "caixa do clube",
@@ -62045,6 +63878,7 @@
       foldCards();
       bindTab();
       scrollActiveTabRows();
+      mbRailEnsureActive();
       tintClubModels();
       foldDetachClosed();
        
@@ -65284,6 +67118,12 @@
         }).join("") +
         '<div class="fin-row"><span>' + icon("users") + 'Sócio-torcedor (' + fmtNum(ensureClubOps().socioMembers) +
         ' sócios)</span><b class="num pos-num">+ ' + fmtMoney(socioMonthlyRevenue()) + "/mês</b></div>" +
+        (namingContract()
+          ? '<div class="fin-row"><span>' + icon("stadium") + "Naming rights (" +
+            esc(namingContract().arena) + " · faltam " + namingContract().left +
+            ' parcelas)</span><b class="num pos-num">+ ' +
+            fmtMoney(namingMonthly()) + "/mês</b></div>"
+          : "") +
         '<p class="small muted" style="margin:8px 0 0">Elenco, olheiros e comissão: tudo debitado junto, todo dia 1º. Em janeiro, pré-temporada, não há folha — a primeira do ano cai em 1º de fevereiro.</p>' +
         '<div class="row-btns" style="margin-top:10px;flex-wrap:wrap">' +
         '<button class="btn ghost sm" data-area-open="medico">' + icon("cross") + 'Departamento Médico</button>' +
@@ -65664,6 +67504,7 @@
         }).join("") + "</div>";
       });
       html += "</div>";
+      html += namingHTML();
       html += legacyRegistryHTML(t);
       return html;
     }
@@ -66933,12 +68774,21 @@
         " · equipamentos " + equipOwnedCount("base") + "/2";
       if (key === "estadio") {
         var stSum = stadiumState();
+        var namingSum = namingContract();
         return icon("stadium") + " " + fmtNum(effCap()) + " lugares" +
           (stSum.interdicted ? ' · <b>setor interditado</b>' : "") +
           " · manutenção " + (stSum.overdue ? "vencida"
-            : "em " + Math.max(0, Math.round((stSum.maintDueAbs - absDay()) / 30)) + " meses");
+            : "em " + Math.max(0, Math.round((stSum.maintDueAbs - absDay()) / 30)) + " meses") +
+          (namingSum ? " · " + esc(namingSum.arena) + " " +
+            fmtMoney(namingSum.monthly) + "/mês"
+            : namingEligible() ? " · naming rights aberto"
+            : " · naming rights: estádio + marketing no máximo");
       }
-      return icon("store") + " Receita comercial " + fmtMoney(lojaIncome()) + "/rodada";
+      return icon("store") + " Receita comercial " + fmtMoney(lojaIncome()) + "/rodada" +
+        (namingContract() ? " · naming " + fmtMoney(namingMonthly()) + "/mês"
+          : namingEligible() ? " · naming rights aberto"
+          : S.fac.loja >= 5 ? " · naming: falta estádio no máximo"
+          : " · naming rights: marketing no máximo");
     }
     function renderClubArea(area) {
       ensureMedicalState();
@@ -67091,7 +68941,7 @@
           '<div class="kpi kpi-img theme-stadium"><small>' + icon("wallet") + 'Caixa</small><b>' + fmtMoney(S.budget) + "</b></div></div>";
         var stMine = stadiumOf(myTeam());
         html += '<div class="card themed-soft theme-stadium"><h2>' + icon("stadium") +
-          esc(stMine && stMine.name ? stMine.name : "Estádio do " + myTeam().n) + "</h2>" +
+          esc(myStadiumDisplayName()) + "</h2>" +
           '<p class="small muted" style="margin:4px 0 0">' +
           esc(stMine ? stadiumLine(stMine, S.cap) +
             (stMine.alt ? " · alternativo: " + stMine.alt : "")
@@ -67099,6 +68949,7 @@
           (S.cap !== (stMine && stMine.capacity) && stMine && stMine.capacity
             ? " · capacidade atual no jogo: " + fmtNum(S.cap) + " lugares (com as obras da sua gestão)" : "") +
           "</p></div>";
+        html += namingHTML();
         html += '<div class="card themed-soft theme-stadium"><h2>' + icon("wrench") +
           'Manutenção do estádio <span class="right">' +
           (st.overdue ? "vencida" : "vence em " + Math.max(0, Math.round(maintLeft / 30)) + " meses") + "</span></h2>" +
@@ -72424,6 +74275,10 @@
       document.querySelectorAll("[data-advance]").forEach(function (el) {
         el.addEventListener("click", function () {
           var mode = el.getAttribute("data-advance");
+          if (mode === "stop") {
+            advanceUntilStop();
+            return;
+          }
           if (mode === "match") {
             var res = advanceDays(400);
             if (res.days > 0) window.scrollTo(0, 0);
@@ -73163,6 +75018,21 @@
             toast("Contrato assinado com a " + offer.brand + "!");
           });
         });
+      });
+
+       
+      document.querySelectorAll("[data-naming-sign]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          signNaming(parseInt(el.getAttribute("data-naming-sign"), 10));
+        });
+      });
+      document.querySelectorAll("[data-naming-counter]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          counterNaming(parseInt(el.getAttribute("data-naming-counter"), 10));
+        });
+      });
+      document.querySelectorAll("[data-naming-request]").forEach(function (el) {
+        el.addEventListener("click", function () { requestNamingOffers(true); });
       });
 
        
