@@ -4957,6 +4957,523 @@
       }
 
 
+
+      /* ===== PREVIA (SO Espaco): base visual compartilhada =====
+         Nasceu na previa das funcoes de tatica (aprovada pelo
+         Everton em 23/12, entrou no jogo e saiu do Menu de
+         teste); os estilos .tcp-* seguem servindo as previas
+         que aguardam julgamento. Mesma identidade grafite
+         premium, verde no CTA, filete dourado. */
+      .tcp-prev {
+        --ink: #f4f6f8; --ink-2: #b3bec9; --ink-3: #93a1ae;
+        --gold: #ffd94d; --line: rgba(255,255,255,.13);
+        --green: #2fbf71; --green-soft: rgba(47,191,113,.16);
+        margin: -16px; padding: 18px 14px 22px; color: var(--ink);
+        background:
+          radial-gradient(720px 300px at 88% -80px, rgba(255,217,77,.12), transparent 70%),
+          radial-gradient(640px 280px at 6% 108%, rgba(23,165,92,.16), transparent 70%),
+          linear-gradient(180deg, #141a21, #0b0e12 340px);
+      }
+      .tcp-wrap { max-width: 680px; margin: 0 auto; }
+      .tcp-lead { margin: 0 0 6px; color: var(--ink-2);
+        line-height: 1.5; font-size: .95rem; }
+      .tcp-lead b { color: #fff; }
+      .tcp-sec { margin-top: 22px; }
+      .tcp-sec-head { display: flex; align-items: center; gap: 11px;
+        margin-bottom: 10px; }
+      .tcp-sec-ic { width: 42px; height: 42px; flex: 0 0 auto;
+        border-radius: 13px; display: grid; place-items: center;
+        color: var(--gold); background: rgba(255,217,77,.12);
+        border: 1px solid rgba(255,217,77,.45); }
+      .tcp-sec-ic .ic { width: 21px; height: 21px; }
+      .tcp-sec-head h3 { margin: 0;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.42rem;
+        font-weight: 700; letter-spacing: .03em; line-height: 1;
+        text-transform: uppercase; }
+      .tcp-sec-head p { margin: 3px 0 0; color: var(--ink-3);
+        font-size: .84rem; line-height: 1.35; }
+      .tcp-card { border-radius: 18px; padding: 14px;
+        background: linear-gradient(165deg, #242e3b, #171e27 72%);
+        border: 1px solid var(--line);
+        box-shadow: 0 14px 30px rgba(0,0,0,.38); }
+      /* 1) instrucoes individuais: campinho + folha do jogador */
+      .tcp-pitch { position: relative; aspect-ratio: 5 / 6.4;
+        max-height: 460px; margin: 0 auto; border-radius: 14px;
+        overflow: hidden; border: 1px solid rgba(255,255,255,.18);
+        background:
+          repeating-linear-gradient(0deg,
+            rgba(255,255,255,.05) 0 9%, rgba(0,0,0,.05) 9% 18%),
+          linear-gradient(180deg, #1d8a4c, #12663a 55%, #0d552f); }
+      .tcp-pitch::before { content: ""; position: absolute;
+        inset: 3.5% 4%; border: 2px solid rgba(255,255,255,.5);
+        pointer-events: none; }
+      .tcp-pitch::after { content: ""; position: absolute;
+        left: 4%; right: 4%; top: 50%; height: 2px;
+        background: rgba(255,255,255,.5); pointer-events: none; }
+      .tcp-circle { position: absolute; left: 50%; top: 50%;
+        width: 27%; aspect-ratio: 1; border: 2px solid rgba(255,255,255,.5);
+        border-radius: 50%; transform: translate(-50%, -50%);
+        pointer-events: none; }
+      .tcp-dot { position: absolute; transform: translate(-50%, -50%);
+        width: 52px; padding: 0; cursor: pointer; border: 0;
+        background: none; color: #fff; text-align: center;
+        -webkit-tap-highlight-color: transparent; }
+      .tcp-dot i { display: grid; place-items: center;
+        width: 34px; height: 34px; margin: 0 auto; border-radius: 50%;
+        font-style: normal; font-weight: 800; font-size: .8rem;
+        color: #10161f; background: linear-gradient(180deg, #fff, #d7dee6);
+        border: 2px solid rgba(16,22,31,.55);
+        box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+      .tcp-dot small { display: block; margin-top: 2px;
+        font-size: .64rem; font-weight: 800; letter-spacing: .04em;
+        text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+      .tcp-dot.has i { background: linear-gradient(180deg, #ffe27a, #e8b93c); }
+      .tcp-dot.sel i { outline: 3px solid var(--green);
+        outline-offset: 2px; }
+      .tcp-dot .tcp-badge { position: absolute; top: -5px; right: 3px;
+        min-width: 17px; height: 17px; padding: 0 4px;
+        border-radius: 999px; display: grid; place-items: center;
+        font-size: .64rem; font-weight: 800; color: #fff;
+        background: #159a54; border: 1.5px solid #fff;
+        box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+      .tcp-player { margin-top: 12px; padding: 13px;
+        border-radius: 14px; background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.12); }
+      .tcp-player h4 { margin: 0; font-size: 1.02rem; }
+      .tcp-player h4 span { color: var(--gold); }
+      .tcp-player > p { margin: 4px 0 0; color: var(--ink-3);
+        font-size: .84rem; line-height: 1.4; }
+      .tcp-opts { display: flex; flex-direction: column; gap: 8px;
+        margin-top: 11px; }
+      .tcp-opt { display: flex; align-items: center; gap: 10px;
+        width: 100%; min-height: 48px; padding: 9px 12px;
+        border-radius: 12px; cursor: pointer; text-align: left;
+        color: var(--ink-2); background: rgba(255,255,255,.05);
+        border: 1px solid rgba(255,255,255,.16); }
+      .tcp-opt b { display: block; color: #fff; font-size: .93rem; }
+      .tcp-opt small { display: block; margin-top: 1px;
+        font-size: .79rem; line-height: 1.32; }
+      .tcp-opt .tcp-check { flex: 0 0 auto; width: 24px; height: 24px;
+        border-radius: 8px; display: grid; place-items: center;
+        color: transparent; border: 1.5px solid rgba(255,255,255,.35); }
+      .tcp-opt .tcp-check .ic { width: 15px; height: 15px; }
+      .tcp-opt.on { color: #dff5e8; background: var(--green-soft);
+        border-color: rgba(85,223,147,.6); }
+      .tcp-opt.on .tcp-check { color: #fff; background: #159a54;
+        border-color: #159a54; }
+      .tcp-summary { margin: 12px 0 0; color: var(--ink-2);
+        font-size: .88rem; line-height: 1.5; }
+      .tcp-summary b { color: #fff; }
+      .tcp-chip { display: inline-block; margin: 2px 3px 2px 0;
+        padding: 3px 9px; border-radius: 999px; font-size: .76rem;
+        font-weight: 700; color: #10161f; background: var(--gold); }
+      /* 2) planos por placar */
+      .tcp-plans { display: flex; flex-direction: column; gap: 10px; }
+      .tcp-plan { padding: 13px; border-radius: 15px;
+        background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.12); }
+      .tcp-plan.off { opacity: .55; }
+      .tcp-plan-top { display: flex; align-items: center; gap: 10px; }
+      .tcp-plan-top h4 { margin: 0; flex: 1 1 auto; min-width: 0;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.22rem;
+        font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+      .tcp-plan-top h4 small { display: block; font-family: inherit;
+        font-size: .78rem; font-weight: 600; letter-spacing: 0;
+        text-transform: none; color: var(--ink-3); }
+      .tcp-switch { flex: 0 0 auto; width: 52px; height: 30px;
+        padding: 3px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(255,255,255,.25);
+        background: rgba(255,255,255,.1); }
+      .tcp-switch i { display: block; width: 22px; height: 22px;
+        border-radius: 50%; background: #cfd8e1;
+        transition: transform .18s ease, background .18s ease; }
+      .tcp-switch.on { background: #159a54; border-color: #159a54; }
+      .tcp-switch.on i { transform: translateX(22px); background: #fff; }
+      .tcp-plan-grid { display: grid; gap: 10px; margin-top: 11px;
+        grid-template-columns: 1fr; }
+      @media (min-width: 560px) {
+        .tcp-plan-grid { grid-template-columns: 1fr 1fr; }
+      }
+      .tcp-field label { display: block; margin-bottom: 5px;
+        color: var(--ink-3); font-size: .74rem; font-weight: 800;
+        letter-spacing: .05em; text-transform: uppercase; }
+      .tcp-field select { width: 100%; min-height: 44px;
+        padding: 8px 10px; border-radius: 11px; font-size: .93rem;
+        font-weight: 700; color: #fff; background: #1b232e;
+        border: 1px solid rgba(255,255,255,.22); }
+      .tcp-seg { display: flex; gap: 5px; }
+      .tcp-seg button { flex: 1 1 0; min-height: 44px; padding: 7px 4px;
+        border-radius: 11px; cursor: pointer; font-weight: 800;
+        font-size: .8rem; color: var(--ink-2);
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.18); }
+      .tcp-seg button.on { color: #10161f; background: var(--gold);
+        border-color: var(--gold); }
+      .tcp-min { display: flex; align-items: center; gap: 10px; }
+      .tcp-min input[type="range"] { flex: 1 1 auto; min-width: 0;
+        accent-color: #2fbf71; height: 32px; }
+      .tcp-min b { flex: 0 0 auto; min-width: 52px; text-align: center;
+        padding: 5px 8px; border-radius: 9px; font-size: .9rem;
+        background: rgba(255,217,77,.14); color: var(--gold);
+        border: 1px solid rgba(255,217,77,.4); }
+      /* 3) troca automatica: simulacao da partida */
+      .tcp-modes { display: flex; flex-direction: column; gap: 8px;
+        margin-bottom: 12px; }
+      @media (min-width: 560px) {
+        .tcp-modes { flex-direction: row; }
+        .tcp-modes .tcp-opt { flex: 1 1 0; }
+      }
+      .tcp-match { padding: 14px; border-radius: 15px; text-align: center;
+        background:
+          radial-gradient(70% 90% at 50% -10%, rgba(255,217,77,.16), transparent 70%),
+          linear-gradient(180deg, #1b2431, #10161f);
+        border: 1px solid rgba(255,217,77,.35); }
+      .tcp-score { display: flex; align-items: center;
+        justify-content: center; gap: 8px; }
+      .tcp-score .tcp-team { flex: 1 1 0; min-width: 0; }
+      .tcp-score .tcp-team b { display: block;
+        font-family: "Barlow Condensed", sans-serif; font-size: .84rem;
+        letter-spacing: 0; text-transform: uppercase;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .tcp-score .tcp-team small { color: var(--ink-3);
+        font-size: .76rem; }
+      .tcp-score .tcp-nums { font-family: "Barlow Condensed", sans-serif;
+        font-size: 2.6rem; font-weight: 800; line-height: 1; }
+      .tcp-clock { margin-top: 4px; color: var(--gold);
+        font-weight: 800; font-size: .92rem; }
+      .tcp-now { margin: 10px auto 0; max-width: 440px;
+        padding: 8px 12px; border-radius: 11px; font-size: .88rem;
+        color: #dff5e8; background: var(--green-soft);
+        border: 1px solid rgba(85,223,147,.45); }
+      .tcp-now b { color: #fff; }
+      .tcp-actions { display: flex; flex-wrap: wrap; gap: 8px;
+        margin-top: 12px; }
+      .tcp-actions button { flex: 1 1 30%; min-height: 48px;
+        padding: 9px 8px; border-radius: 12px; cursor: pointer;
+        font-weight: 800; font-size: .86rem; color: #fff;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.22);
+        display: inline-flex; align-items: center;
+        justify-content: center; gap: 6px; }
+      .tcp-actions button .ic { width: 16px; height: 16px; }
+      .tcp-actions button.primary { flex-basis: 100%;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.12rem;
+        letter-spacing: .05em; text-transform: uppercase; border: 0;
+        background: linear-gradient(180deg, #2bb673, #159a54 52%, #0d7a43);
+        box-shadow: 0 10px 22px rgba(13,122,67,.4),
+          inset 0 -2px 0 rgba(255,217,77,.85); }
+      .tcp-actions button:disabled { opacity: .45; cursor: default; }
+      .tcp-ask { margin-top: 12px; padding: 13px; border-radius: 14px;
+        text-align: left; background: rgba(255,217,77,.1);
+        border: 1px solid rgba(255,217,77,.55); }
+      .tcp-ask h4 { margin: 0; font-size: .98rem; }
+      .tcp-ask h4 .ic { width: 17px; height: 17px; color: var(--gold);
+        vertical-align: -3px; margin-right: 5px; }
+      .tcp-ask p { margin: 5px 0 0; color: var(--ink-2);
+        font-size: .88rem; line-height: 1.45; }
+      .tcp-ask .tcp-actions { margin-top: 10px; }
+      .tcp-ask .tcp-actions button { flex-basis: 40%; }
+      .tcp-log { margin: 12px 0 0; padding: 0; list-style: none;
+        display: flex; flex-direction: column; gap: 6px; }
+      .tcp-log li { display: flex; gap: 9px; align-items: flex-start;
+        padding: 8px 11px; border-radius: 11px; font-size: .86rem;
+        line-height: 1.4; color: var(--ink-2);
+        background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.1); }
+      .tcp-log li b { color: #fff; }
+      .tcp-log .tcp-log-min { flex: 0 0 auto; min-width: 38px;
+        text-align: center; padding: 2px 6px; border-radius: 7px;
+        font-weight: 800; font-size: .78rem; color: var(--gold);
+        background: rgba(255,217,77,.13); }
+      .tcp-note { margin: 18px 0 0; color: var(--ink-2);
+        font-size: .9rem; line-height: 1.55; }
+      .tcp-note b { color: #fff; }
+      @media (prefers-reduced-motion: reduce) {
+        .tcp-switch i { transition: none; }
+      }
+
+      /* ===== ORDENS: instrucoes individuais + planos por
+         placar + troca automatica (aprovado pelo Everton a
+         partir da previa do Menu de teste, 23/12). Mesma
+         identidade grafite premium, verde no ativo, filete
+         dourado. A previa saiu do Menu de teste; os estilos
+         .tcp-* seguem servindo as previas restantes. */
+      .ord-block { margin-top: 18px; }
+      .ord-block:first-of-type { margin-top: 6px; }
+      .ord-head { display: flex; align-items: center; gap: 11px;
+        margin-bottom: 10px; }
+      .ord-head-ic { width: 42px; height: 42px; flex: 0 0 auto;
+        border-radius: 13px; display: grid; place-items: center;
+        color: var(--gold);
+        background: var(--amber-soft);
+        border: 1px solid var(--amber); }
+      .ord-head-ic .ic { width: 21px; height: 21px; }
+      .ord-head h3 { margin: 0;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.42rem;
+        font-weight: 700; letter-spacing: .03em; line-height: 1;
+        text-transform: uppercase; }
+      .ord-head p { margin: 3px 0 0; color: var(--ink-3);
+        font-size: .84rem; line-height: 1.35; }
+      .ord-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .ord-chip { position: relative; min-height: 44px;
+        padding: 7px 11px; border-radius: 12px; cursor: pointer;
+        text-align: left; color: var(--ink-2);
+        background: var(--card-2);
+        border: 1px solid var(--line); }
+      .ord-chip b { display: block; color: var(--ink); font-size: .86rem;
+        line-height: 1.15; }
+      .ord-chip small { display: block; margin-top: 1px;
+        font-size: .72rem; font-weight: 800; letter-spacing: .04em;
+        color: var(--gold); }
+      .ord-chip.sel { border-color: var(--pitch-bright);
+        background: var(--green-soft); color: var(--ink);
+        box-shadow: 0 0 0 1px var(--pitch-bright); }
+      .ord-chip .ord-badge { position: absolute; top: -6px; right: -5px;
+        min-width: 18px; height: 18px; padding: 0 5px;
+        border-radius: 999px; display: grid; place-items: center;
+        font-size: .68rem; font-weight: 800; color: #10161f;
+        background: var(--gold);
+        border: 1.5px solid #10161f; }
+      .ord-player { margin-top: 12px; padding: 13px;
+        border-radius: 14px; background: var(--card-2);
+        border: 1px solid var(--line); }
+      .ord-player h4 { margin: 0; font-size: 1.02rem; }
+      .ord-player h4 span { color: var(--gold); }
+      .ord-player > p { margin: 4px 0 0; color: var(--ink-3);
+        font-size: .84rem; line-height: 1.4; }
+      .ord-opts { display: flex; flex-direction: column; gap: 8px;
+        margin-top: 11px; }
+      .ord-opt { display: flex; align-items: center; gap: 10px;
+        width: 100%; min-height: 48px; padding: 9px 12px;
+        border-radius: 12px; cursor: pointer; text-align: left;
+        color: var(--ink-2); background: var(--card-2);
+        border: 1px solid var(--line); }
+      .ord-opt b { display: block; color: var(--ink); font-size: .93rem; }
+      .ord-opt small { display: block; margin-top: 1px;
+        font-size: .79rem; line-height: 1.32; }
+      .ord-opt .ord-check { flex: 0 0 auto; width: 24px; height: 24px;
+        border-radius: 8px; display: grid; place-items: center;
+        color: transparent; border: 1.5px solid var(--ink-3); }
+      .ord-opt .ord-check .ic { width: 15px; height: 15px; }
+      .ord-opt.on { color: var(--ink); background: var(--green-soft);
+        border-color: var(--pitch-bright); }
+      .ord-opt.on .ord-check { color: #fff; background: #159a54;
+        border-color: #159a54; }
+      .ord-summary { margin: 12px 0 0; color: var(--ink-2);
+        font-size: .88rem; line-height: 1.5; }
+      .ord-summary b { color: var(--ink); }
+      .ord-tag { display: inline-block; margin: 2px 3px 2px 0;
+        padding: 3px 9px; border-radius: 999px; font-size: .76rem;
+        font-weight: 700; color: #10161f;
+        background: var(--gold); }
+      .ord-tag.dormant { background: var(--bg-soft);
+        color: var(--ink-2); }
+      .ord-bench { display: flex; flex-wrap: wrap; align-items: center;
+        gap: 9px; margin-top: 12px; }
+      .ord-bench label { color: var(--ink-3);
+        font-size: .82rem; font-weight: 700; }
+      .ord-bench select, .ord-field select { min-height: 44px;
+        padding: 8px 10px; border-radius: 11px; font-size: .93rem;
+        font-weight: 700; color: var(--ink); background: var(--card);
+        border: 1px solid var(--line); }
+      .ord-bench select { flex: 1 1 190px; min-width: 0; }
+      .ord-plans { display: flex; flex-direction: column; gap: 10px; }
+      .ord-plan { padding: 13px; border-radius: 15px;
+        background: var(--card-2);
+        border: 1px solid var(--line); }
+      .ord-plan.off { opacity: .55; }
+      .ord-plan-top { display: flex; align-items: center; gap: 10px; }
+      .ord-plan-top h4 { margin: 0; flex: 1 1 auto; min-width: 0;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.22rem;
+        font-weight: 700; letter-spacing: .03em;
+        text-transform: uppercase; }
+      .ord-plan-top h4 small { display: block;
+        font-size: .78rem; font-weight: 600; letter-spacing: 0;
+        text-transform: none; color: var(--ink-3); }
+      .ord-switch { flex: 0 0 auto; width: 52px; height: 30px;
+        padding: 3px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--bg-soft); }
+      .ord-switch i { display: block; width: 22px; height: 22px;
+        border-radius: 50%; background: var(--ink-3);
+        transition: transform .18s ease, background .18s ease; }
+      .ord-switch.on { background: #159a54; border-color: #159a54; }
+      .ord-switch.on i { transform: translateX(22px); background: #fff; }
+      .ord-plan-grid { display: grid; gap: 10px; margin-top: 11px;
+        grid-template-columns: 1fr; }
+      @media (min-width: 560px) {
+        .ord-plan-grid { grid-template-columns: 1fr 1fr; }
+        .ord-modes { flex-direction: row; }
+        .ord-modes .ord-opt { flex: 1 1 0; }
+      }
+      .ord-field label { display: block; margin-bottom: 5px;
+        color: var(--ink-3); font-size: .74rem;
+        font-weight: 800; letter-spacing: .05em;
+        text-transform: uppercase; }
+      .ord-field select { width: 100%; }
+      .ord-seg { display: flex; gap: 5px; }
+      .ord-seg button { flex: 1 1 0; min-height: 44px; padding: 7px 4px;
+        border-radius: 11px; cursor: pointer; font-weight: 800;
+        font-size: .8rem; color: var(--ink-2);
+        background: var(--card-2);
+        border: 1px solid var(--line); }
+      .ord-seg button.on { color: #10161f;
+        background: var(--gold);
+        border-color: var(--gold); }
+      .ord-min { display: flex; align-items: center; gap: 10px; }
+      .ord-min input[type="range"] { flex: 1 1 auto; min-width: 0;
+        accent-color: #2fbf71; height: 32px; }
+      .ord-min b { flex: 0 0 auto; min-width: 52px; text-align: center;
+        padding: 5px 8px; border-radius: 9px; font-size: .9rem;
+        background: var(--amber-soft);
+        color: var(--gold);
+        border: 1px solid var(--amber); }
+      .ord-modes { display: flex; flex-direction: column; gap: 8px; }
+      .ord-note { margin: 12px 0 0; color: var(--ink-2);
+        font-size: .88rem; line-height: 1.5; }
+      .ord-note b { color: var(--ink); }
+      /* selo de instrucoes na cartinha do campo das Taticas */
+      .dot .instr-badge { position: absolute; top: -4px; left: -4px;
+        z-index: 6; min-width: 19px; height: 19px; padding: 0 5px;
+        border-radius: 999px; display: grid; place-items: center;
+        font-size: .7rem; font-weight: 800; color: #10161f;
+        background: var(--gold);
+        border: 1.5px solid #10161f;
+        box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+      /* auxiliar sugerindo o plano durante a partida */
+      .plan-ask { margin-top: 10px; padding: 14px; border-radius: 16px;
+        background: var(--amber-soft);
+        border: 1px solid var(--amber);
+        box-shadow: var(--shadow); }
+      .plan-ask h3 { margin: 0; display: flex; align-items: center;
+        gap: 8px; font-size: 1.02rem; }
+      .plan-ask h3 .ic { width: 19px; height: 19px;
+        color: var(--gold); flex: 0 0 auto; }
+      .plan-ask p { margin: 6px 0 0; color: var(--ink-2);
+        font-size: .92rem; line-height: 1.45; }
+      .plan-ask p b { color: var(--ink); }
+      .plan-ask .row-btns { margin-top: 12px; }
+      @media (prefers-reduced-motion: reduce) {
+        .ord-switch i { transition: none; }
+      }
+
+      /* ===== PREVIA: DICAS GERAIS (SO Espaco) =====
+         Rivalidade viva, coletiva que mexe na moral e olheiro
+         comparando dois jogadores — estado so em memoria da
+         previa, sem tocar na carreira, no save ou no jogo. */
+      .gtp-meter { margin-top: 10px; }
+      .gtp-meter-top { display: flex; justify-content: space-between;
+        gap: 10px; font-size: .84rem; font-weight: 700;
+        color: var(--ink-2); }
+      .gtp-meter-top b { color: #fff; }
+      .gtp-bar { height: 12px; margin-top: 5px; border-radius: 999px;
+        overflow: hidden; background: rgba(255,255,255,.1);
+        border: 1px solid rgba(255,255,255,.16); }
+      .gtp-bar i { display: block; height: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #e8b93c, #e4572e);
+        transition: width .35s ease; }
+      .gtp-bar.cool i { background: linear-gradient(90deg, #2fbf71, #7dedb0); }
+      .gtp-bar.gold i { background: linear-gradient(90deg, #c99a2e, #ffd94d); }
+      .gtp-vs { display: flex; align-items: center; gap: 10px;
+        text-align: center; }
+      .gtp-vs .gtp-side { flex: 1 1 0; min-width: 0; }
+      .gtp-vs .gtp-side .crest { width: 52px; height: 60px;
+        margin: 0 auto; }
+      .gtp-vs .gtp-side b { display: block; margin-top: 5px;
+        font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem;
+        letter-spacing: .02em; text-transform: uppercase;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .gtp-vs .gtp-side small { color: var(--ink-3); font-size: .78rem; }
+      .gtp-vs .gtp-x { font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.7rem; font-weight: 800; color: var(--gold); }
+      .gtp-hist { margin: 12px 0 0; padding: 0; list-style: none;
+        display: flex; flex-direction: column; gap: 6px; }
+      .gtp-hist li { display: flex; align-items: center; gap: 9px;
+        padding: 8px 11px; border-radius: 11px; font-size: .86rem;
+        color: var(--ink-2); background: rgba(255,255,255,.045);
+        border: 1px solid rgba(255,255,255,.1); }
+      .gtp-hist .gtp-res { flex: 0 0 auto; width: 24px; height: 24px;
+        border-radius: 8px; display: grid; place-items: center;
+        font-weight: 800; font-size: .76rem; color: #10161f; }
+      .gtp-hist .gtp-res.w { background: #2fbf71; }
+      .gtp-hist .gtp-res.d { background: #ffd94d; }
+      .gtp-hist .gtp-res.l { background: #ff8a7a; }
+      .gtp-hist b { color: #fff; }
+      .gtp-hist .gtp-when { margin-left: auto; flex: 0 0 auto;
+        color: var(--ink-3); font-size: .76rem; font-weight: 700; }
+      .gtp-pills { display: flex; flex-wrap: wrap; gap: 7px;
+        margin-top: 12px; }
+      .gtp-pills span { padding: 6px 11px; border-radius: 999px;
+        font-size: .82rem; color: var(--ink-2);
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,217,77,.35); }
+      .gtp-pills b { color: #fff; }
+      .gtp-q { margin: 0; font-size: 1rem; line-height: 1.45; }
+      .gtp-q b { color: var(--gold); }
+      .gtp-headline { margin-top: 12px; padding: 12px 13px;
+        border-radius: 13px; background: rgba(255,217,77,.1);
+        border: 1px solid rgba(255,217,77,.5); }
+      .gtp-headline small { display: block; color: var(--gold);
+        font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+        text-transform: uppercase; }
+      .gtp-headline b { display: block; margin-top: 3px;
+        font-size: 1.02rem; line-height: 1.35; }
+      .gtp-headline p { margin: 5px 0 0; color: var(--ink-2);
+        font-size: .86rem; line-height: 1.45; }
+      .gtp-delta { font-weight: 800; }
+      .gtp-delta.up { color: #7dedb0; }
+      .gtp-delta.down { color: #ff8a7a; }
+      .gtp-cmp-head { display: grid; gap: 10px;
+        grid-template-columns: 1fr auto 1fr; align-items: start; }
+      .gtp-cmp-pick label { display: block; margin-bottom: 5px;
+        color: var(--ink-3); font-size: .74rem; font-weight: 800;
+        letter-spacing: .05em; text-transform: uppercase; }
+      .gtp-cmp-pick select { width: 100%; min-height: 44px;
+        padding: 8px 10px; border-radius: 11px; font-size: .9rem;
+        font-weight: 700; color: #fff; background: #1b232e;
+        border: 1px solid rgba(255,255,255,.22); }
+      .gtp-cmp-who { margin-top: 9px; text-align: center; }
+      .gtp-cmp-who b { display: block; font-size: .98rem;
+        line-height: 1.2; }
+      .gtp-cmp-who small { color: var(--ink-3); font-size: .78rem;
+        line-height: 1.35; }
+      .gtp-cmp-ovr { display: inline-block; margin-top: 6px;
+        padding: 4px 12px; border-radius: 999px; font-weight: 800;
+        color: #10161f; background: var(--gold); }
+      .gtp-swap { align-self: center; width: 44px; height: 44px;
+        border-radius: 50%; cursor: pointer; display: grid;
+        place-items: center; color: #fff;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.25); }
+      .gtp-swap .ic { width: 19px; height: 19px; }
+      .gtp-attr { display: grid; gap: 8px; align-items: center;
+        grid-template-columns: 34px 1fr 64px 1fr 34px;
+        margin-top: 9px; }
+      .gtp-attr .gtp-num { font-weight: 800; font-size: .95rem;
+        text-align: center; color: var(--ink-2); }
+      .gtp-attr .gtp-num.win { color: #7dedb0; }
+      .gtp-attr .gtp-name { text-align: center; color: var(--ink-3);
+        font-size: .74rem; font-weight: 800; letter-spacing: .05em;
+        text-transform: uppercase; }
+      .gtp-attr .gtp-track { height: 9px; border-radius: 999px;
+        overflow: hidden; background: rgba(255,255,255,.1); }
+      .gtp-attr .gtp-track i { display: block; height: 100%;
+        background: rgba(255,255,255,.45); border-radius: 999px; }
+      .gtp-attr .gtp-track.left { direction: rtl; }
+      .gtp-attr .gtp-track i.win { background: #2fbf71; }
+      .gtp-verdict { margin-top: 14px; padding: 13px;
+        border-radius: 14px; background: rgba(47,191,113,.12);
+        border: 1px solid rgba(85,223,147,.5); }
+      .gtp-verdict h4 { margin: 0; font-size: .98rem; }
+      .gtp-verdict h4 .ic { width: 17px; height: 17px; color: #7dedb0;
+        vertical-align: -3px; margin-right: 5px; }
+      .gtp-verdict p { margin: 6px 0 0; color: var(--ink-2);
+        font-size: .9rem; line-height: 1.5; }
+      .gtp-verdict p b { color: #fff; }
+      @media (prefers-reduced-motion: reduce) {
+        .gtp-bar i { transition: none; }
+      }
+
       /* ===== PREVIA DO IMPORTADOR POR CODIGOS (SO Espaco) =====
          Personalizacao local por arquivo numerado (clube-001.png,
          jogador-0001.png): catalogo de codigos, importacao com
@@ -12560,10 +13077,10 @@
          restauração da posição entre renderizações animar desde
          o início e a fileira "re-rolava" ao clicar numa aba já
          visível. Suavidade só no ajuste programático pontual
-         (scrollTo smooth no JS). O fade das bordas é máscara:
-         --row-fade-l/r são calculados no JS só no lado que ainda
-         tem aba escondida, encolhendo pra nunca cobrir a ativa;
-         máscara não bloqueia toque. O respiro lateral (padding)
+         (scrollTo smooth no JS). O fade das bordas é máscara
+         suave e igual dos dois lados: --row-fade-l/r crescem e
+         encolhem pixel a pixel conforme o scroll (ver
+         tabRowFade), sem corte seco; máscara não bloqueia toque. O respiro lateral (padding)
          garante a primeira/última aba inteira, longe da borda. */
       .tabs-bar .tabs {
         display: flex; flex-wrap: nowrap; gap: 4px;
@@ -12572,14 +13089,24 @@
         overscroll-behavior-x: contain;
         scrollbar-width: none; -webkit-overflow-scrolling: touch;
         touch-action: pan-x pan-y;
-        scroll-padding-inline: 28px;
+        scroll-padding-inline: 48px;
         justify-content: safe center;
         -webkit-mask-image: linear-gradient(90deg,
-          transparent 0, #000 var(--row-fade-l, 0px),
-          #000 calc(100% - var(--row-fade-r, 0px)), transparent 100%);
+          transparent 0,
+          rgba(0, 0, 0, .35) calc(var(--row-fade-l, 0px) * .45),
+          #000 var(--row-fade-l, 0px),
+          #000 calc(100% - var(--row-fade-r, 0px)),
+          rgba(0, 0, 0, .35)
+            calc(100% - var(--row-fade-r, 0px) * .45),
+          transparent 100%);
         mask-image: linear-gradient(90deg,
-          transparent 0, #000 var(--row-fade-l, 0px),
-          #000 calc(100% - var(--row-fade-r, 0px)), transparent 100%);
+          transparent 0,
+          rgba(0, 0, 0, .35) calc(var(--row-fade-l, 0px) * .45),
+          #000 var(--row-fade-l, 0px),
+          #000 calc(100% - var(--row-fade-r, 0px)),
+          rgba(0, 0, 0, .35)
+            calc(100% - var(--row-fade-r, 0px) * .45),
+          transparent 100%);
       }
       .tabs-bar .tabs::-webkit-scrollbar { display: none; }
       .tabs-bar .tab.main-tab { flex: 0 0 64px; }
@@ -12594,13 +13121,23 @@
         overscroll-behavior-x: contain;
         scrollbar-width: none; -webkit-overflow-scrolling: touch;
         touch-action: pan-x pan-y;
-        scroll-padding-inline: 24px;
+        scroll-padding-inline: 48px;
         -webkit-mask-image: linear-gradient(90deg,
-          transparent 0, #000 var(--row-fade-l, 0px),
-          #000 calc(100% - var(--row-fade-r, 0px)), transparent 100%);
+          transparent 0,
+          rgba(0, 0, 0, .35) calc(var(--row-fade-l, 0px) * .45),
+          #000 var(--row-fade-l, 0px),
+          #000 calc(100% - var(--row-fade-r, 0px)),
+          rgba(0, 0, 0, .35)
+            calc(100% - var(--row-fade-r, 0px) * .45),
+          transparent 100%);
         mask-image: linear-gradient(90deg,
-          transparent 0, #000 var(--row-fade-l, 0px),
-          #000 calc(100% - var(--row-fade-r, 0px)), transparent 100%);
+          transparent 0,
+          rgba(0, 0, 0, .35) calc(var(--row-fade-l, 0px) * .45),
+          #000 var(--row-fade-l, 0px),
+          #000 calc(100% - var(--row-fade-r, 0px)),
+          rgba(0, 0, 0, .35)
+            calc(100% - var(--row-fade-r, 0px) * .45),
+          transparent 100%);
       }
       .seg { padding-left: 8px; padding-right: 8px; }
       .table-subnav, .fifa-nav, .mx-months {
@@ -21533,15 +22070,10 @@
      
     function tabRowFade(row) {
       var max = row.scrollWidth - row.clientWidth;
-      var l = 0, r = 0;
+      var FADE = 44, l = 0, r = 0;
       if (max > 1) {
-        var active = tabRowActiveEl(row);
-        var viewL = row.scrollLeft, viewR = viewL + row.clientWidth;
-        var g = active ? tabRowGeom(row, active) : null;
-        if (viewL > 2)
-          l = g ? Math.max(0, Math.min(24, g.left - viewL)) : 24;
-        if (viewL < max - 2)
-          r = g ? Math.max(0, Math.min(24, viewR - g.right)) : 24;
+        l = Math.max(0, Math.min(FADE, row.scrollLeft));
+        r = Math.max(0, Math.min(FADE, max - row.scrollLeft));
       }
       row.style.setProperty("--row-fade-l", l + "px");
       row.style.setProperty("--row-fade-r", r + "px");
@@ -21553,7 +22085,7 @@
         tabRowFade(row);
         return;
       }
-      var pad = 28;
+      var pad = 48;  
       var g = tabRowGeom(row, active);
       var viewL = row.scrollLeft, viewR = viewL + row.clientWidth;
       var target = null;
@@ -26512,7 +27044,7 @@
      
     var INTRO_CREATOR = "Everton Alves";
      
-    var GAME_VERSION = "v2.0.10";
+    var GAME_VERSION = "v2.0.11";
      
     function mbIsInstalledApp() {
       try {
@@ -27633,6 +28165,15 @@
         fotoUnicaCompleta: []
       },
        
+      "v2.0.11": {
+        label: "v2.0.11",
+        date: "23 de dezembro de 2026",
+        novidades: [
+          "Estrutura sem botão mudo: tocar em Melhorar agora sempre responde. A obra paga do caixa livre — o dinheiro que não está carimbado pra verba de transferências — e quando ele não cobre o custo, a tela mostra a conta inteira: custo da obra, caixa livre, quanto falta e quanto está reservado, com o caminho pra liberar (empréstimo pro caixa nas Finanças, venda de jogador ou receitas). O card da área avisa quando falta caixa livre, a tela da área mostra caixa livre e caixa total lado a lado, e a confirmação da obra mostra o caixa livre antes e depois. A mesma resposta vale pra equipamentos, ampliação do estádio, manutenção, campanha, olheiros, rescisão de patrocínio e bônus: nada mais falha em silêncio.",
+          "Ordens nas Táticas: nova seção com instruções individuais por jogador — até duas ordens por titular, seguindo o jogador e valendo no setor, em quem finaliza e arma e nos cartões —, planos por placar ligados aos seus esquemas salvos (vencendo, empatando ou perdendo) e troca automática de esquema durante o jogo: automática, perguntar antes ou só avisar. O desenho novo entra com quem já está em campo, sem gastar substituição, e volta ao esquema pré-definido no apito final.",
+          "Fileira de ícones com desfoque suave: ao rolar as abas, os ícones dos dois lados desfocam e somem aos poucos, sem corte seco — vale pras abas principais e pras fileiras de sub-abas."
+        ]
+      },
       "v2.0.10": {
         label: "v2.0.10",
         date: "23 de dezembro de 2026",
@@ -32819,7 +33360,7 @@
         "Adianta as linhas, pressiona a saída e busca o gol."]
     ];
     function livePostureHTML(m) {
-      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession)
+      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession || m.planAsk)
         return "";
       return '<div class="anim-posture-seg" role="group" ' +
         'aria-label="Postura do time durante a partida">' +
@@ -32845,7 +33386,7 @@
      
     function applyLivePosture(val) {
       var m = ui.match;
-      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession)
+      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession || m.planAsk)
         return;
       if (S.style === val) return;
       if (m.minute < 1) { toast("Espera a bola rolar pra mexer na postura."); return; }
@@ -33180,6 +33721,15 @@
         "antes de qualquer decisão: nada aqui muda sua carreira, " +
         "seu save ou a página inicial real do jogo.</p>" +
         '<div class="test-menu-list">' +
+        '<button type="button" class="menu-btn" data-test-open="dicas">' +
+          '<span class="mb-ic">' + icon("compass") + "</span>" +
+          '<span class="mb-main"><span class="mb-title">' +
+          "Dicas gerais — prévia</span>" +
+          '<span class="mb-meta">Rivalidade viva com histórico entre ' +
+          "clubes, coletiva que mexe na moral e olheiro comparando " +
+          "dois jogadores lado a lado — tudo clicável, só nesta " +
+          "prévia</span></span>" +
+          '<span class="mb-go">' + icon("chev1") + "</span></button>" +
         '<button type="button" class="menu-btn" data-test-open="trofeu">' +
           '<span class="mb-ic">' + icon("trophy") + "</span>" +
           '<span class="mb-main"><span class="mb-title">' +
@@ -33515,6 +34065,497 @@
         esc(homeTeam.n) + " de " + esc(homeKit.name) + " × " +
         esc(awayTeam.n) + " de " + esc(awayKit.name) +
         " — leitura separada dos dois lados no minimapa.</p>";
+    }
+     
+    var gtpState = null;
+    function gtpMyClub() {
+      if (S && S.teams && S.my != null && myTeam()) return myTeam();
+      return ALL_CLUBS.filter(function (c) {
+        return c.n === "Portuguesa";
+      })[0] || ALL_CLUBS[0];
+    }
+    function gtpRivals() {
+      var mine = gtpMyClub();
+      if (S && S.teams && S.my != null) {
+        var same = S.teams.filter(function (tm) {
+          return tm.idx !== S.my && !tm.estOnly && !tm.foreign &&
+            tm.div === mine.div;
+        }).sort(function (a, b) { return (b.str || 0) - (a.str || 0); });
+        if (same.length) return same.slice(0, 4);
+      }
+      return ["Corinthians", "Palmeiras", "São Paulo", "Santos"]
+        .map(function (n) {
+          return ALL_CLUBS.filter(function (c) { return c.n === n; })[0];
+        }).filter(function (c) { return c && c.n !== mine.n; });
+    }
+    function gtpSeed(str) {
+      var h = 2166136261;
+      for (var i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h = Math.imul(h ^ (h >>> 15), 2246822519);
+        h ^= h >>> 13;
+        return ((h >>> 0) % 10000) / 10000;
+      };
+    }
+    var GTP_HIST_NOTES = [
+      "virada nos acréscimos, estádio em delírio",
+      "gol de cabeça no último lance",
+      "pênalti defendido aos 44 do segundo tempo",
+      "expulsão cedo e retranca heroica",
+      "chuva, campo pesado e jogo amarrado",
+      "torcida visitante calada no fim",
+      "estreia de promessa da base com gol",
+      "VAR anulou o gol da vitória deles"
+    ];
+    var GTP_COMPS = ["Brasileirão", "Estadual", "Copa do Brasil",
+      "Brasileirão", "Estadual", "Brasileirão"];
+    function gtpFreshHist(mine, rival) {
+      var rnd = gtpSeed(mine.n + "|" + rival.n);
+      var hist = [];
+      for (var i = 0; i < 6; i++) {
+        var gf = Math.floor(rnd() * 3.4), ga = Math.floor(rnd() * 3.4);
+        hist.push({ gf: gf, ga: ga, comp: GTP_COMPS[i],
+          when: i === 0 ? "último encontro" : (i + 1) + " encontros atrás",
+          note: GTP_HIST_NOTES[Math.floor(rnd() * GTP_HIST_NOTES.length)] });
+      }
+      return hist;
+    }
+    function gtpTempOf(hist) {
+      var close = hist.filter(function (h) {
+        return Math.abs(h.gf - h.ga) <= 1;
+      }).length;
+      var wins = hist.filter(function (h) { return h.gf > h.ga; }).length;
+      var losses = hist.filter(function (h) { return h.gf < h.ga; }).length;
+      return clamp(52 + close * 6 + Math.abs(wins - losses) * 3, 30, 97);
+    }
+    var GTP_QUESTIONS = [
+      { q: "Mister, domingo tem <b>clássico</b> e o rival vem de três vitórias. O que o senhor promete pra torcida?",
+        opts: [
+          ["Prometo raça e vitória", "“Clássico se ganha na raça. Domingo a gente entra pra vencer, sem medo.”",
+            { mor: 5, fans: 6, conf: 1, press: 8 },
+            "Técnico promete vitória no clássico e esquenta a semana",
+            "A torcida abraçou a fala; o vestiário entrou no clima, mas a cobrança subiu."],
+          ["Respeito o rival, jogo é jogado", "“É um grande time. Vamos fazer nosso jogo, com os pés no chão.”",
+            { mor: 1, fans: -2, conf: 4, press: -6 },
+            "Mister esfria o clássico e prega respeito ao rival",
+            "A diretoria gostou da postura; parte da torcida achou morno."],
+          ["Não falo de promessa, falo de trabalho", "“Promessa não entra em campo. O que entra é o trabalho da semana.”",
+            { mor: 3, fans: 1, conf: 3, press: -2 },
+            "Sem promessa: mister desvia e valoriza o trabalho",
+            "Resposta segura, que protege o elenco e não cria manchete contra."]] },
+      { q: "O time vem de <b>três jogos sem vencer</b> e a torcida já cobra. A culpa é de quem, mister?",
+        opts: [
+          ["A responsabilidade é minha", "“Quem escala sou eu. A cobrança é justa e a resposta vem no campo.”",
+            { mor: 6, fans: 2, conf: -2, press: 3 },
+            "Mister assume a culpa e blinda o elenco",
+            "O vestiário fechou com o técnico; a diretoria anotou a pressão."],
+          ["Falta capricho na frente do gol", "“Criamos pra vencer os três. Falta capricho de quem finaliza.”",
+            { mor: -5, fans: 3, conf: 1, press: 5 },
+            "Mister cobra os atacantes em público",
+            "A torcida concordou; os homens de frente não gostaram de ouvir pela imprensa."],
+          ["É fase, o trabalho segue", "“Futebol tem fase. O desempenho é bom e a vitória volta.”",
+            { mor: 2, fans: -4, conf: 2, press: 6 },
+            "“É fase”: mister mantém a calma na má sequência",
+            "O elenco respirou; a arquibancada quer resposta, não explicação."]] },
+      { q: "A <b>promessa da base</b> fez dois gols no treino aberto. Ela joga domingo, mister?",
+        opts: [
+          ["Joga. Quem treina bem, joga", "“Idade não escala time. Se treinou melhor, entra.”",
+            { mor: 4, fans: 7, conf: 0, press: 4 },
+            "Mister abre a porta pra garotada e anima a torcida",
+            "A base se sentiu valorizada e a torcida comprou a ideia."],
+          ["Calma, tudo no seu tempo", "“Ele vai ter a hora dele. Pressa queima promessa.”",
+            { mor: 0, fans: -3, conf: 4, press: -4 },
+            "Mister segura a promessa e pede paciência",
+            "A diretoria aprovou o cuidado com o ativo do clube."],
+          ["Pergunta pro titular da posição", "“Ele sabe o que precisa fazer pra segurar a vaga.”",
+            { mor: -3, fans: 4, conf: -1, press: 7 },
+            "Mister joga a pressão pro titular e cria disputa",
+            "A manchete rendeu; o titular ouviu o recado pela imprensa."]] }
+    ];
+    function gtpCandidates() {
+      if (S && S.teams && S.my != null && myTeam()) {
+        var mine = myTeam();
+        var list = mine.players.map(function (p) {
+          return { p: p, club: mine.n };
+        });
+        (S.market || []).forEach(function (p) {
+          list.push({ p: p, club: p.fromName || "Mercado" });
+        });
+        (S.freeAgents || []).forEach(function (p) {
+          list.push({ p: p, club: "Sem clube" });
+        });
+        return list.filter(function (e) { return e.p && e.p.attrs; });
+      }
+      function ex(id, n, role, age, ovr, pot, sal, attrs) {
+        return { p: { id: id, n: n, natRole: role, age: age, ovr: ovr,
+          pot: pot, sal: sal, attrs: attrs }, club: "Exemplo da prévia" };
+      }
+      return [
+        ex(-1, "Ponta veloz (exemplo)", "PD", 21, 76, 86, 180,
+          { rit: 92, tec: 78, pas: 70, fin: 72, def: 38, fis: 66 }),
+        ex(-2, "Ponta driblador (exemplo)", "PE", 26, 79, 81, 340,
+          { rit: 84, tec: 88, pas: 76, fin: 74, def: 42, fis: 61 }),
+        ex(-3, "Centroavante de área (exemplo)", "CA", 29, 81, 81, 520,
+          { rit: 68, tec: 72, pas: 64, fin: 88, def: 35, fis: 84 }),
+        ex(-4, "Meia armador (exemplo)", "ARM", 24, 78, 85, 300,
+          { rit: 70, tec: 87, pas: 89, fin: 66, def: 48, fis: 62 }),
+        ex(-5, "Volante marcador (exemplo)", "VOL", 27, 77, 78, 260,
+          { rit: 72, tec: 68, pas: 74, fin: 52, def: 86, fis: 85 }),
+        ex(-6, "Zagueiro construtor (exemplo)", "ZAG", 23, 75, 84, 210,
+          { rit: 66, tec: 74, pas: 80, fin: 44, def: 82, fis: 79 })
+      ];
+    }
+    function gtpFreshState() {
+      var mine = gtpMyClub(), rivals = gtpRivals();
+      var cands = gtpCandidates();
+      var sorted = cands.slice().sort(function (a, b) {
+        return b.p.ovr - a.p.ovr;
+      });
+      return {
+        rivalIdx: 0,
+        hist: gtpFreshHist(mine, rivals[0]),
+        simLog: null,
+        press: { mor: 72, conf: 68, fans: 74, press: 40,
+          q: 0, headline: null },
+        cmpA: sorted[0] ? sorted[0].p.id : null,
+        cmpB: sorted[1] ? sorted[1].p.id : null
+      };
+    }
+    function gtpMeter(label, val, cls) {
+      return '<div class="gtp-meter"><div class="gtp-meter-top"><span>' +
+        label + "</span><b>" + Math.round(val) + "</b></div>" +
+        '<div class="gtp-bar ' + (cls || "") + '"><i style="width:' +
+        clamp(val, 0, 100) + '%"></i></div></div>';
+    }
+    function gtpRivalHTML(st) {
+      var mine = gtpMyClub(), rivals = gtpRivals();
+      var rival = rivals[st.rivalIdx] || rivals[0];
+      var hist = st.hist;
+      var wins = hist.filter(function (h) { return h.gf > h.ga; }).length;
+      var draws = hist.filter(function (h) { return h.gf === h.ga; }).length;
+      var losses = hist.filter(function (h) { return h.gf < h.ga; }).length;
+      var gf = hist.reduce(function (s, h) { return s + h.gf; }, 0);
+      var ga = hist.reduce(function (s, h) { return s + h.ga; }, 0);
+      var temp = gtpTempOf(hist);
+      var tempLabel = temp >= 85 ? "fervendo — é clássico de verdade"
+        : temp >= 70 ? "quente — a torcida já provocou a semana toda"
+        : temp >= 55 ? "morna — rivalidade crescendo"
+        : "fria — por enquanto é só mais um jogo";
+      var chips = rivals.map(function (r, i) {
+        return '<button type="button" class="tcp-opt' +
+          (i === st.rivalIdx ? " on" : "") + '" data-gtp-rival="' + i +
+          '" aria-pressed="' + (i === st.rivalIdx) + '">' +
+          '<span class="tcp-check">' + icon("check") + "</span><span><b>" +
+          esc(r.n) + "</b><small>" +
+          (S && r.div ? compOfDiv(r.div).short + " · força " +
+            Math.round(r.str || 0) : "rival de exemplo") +
+          "</small></span></button>";
+      }).join("");
+      var rows = hist.map(function (h) {
+        var res = h.gf > h.ga ? "w" : h.gf === h.ga ? "d" : "l";
+        var resLabel = res === "w" ? "V" : res === "d" ? "E" : "D";
+        return '<li><span class="gtp-res ' + res + '">' + resLabel +
+          "</span><span><b>" + esc(mine.n) + " " + h.gf + " × " + h.ga +
+          " " + esc(rival.n) + "</b> · " + h.comp + " — " + h.note +
+          '</span><span class="gtp-when">' + h.when + "</span></li>";
+      }).join("");
+      return '<div class="tcp-card">' +
+        '<div class="tcp-modes">' + chips + "</div>" +
+        '<div class="gtp-vs"><span class="gtp-side">' + crest(mine) +
+        "<b>" + esc(mine.n) + "</b><small>seu clube</small></span>" +
+        '<span class="gtp-x">×</span>' +
+        '<span class="gtp-side">' + crest(rival) + "<b>" +
+        esc(rival.n) + "</b><small>o rival</small></span></div>" +
+        gtpMeter("Temperatura da rivalidade", temp, "") +
+        '<p class="tcp-summary">' + tempLabel + ". Nos últimos " +
+        hist.length + " encontros: <b>" + wins +
+        (wins === 1 ? " vitória</b>, " : " vitórias</b>, ") +
+        draws + (draws === 1 ? " empate e " : " empates e ") +
+        losses + (losses === 1 ? " derrota, " : " derrotas, ") + gf +
+        " gols marcados e " + ga + " sofridos.</p>" +
+        '<div class="gtp-pills">' +
+        "<span>Retrospecto <b>" + wins + "V " + draws + "E " + losses +
+        "D</b></span>" +
+        "<span>Saldo no confronto <b>" + (gf - ga > 0 ? "+" : "") +
+        (gf - ga) + "</b></span>" +
+        "<span>Último encontro <b>" + hist[0].gf + " × " + hist[0].ga +
+        "</b></span></div>" +
+        '<ul class="gtp-hist">' + rows + "</ul>" +
+        (st.simLog ? '<p class="tcp-summary">' + st.simLog + "</p>" : "") +
+        '<div class="tcp-actions">' +
+        '<button type="button" class="primary" data-gtp-sim>' +
+        icon("flame") + "Simular o próximo clássico</button></div>" +
+        '<p class="tcp-note">No jogo, o histórico nasce dos ' +
+        "<b>seus confrontos reais</b> da carreira e a temperatura " +
+        "mexe com a semana: clássico quente lota o estádio, sobe a " +
+        "moral de quem vence e pesa no vestiário de quem perde. " +
+        "Aqui os encontros são de exemplo, só pra você julgar a tela.</p>" +
+        "</div>";
+    }
+    function gtpPressHTML(st) {
+      var pr = st.press;
+      var meters = gtpMeter("Moral do elenco", pr.mor, "cool") +
+        gtpMeter("Confiança da diretoria", pr.conf, "gold") +
+        gtpMeter("Torcida com você", pr.fans, "cool") +
+        gtpMeter("Pressão da imprensa", pr.press, "");
+      var body;
+      if (pr.headline) {
+        var d = pr.headline.delta;
+        function delta(label, v) {
+          if (!v) return "";
+          return label + ' <span class="gtp-delta ' +
+            (v > 0 ? "up" : "down") + '">' + (v > 0 ? "+" : "") + v +
+            "</span> · ";
+        }
+        body = '<div class="gtp-headline"><small>Manchete do dia seguinte</small>' +
+          "<b>“" + pr.headline.title + "”</b><p>" + pr.headline.text +
+          "</p><p>" + delta("Moral", d.mor) + delta("Diretoria", d.conf) +
+          delta("Torcida", d.fans) + delta("Pressão", d.press) +
+          "</p></div>" +
+          '<div class="tcp-actions"><button type="button" class="primary" ' +
+          'data-gtp-press-next>' + icon("mic") +
+          (pr.q + 1 < GTP_QUESTIONS.length
+            ? "Próxima pergunta" : "Fechar a coletiva") +
+          "</button></div>";
+      } else if (pr.q < GTP_QUESTIONS.length) {
+        var q = GTP_QUESTIONS[pr.q];
+        body = '<p class="gtp-q">' + icon("mic") + " " + q.q + "</p>" +
+          '<div class="tcp-opts">' + q.opts.map(function (o, i) {
+            return '<button type="button" class="tcp-opt" ' +
+              'data-gtp-answer="' + i + '">' +
+              '<span class="tcp-check">' + icon("check") +
+              "</span><span><b>" + o[0] + "</b><small>" + o[1] +
+              "</small></span></button>";
+          }).join("") + "</div>";
+      } else {
+        var verdict = pr.mor >= 78 && pr.fans >= 78
+          ? "Você saiu da sala maior do que entrou: elenco fechado, torcida junto e a semana a seu favor."
+          : pr.press >= 65
+          ? "A sala virou panela de pressão: cada resposta virou cobrança pra domingo."
+          : "Coletiva administrada: ninguém saiu machucado e o foco volta pro campo.";
+        body = '<p class="gtp-q"><b>Fim da coletiva.</b> ' + verdict +
+          "</p>" +
+          '<div class="tcp-actions"><button type="button" class="primary" ' +
+          'data-gtp-press-reset>' + icon("refresh") +
+          "Responder de novo, de outro jeito</button></div>";
+      }
+      return '<div class="tcp-card">' + meters + body +
+        '<p class="tcp-note">No jogo, a coletiva aparece antes de ' +
+        "<b>jogo grande e clássico</b> (e depois de derrota feia): " +
+        "a resposta mexe de verdade na moral do elenco, na " +
+        "confiança da diretoria e na torcida — e a manchete aparece " +
+        "na Y. Aqui os números são da prévia, sua carreira não muda.</p>" +
+        "</div>";
+    }
+    function gtpCmpHTML(st) {
+      var cands = gtpCandidates();
+      function find(id) {
+        return cands.filter(function (e) { return e.p.id === id; })[0] ||
+          cands[0];
+      }
+      var A = find(st.cmpA), B = find(st.cmpB);
+      if (!A || !B) return '<div class="tcp-card"><p class="tcp-note">' +
+        "Sem jogadores pra comparar nesta prévia.</p></div>";
+      function options(selId) {
+        return cands.slice().sort(function (a, b) {
+          return b.p.ovr - a.p.ovr;
+        }).map(function (e) {
+          return '<option value="' + e.p.id + '"' +
+            (e.p.id === selId ? " selected" : "") + ">" +
+            esc(e.p.n) + " · " + e.p.natRole + " · " + e.p.ovr +
+            "</option>";
+        }).join("");
+      }
+      function who(e) {
+        var p = e.p;
+        return '<div class="gtp-cmp-who"><b>' + esc(p.n) + "</b>" +
+          "<small>" + ROLES[p.natRole].label + " · " + p.age +
+          " anos · " + esc(e.club) + "<br>potencial " + (p.pot || p.ovr) +
+          " · valor " + fmtMoney(valueOf(p)) + " · salário " +
+          fmtMoney(p.sal) + "/mês</small><br>" +
+          '<span class="gtp-cmp-ovr">' + p.ovr + "</span></div>";
+      }
+      var ATTRS = [["rit", "Ritmo"], ["tec", "Técnica"], ["pas", "Passe"],
+        ["fin", "Finaliz."], ["def", "Defesa"], ["fis", "Físico"]];
+      var winsA = 0, winsB = 0;
+      var rows = ATTRS.map(function (at) {
+        var va = A.p.attrs[at[0]] || 0, vb = B.p.attrs[at[0]] || 0;
+        if (va > vb) winsA++; else if (vb > va) winsB++;
+        return '<div class="gtp-attr">' +
+          '<span class="gtp-num' + (va > vb ? " win" : "") + '">' + va +
+          '</span><span class="gtp-track left"><i class="' +
+          (va > vb ? "win" : "") + '" style="width:' + clamp(va, 0, 100) +
+          '%"></i></span><span class="gtp-name">' + at[1] + "</span>" +
+          '<span class="gtp-track"><i class="' + (vb > va ? "win" : "") +
+          '" style="width:' + clamp(vb, 0, 100) + '%"></i></span>' +
+          '<span class="gtp-num' + (vb > va ? " win" : "") + '">' + vb +
+          "</span></div>";
+      }).join("");
+      var better = A.p.ovr === B.p.ovr
+        ? (winsA === winsB ? null : winsA > winsB ? A : B)
+        : (A.p.ovr > B.p.ovr ? A : B);
+      var younger = A.p.age === B.p.age ? null
+        : (A.p.age < B.p.age ? A : B);
+      var cheaper = valueOf(A.p) === valueOf(B.p) ? null
+        : (valueOf(A.p) < valueOf(B.p) ? A : B);
+      var verdict = "<p>" +
+        (better
+          ? "Hoje, quem entrega mais é <b>" + esc(better.p.n) + "</b> (" +
+            better.p.ovr + " contra " + (better === A ? B : A).p.ovr +
+            ", vencendo " + Math.max(winsA, winsB) + " dos 6 atributos). "
+          : "Hoje os dois estão <b>no mesmo nível</b> — a escolha é pelo encaixe no seu esquema. ") +
+        (younger
+          ? "Pro futuro, <b>" + esc(younger.p.n) + "</b> tem " +
+            younger.p.age + " anos e potencial " +
+            (younger.p.pot || younger.p.ovr) + ". "
+          : "") +
+        (cheaper
+          ? "No bolso, <b>" + esc(cheaper.p.n) + "</b> custa menos: " +
+            fmtMoney(valueOf(cheaper.p)) + " de valor e " +
+            fmtMoney(cheaper.p.sal) + " de salário."
+          : "") + "</p>";
+      return '<div class="tcp-card">' +
+        '<div class="gtp-cmp-head">' +
+        '<div class="gtp-cmp-pick"><label for="gtp-cmp-a">Jogador A</label>' +
+        '<select id="gtp-cmp-a" data-gtp-cmp="a">' + options(A.p.id) +
+        "</select>" + who(A) + "</div>" +
+        '<button type="button" class="gtp-swap" data-gtp-swap ' +
+        'aria-label="Trocar os lados da comparação">' + icon("swap") +
+        "</button>" +
+        '<div class="gtp-cmp-pick"><label for="gtp-cmp-b">Jogador B</label>' +
+        '<select id="gtp-cmp-b" data-gtp-cmp="b">' + options(B.p.id) +
+        "</select>" + who(B) + "</div></div>" +
+        rows +
+        '<div class="gtp-verdict"><h4>' + icon("search") +
+        "Parecer do olheiro</h4>" + verdict + "</div>" +
+        '<p class="tcp-note">No jogo, o olheiro compara <b>qualquer ' +
+        "dois jogadores</b> — seu titular contra o alvo do mercado, " +
+        "dois alvos entre si, a promessa da base contra quem joga " +
+        "hoje — com o parecer dele no fim. " +
+        (S && S.teams && S.my != null
+          ? "Aqui a lista é o seu elenco, o mercado e os sem clube, " +
+            "só leitura: nada muda na carreira."
+          : "Sem carreira carregada, os jogadores são de exemplo.") +
+        "</p></div>";
+    }
+    function gtpBodyHTML(st) {
+      return '<p class="tcp-lead">Mister, três dicas gerais ' +
+        "<b>funcionando aqui na prévia</b> pra você julgar: mexe em " +
+        "tudo e vê o efeito. Nada aqui toca na sua carreira.</p>" +
+        '<section class="tcp-sec"><div class="tcp-sec-head">' +
+        '<span class="tcp-sec-ic">' + icon("flame") + "</span><div>" +
+        "<h3>1 · Rivalidade viva</h3>" +
+        "<p>Histórico entre clubes com temperatura: clássico que " +
+        "esquenta a semana.</p></div></div>" +
+        gtpRivalHTML(st) + "</section>" +
+        '<section class="tcp-sec"><div class="tcp-sec-head">' +
+        '<span class="tcp-sec-ic">' + icon("mic") + "</span><div>" +
+        "<h3>2 · Coletiva que mexe na moral</h3>" +
+        "<p>Resposta na sala de imprensa vira manchete — e número " +
+        "no vestiário.</p></div></div>" +
+        gtpPressHTML(st) + "</section>" +
+        '<section class="tcp-sec"><div class="tcp-sec-head">' +
+        '<span class="tcp-sec-ic">' + icon("search") + "</span><div>" +
+        "<h3>3 · Olheiro compara dois jogadores</h3>" +
+        "<p>Lado a lado, atributo por atributo, com parecer no fim." +
+        "</p></div></div>" +
+        gtpCmpHTML(st) + "</section>" +
+        '<p class="tcp-note">Prévia do Menu de teste: <b>nada disso ' +
+        "entrou no jogo ainda</b>. Pontos pra você decidir: a " +
+        "rivalidade mexe só na moral ou também no <b>ingresso e na " +
+        "torcida</b>? A coletiva aparece só em <b>jogo grande</b> ou " +
+        "toda semana? E o olheiro compara também com a <b>promessa " +
+        "da base</b>? Se aprovar, entra no jogo aqui no Espaço pra " +
+        "testar na carreira, acumulando pra próxima versão.</p>";
+    }
+    function tipsPreviewHTML() {
+      gtpState = gtpFreshState();
+      return '<div class="tcp-prev"><div class="tcp-wrap" data-gtp-root>' +
+        gtpBodyHTML(gtpState) + "</div></div>";
+    }
+    function bindTipsPreview(el) {
+      var root = el.querySelector("[data-gtp-root]");
+      if (!root || !gtpState) return;
+      function update() { root.innerHTML = gtpBodyHTML(gtpState); }
+      root.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target : null;
+        if (!t) return;
+        var st = gtpState, btn;
+        if ((btn = t.closest("[data-gtp-rival]"))) {
+          st.rivalIdx = +btn.getAttribute("data-gtp-rival");
+          var rivals = gtpRivals();
+          st.hist = gtpFreshHist(gtpMyClub(), rivals[st.rivalIdx]);
+          st.simLog = null;
+          update(); return;
+        }
+        if (t.closest("[data-gtp-sim]")) {
+          var mine = gtpMyClub(), rival = gtpRivals()[st.rivalIdx];
+          var edge = (mine.str && rival.str)
+            ? clamp((mine.str - rival.str) * 0.03, -0.18, 0.18) : 0;
+          var roll = Math.random();
+          var gf, ga;
+          if (roll < 0.42 + edge) { gf = 1 + Math.floor(Math.random() * 3); ga = Math.floor(Math.random() * gf); }
+          else if (roll < 0.68 + edge) { gf = ga = Math.floor(Math.random() * 3); }
+          else { ga = 1 + Math.floor(Math.random() * 3); gf = Math.floor(Math.random() * ga); }
+          st.hist.forEach(function (h, i) {
+            h.when = i === 0 ? "encontro anterior"
+              : (i + 1) + " encontros atrás";
+          });
+          st.hist.unshift({ gf: gf, ga: ga, comp: "Clássico simulado",
+            when: "agora, na prévia",
+            note: GTP_HIST_NOTES[Math.floor(Math.random() *
+              GTP_HIST_NOTES.length)] });
+          st.hist = st.hist.slice(0, 8);
+          st.simLog = gf > ga
+            ? "<b>Vitória no clássico!</b> No jogo, a moral do elenco " +
+              "subiria, a torcida lotaria o próximo jogo em casa e a " +
+              "temperatura da rivalidade esquentaria pro reencontro."
+            : gf === ga
+            ? "<b>Empate no clássico.</b> Ninguém sai feliz: moral " +
+              "neutra, provocação guardada pro próximo encontro."
+            : "<b>Derrota no clássico.</b> No jogo, o vestiário " +
+              "sentiria, a cobrança da torcida subiria e a coletiva " +
+              "pós-jogo ficaria pesada.";
+          update(); return;
+        }
+        if ((btn = t.closest("[data-gtp-answer]"))) {
+          var q = GTP_QUESTIONS[st.press.q];
+          if (!q) return;
+          var opt = q.opts[+btn.getAttribute("data-gtp-answer")];
+          var d = opt[2];
+          st.press.mor = clamp(st.press.mor + d.mor, 5, 99);
+          st.press.conf = clamp(st.press.conf + d.conf, 5, 99);
+          st.press.fans = clamp(st.press.fans + d.fans, 5, 99);
+          st.press.press = clamp(st.press.press + d.press, 5, 99);
+          st.press.headline = { title: opt[3], text: opt[4], delta: d };
+          update(); return;
+        }
+        if (t.closest("[data-gtp-press-next]")) {
+          st.press.headline = null;
+          st.press.q++;
+          update(); return;
+        }
+        if (t.closest("[data-gtp-press-reset]")) {
+          st.press = { mor: 72, conf: 68, fans: 74, press: 40,
+            q: 0, headline: null };
+          update(); return;
+        }
+        if (t.closest("[data-gtp-swap]")) {
+          var tmp = st.cmpA; st.cmpA = st.cmpB; st.cmpB = tmp;
+          update(); return;
+        }
+      });
+      root.addEventListener("change", function (e) {
+        var sel = e.target.closest && e.target.closest("[data-gtp-cmp]");
+        if (!sel) return;
+        var id = parseInt(sel.value, 10);
+        if (sel.getAttribute("data-gtp-cmp") === "a") gtpState.cmpA = id;
+        else gtpState.cmpB = id;
+        update();
+      });
     }
      
     var importerCatalogCache = null;
@@ -35617,18 +36658,20 @@
       var isTest = kind === "test";
       var isImpPrev = kind === "import-preview";
       var isTrPrev = kind === "trophy-preview";
+      var isTipsPrev = kind === "tips-preview";
       var title = isConfig ? "Configurações"
         : isTest ? "Menu de teste"
         : isImpPrev ? "Importador por códigos — prévia"
         : isTrPrev ? "Troféu 3D"
+        : isTipsPrev ? "Dicas gerais — prévia"
         : "Patch Notes";
-      var backLabel = (isImpPrev || isTrPrev)
+      var backLabel = (isImpPrev || isTrPrev || isTipsPrev)
         ? "Menu de teste" : "Menu";
       return '<div class="intro-login" data-intro-bg="' +
         introBgMode() + '">' +
         introBgHTML() +
         '<div class="menu-panel-wrap"><div class="menu-panel' +
-          (isImpPrev ? " test-wide" : "") +
+          ((isImpPrev || isTipsPrev) ? " test-wide" : "") +
           '" role="dialog" aria-label="' +
           title + '">' +
         '<div class="menu-panel-head">' +
@@ -35639,6 +36682,7 @@
         '<h2>' + icon(isConfig ? "gear"
             : isImpPrev ? "upload"
             : isTrPrev ? "trophy"
+            : isTipsPrev ? "compass"
             : isTest ? "eye" : "file") +
           title + "</h2>" +
         '<span class="menu-panel-version">' + introVersionLabel() + "</span>" +
@@ -35648,6 +36692,7 @@
             : isTest ? testMenuHTML()
             : isImpPrev ? importerPreviewHTML()
             : isTrPrev ? trophyPreviewHTML()
+            : isTipsPrev ? tipsPreviewHTML()
             : patchNotesListHTML()) +
         "</div></div></div></div>";
     }
@@ -35658,7 +36703,8 @@
       if (st.phase === "hq" && st.showLogin) st.showLogin();
       else if (st.phase === "login" && st.showMenu) st.showMenu();
       else if ((st.phase === "import-preview" ||
-          st.phase === "trophy-preview") && st.showPanel)
+          st.phase === "trophy-preview" ||
+          st.phase === "tips-preview") && st.showPanel)
         st.showPanel("test");
       else if ((st.phase === "config" || st.phase === "notes" ||
           st.phase === "test") && st.showMenu)
@@ -35671,7 +36717,8 @@
       if (!st || st.done) return false;
       if (st.phase === "hq" && st.showLogin) { st.showLogin(); return true; }
       if ((st.phase === "import-preview" ||
-          st.phase === "trophy-preview") && st.showPanel) {
+          st.phase === "trophy-preview" ||
+          st.phase === "tips-preview") && st.showPanel) {
         st.showPanel("test"); return true;
       }
       if ((st.phase === "config" || st.phase === "notes" ||
@@ -35888,11 +36935,11 @@
         cleanupIntroHq();
         if (kind !== "config" && kind !== "notes" &&
             kind !== "test" && kind !== "import-preview" &&
-            kind !== "trophy-preview")
+            kind !== "trophy-preview" && kind !== "tips-preview")
           kind = "notes";
          
         if ((kind === "test" || kind === "import-preview" ||
-            kind === "trophy-preview") &&
+            kind === "trophy-preview" || kind === "tips-preview") &&
             !mbTestMenuVisible()) kind = "notes";
         st.phase = kind;
         st.menuGuard = true;  
@@ -35906,6 +36953,8 @@
               ? "Importador por códigos — prévia"
             : kind === "trophy-preview"
               ? "Tela de campeão — troféu 3D — prévia"
+            : kind === "tips-preview"
+              ? "Dicas gerais — prévia"
             : "Patch Notes");
         var panel = el.querySelector(".menu-panel");
         if (panel) panel.addEventListener("click", function (e) {
@@ -35919,7 +36968,8 @@
           back.addEventListener("click", function () {
             if (st.menuGuard) return;
             if (kind === "import-preview" ||
-                kind === "trophy-preview")
+                kind === "trophy-preview" ||
+                kind === "tips-preview")
               showPanel("test");
             else showMenu();
           });
@@ -35934,6 +36984,8 @@
                 showPanel("import-preview");
               else if (openKind === "trofeu")
                 showPanel("trophy-preview");
+              else if (openKind === "dicas")
+                showPanel("tips-preview");
             });
           });
         }
@@ -35944,6 +36996,10 @@
         if (kind === "trophy-preview") {
            
           bindTrophyPreview(el);
+        }
+        if (kind === "tips-preview") {
+           
+          bindTipsPreview(el);
         }
         if (kind === "config") {
           var body = el.querySelector(".menu-panel-body");
@@ -42020,6 +43076,23 @@
      
     function finFreeCash() { return Math.round((S.budget || 0) - finEarmarked()); }
      
+    function finFreeShortText(cost, what) {
+      var free = finFreeCash(), earm = finEarmarked();
+      return (what || "Isso") + " custa " + fmtMoney(cost) +
+        " e o caixa livre é " + fmtMoney(Math.max(0, free)) +
+        " — faltam " + fmtMoney(cost - free) + "." +
+        (earm > 0 ? " Do caixa total de " + fmtMoney(S.budget) + ", " +
+          fmtMoney(earm) + " está carimbado pra verba de transferências" +
+          " e não paga gasto do clube." : "");
+    }
+    function finFreeShortHTML(cost, what) {
+      return "<p>" + finFreeShortText(cost, what) + "</p>" +
+        "<p>Pra liberar caixa livre: empréstimo bancário com finalidade " +
+        "<b>pro caixa</b> nas Finanças, venda de jogador (a parte livre " +
+        "do que entra) ou esperar as receitas caírem. A liberação extra " +
+        "da diretoria é só pra verba de transferências — não paga obra.</p>";
+    }
+     
     function finCaixaLivre() {
       return Math.round((S.budget || 0) - finReserve().total - finEarmarked());
     }
@@ -43657,6 +44730,514 @@
         (TEAM_STYLES[sc.teamStyle] ? TEAM_STYLES[sc.teamStyle].label : "Posse de Bola") +
         " · postura " + postureLabel(sc.style);
     }
+     
+    var INSTR_FAMILY = {
+      GOL: "gol", LD: "lat", LE: "lat", ALD: "lat", ALE: "lat",
+      ZAG: "zag", LIB: "zag", VOL: "vol", MC: "meio", MD: "lado",
+      ME: "lado", ARM: "arma", MAT: "arma", PONTA: "lado",
+      PD: "lado", PE: "lado", CA: "ata", SA: "ata", F9: "ata",
+      PIVO: "ata"
+    };
+     
+    var INSTR_OPTS = {
+      gol: [
+        ["curto", "Sair jogando curto", "Reposição no pé dos zagueiros: mais posse e saída limpa, mais risco perto do gol.",
+          { mid: 0.22, def: -0.12, create: 1.15 }],
+        ["longo", "Lançar longo", "Bola direto pro ataque: alivia a pressão e briga pela segunda bola, mas entrega a posse.",
+          { atk: 0.18, mid: -0.18 }],
+        ["linha", "Ficar na linha", "Não sai do gol: protege o chute de perto, perde as bolas nas costas da zaga.",
+          { def: 0.22, atk: -0.08 }]
+      ],
+      lat: [
+        ["apoiar", "Apoiar o ataque", "Sobe até a linha de fundo: dobra pelo lado e cruza, abre espaço nas costas.",
+          { atk: 0.24, def: -0.2, create: 1.3, goal: 1.2 }],
+        ["guardar", "Guardar posição", "Fica na linha da zaga: lado fechado, menos cruzamento dos dois lados.",
+          { def: 0.26, atk: -0.16, create: 0.8 }],
+        ["fechar", "Fechar por dentro", "Vira terceiro zagueiro com a bola: protege o meio, libera o ponta.",
+          { def: 0.16, mid: 0.14, atk: -0.1 }]
+      ],
+      zag: [
+        ["agressivo", "Marcação agressiva", "Cola no atacante e antecipa: ganha duelos, arrisca a falta e o cartão.",
+          { def: 0.24, card: 1.55 }],
+        ["cobertura", "Fazer a cobertura", "Fica um passo atrás do companheiro: protege as costas da zaga, sai menos pra antecipar.",
+          { def: 0.2, mid: -0.08 }],
+        ["sair", "Sair com a bola", "Conduz até o meio: quebra a primeira pressão adversária, expõe o espaço que deixou.",
+          { mid: 0.24, def: -0.14, create: 1.2 }]
+      ],
+      vol: [
+        ["proteger", "Proteger a zaga", "Fica na frente dos zagueiros: fecha o chute de fora da área, chega menos na frente.",
+          { def: 0.28, atk: -0.12, goal: 0.75 }],
+        ["pressionar", "Pressionar alto", "Sobe pra roubar no campo deles: ganha bola alta, expõe as costas e arrisca o cartão.",
+          { atk: 0.2, def: -0.22, card: 1.4 }],
+        ["distribuir", "Distribuir o jogo", "Baixa entre os zagueiros e dita o ritmo da saída: posse maior, chegada menor.",
+          { mid: 0.28, atk: -0.08, create: 1.25 }]
+      ],
+      meio: [
+        ["entrelinhas", "Cair entre linhas", "Recebe nas costas dos volantes deles: gira e acha o passe, some da marcação do meio.",
+          { atk: 0.2, mid: -0.06, create: 1.35, goal: 1.15 }],
+        ["acelerar", "Acelerar o jogo", "Um toque e vertical: transição rápida, mais erro de passe e menos controle.",
+          { atk: 0.24, mid: -0.16, create: 1.15 }],
+        ["posse", "Segurar a posse", "Gira a bola e esfria o jogo: controla o relógio, cria menos chance clara.",
+          { mid: 0.26, atk: -0.14, create: 0.9 }]
+      ],
+      arma: [
+        ["entrelinhas", "Cair entre linhas", "Recebe nas costas dos volantes deles: gira e acha o passe, some da marcação do meio.",
+          { atk: 0.22, mid: -0.06, create: 1.4, goal: 1.2 }],
+        ["acelerar", "Acelerar o jogo", "Um toque e vertical: transição rápida, mais erro de passe e menos controle.",
+          { atk: 0.26, mid: -0.16, create: 1.15, goal: 1.1 }],
+        ["posse", "Segurar a posse", "Gira a bola e esfria o jogo: controla o relógio, cria menos chance clara.",
+          { mid: 0.26, atk: -0.14, create: 0.9 }]
+      ],
+      lado: [
+        ["cortar", "Cortar pra dentro", "Traz pra perna boa e finaliza: abre o corredor pro lateral, estreita o ataque.",
+          { atk: 0.2, goal: 1.45, create: 0.9 }],
+        ["fundo", "Ir à linha de fundo", "Alarga o campo e cruza: estica a defesa deles, finaliza menos.",
+          { atk: 0.16, create: 1.4, goal: 0.8 }],
+        ["fechar", "Fechar pra finalizar", "Vira segundo atacante na área: mais gente no cruzamento, lado descoberto atrás.",
+          { atk: 0.24, def: -0.14, goal: 1.5 }]
+      ],
+      ata: [
+        ["espaco", "Atacar o espaço", "Corre nas costas da zaga: vive da bola enfiada, participa menos da construção.",
+          { atk: 0.2, goal: 1.45, create: 0.8 }],
+        ["costas", "Segurar de costas", "Pivô pra tabela: prende os zagueiros e abre pros pontas, finaliza de mais longe.",
+          { atk: 0.14, mid: 0.1, create: 1.35, goal: 0.9 }],
+        ["pressionar", "Pressionar a zaga", "Primeiro defensor: força o chutão deles, gasta fôlego e arrisca o cartão.",
+          { def: 0.18, atk: 0.08, card: 1.5, goal: 0.92 }]
+      ]
+    };
+    function instrFamilyOf(role) { return INSTR_FAMILY[role] || "meio"; }
+    function instrOptDef(fam, key) {
+      var opts = INSTR_OPTS[fam] || [];
+      for (var i = 0; i < opts.length; i++)
+        if (opts[i][0] === key) return opts[i];
+      return null;
+    }
+    var PLAN_KEYS = ["win", "draw", "lose"];
+    var PLAN_META = {
+      win: ["Vencendo", "Segurar o resultado sem chamar o adversário pra cima"],
+      draw: ["Empatando", "Buscar a vitória na reta final"],
+      lose: ["Perdendo", "Virar o jogo antes que seja tarde"]
+    };
+    function planDefaults() {
+      return { mode: "ask",
+        win: { on: true, scheme: null, posture: "def", min: 75 },
+        draw: { on: true, scheme: null, posture: "ofe", min: 80 },
+        lose: { on: true, scheme: null, posture: "ofe", min: 65 } };
+    }
+     
+    function ensureOrders() {
+      if (!S) return;
+      if (!S.instr || typeof S.instr !== "object" || Array.isArray(S.instr))
+        S.instr = {};
+      var mine = {};
+      myTeam().players.forEach(function (p) { mine[p.id] = 1; });
+      Object.keys(S.instr).forEach(function (pid) {
+        var list = S.instr[pid];
+        if (!mine[pid] || !Array.isArray(list)) { delete S.instr[pid]; return; }
+        var seen = {};
+        S.instr[pid] = list.filter(function (e) {
+          if (!e || !instrOptDef(e.fam, e.k) || seen[e.fam + ":" + e.k])
+            return false;
+          seen[e.fam + ":" + e.k] = 1;
+          return true;
+        }).slice(0, 2);
+        if (!S.instr[pid].length) delete S.instr[pid];
+      });
+      var def = planDefaults();
+      if (!S.plans || typeof S.plans !== "object") S.plans = def;
+      if (["auto", "ask", "notify"].indexOf(S.plans.mode) < 0)
+        S.plans.mode = "ask";
+      PLAN_KEYS.forEach(function (key) {
+        var plan = S.plans[key];
+        if (!plan || typeof plan !== "object") plan = S.plans[key] = def[key];
+        plan.on = plan.on !== false;
+        if (plan.scheme !== 0 && plan.scheme !== 1 && plan.scheme !== 2)
+          plan.scheme = null;
+        if (["def", "eq", "ofe"].indexOf(plan.posture) < 0)
+          plan.posture = def[key].posture;
+        plan.min = clamp(Math.round((finNum(plan.min, def[key].min)) / 5) * 5,
+          45, 90);
+      });
+    }
+    function instrEntries(p) {
+      if (!S || !S.instr || !p) return [];
+      return S.instr[p.id] || [];
+    }
+     
+    function instrActive(p, role) {
+      var fam = instrFamilyOf(role);
+      return instrEntries(p).filter(function (e) { return e.fam === fam; })
+        .map(function (e) { return instrOptDef(fam, e.k); })
+        .filter(Boolean);
+    }
+    function instrCount(p) { return instrEntries(p).length; }
+     
+    function instrSectorFx(xi, effRoles) {
+      var fx = { atk: 0, mid: 0, def: 0 };
+      if (!S || !S.instr) return fx;
+      xi.forEach(function (p, i) {
+        if (!p) return;
+        instrActive(p, effRoles[i]).forEach(function (opt) {
+          var e = opt[3] || {};
+          fx.atk += e.atk || 0; fx.mid += e.mid || 0; fx.def += e.def || 0;
+        });
+      });
+      fx.atk = clamp(fx.atk, -0.9, 0.9);
+      fx.mid = clamp(fx.mid, -0.9, 0.9);
+      fx.def = clamp(fx.def, -0.9, 0.9);
+      return fx;
+    }
+    function instrWeight(p, role, kind) {
+      if (!S || !S.instr || !p) return 1;
+      var w = 1;
+      instrActive(p, role).forEach(function (opt) {
+        var v = (opt[3] || {})[kind];
+        if (v) w *= v;
+      });
+      return clamp(w, 0.45, 2.2);
+    }
+     
+    function instrCardWeight(p) {
+      if (!S || !S.instr || !p || !S.xiSlots) return 1;
+      var idx = S.xiSlots.indexOf(p.id);
+      if (idx < 0) return 1;
+      return instrWeight(p, rolesOf(myTeam(), S.formation)[idx], "card");
+    }
+    function toggleInstr(p, role, key) {
+      ensureOrders();
+      var fam = instrFamilyOf(role);
+      if (!instrOptDef(fam, key)) return null;
+      var list = S.instr[p.id] || (S.instr[p.id] = []);
+      var at = -1;
+      list.forEach(function (e, i) {
+        if (e.fam === fam && e.k === key) at = i;
+      });
+      if (at >= 0) list.splice(at, 1);
+      else {
+        if (list.length >= 2) list.shift();  
+        list.push({ k: key, fam: fam });
+      }
+      if (!list.length) delete S.instr[p.id];
+      return instrOptDef(fam, key);
+    }
+    function planKeyForDiff(diff) {
+      return diff > 0 ? "win" : diff < 0 ? "lose" : "draw";
+    }
+    function planSchemeOf(plan) {
+      if (!plan || plan.scheme == null) return null;
+      ensureTacticSchemes();
+      return S.tactics[plan.scheme] || null;
+    }
+    function planDescribe(plan) {
+      var sc = planSchemeOf(plan);
+      return (sc ? "esquema <b>" + esc(sc.name) + "</b> (" +
+          esc(sc.formation) + "), " : "manter o desenho, ") +
+        "postura <b>" + postureLabel(plan.posture) + "</b>";
+    }
+     
+    function planAlreadyIn(plan) {
+      if (S.style !== plan.posture) return false;
+      var sc = planSchemeOf(plan);
+      if (!sc) return true;
+      if (S.formation !== sc.formation) return false;
+      if (sc.teamStyle && teamStyleOf(myTeam()) !== sc.teamStyle)
+        return false;
+      var curRoles = S.slotRoles && !S.slotRoles.every(function (r) { return !r; })
+        ? S.slotRoles : null;
+      return JSON.stringify(curRoles) ===
+        JSON.stringify(sc.slotRoles || null);
+    }
+    function plansAnyOn() {
+      if (!S) return false;
+      ensureOrders();
+      return PLAN_KEYS.some(function (k) { return S.plans[k].on; });
+    }
+     
+    function applyScorePlan(m, key, how) {
+      ensureOrders();
+      var plan = S.plans[key], sc = planSchemeOf(plan);
+      if (sc) {
+        if (S.formation !== sc.formation) setFormationKeepXI(sc.formation);
+        if (sc.teamStyle) setTeamStyle(sc.teamStyle);
+        S.slotRoles = sc.slotRoles ? sc.slotRoles.slice() : null;
+        if (S.slotRoles && S.slotRoles.every(function (r) { return !r; }))
+          S.slotRoles = null;
+      }
+      S.style = plan.posture;
+      discardFutureEvents(m);
+      m.res.events.splice(m.shown, 0, { min: m.minute, type: "sub",
+        side: m.res.h === S.my ? "h" : "a",
+        text: (how === "ask"
+            ? "Você aprovou o plano " + PLAN_META[key][0].toLowerCase() + ": "
+            : "Plano " + PLAN_META[key][0].toLowerCase() + " em ação: ") +
+          (sc ? "entra o desenho do esquema " + sc.name + " (" +
+              sc.formation + ") com quem já está em campo"
+            : "o desenho segue o mesmo") +
+          ", postura " + postureLabel(plan.posture) + " no " +
+          myTeam().n + "." });
+      m.shown++;
+      try { resimRemainder(m, m.minute); } catch (e) {}
+      try { refreshBothXI(); capturePlayedRoles(m); } catch (e) {}
+      toast("Plano " + PLAN_META[key][0].toLowerCase() + " aplicado: " +
+        (sc ? "esquema " + sc.name + ", " : "") + "postura " +
+        postureLabel(plan.posture) + ". No apito final volta à pré-definida.");
+    }
+     
+    function maybeScorePlan(m) {
+      if (!m || m.done || m.phase !== "second" || m.minute < 45 ||
+          m.minute >= 90 || m.pendingSub || m.subSession || m.planAsk ||
+          m.overlayHold) return null;
+      ensureOrders();
+      var sc = scoreNow(m);
+      var gf = m.res.h === S.my ? sc.gh : sc.ga;
+      var ga = m.res.h === S.my ? sc.ga : sc.gh;
+      var key = planKeyForDiff(gf - ga), plan = S.plans[key];
+      if (m.planRefused && m.planRefusedKey !== key) {
+        m.planRefused = null; m.planRefusedKey = null;
+      }
+      if (!plan.on || m.minute < plan.min) return null;
+      var tag = key + "|" + plan.scheme + "|" + plan.posture;
+      m.planHandled = m.planHandled || {};
+      if (m.planHandled[tag] || m.planRefused === tag) return null;
+      if (planAlreadyIn(plan)) { m.planHandled[tag] = 1; return null; }
+      if (S.plans.mode === "auto") {
+        m.planHandled[tag] = 1;
+        applyScorePlan(m, key, "auto");
+        return "applied";
+      }
+      if (S.plans.mode === "ask") {
+        m.planAsk = { key: key, tag: tag };
+        clearTimeout(m.timer);
+        return "ask";
+      }
+      m.planHandled[tag] = 1;
+      m.res.events.splice(m.shown, 0, { min: m.minute, type: "sub",
+        side: m.res.h === S.my ? "h" : "a",
+        text: "Aviso do auxiliar: estamos " +
+          PLAN_META[key][0].toLowerCase() + " aos " + m.minute +
+          "' e o plano pede " + planDescribe(plan).replace(/<\/?b>/g, "") +
+          " — a troca é com você, mister." });
+      m.shown++;
+      return "notified";
+    }
+    function answerPlanAsk(apply) {
+      var m = ui.match;
+      if (!m || !m.planAsk) return;
+      var key = m.planAsk.key, tag = m.planAsk.tag;
+      m.planAsk = null;
+      m.planHandled = m.planHandled || {};
+      if (apply) {
+        m.planHandled[tag] = 1;
+        applyScorePlan(m, key, "ask");
+      } else {
+        m.planRefused = tag; m.planRefusedKey = key;
+        m.res.events.splice(m.shown, 0, { min: m.minute, type: "sub",
+          side: m.res.h === S.my ? "h" : "a",
+          text: "Você mandou manter como está. O auxiliar volta a " +
+            "sugerir se o cenário do placar mudar." });
+        m.shown++;
+      }
+      if (m.skipToEnd && !m.done) { skipMatch(); return; }
+      render();
+      scheduleTick();
+    }
+    function planAskHTML(m) {
+      if (!m || !m.planAsk || m.done) return "";
+      ensureOrders();
+      var key = m.planAsk.key, plan = S.plans[key];
+      var sc = scoreNow(m);
+      var gf = m.res.h === S.my ? sc.gh : sc.ga;
+      var ga = m.res.h === S.my ? sc.ga : sc.gh;
+      return '<div class="plan-ask" role="alertdialog" ' +
+        'aria-label="Auxiliar sugerindo o plano ' +
+        PLAN_META[key][0].toLowerCase() + '"><h3>' + icon("mega") +
+        "Auxiliar na beira do campo · " + m.minute + "'</h3>" +
+        "<p>Mister, estamos <b>" + PLAN_META[key][0].toLowerCase() +
+        "</b> (" + gf + " × " + ga + ") — o plano pede " +
+        planDescribe(plan) + ". " +
+        (planSchemeOf(plan)
+          ? "O desenho entra com quem já está em campo, sem gastar substituição. "
+          : "") + "Aplico agora?</p>" +
+        '<div class="row-btns">' +
+        '<button type="button" class="btn big" data-plan-answer="apply">' +
+        icon("check") + "Aplicar agora</button>" +
+        '<button type="button" class="btn ghost" data-plan-answer="keep">' +
+        icon("x") + "Manter como está</button></div></div>";
+    }
+     
+    function renderOrdensCard() {
+      var t = myTeam();
+      ensureOrders(); ensureTacticSchemes();
+      var xi = assignSlots(t, S.formation, true);
+      var effRoles = rolesOf(t, S.formation);
+      var roleOfId = {};
+      xi.forEach(function (p, i) { if (p) roleOfId[p.id] = effRoles[i]; });
+      var sel = null;
+      if (ui.instrSelId != null)
+        sel = t.players.filter(function (p) {
+          return p.id === ui.instrSelId;
+        })[0] || null;
+      if (!sel) sel = xi[8] || xi[0] || t.players[0];
+      var selRole = roleOfId[sel.id] || sel.natRole;
+      var selFam = instrFamilyOf(selRole);
+      var selEntries = instrEntries(sel);
+      var chips = xi.map(function (p, i) {
+        if (!p) return "";
+        var n = instrCount(p);
+        return '<button type="button" class="ord-chip' +
+          (p.id === sel.id ? " sel" : "") + '" data-ord-player="' + p.id +
+          '" aria-pressed="' + (p.id === sel.id) + '"><small>' +
+          effRoles[i] + " · " + ROLES[effRoles[i]].label + "</small><b>" +
+          esc(shortPlayerName(p.n)) + "</b>" +
+          (n ? '<span class="ord-badge">' + n + "</span>" : "") +
+          "</button>";
+      }).join("");
+      var bench = t.players.filter(function (p) { return !p.starter; })
+        .sort(function (a, b) {
+          return (ROLE_ORDER[a.natRole] || 99) -
+            (ROLE_ORDER[b.natRole] || 99) || b.ovr - a.ovr;
+        });
+      var benchSel = bench.some(function (p) { return p.id === sel.id; });
+      var benchHTML = bench.length
+        ? '<div class="ord-bench"><label for="ord-bench-sel">' +
+          "Ordem pra quem está no banco (vale quando entrar):</label>" +
+          '<select id="ord-bench-sel" data-ord-bench>' +
+          '<option value="">Escolher reserva…</option>' +
+          bench.map(function (p) {
+            var n = instrCount(p);
+            return '<option value="' + p.id + '"' +
+              (p.id === sel.id ? " selected" : "") + ">" +
+              esc(p.n) + " · " + ROLES[p.natRole].label +
+              (n ? " · " + n + (n === 1 ? " instrução" : " instruções") : "") +
+              "</option>";
+          }).join("") + "</select></div>"
+        : "";
+      var opts = (INSTR_OPTS[selFam] || []).map(function (o) {
+        var on = selEntries.some(function (e) {
+          return e.fam === selFam && e.k === o[0];
+        });
+        return '<button type="button" class="ord-opt' + (on ? " on" : "") +
+          '" data-ord-instr="' + o[0] + '" aria-pressed="' + on + '">' +
+          '<span class="ord-check">' + icon("check") + "</span><span><b>" +
+          o[1] + "</b><small>" + o[2] + "</small></span></button>";
+      }).join("");
+      var dormant = selEntries.filter(function (e) {
+        return e.fam !== selFam;
+      });
+      var allTags = [];
+      t.players.forEach(function (p) {
+        instrEntries(p).forEach(function (e) {
+          var def = instrOptDef(e.fam, e.k);
+          if (!def) return;
+          var active = roleOfId[p.id] &&
+            instrFamilyOf(roleOfId[p.id]) === e.fam;
+          allTags.push('<span class="ord-tag' + (active ? "" : " dormant") +
+            '">' + esc(shortPlayerName(p.n)) + " · " + def[1] +
+            (active ? "" : " (guardada)") + "</span>");
+        });
+      });
+      var instrBlock =
+        '<div class="ord-block"><div class="ord-head">' +
+        '<span class="ord-head-ic">' + icon("sliders") + "</span><div>" +
+        "<h3>Instruções individuais</h3>" +
+        "<p>Ordens por jogador, além do esquema: toca num titular " +
+        "(ou escolhe um reserva) e marca até 2.</p></div></div>" +
+        '<div class="ord-chips">' + chips + "</div>" + benchHTML +
+        '<div class="ord-player"><h4><span>' + selRole + "</span> · " +
+        esc(sel.n) + (benchSel ? " (banco)" : "") + "</h4>" +
+        "<p>A instrução <b>segue o jogador</b>: trocou de vaga pra " +
+        "outra família de função, ela fica guardada e volta a valer " +
+        "quando ele voltar. Na partida, mexe no posicionamento, em " +
+        "quem finaliza, quem arma e quem toma cartão — com o custo " +
+        "escrito em cada uma.</p>" +
+        (dormant.length
+          ? "<p>Guardada pra outra função: <b>" + dormant.map(function (e) {
+              return instrOptDef(e.fam, e.k)[1];
+            }).join(", ") + "</b>.</p>" : "") +
+        '<div class="ord-opts">' + opts + "</div></div>" +
+        '<p class="ord-summary"><b>' + allTags.length +
+        (allTags.length === 1 ? " instrução ativa" : " instruções ativas") +
+        "</b> no elenco: " + (allTags.length ? allTags.join("") :
+          "nenhuma — todo mundo joga no padrão do esquema.") + "</p></div>";
+      var plansHTML = '<div class="ord-plans">' +
+        PLAN_KEYS.map(function (key) {
+          var plan = S.plans[key];
+          var schemeOpts = '<option value=""' +
+            (plan.scheme == null ? " selected" : "") +
+            ">Manter o desenho atual</option>" +
+            S.tactics.map(function (sc, i) {
+              if (!sc) return '<option value="' + i + '"' +
+                (plan.scheme === i ? " selected" : "") +
+                ">Esquema " + (i + 1) + " (espaço livre — salve em Esquemas)</option>";
+              return '<option value="' + i + '"' +
+                (plan.scheme === i ? " selected" : "") + ">" +
+                esc(sc.name) + " · " + esc(sc.formation) + "</option>";
+            }).join("");
+          var posture = [["def", "Defensivo"], ["eq", "Equilibrado"],
+            ["ofe", "Ofensivo"]].map(function (p) {
+            return '<button type="button" data-ord-posture="' + key + ":" +
+              p[0] + '"' + (plan.posture === p[0] ? ' class="on"' : "") +
+              ' aria-pressed="' + (plan.posture === p[0]) + '">' + p[1] +
+              "</button>";
+          }).join("");
+          return '<div class="ord-plan' + (plan.on ? "" : " off") + '">' +
+            '<div class="ord-plan-top"><h4>' + PLAN_META[key][0] +
+            "<small>" + PLAN_META[key][1] + "</small></h4>" +
+            '<button type="button" class="ord-switch' +
+            (plan.on ? " on" : "") + '" data-ord-plan-on="' + key +
+            '" aria-pressed="' + plan.on + '" aria-label="Plano ' +
+            PLAN_META[key][0].toLowerCase() +
+            (plan.on ? " ligado" : " desligado") + '"><i></i></button></div>' +
+            '<div class="ord-plan-grid">' +
+            '<div class="ord-field"><label for="ord-scheme-' + key +
+            '">Esquema que entra</label><select id="ord-scheme-' + key +
+            '" data-ord-scheme="' + key + '">' + schemeOpts +
+            "</select></div>" +
+            '<div class="ord-field"><label>Postura</label>' +
+            '<div class="ord-seg">' + posture + "</div></div>" +
+            '<div class="ord-field"><label for="ord-min-' + key +
+            '">A partir do minuto</label><div class="ord-min">' +
+            '<input type="range" id="ord-min-' + key +
+            '" min="45" max="90" step="5" value="' + plan.min +
+            '" data-ord-min="' + key + '"><b>' + plan.min +
+            "'</b></div></div></div></div>";
+        }).join("") + "</div>";
+      var plansBlock =
+        '<div class="ord-block"><div class="ord-head">' +
+        '<span class="ord-head-ic">' + icon("clipboard") + "</span><div>" +
+        "<h3>Planos por placar</h3>" +
+        "<p>Um plano pra cada cenário, usando os esquemas que você " +
+        "já salva. O desenho entra com quem está em campo — ninguém " +
+        "entra nem sai, sem gastar substituição.</p></div></div>" +
+        plansHTML + "</div>";
+      var modes = [
+        ["auto", "Automática", "O plano entra sozinho, sem parar o jogo. A narração registra a troca."],
+        ["ask", "Perguntar antes", "O auxiliar sugere na beira do campo e você decide na hora. O relógio espera."],
+        ["notify", "Só avisar", "Nada muda sem você ir nas táticas da partida; o auxiliar só avisa na narração."]
+      ].map(function (md) {
+        var on = S.plans.mode === md[0];
+        return '<button type="button" class="ord-opt' + (on ? " on" : "") +
+          '" data-ord-mode="' + md[0] + '" aria-pressed="' + on + '">' +
+          '<span class="ord-check">' + icon("check") + "</span><span><b>" +
+          md[1] + "</b><small>" + md[2] + "</small></span></button>";
+      }).join("");
+      var modeBlock =
+        '<div class="ord-block"><div class="ord-head">' +
+        '<span class="ord-head-ic">' + icon("swap") + "</span><div>" +
+        "<h3>Troca automática</h3>" +
+        "<p>Como o plano entra durante o jogo, quando o placar e o " +
+        "minuto baterem.</p></div></div>" +
+        '<div class="ord-modes">' + modes + "</div>" +
+        '<p class="ord-note">Cada plano dispara <b>uma vez por ' +
+        "cenário</b> na partida; recusar a sugestão não pergunta de " +
+        "novo pelo mesmo plano. O que o plano mudar vale só pra " +
+        "partida — no apito final, desenho e postura voltam à " +
+        "pré-definida.</p></div>";
+      return '<div class="' + tacCardCls("ordens") +
+        '" data-tac-section-card="ordens"><h2>' + icon("mega") +
+        'Ordens <span class="right">instruções · planos · troca automática</span></h2>' +
+        instrBlock + plansBlock + modeBlock + "</div>";
+    }
     function aptNote(p, role) {
       if (!role || role === p.natRole || effApt(p, role) >= 97) return "";
       return " (" + p.n + " fora de posição: aptidão " + effApt(p, role) +
@@ -43976,6 +45557,9 @@
         if (S.training.focus === "def") { def += 0.7 * tacF; atk -= 0.3; }
         if (S.training.focus === "pos") { mid += 0.8 * tacF; atk += 0.3 * tacF; }
         if (S.training.focus === "fis") { atk += 0.3; def += 0.3; }
+         
+        var instrFx = instrSectorFx(xi, effRoles);
+        atk += instrFx.atk; mid += instrFx.mid; def += instrFx.def;
       }
       return { atk: atk, def: def, mid: mid, xi: xi };
     }
@@ -46660,6 +48244,7 @@
             (k === "pivo" || k === "homem-area" || roles[i] === "CA" || roles[i] === "PIVO")) w *= 1.4;
         if (tsKey === "posse" && (k === "chega" || k === "armador" || roles[i] === "ARM" || roles[i] === "MAT")) w *= 1.25;
         if (tsKey === "contra-rapido" && (k === "artilheiro" || k === "ponta-driblador")) w *= 1.3;
+        if (S && team.idx === S.my) w *= instrWeight(p, roles[i], "goal");
         w = Math.max(1, Math.round(w));
         for (var j = 0; j < w; j++) pool.push(p);
       });
@@ -46678,6 +48263,7 @@
         if (tsKey === "posse" && (roles[i] === "ARM" || roles[i] === "MC" || roles[i] === "VOL")) w *= 1.3;
         if ((tsKey === "bola-longa" || tsKey === "contra-longa") &&
             (styleOf(p) === "pivo" || styleOf(p) === "homem-area" || roles[i] === "ZAG")) w *= 1.5;
+        if (S && team.idx === S.my) w *= instrWeight(p, roles[i], "create");
         w = Math.max(1, Math.round(w));
         for (var j = 0; j < w; j++) pool.push(p);
       });
@@ -46688,7 +48274,8 @@
       var pool = [];
       xi.forEach(function (p) {
         if (p.pos === "GOL" || excludedId(excludeId, p.id)) return;
-        var w = Math.max(1, Math.round(10 * styleDef(p).card));
+        var w = Math.max(1, Math.round(10 * styleDef(p).card *
+          instrCardWeight(p)));
         for (var j = 0; j < w; j++) pool.push(p);
       });
       return pool.length ? pick(pool) : null;
@@ -62252,6 +63839,8 @@
             "Capitão e cobradores · no Elenco") +
           foldChip("tactics", "Esquemas salvos", "layers", "Esquemas salvos",
             "Até 3 desenhos · nas Táticas") +
+          foldChip("tactics", "Ordens", "mega", "Ordens",
+            "Instruções, planos por placar e troca automática · nas Táticas") +
           foldChip("training", "Evolução do elenco", "trending",
             "Evolução do elenco", "Potencial e progresso · no Treino") +
           foldChip("base", "Copinha sub-20", "base", "Copinha sub-20",
@@ -62581,9 +64170,9 @@
     }
      
      
-    var TAC_SECTIONS = ["campo", "esquemas", "estilo", "variacoes"];
+    var TAC_SECTIONS = ["campo", "esquemas", "estilo", "variacoes", "ordens"];
     var TAC_SECTION_LABELS = { campo: "Campo", esquemas: "Esquemas",
-      estilo: "Estilo", variacoes: "Variações" };
+      estilo: "Estilo", variacoes: "Variações", ordens: "Ordens" };
     function tacSection() {
       return TAC_SECTIONS.indexOf(ui.tacSection) >= 0 ? ui.tacSection : "campo";
     }
@@ -62596,6 +64185,8 @@
       if (p.indexOf("Esquemas") === 0) return "esquemas";
       if (p.indexOf("Estilo") === 0) return "estilo";
       if (p.indexOf("Varia") === 0) return "variacoes";
+      if (p.indexOf("Ordens") === 0 || p.indexOf("Instru") === 0 ||
+          p.indexOf("Plano") === 0) return "ordens";
       return null;
     }
     function tacNavHTML() {
@@ -62826,6 +64417,10 @@
             { star: false }) +
           (capTactics && p.id === capTactics.p.id
             ? '<span class="cap-badge" title="Capitão hoje: ' + escQ(p.n) + '">C</span>' : "") +
+          (instrCount(p)
+            ? '<span class="instr-badge" title="' + instrCount(p) +
+              (instrCount(p) === 1 ? " instrução individual" : " instruções individuais") +
+              ' (aba Ordens)">' + instrCount(p) + "</span>" : "") +
           pulseBadgeHTML(p, false, true) +
           "</button>";
       }).join("");
@@ -63011,7 +64606,7 @@
         '<span><span class="star-insignia" aria-hidden="true">' + icon("star") +
         '</span>estrela midiática / ídolo</span></div>' +
         benchHTML +
-        '<p class="small" style="margin:12px 0 0"><b>Arraste</b> uma cartinha até outra pra trocar · <b>segure</b> pra mudar a função da vaga · <b>deslize pro lado</b> pra trocar entre Campo, Esquemas, Estilo e Variações.</p>' +
+        '<p class="small" style="margin:12px 0 0"><b>Arraste</b> uma cartinha até outra pra trocar · <b>segure</b> pra mudar a função da vaga · <b>deslize pro lado</b> pra trocar entre Campo, Esquemas, Estilo, Variações e Ordens.</p>' +
         '<p class="small muted" style="margin:10px 0 0">' + f.desc + "</p>" + modChips(f) +
         '<p class="small muted" style="margin:10px 0 0">! = improviso na função — o nível cai conforme a aptidão, e ele se adapta jogando ali.</p>' +
         '<button class="btn ghost" id="btn-auto" style="margin-top:12px">' + icon("wand") + 'Escalação automática (melhor encaixe por função)</button></div>' +
@@ -63042,7 +64637,7 @@
         '<button class="btn ghost sm" data-goto="training" style="margin-top:10px">' + icon("training") + 'Ajustar treino da semana</button></div>' +
         '<div class="' + tacCardCls("variacoes") + '" data-tac-section-card="variacoes"><h2>' + icon("layers") + 'Variações táticas <span class="right">' + Object.keys(FORMATIONS).length + ' desenhos</span></h2>' +
         '<p class="small muted" style="margin:4px 0 0">Trocar de variação mantém os mesmos 11, reencaixados no novo desenho.</p>' +
-        families + "</div></div>";
+        families + "</div>" + renderOrdensCard() + "</div>";
     }
 
      
@@ -64033,7 +65628,11 @@
               ? '<button class="btn sm" disabled>' + icon("wrench") + "Obra em andamento</button>"
               : cost === null
               ? '<span class="tag good">' + icon("check") + 'Nível máximo</span>'
-              : '<button class="btn sm" data-upgrade="' + f.key + '"' + (S.budget >= cost ? "" : " disabled") + ">" + icon("arrowUp") + "Melhorar p/ nível " + (lvl + 1) + " · " + fmtMoney(cost) + " · obra de " + workDaysLabel(facWorkDays(lvl + 1)) + "</button>") +
+              : '<button class="btn sm" data-upgrade="' + f.key + '"' + (S.budget >= cost ? "" : " disabled") + ">" + icon("arrowUp") + "Melhorar p/ nível " + (lvl + 1) + " · " + fmtMoney(cost) + " · obra de " + workDaysLabel(facWorkDays(lvl + 1)) + "</button>" +
+              (cost !== null && !wCard && S.budget >= cost && finFreeCash() < cost
+                ? '<p class="small" style="margin:6px 0 0;color:var(--stat-mid)">Faltam ' +
+                  fmtMoney(cost - finFreeCash()) + " de caixa livre — o resto do caixa está carimbado pra verba. Toque pra ver como liberar.</p>"
+                : "")) +
             "</div></div>";
         }).join("") + "</div>" +
         '<p class="small muted" style="margin:12px 0 0">Nível maior = manutenção maior por rodada.</p></div>';
@@ -64479,7 +66078,7 @@
     }
     function payStadiumMaintenance() {
       var st = stadiumState(), cost = stadiumMaintCost();
-      if (finFreeCash() < cost) { toast("Caixa insuficiente: a manutenção custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast(finFreeShortText(cost, "A manutenção do estádio")); return; }
       debitClub("Estádio", "Manutenção programada do estádio", cost);
       var wasInterdicted = st.interdicted;
       st.overdue = false; st.interdicted = false; st.warned = false;
@@ -64564,7 +66163,7 @@
       }
       if (cost === null) { toast(def.name + " já está no nível máximo."); return null; }
       if (finFreeCash() < cost) {
-        toast("Caixa livre insuficiente: a obra custa " + fmtMoney(cost) + ".");
+        toast(finFreeShortText(cost, "A obra de " + def.name));
         return null;
       }
       var days = facWorkDays(lvl + 1);
@@ -64582,8 +66181,7 @@
         return null;
       }
       if (finFreeCash() < b.cost) {
-        toast("Caixa livre insuficiente: a obra da " + b.name +
-          " custa " + fmtMoney(b.cost) + ".");
+        toast(finFreeShortText(b.cost, "A obra da " + b.name));
         return null;
       }
       debitClub("Estádio", "Ampliação do estádio (+4.000 lugares) — " + b.name +
@@ -64765,7 +66363,7 @@
         return;
       }
       if (finFreeCash() < def.price) {
-        toast("Caixa insuficiente: " + def.name + " custa " + fmtMoney(def.price) + ".");
+        toast(finFreeShortText(def.price, def.name));
         return;
       }
       openSheet("<h2>" + icon(def.icon) + "Comprar " + esc(def.name) + "?</h2>" +
@@ -64794,8 +66392,7 @@
       if (!def || !st) return;
       var cost = equipMaintCost(def);
       if (finFreeCash() < cost) {
-        toast("Caixa insuficiente: " + (st.broken ? "trocar " : "manutenção de ") +
-          def.name + " custa " + fmtMoney(cost) + ".");
+        toast(finFreeShortText(cost, (st.broken ? "Trocar " : "A manutenção de ") + def.name));
         return;
       }
       openSheet("<h2>" + icon("wrench") + (st.broken ? "Trocar " : "Manutenção: ") +
@@ -64913,8 +66510,7 @@
         return;
       }
       if (finFreeCash() < b.cost) {
-        toast("Caixa livre insuficiente: a obra da " + b.name +
-          " custa " + fmtMoney(b.cost) + ".");
+        toast(finFreeShortText(b.cost, "A obra da " + b.name));
         return;
       }
       var due = calOfOrdinal((typeof S.day === "number" ? S.day : 0) + b.days).label;
@@ -65115,7 +66711,7 @@
         toast("Já há uma campanha no ar — espere ela terminar pra lançar outra."); return;
       }
       var cost = campaignCost(c);
-      if (finFreeCash() < cost) { toast("Caixa livre insuficiente: a campanha custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast(finFreeShortText(cost, "A campanha")); return; }
       debitClub("Marketing", c.name + " (" + c.days + " dias)", cost);
       ops.campaign = { key: key, untilAbs: absDay() + c.days };
       if (key === "socio") {
@@ -65154,7 +66750,7 @@
       if (!sc || sc.level >= 3) return;
       var next = SCOUT_TIERS[sc.level];  
       var cost = Math.round((next.cost - SCOUT_TIERS[sc.level - 1].cost) * 0.8);
-      if (finFreeCash() < cost) { toast("Caixa insuficiente: melhorar o olheiro custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast(finFreeShortText(cost, "Melhorar o olheiro")); return; }
       debitClub("Base e olheiros", "Capacitação de " + sc.name + " (" + next.name + ")", cost);
       sc.level = next.level; sc.tierName = next.name; sc.sal = next.sal;
       render(); toast(sc.name + " agora é " + next.name.toLowerCase() + ".");
@@ -65163,7 +66759,7 @@
       var ops = ensureClubOps();
       if (ops.peneiraSeason === S.season) { toast("A peneira deste ano já foi realizada."); return; }
       var cost = 120 + S.fac.base * 90;
-      if (finFreeCash() < cost) { toast("Caixa livre insuficiente: a peneira custa " + fmtMoney(cost) + "."); return; }
+      if (finFreeCash() < cost) { toast(finFreeShortText(cost, "A peneira")); return; }
       debitClub("Base e olheiros", "Peneira anual da base", cost);
       ops.peneiraSeason = S.season;
       var room = Math.max(0, 14 - S.youth.length);
@@ -65367,7 +66963,10 @@
           ? '<span class="tag good">' + icon("check") + "Estrutura no nível máximo</span>"
           : '<button class="btn sm" data-upgrade="' + area + '"' + (S.budget >= cost ? "" : " disabled") + ">" +
             icon("arrowUp") + "Melhorar estrutura p/ nível " + (lvl + 1) + " · " + fmtMoney(cost) + " · obra de " + workDaysLabel(facWorkDays(lvl + 1)) + "</button>") +
-        '<span class="small muted">Caixa: <b>' + fmtMoney(S.budget) + "</b></span></div></div>";
+        '<span class="small muted">Caixa livre: <b>' + fmtMoney(Math.max(0, finFreeCash())) +
+        "</b> · caixa total " + fmtMoney(S.budget) +
+        (finEarmarked() > 0 ? " (" + fmtMoney(finEarmarked()) + " carimbado pra verba)" : "") +
+        "</span></div></div>";
       if (area !== "estadio") html += facModelCardHTML(area, lvl, theme);
       if (area === "medico") {
         html += renderMedical();
@@ -66529,7 +68128,7 @@
       });
       var bonus = document.getElementById("pm-bonus");
       if (bonus) bonus.addEventListener("click", function () {
-        if (finFreeCash() < bonusCost) return;
+        if (finFreeCash() < bonusCost) { toast(finFreeShortText(bonusCost, "O bônus")); return; }
         S.budget -= bonusCost;
         p.mor = clamp(p.mor + ri(7, 12), 5, 99); p.rel = clamp(p.rel + ri(6, 10), 5, 99);
         toast(p.n + " recebeu o bônus de " + fmtMoney(bonusCost) + " e saiu feliz da vida.");
@@ -68281,6 +69880,7 @@
           : livePostureHTML(m) + '<div class="tv-actions">' +
             '<button class="btn ghost" data-open-subs title="Substituições e táticas (restam ' + subsLeft(m) + ' trocas)">' + icon("swap") + 'Subs e táticas · ' + subsLeft(m) + "</button>" +
             '<button class="btn big" id="btn-skip">' + icon("ff") + 'Pular para o fim</button></div>')) +
+        safeMatchHTML(function () { return planAskHTML(m); }) +
         (m.done ? safeMatchHTML(function () { return matchRatingsHTML(m); }) : "") +
         '<div class="card themed-soft theme-stadium match-feed-card" style="margin-top:10px"><h2>' + icon("mic") + 'Narração</h2>' +
         '<div class="feed" id="feed">' + (feed || '<div class="ev"><span class="min">0\'</span><span>As equipes entram em campo. Vai começar!</span></div>') + "</div></div>" +
@@ -68731,6 +70331,7 @@
     function openSubSession() {
       var m = ui.match;
       if (!m || m.done || m.pendingSub || m.subSession || m.phase === "ht") return;
+      if (m.planAsk) { toast("Decide o plano do auxiliar primeiro, mister."); return; }
       ensureSubs(m);
       if (m.minute < 1) { toast("Espera a bola rolar pra mexer no time."); return; }
       clearTimeout(m.timer);
@@ -68845,7 +70446,7 @@
      
     function skipMatch() {
       var m = ui.match;
-      if (!m || m.done || m.pendingSub) return;
+      if (!m || m.done || m.pendingSub || m.planAsk) return;
       m.skipToEnd = true;
       m.mmKickoff = null;
       clearOverlaySequence(m);
@@ -68862,13 +70463,19 @@
           simulateSecondHalf(m);
           m.phase = "second"; m.minute = 45;
         }
-        if (settings.autoSub) {
+        try { if (maybeScorePlan(m) === "ask") { render(); window.scrollTo(0, 0); return; } } catch (e) {}
+        if (settings.autoSub || plansAnyOn()) {
            
           while (m.minute < 90) {
             if (advanceTo(Math.min(90, m.minute + 1), true) === "injury") {
               render(); window.scrollTo(0, 0); return;
             }
             try { maybeAutoSubs(m, false); } catch (e) {}
+            try {
+              if (maybeScorePlan(m) === "ask") {
+                render(); window.scrollTo(0, 0); return;
+              }
+            } catch (e) {}
           }
         } else if (advanceTo(90, true) === "injury") { render(); window.scrollTo(0, 0); return; }
       } catch (e) {   }
@@ -68924,7 +70531,7 @@
     function matchWatchdogTick() {
       var m = ui.match;
       if (!m || m.done) { stopMatchWatchdog(); return; }
-      if (m.phase === "ht" || m.pendingSub || m.subSession) { stampMatchClock(m); return; }
+      if (m.phase === "ht" || m.pendingSub || m.subSession || m.planAsk) { stampMatchClock(m); return; }
       if (!m.clockStamp) { stampMatchClock(m); return; }
       if (Date.now() - m.clockStamp < 7000) return;
       var varBox = document.getElementById("var-overlay");
@@ -69820,7 +71427,7 @@
      
     function scheduleTick() {
       var m = ui.match;
-      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession || m.overlayHold) return;
+      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession || m.overlayHold || m.planAsk) return;
       clearTimeout(m.timer);
       stampMatchClock(m);
       var delay = ui.speed === 1 ? 1000 : ui.speed === 2 ? 500 : 250;
@@ -69828,7 +71435,7 @@
     }
     function tickMatch() {
       var m = ui.match;
-      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession || m.overlayHold) return;
+      if (!m || m.done || m.phase === "ht" || m.pendingSub || m.subSession || m.overlayHold || m.planAsk) return;
       try {
         var cap = m.phase === "first" ? 45 : 90;
         var step = advanceTo(Math.min(cap, m.minute + 1), false);
@@ -69838,7 +71445,11 @@
         if (m.minute >= 90) { finishMatchView(); return; }
         var autoMade = 0;
         try { autoMade = maybeAutoSubs(m, false); } catch (e) {}
-        if (autoMade || step === "render") render(); else updateMatchLive();
+         
+        var planAct = null;
+        try { planAct = maybeScorePlan(m); } catch (e) {}
+        if (planAct === "ask") { render(); return; }
+        if (autoMade || planAct || step === "render") render(); else updateMatchLive();
         m.tickErrors = 0;
         scheduleTick();
       } catch (e) {
@@ -69929,6 +71540,7 @@
       var m = ui.match; if (!m || m.phase !== "ht" || m.pendingSub) return;
       try { simulateSecondHalf(m); } catch (e) {}
       m.phase = "second"; m.minute = 45; m.mmClock = 45;
+      try { maybeScorePlan(m); } catch (e) {}
        
       try { startKickoff(m, "a", false); } catch (e) {}
       matchAmbientStart();
@@ -69996,6 +71608,11 @@
       });
     }
     function bindMatch() { bindTagInfo();
+      document.querySelectorAll("[data-plan-answer]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          answerPlanAsk(el.getAttribute("data-plan-answer") === "apply");
+        });
+      });
        
       document.querySelectorAll("[data-sound]").forEach(function (el) {
         el.addEventListener("click", function () {
@@ -71104,6 +72721,99 @@
         });
       });
        
+      document.querySelectorAll("[data-ord-player]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          ui.instrSelId = parseInt(el.getAttribute("data-ord-player"), 10);
+          renderKeepScroll();
+        });
+      });
+      document.querySelectorAll("[data-ord-bench]").forEach(function (el) {
+        el.addEventListener("change", function () {
+          if (!el.value) return;
+          ui.instrSelId = parseInt(el.value, 10);
+          renderKeepScroll();
+        });
+      });
+      document.querySelectorAll("[data-ord-instr]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          ensureOrders();
+          var t = myTeam();
+          var xiNow = assignSlots(t, S.formation, true);
+          var rolesNow = rolesOf(t, S.formation);
+          var p = t.players.filter(function (x) {
+            return x.id === ui.instrSelId;
+          })[0] || xiNow[8] || xiNow[0];
+          if (!p) return;
+          var slot = xiNow.indexOf(p);
+          var role = slot >= 0 ? rolesNow[slot] : p.natRole;
+          var def = toggleInstr(p, role, el.getAttribute("data-ord-instr"));
+          renderKeepScroll();
+          if (def) {
+            var on = instrEntries(p).some(function (e) {
+              return e.k === def[0] &&
+                e.fam === instrFamilyOf(role);
+            });
+            toast(on
+              ? p.n + ": " + def[1].toLowerCase() +
+                " — instrução guardada, segue o jogador."
+              : p.n + " sem a instrução de " + def[1].toLowerCase() + ".");
+          }
+        });
+      });
+      document.querySelectorAll("[data-ord-plan-on]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          ensureOrders();
+          var key = el.getAttribute("data-ord-plan-on");
+          S.plans[key].on = !S.plans[key].on;
+          renderKeepScroll();
+          toast("Plano " + PLAN_META[key][0].toLowerCase() + " " +
+            (S.plans[key].on ? "ligado" : "desligado") + ".");
+        });
+      });
+      document.querySelectorAll("[data-ord-posture]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          ensureOrders();
+          var parts = el.getAttribute("data-ord-posture").split(":");
+          S.plans[parts[0]].posture = parts[1];
+          renderKeepScroll();
+        });
+      });
+      document.querySelectorAll("[data-ord-scheme]").forEach(function (el) {
+        el.addEventListener("change", function () {
+          ensureOrders();
+          var key = el.getAttribute("data-ord-scheme");
+          S.plans[key].scheme = el.value === "" ? null
+            : parseInt(el.value, 10);
+          var sc = planSchemeOf(S.plans[key]);
+          toast("Plano " + PLAN_META[key][0].toLowerCase() + ": " +
+            (sc ? "entra o esquema " + sc.name + " (" + sc.formation + ")."
+              : S.plans[key].scheme == null
+                ? "mantém o desenho, muda só a postura."
+                : "esquema ainda vazio — salve um em Esquemas pra ele entrar."));
+        });
+      });
+      document.querySelectorAll("[data-ord-min]").forEach(function (el) {
+        el.addEventListener("input", function () {
+          ensureOrders();
+          var key = el.getAttribute("data-ord-min");
+          S.plans[key].min = parseInt(el.value, 10);
+          var label = el.parentNode.querySelector("b");
+          if (label) label.textContent = el.value + "'";
+        });
+      });
+      document.querySelectorAll("[data-ord-mode]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          ensureOrders();
+          S.plans.mode = el.getAttribute("data-ord-mode");
+          renderKeepScroll();
+          toast(S.plans.mode === "auto"
+            ? "Troca automática: o plano entra sozinho."
+            : S.plans.mode === "ask"
+              ? "Perguntar antes: o auxiliar sugere e você decide."
+              : "Só avisar: nada muda sem você mexer.");
+        });
+      });
+       
       document.querySelectorAll("[data-mf]").forEach(function (el) {
         el.addEventListener("change", function () {
           var key = el.getAttribute("data-mf");
@@ -71378,7 +73088,19 @@
             return;
           }
           var cost = facUpgradeCost(key);
-          if (cost === null || finFreeCash() < cost) return;
+          if (cost === null) { toast(def.name + " já está no nível máximo."); return; }
+          if (finFreeCash() < cost) {
+            openSheet("<h2>" + icon("wallet") + "Caixa livre insuficiente pra obra</h2>" +
+              finFreeShortHTML(cost, "A obra de " + def.name + " pro nível " + (S.fac[key] + 1)) +
+              '<div class="row-btns"><button class="btn ghost" onclick="closeSheet()">' +
+              icon("x") + "Fechar</button>" +
+              '<button class="btn" id="cf-upgrade-fin">' + icon("fin") +
+              "Abrir Finanças</button></div>");
+            document.getElementById("cf-upgrade-fin").addEventListener("click", function () {
+              gotoTab("fin");
+            });
+            return;
+          }
           var days = facWorkDays(S.fac[key] + 1);
           var due = calOfOrdinal((typeof S.day === "number" ? S.day : 0) + days).label;
           var preview = key === "estadio" ? ""
@@ -71391,6 +73113,9 @@
           openSheet("<h2>" + icon(def.icon || "arrowUp") + "Melhorar " + def.name + "?</h2>" +
             "<p>Obra pro <b>nível " + (S.fac[key] + 1) + "</b> por <b>" + fmtMoney(cost) +
             "</b>, debitados na contratação. " + def.desc + "</p>" +
+            "<p>Caixa livre: <b>" + fmtMoney(Math.max(0, finFreeCash())) +
+            "</b> → <b>" + fmtMoney(Math.max(0, finFreeCash() - cost)) +
+            "</b> depois da contratação (caixa total " + fmtMoney(S.budget) + ").</p>" +
             "<p>Prazo de <b>" + workDaysLabel(days) + "</b> (" + days +
             " dias): entrega prevista em <b>" + due +
             "</b>. O benefício do nível novo só vale na entrega — e, enquanto a obra anda, nenhuma outra melhoria começa nesta área.</p>" +
@@ -71422,7 +73147,7 @@
           var slot = SPONSOR_SLOTS.filter(function (s) { return s.key === slotKey; })[0];
           var current = S.sponsors[slotKey];
           var resc = current ? Math.round(current.per * current.left * 0.5) : 0;
-          if (finFreeCash() < resc) return;
+          if (finFreeCash() < resc) { toast(finFreeShortText(resc, "A rescisão do patrocínio atual")); return; }
           openSheet("<h2>" + icon("pen") + "Assinar com a " + esc(offer.brand) + "?</h2><p>" + slot.name + ": <b>" + fmtMoney(offer.per) + "/rodada</b> por " + offer.dur +
             " rodadas, bônus de vitória de " + fmtMoney(offer.bonusWin) +
             (offer.bonusPos ? " e bônus de " + fmtMoney(offer.bonusPos.value) + " se terminar até " + offer.bonusPos.target + "º" + (myDiv() >= 2 ? " (zona de acesso)" : "") : "") + "." +
@@ -71480,7 +73205,8 @@
       document.querySelectorAll("[data-hire-scout]").forEach(function (el) {
         el.addEventListener("click", function () {
           var tier = SCOUT_TIERS[parseInt(el.getAttribute("data-hire-scout"), 10)];
-          if (finFreeCash() < tier.cost || S.scouts.length >= 3) return;
+          if (S.scouts.length >= 3) { toast("Você já tem 3 olheiros — dispense um pra contratar outro."); return; }
+          if (finFreeCash() < tier.cost) { toast(finFreeShortText(tier.cost, "Contratar o " + tier.name.toLowerCase())); return; }
           S.budget -= tier.cost;
           var scout = { id: S.scoutSeq++, name: fakeName(), level: tier.level, tierName: tier.name, sal: tier.sal, mission: null };
           S.scouts.push(scout);
