@@ -1,8 +1,8 @@
 {
-  "patchVersion": 62,
-  "label": "v2.0.9",
+  "patchVersion": 63,
+  "label": "v2.0.10",
   "minBaseVersion": "v2.0.0",
-  "maxBaseVersion": "v2.0.9",
+  "maxBaseVersion": "v2.0.10",
   "latestBaseVersion": "v2.0.0",
   "files": [
     {
@@ -66,10 +66,16 @@
       "size": 1637307
     },
     {
+      "path": "assets/pack-309.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-309.js",
+      "sha256": "19d60e6f5e45218f849c3db692fde5602ba71b666eacd6e5aab77417ea1be50e",
+      "size": 73895
+    },
+    {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "445526df0483a30bf168805fb1567918da8e762f36fc2badc26f5cdf417b2fd5",
-      "size": 4475668
+      "sha256": "466adc81062959ef15e4ede1f3092424f72a431f3d2b5f8dc8888ab970245c6b",
+      "size": 4730319
     }
   ]
 }
