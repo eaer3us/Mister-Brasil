@@ -1,8 +1,8 @@
 {
-  "patchVersion": 65,
-  "label": "v2.0.12",
+  "patchVersion": 66,
+  "label": "v2.0.13",
   "minBaseVersion": "v2.0.0",
-  "maxBaseVersion": "v2.0.12",
+  "maxBaseVersion": "v2.0.13",
   "latestBaseVersion": "v2.0.0",
   "files": [
     {

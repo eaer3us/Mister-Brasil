@@ -15943,6 +15943,131 @@
         .adv-day { transition: none; }
       }
 
+      /* ================================================================
+         CORREÇÃO TV BOX REAL (fotos do Everton, 23/12, v2.0.12 na
+         TV): menu pequeno no canto com a logo fora da tela, logo
+         gigante na abertura, Y estreito com laterais brancas e
+         Configurações cortada à esquerda pelo trilho. Causa: o
+         WebView da TV box é antigo e não entende :has(), dvh nem
+         min() com dvh — a regra da margem do trilho caía inteira
+         (conteúdo embaixo do trilho), a largura da logo caía
+         (SVG esticava/sumia) e o menu encolhia no canto. Correção
+         sem tocar no retrato aprovado: margem do trilho pelo
+         data-screen (sem :has), larguras com reserva simples
+         (px/vw/vh) antes da versão moderna, conteúdo ocupando a
+         largura toda da TV e a Y larga sobre fundo preto, sem
+         lateral branca. Em navegador moderno nada muda de
+         desenho: a declaração moderna continua valendo por cima
+         da reserva.
+         ================================================================ */
+      /* reserva da logo em qualquer tela: se min() não existir
+         no WebView, vale o tamanho fixo — nunca estica nem some */
+      .intro-veil .intro-veil-logo { width: 260px; max-width: 56vw;
+        width: min(56vw, 260px); }
+      .intro-login-logo { width: 320px; max-width: 78vw;
+        width: min(78vw, 380px); }
+      .main-menu-logo { width: 248px; max-width: 58vw;
+        width: min(54vw, 248px); }
+      .boot-splash .mb-official { width: 205px; max-width: 62vw; }
+      @media (orientation: landscape) and (min-width: 700px) {
+        /* largura toda da TV: sem teto de 1560 deixando faixa
+           clara na direita em tela grande */
+        .wrap { max-width: none; padding: 0 22px 44px; }
+        .topbar { margin: 0 -22px; }
+        .topbar-in { max-width: none; }
+        /* margem do trilho sem :has(): toda tela de carreira
+           (com trilho) desloca; escolha de clube, secretária,
+           partida e treino ao vivo centralizam como antes */
+        #app[data-screen]:not([data-screen="picker"]):not([data-screen="secretaria"]):not([data-screen="match"]):not([data-screen="training-live"]) {
+          margin-left: 92px; margin-left: var(--mb-rail);
+          margin-right: auto;
+          width: calc(100% - 92px);
+          width: calc(100% - var(--mb-rail)); }
+        .tabs-bar { width: 92px; width: var(--mb-rail); }
+        /* Y larga sobre preto: sem coluna estreita no meio e
+           sem lateral branca em volta */
+        #app[data-screen="social"] { background: #050607;
+          min-height: 100vh; }
+        .rsn-wrap.rsn-page { width: 100%; max-width: 1020px; }
+        /* abertura: logo em escala de TV, centralizada, sem
+           esticar nem cortar */
+        .intro-veil .intro-veil-logo { width: 300px; max-width: 40vw;
+          width: min(40vw, 320px, 80vh); }
+        .intro-login-logo { width: 400px; max-width: 42vw;
+          width: min(42vw, 440px, 82vh); }
+        .intro-scribbles { width: 56.25vh; max-width: 100%;
+          width: min(100%, calc(100vh * .5625)); }
+        .intro-tap { font-size: 1.35rem; }
+        /* menu principal: logo + botões grandes, centrados na
+           tela inteira (altura em vh, que o WebView antigo lê) */
+        .main-menu { width: 100%; height: 100%;
+          min-height: 100vh; min-height: 100dvh;
+          align-items: center; }
+        .main-menu-logo { flex: 0 0 auto; width: 30vw;
+          max-width: 340px; width: min(32vw, 340px, 72vh); }
+        .main-menu .main-menu-nav { margin-top: 0; width: 52vw;
+          max-width: 600px; width: min(600px, 52vw); }
+        .main-menu .menu-btn.primary { padding: 18px 20px; }
+        .main-menu .menu-btn.primary .mb-title { font-size: 1.7rem; }
+        .main-menu .menu-btn.primary .mb-meta { font-size: .98rem; }
+        .main-menu .menu-btn:not(.primary) { min-height: 78px;
+          padding: 14px 16px; }
+        .main-menu .menu-btn:not(.primary) .mb-title {
+          font-size: 1.22rem; }
+        .main-menu .menu-btn:not(.primary) .mb-meta {
+          font-size: .88rem; }
+        .menu-panel { width: 860px; max-width: 94vw;
+          width: min(860px, 94vw); }
+        .menu-panel.test-wide { width: 1060px; max-width: 96vw;
+          width: min(1060px, 96vw); }
+        /* secretária: folha à direita com largura de reserva */
+        .sec-caption, .sec-dialog { width: 47vw; max-width: 560px;
+          width: min(560px, 47vw); }
+        .sec-dialog { max-height: 58vh; max-height: 58dvh; }
+        .sec-dialog:has(.sec-clubs) { max-height: 64vh;
+          max-height: 64dvh; }
+        /* folhas e barra principal em escala TV, sem cair em
+           largura automática no WebView antigo */
+        .sheet { max-width: 780px; }
+        .primary-bar { width: 680px;
+          max-width: calc(100vw - 150px);
+          width: min(680px, calc(100vw - 150px)); }
+        .boot-splash { max-width: 680px; margin: 0 auto;
+          padding-top: 12vh; }
+        .boot-splash .mb-official { width: 280px; max-width: 44vw; }
+      }
+      /* TV 720p/1080p de verdade (a foto é 1280×720 lógicos):
+         fonte e alvos maiores pra ler do sofá */
+      @media (orientation: landscape) and (min-width: 1100px) {
+        body { font-size: 17px; }
+        .main-menu-logo { max-width: 380px;
+          width: min(30vw, 380px, 74vh); }
+        .main-menu .main-menu-nav { max-width: 640px;
+          width: min(640px, 50vw); }
+      }
+      @media (orientation: landscape) and (min-width: 1500px) {
+        #app[data-screen]:not([data-screen="picker"]):not([data-screen="secretaria"]):not([data-screen="match"]):not([data-screen="training-live"]) {
+          margin-left: 108px; margin-left: var(--mb-rail);
+          width: calc(100% - 108px);
+          width: calc(100% - var(--mb-rail)); }
+        .tabs-bar { width: 108px; width: var(--mb-rail); }
+        .main-menu-logo { max-width: 420px;
+          width: min(28vw, 420px, 76vh); }
+        .main-menu .main-menu-nav { max-width: 700px;
+          width: min(700px, 46vw); }
+        .rsn-wrap.rsn-page { max-width: 1140px; }
+      }
+      /* janela baixa (celular deitado): menu continua cabendo
+         inteiro, sem logo gigante empurrando os botões pra fora */
+      @media (orientation: landscape) and (max-height: 540px) {
+        .main-menu-logo { width: 34vw; max-width: 300px;
+          width: min(34vw, 300px, 66vh); }
+        .main-menu .menu-btn.primary { padding: 12px 16px; }
+        .main-menu .menu-btn:not(.primary) { min-height: 58px;
+          padding: 9px 12px; }
+        .sec-dialog { max-height: 62vh; max-height: 62dvh; }
+      }
+
     </style>
 <script>
  
@@ -27578,7 +27703,7 @@
      
     var INTRO_CREATOR = "Everton Alves";
      
-    var GAME_VERSION = "v2.0.12";
+    var GAME_VERSION = "v2.0.13";
      
     function mbIsInstalledApp() {
       try {
@@ -28699,15 +28824,25 @@
         fotoUnicaCompleta: []
       },
        
+       
+      "v2.0.13": {
+        label: "v2.0.13",
+        date: "23 de dezembro de 2026",
+        novidades: [
+          "TV box corrigida: o menu principal abre grande e centrado na tela, sem ficar pequeno no canto. Abertura, tela de início e secretária ocupam a largura certa no horizontal.",
+          "Sem corte pelo trilho: nas Configurações e nas outras abas, o conteúdo começa depois do trilho lateral — nada de informação cortada à esquerda na TV, no tablet ou no celular deitado.",
+          "Y larga na TV: o feed ocupa a tela sobre fundo preto, sem faixa branca dos lados. Controle, setas, mouse e teclado seguem navegando com o foco dourado, e o retrato do celular continua igual ao aprovado."
+        ]
+      },
       "v2.0.12": {
         label: "v2.0.12",
         date: "23 de dezembro de 2026",
         novidades: [
-          "Nacionalidades corrigidas: auditoria completa da base — Deyverson brasileiro na LDU, Yuri Alberto, Pedro Raul e Gui Negão brasileiros, Memphis holandês e mais de 50 bandeiras acertadas na ficha e no Mercado. Carreira em andamento é reparada ao abrir, sem perder nada.",
           "Naming rights da arena: com estádio e Loja e Marketing no nível máximo, três empresas disputam o nome da sua arena — total fechado pago em parcelas mensais, com contraproposta, renovação e o nome novo valendo na partida, no Clube e nas Finanças. Abaixo do máximo, o card mostra o que falta pra proposta chegar.",
           "Avanço de data em faixa de 5 dias: o card de data do Início (e do Mercado e do Calendário) mostra hoje e os próximos 4 dias, com jogo, prazo de negociação e evento da janela marcados na cara. Avançar até parar anda dia a dia e para sozinho onde importa — dia de jogo, último dia de proposta, resposta de contraproposta ou abertura/fechamento da janela. Nada importante é pulado no automático.",
           "Jogo deitado de verdade: em TV box, notebook, tablet e celular na horizontal, as abas viram trilho lateral sempre visível, o conteúdo abre em colunas e o foco dourado navega por controle, setas do teclado e mouse — Enter confirma, voltar desce um nível e o toque continua valendo igual. O retrato aprovado não muda.",
-          "Abertura sem corte no horizontal: cena, tela de início, menu principal e a secretária se adaptam à tela deitada — logo inteira, menu em duas colunas e a folha da secretária ao lado da foto, sem cortar nada em cima nem embaixo."
+          "Abertura sem corte no horizontal: cena, tela de início, menu principal e a secretária se adaptam à tela deitada — logo inteira, menu em duas colunas e a folha da secretária ao lado da foto, sem cortar nada em cima nem embaixo.",
+          "Nacionalidades corrigidas: auditoria nos elencos inteiros acertou a bandeira de quem nascia com a nacionalidade do clube — brasileiro jogando fora, estrangeiro jogando no Brasil e craque em liga estrangeira agora mostram o país certo na ficha e na cartinha, inclusive na carreira já em andamento."
         ]
       },
        
@@ -38179,6 +38314,12 @@
         setTimeout(function () { st.menuGuard = false; }, 500);
         el.innerHTML = mainMenuHTML();
         el.classList.add("login", "menu-open");
+         
+        try {
+          var menuBox = el.querySelector(".intro-menu");
+          if (menuBox) menuBox.scrollTop = 0;
+          el.scrollTop = 0;
+        } catch (e) {}
         el.setAttribute("aria-label", "Menu principal do Mister Brasil");
         el.querySelectorAll("[data-menu-action]").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -38195,6 +38336,10 @@
           '[data-menu-action="continue"]:not(:disabled)') ||
           el.querySelector('[data-menu-action="new"]');
         if (first) try { first.focus({ preventScroll: true }); } catch (e) {}
+        try {
+          var menuBox2 = el.querySelector(".intro-menu");
+          if (menuBox2) menuBox2.scrollTop = 0;
+        } catch (e) {}
          
         if (saveIndexBroken)
           setTimeout(function () { ensureSaveIndexReady(); }, 700);
