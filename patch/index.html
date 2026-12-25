@@ -4448,6 +4448,17 @@
         .adv-day .adv-tag { font-size: .6rem; }
       }
       .date-bar .adv-strip { margin-top: 11px; }
+      /* Inicio (pedido do Everton, 24/12): o card de avancar as
+         datas, com a faixa dos dias da semana, e o segundo card
+         da pagina inicial — logo abaixo da faixa de indicadores
+         (posicao, pontos, clima...) e acima do card da proxima
+         partida, fora dele. Mesmo desenho de sempre, so com o
+         respiro dos outros cards do Inicio. */
+      .date-bar.date-home { margin-top: 16px; padding: 19px 18px;
+        border-radius: 18px; }
+      @media (max-width: 560px) {
+        .date-bar.date-home { margin-top: 14px; padding: 16px 15px; }
+      }
       .adv-day[title] { cursor: help; }
       @media (prefers-reduced-motion: reduce) {
         .adv-day { transition: none; }
@@ -16066,6 +16077,226 @@
         .main-menu .menu-btn:not(.primary) { min-height: 58px;
           padding: 9px 12px; }
         .sec-dialog { max-height: 62vh; max-height: 62dvh; }
+      }
+
+      /* ================================================================
+         DIVISORIA LISA DO CABECALHO + INDICADORES EM FAIXA UNICA
+         (pedido do Everton, 24/12, com prints da Portuguesa).
+         1) A linha no meio do cabecalho cortando o escudao: eram
+            duas coisas na emenda entre a parte fixa (.topbar) e a
+            fileira de icones (.tabs-bar) — a borda inferior
+            transparente de 3px da parte fixa (o escudao e recortado
+            na caixa de padding, entao esses 3px ficavam sem escudo:
+            um fio atravessando o desenho) e o veu de leitura
+            (.topbar::after) que so existia na parte de cima, deixando
+            fundo e escudao mais claros embaixo da emenda. Correcao:
+            sem borda na parte fixa (o filete dourado do modo
+            compacto, ao rolar, vira sombra interna do veu, por cima
+            do escudao e sem mudar a altura) e o mesmo veu continua
+            atras dos icones — as duas pecas voltam a ser uma so,
+            divisoria lisa, escudao inteiro. No horizontal/TV a
+            fileira e trilho lateral e nao ha emenda: o veu nao entra
+            no trilho e o retrato aprovado nao muda.
+         2) Os cards de indicadores das outras abas iguais aos do
+            Inicio (faixa unica clean do Respiro e hierarquia):
+            grafite chapado, sem foto do assunto, sem borda dourada
+            em cada card, numeros separados so por fio. Varredura de
+            todas as fileiras: Elenco, Treino, Base, Clube, Financas
+            (8), areas do Clube (Medico, Estádio, Loja), Comissao
+            tecnica e Estatisticas da carreira (Tecnico). Taticas,
+            Mercado, Tabela, Calendario, Configuracoes e Y nao tem
+            fileira de indicadores. Ficha do jogador e janela do
+            time nao sao aba e ficam exatamente como estavam.
+         3) Vasculhadas todas as subabas da Estrutura do clube
+            (pedido com print do Departamento Medico): alem dos
+            indicadores, todos os cards da aba Clube e das areas
+            (Estadio, CT e Analise, Base, Medico, Loja) perdem a
+            foto de fundo e a borda dourada — cabecalho da area,
+            card da maquete, cards de secao, equipamentos, comissao
+            tecnica, construtoras, campanhas, patrocinios, naming
+            rights, idolos/legado e a grade da Estrutura, todos na
+            superficie limpa do tema com borda fina neutra. A
+            maquete 3D em si fica: e o conteudo aprovado, nao
+            fundo de card.
+            So apresentacao: valores, ordem, gameplay e saves
+            intactos. ================================================================ */
+      /* --- 1) emenda lisa entre a parte fixa e os icones --- */
+      .topbar { border-bottom: 0; }
+      .topbar::after { transition: box-shadow .25s ease; }
+      html.head-compact .topbar::after {
+        box-shadow: inset 0 -3px 0 rgba(255, 217, 77, .55);
+      }
+      /* o veu de leitura continua atras dos icones, igual ao de
+         cima, pra fundo e escudao nao mudarem de tom na emenda */
+      .tabs-bar::after { content: ""; position: absolute; inset: 0;
+        z-index: 1; pointer-events: none;
+        background: linear-gradient(100deg,
+          rgba(9,13,18,.52) 0%, rgba(9,13,18,.36) 46%,
+          rgba(9,13,18,.10) 72%, rgba(9,13,18,0) 100%); }
+      @media (orientation: landscape) and (min-width: 700px) {
+        /* trilho lateral da TV: sem emenda, sem veu no trilho */
+        .tabs-bar::after { content: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .topbar::after { transition: none; }
+      }
+
+      /* --- 2) indicadores das abas numa faixa so, igual ao Inicio --- */
+      .kpi-row.kpi-4, .kpi-row.kpi-8, .coach-stats {
+        gap: 0; border-radius: 18px; overflow: hidden;
+        background: linear-gradient(165deg, #212b38, #171f29 74%);
+        border: 1px solid rgba(255,255,255,.13);
+        box-shadow: 0 12px 26px rgba(0,0,0,.32);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-row.kpi-4, .kpi-row.kpi-8 { margin-top: 16px; }
+      /* estatisticas do Tecnico moram dentro de um card: mesma
+         faixa, raio um pouco menor pra casar com o card de fora */
+      .coach-stats { margin-top: 12px; border-radius: 14px; }
+      .kpi-row.kpi-4 .kpi, .kpi-row.kpi-8 .kpi, .coach-stats .kpi {
+        border: 0; border-radius: 0; background: transparent;
+        box-shadow: none; min-height: 0; padding: 15px 10px 14px;
+      }
+      /* sem foto do assunto dentro da faixa: grafite chapado */
+      .kpi-row.kpi-4 .kpi-img::before, .kpi-row.kpi-4 .kpi-img::after,
+      .kpi-row.kpi-8 .kpi-img::before, .kpi-row.kpi-8 .kpi-img::after,
+      .coach-stats .kpi-img::before, .coach-stats .kpi-img::after {
+        display: none;
+      }
+      .kpi-row.kpi-4 .kpi small, .kpi-row.kpi-8 .kpi small,
+      .coach-stats .kpi small {
+        font-size: .74rem; letter-spacing: .04em; line-height: 1.3;
+      }
+      .kpi-row.kpi-4 .kpi b, .kpi-row.kpi-8 .kpi b,
+      .coach-stats .kpi b {
+        font-size: 1.62rem !important; line-height: 1.12; margin-top: 3px;
+      }
+      .kpi-row.kpi-4 .kpi b span, .kpi-row.kpi-8 .kpi b span,
+      .coach-stats .kpi b span { font-size: .88rem !important; }
+      /* fios separando os numeros (2 colunas no celular) */
+      .kpi-row.kpi-4 .kpi:nth-child(2n), .kpi-row.kpi-8 .kpi:nth-child(2n),
+      .coach-stats .kpi:nth-child(2n) {
+        border-left: 1px solid rgba(255,255,255,.09);
+      }
+      .kpi-row.kpi-4 .kpi:nth-child(n+3),
+      .kpi-row.kpi-8 .kpi:nth-child(n+3),
+      .coach-stats .kpi:nth-child(n+3) {
+        border-top: 1px solid rgba(255,255,255,.09);
+      }
+      /* Tecnico tem 11 numeros: o ultimo fecha a faixa inteira,
+         sem celula orfa do lado */
+      .coach-stats .kpi:last-child { grid-column: span 2; }
+      @media (max-width: 560px) {
+        .kpi-row.kpi-4, .kpi-row.kpi-8 { margin-top: 14px; }
+        .kpi-row.kpi-4 .kpi, .kpi-row.kpi-8 .kpi, .coach-stats .kpi {
+          padding: 14px 8px 13px;
+        }
+        .kpi-row.kpi-4 .kpi small, .kpi-row.kpi-8 .kpi small,
+        .coach-stats .kpi small { font-size: .72rem; }
+        .kpi-row.kpi-4 .kpi b, .kpi-row.kpi-8 .kpi b,
+        .coach-stats .kpi b { font-size: 1.55rem !important; }
+      }
+      @media (max-width: 380px) {
+        .kpi-row.kpi-4 .kpi small, .kpi-row.kpi-8 .kpi small,
+        .coach-stats .kpi small { font-size: .68rem; }
+        .kpi-row.kpi-4 .kpi b, .kpi-row.kpi-8 .kpi b,
+        .coach-stats .kpi b { font-size: 1.42rem !important; }
+      }
+      /* tablet, notebook e TV: 4 numa linha (Financas 4+4) */
+      @media (min-width: 761px) {
+        .kpi-row.kpi-4, .kpi-row.kpi-8, .coach-stats {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .kpi-row.kpi-4 .kpi, .kpi-row.kpi-8 .kpi, .coach-stats .kpi {
+          border-left: 0; border-top: 0;
+        }
+        .kpi-row.kpi-4 .kpi:nth-child(n+2) {
+          border-left: 1px solid rgba(255,255,255,.09);
+        }
+        .kpi-row.kpi-8 .kpi:nth-child(4n+2),
+        .kpi-row.kpi-8 .kpi:nth-child(4n+3),
+        .kpi-row.kpi-8 .kpi:nth-child(4n),
+        .coach-stats .kpi:nth-child(4n+2),
+        .coach-stats .kpi:nth-child(4n+3),
+        .coach-stats .kpi:nth-child(4n) {
+          border-left: 1px solid rgba(255,255,255,.09);
+        }
+        .kpi-row.kpi-8 .kpi:nth-child(n+5),
+        .coach-stats .kpi:nth-child(n+5) {
+          border-top: 1px solid rgba(255,255,255,.09);
+        }
+        /* 11 numeros em 4 colunas: o nono abre a ultima linha
+           ocupando dois espacos e a faixa fecha sem buraco */
+        .coach-stats .kpi:last-child { grid-column: auto; }
+        .coach-stats .kpi:nth-child(9) { grid-column: span 2; }
+      }
+      /* tela larga: os 8 das Financas numa linha so, como os 6
+         do Inicio; rotulo e valor um pouco menores pra caber */
+      @media (min-width: 1101px) {
+        .kpi-row.kpi-8 {
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+        .kpi-row.kpi-8 .kpi {
+          border-left: 0; border-top: 0; padding: 14px 6px 13px;
+        }
+        .kpi-row.kpi-8 .kpi:nth-child(n+2) {
+          border-left: 1px solid rgba(255,255,255,.09);
+        }
+        .kpi-row.kpi-8 .kpi small { font-size: .66rem; }
+        .kpi-row.kpi-8 .kpi b { font-size: 1.28rem !important; }
+        .kpi-row.kpi-8 .kpi b span { font-size: .78rem !important; }
+      }
+      /* TV grande: numeros maiores pra ler do sofa */
+      @media (min-width: 1500px) {
+        .kpi-row.kpi-4 .kpi small, .coach-stats .kpi small {
+          font-size: .82rem;
+        }
+        .kpi-row.kpi-4 .kpi b, .coach-stats .kpi b {
+          font-size: 1.9rem !important;
+        }
+        .kpi-row.kpi-8 .kpi small { font-size: .74rem; }
+        .kpi-row.kpi-8 .kpi b { font-size: 1.5rem !important; }
+      }
+      /* janela baixa deitada: faixa mais baixa, nada empurra a tela */
+      @media (orientation: landscape) and (max-height: 540px) {
+        .kpi-row.kpi-4 .kpi, .kpi-row.kpi-8 .kpi, .coach-stats .kpi {
+          padding: 10px 8px 9px;
+        }
+        .kpi-row.kpi-4 .kpi b, .kpi-row.kpi-8 .kpi b,
+        .coach-stats .kpi b { font-size: 1.35rem !important; }
+      }
+
+      /* --- 3) Estrutura do clube inteira no mesmo clean ---
+         Escopo so a aba Clube (data-screen="club" cobre a grade
+         da Estrutura, Patrocinios, Naming, Idolos e cada area
+         aberta: Estadio, CT/Analise, Base, Medico e Loja).
+         Card grande ja era liso na camada Jogo famoso; a
+         vasculhada fecha o que restava com foto de fundo (card
+         de lesionado do Medico, caixa de legado dos idolos) e
+         garante um padrao so em todos: superficie limpa do
+         tema, borda fina neutra, nenhuma foto, nenhum dourado
+         de moldura. A maquete 3D continua sendo o conteudo do
+         card dela. O resto do jogo nao muda. */
+      #app[data-screen="club"] .themed::before,
+      #app[data-screen="club"] .themed::after,
+      #app[data-screen="club"] .themed-soft::before,
+      #app[data-screen="club"] .themed-soft::after {
+        display: none;
+      }
+      #app[data-screen="club"] .themed,
+      #app[data-screen="club"] .themed-soft {
+        background: var(--famous-surface);
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      #app[data-screen="club"] .fac.themed:hover,
+      #app[data-screen="club"] .offer.themed:hover {
+        border-color: color-mix(in srgb, var(--pitch) 62%, var(--line));
+      }
+      /* legado dos idolos: sem foto nem veu ambar */
+      #app[data-screen="club"] .legacy-box {
+        background: var(--famous-surface);
+        border-color: var(--line);
       }
 
     </style>
@@ -27703,7 +27934,7 @@
      
     var INTRO_CREATOR = "Everton Alves";
      
-    var GAME_VERSION = "v2.0.13";
+    var GAME_VERSION = "v2.0.14";
      
     function mbIsInstalledApp() {
       try {
@@ -28825,15 +29056,27 @@
       },
        
        
+      "v2.0.14": {
+        label: "v2.0.14",
+        date: "24 de dezembro de 2026",
+        novidades: [
+          "Início reorganizado: os indicadores do clube abrem a página e o card de datas, com os dias da semana e os botões de avançar, fica logo em seguida, acima da próxima partida.",
+          "Cabeçalho liso: a linha que cortava o escudão do clube saiu — a divisória entre os indicadores e os ícones das abas ficou suave, sem corte no escudo.",
+          "Visual clean em todas as abas: Elenco, Treino, Base, Clube, Finanças e as subabas da Estrutura (Estádio, CT, Médico, Loja) ganharam a mesma faixa única de indicadores do Início, sem foto de fundo nem borda dourada nos cards.",
+          "Pular para o fim sem interrupção: ao avançar a partida até o apito final, nenhum aviso da comissão técnica aparece no caminho — só a lesão do seu jogador continua pausando pra você escolher o substituto."
+        ]
+      },
       "v2.0.13": {
         label: "v2.0.13",
         date: "23 de dezembro de 2026",
         novidades: [
-          "TV box corrigida: o menu principal abre grande e centrado na tela, sem ficar pequeno no canto. Abertura, tela de início e secretária ocupam a largura certa no horizontal.",
-          "Sem corte pelo trilho: nas Configurações e nas outras abas, o conteúdo começa depois do trilho lateral — nada de informação cortada à esquerda na TV, no tablet ou no celular deitado.",
-          "Y larga na TV: o feed ocupa a tela sobre fundo preto, sem faixa branca dos lados. Controle, setas, mouse e teclado seguem navegando com o foco dourado, e o retrato do celular continua igual ao aprovado."
+          "TV box corrigida de verdade: testado na TV real, o menu principal agora abre grande e centrado na tela inteira — nada de menu pequeno perdido no canto nem logo fora da tela.",
+          "Abertura em escala de TV: a logo aparece inteira e no tamanho certo na tela deitada, sem esticar, sem sumir e sem cortar em cima ou embaixo.",
+          "Y larga na TV: o feed ocupa a largura da tela sobre o fundo preto da Y, sem coluna estreita no meio e sem lateral branca em volta.",
+          "Nada cortado pelo trilho: Configurações e as demais telas da carreira abrem ao lado do trilho lateral, com todas as informações à vista — o conteúdo usa a largura toda da TV. No celular em pé, tudo continua igual."
         ]
       },
+       
       "v2.0.12": {
         label: "v2.0.12",
         date: "23 de dezembro de 2026",
@@ -41988,7 +42231,7 @@
       }, 600);
     }
      
-    function renderDateBar(hideMatchBtn) {
+    function renderDateBar(hideMatchBtn, homeCard) {
       if (!S || S.seasonOver || S.fired || ui.match) return "";
       ensureDayState();
       var ci = commitmentInfo(), w = windowStatus(), today = currentCalDate();
@@ -42005,7 +42248,9 @@
             esc(tSession.label) + "</b></span>"
           : '<button class="btn train-go" data-train-go>' + icon("dumbbell") +
             "Ir para o treino · " + esc(tSession.label) + icon("arrowR") + "</button>";
-      return '<div class="date-bar"><div class="date-bar-top">' +
+      return '<div class="date-bar' + (homeCard ? " date-home" : "") + '"' +
+        (homeCard ? ' role="region" aria-label="Avançar as datas"' : "") +
+        '><div class="date-bar-top">' +
         '<span class="date-today">' + icon("calendar") + weekdayOfOrdinal(S.day) + ", " + today.label + "</span>" +
         '<span class="date-meta">' + (w.open
           ? '<b class="date-win-open">' + esc(w.name) + "</b> · " + esc(w.label)
@@ -46553,9 +46798,11 @@
       m.shown++;
       try { resimRemainder(m, m.minute); } catch (e) {}
       try { refreshBothXI(); capturePlayedRoles(m); } catch (e) {}
-      toast("Plano " + PLAN_META[key][0].toLowerCase() + " aplicado: " +
-        (sc ? "esquema " + sc.name + ", " : "") + "postura " +
-        postureLabel(plan.posture) + ". No apito final volta à pré-definida.");
+       
+      if (!m.skipToEnd) toast("Plano " + PLAN_META[key][0].toLowerCase() +
+        " aplicado: " + (sc ? "esquema " + sc.name + ", " : "") +
+        "postura " + postureLabel(plan.posture) +
+        ". No apito final volta à pré-definida.");
     }
      
     function maybeScorePlan(m) {
@@ -46580,6 +46827,8 @@
         applyScorePlan(m, key, "auto");
         return "applied";
       }
+       
+      if (m.skipToEnd) { m.planHandled[tag] = 1; return null; }
       if (S.plans.mode === "ask") {
         m.planAsk = { key: key, tag: tag };
         clearTimeout(m.timer);
@@ -65611,13 +65860,15 @@
            S.pendingEvent ? "decisão aguardando" : ""]
             .filter(Boolean).join(" · ")
         : "feed da sua série em dia";
+       
       html += updateNoticeHTML() + kpiHTML +
         '<button type="button" class="kpi kpi-img theme-stadium kpi-notif" ' +
           'data-social-open="feed" aria-label="Y, rede social do Mister Brasil: ' +
           escQ(ySub) + '">' +
           '<small>' + icon("mega") + 'Y · rede social</small>' +
           '<b' + (yCount ? ' class="has"' : "") + ">" + yCount + "</b>" +
-          '<span class="notif-sub">' + ySub + "</span></button></div>";
+          '<span class="notif-sub">' + ySub + "</span></button></div>" +
+        renderDateBar(true, true);
        
       html += pressCardHTML();
        
@@ -65650,7 +65901,7 @@
             nextRefRowHTML(fxEst.h, fxEst.a, "est-" + myTeam().uf,
               fxEst.estCtx.label, { type: "estadual" }) +
             playBtnHTML("btn-play-est", "pin", "Jogar pelo " + estH.short) +
-            '<p class="small muted" style="margin:10px 0 0">' + playHintText("Brasileirão estreia em 22 de março.") + '</p>' + renderDateBar(true) + '</div></div>';
+            '<p class="small muted" style="margin:10px 0 0">' + playHintText("Brasileirão estreia em 22 de março.") + '</p></div></div>';
         } else {
           html += '<div class="card match-hero"><h2>' + icon("pin") + estH.champ +
             ' <span class="right">semana ' + (S.estaduais.week + 1) + " de " + S.estaduais.totalWeeks +
@@ -65660,7 +65911,7 @@
             "Janela de pré-temporada aberta até 3 de março.</p>" +
             '<button class="btn big" id="btn-advance-est">' + icon("arrowR") + "Avançar a semana do estadual</button>" +
             '<button class="btn ghost big" id="btn-sim-league" style="margin-top:8px">' + icon("ff") +
-            "Simular até o Brasileirão</button>" + renderDateBar(true) + "</div>";
+            "Simular até o Brasileirão</button></div>";
         }
       } else if (S.contPending || S.mundialPending || S.interPending) {
         var pendFx = S.contPending ? myContFixture(S.contPending.round)
@@ -65698,7 +65949,7 @@
             (S.contPending ? "pela " + S.cont[S.contPending.compKey].short
               : S.mundialPending ? "pelo Mundial" : "pela Intercontinental")) +
           '<p class="small muted" style="margin:10px 0 0">' + playHintText(S.mundialPending ? "Brasileirão pausado durante o Mundial."
-              : "Rodada do Brasileirão depois deste jogo.") + "</p>" + renderDateBar(true) + "</div></div>";
+              : "Rodada do Brasileirão depois deste jogo.") + "</p></div></div>";
       } else if (S.copaPending) {
         var cph = S.copa.phases[S.copaPending.phase];
         var ctie = cph.ties.filter(function (x) { return x.h === S.my || x.a === S.my; })[0];
@@ -65720,7 +65971,7 @@
               (cph.legs === 2 ? (S.copaPending.leg === 1 ? " · jogo de ida" : " · jogo de volta") : " · jogo único"),
             { type: "copa" }) +
           playBtnHTML("btn-play-copa", "trophy", "Jogar pela Copa do Brasil") +
-          '<p class="small muted" style="margin:10px 0 0">' + playHintText("Rodada da liga depois deste jogo.") + '</p>' + renderDateBar(true) + '</div></div>';
+          '<p class="small muted" style="margin:10px 0 0">' + playHintText("Rodada da liga depois deste jogo.") + '</p></div></div>';
       } else if (fx) {
         var opp = S.teams[fx.h === S.my ? fx.a : fx.h];
         var home = fx.h === S.my;
@@ -65738,7 +65989,7 @@
             fx.dCtx ? { type: fx.dCtx.type } : null) +
           playBtnHTML("btn-play", "play", "Jogar partida") +
           (matchInFuture() ? '<p class="small muted" style="margin:10px 0 0">' + playHintText("") + "</p>" : "") +
-          renderDateBar(true) + '</div></div>';
+          '</div></div>';
       } else if (S.interSimPending) {
          
         var interSt = myInterStatus();
@@ -65746,13 +65997,11 @@
           'Copa Intercontinental da FIFA <span class="right">Final · 17 de dezembro</span></h2>' +
           '<p style="margin:8px 0 0">' + esc(interSt ? interSt.text : "") + "</p>" +
           '<p class="small muted" style="margin:6px 0 12px">O Brasileirão terminou. ' +
-          "A temporada fecha depois da final intercontinental, dia 17 de dezembro.</p>" +
-          renderDateBar(true) + "</div>";
+          "A temporada fecha depois da final intercontinental, dia 17 de dezembro.</p></div>";
       } else if (S.round >= 38 && !S.seasonOver) {
         html += '<div class="card match-hero"><h2>' + icon("flag") +
           'Fim do Brasileirão <span class="right">reta final da temporada</span></h2>' +
-          '<p class="small muted" style="margin:6px 0 12px">Avance a data para fechar a temporada.</p>' +
-          renderDateBar(true) + "</div>";
+          '<p class="small muted" style="margin:6px 0 12px">Avance a data para fechar a temporada.</p></div>';
       } else if (S.round < 38) {
          
         var dSt = myDStatus();
@@ -65765,7 +66014,7 @@
             : "Mata-mata quinzenal — semana pra treinar e cuidar do elenco.") + "</p>" +
           '<button class="btn big" id="btn-advance-week">' + icon("arrowR") + 'Avançar a semana</button>' +
           (done ? '<button class="btn ghost big" id="btn-sim-end" style="margin-top:8px">' + icon("ff") + 'Simular até o fim da temporada</button>' : "") +
-          renderDateBar(true) + "</div>";
+          "</div>";
       }
       html += '<div class="grid-main"><div class="card themed-soft theme-stadium"><h2>' + icon("table") + 'Classificação — ' +
         (S.round === 0 && myEst() ? "Grupo " + EST_GROUP_LETTERS[estGroupOf(myEst(), S.my)] + " do " + myEst().short
@@ -72442,7 +72691,12 @@
      
     function skipMatch() {
       var m = ui.match;
-      if (!m || m.done || m.pendingSub || m.planAsk) return;
+      if (!m || m.done || m.pendingSub) return;
+      if (m.planAsk) {
+        m.planRefused = m.planAsk.tag;
+        m.planRefusedKey = m.planAsk.key;
+        m.planAsk = null;
+      }
       m.skipToEnd = true;
       m.mmKickoff = null;
       clearOverlaySequence(m);
@@ -72459,7 +72713,8 @@
           simulateSecondHalf(m);
           m.phase = "second"; m.minute = 45;
         }
-        try { if (maybeScorePlan(m) === "ask") { render(); window.scrollTo(0, 0); return; } } catch (e) {}
+         
+        try { maybeScorePlan(m); } catch (e) {}
         if (settings.autoSub || plansAnyOn()) {
            
           while (m.minute < 90) {
@@ -72467,11 +72722,7 @@
               render(); window.scrollTo(0, 0); return;
             }
             try { maybeAutoSubs(m, false); } catch (e) {}
-            try {
-              if (maybeScorePlan(m) === "ask") {
-                render(); window.scrollTo(0, 0); return;
-              }
-            } catch (e) {}
+            try { maybeScorePlan(m); } catch (e) {}
           }
         } else if (advanceTo(90, true) === "injury") { render(); window.scrollTo(0, 0); return; }
       } catch (e) {   }
