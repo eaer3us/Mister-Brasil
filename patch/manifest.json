@@ -1,8 +1,8 @@
 {
-  "patchVersion": 73,
-  "label": "v2.0.20",
+  "patchVersion": 74,
+  "label": "v2.0.21",
   "minBaseVersion": "v2.0.0",
-  "maxBaseVersion": "v2.0.20",
+  "maxBaseVersion": "v2.0.21",
   "latestBaseVersion": "v2.0.0",
   "files": [
     {
@@ -72,10 +72,16 @@
       "size": 73895
     },
     {
+      "path": "assets/pack-455.js",
+      "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/assets/pack-455.js",
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+      "size": 603445
+    },
+    {
       "path": "index.html",
       "url": "https://raw.githubusercontent.com/eaer3us/Mister-Brasil/main/patch/index.html",
-      "sha256": "6c7d5b27330a60da182e59a4992de667b4466050c3ebdeb9999fe3ea4653c612",
-      "size": 4939096
+      "sha256": "283febd190d15fd4d6fa7ce8ff54f591156a7ecf879eae56bc661e72522859f6",
+      "size": 4939906
     }
   ]
 }
